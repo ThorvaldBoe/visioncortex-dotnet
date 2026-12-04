@@ -24,8 +24,9 @@ Use the matching Rust tests as behavioral QA. Translate representative fixtures 
 VisionCortex 0.9.3 depends on flo_curves 0.3.x; the recorded dependency resolution uses 0.3.1 and roots 0.0.6. VTracer 1.0.0 also uses flo_curves 0.8.0 directly, with roots 0.0.8 beneath it. Keep both dependency baselines distinct until API and behavior differences are measured.
 
 ## Licensing and attribution
-The published 0.9.3 source includes LICENSE-MIT and LICENSE-APACHE; its manifest declares MIT OR Apache-2.0. It also includes Attributions.md. Review the complete files and third-party notices before selecting a target license or carrying over attribution text. This is a factual inventory, not a legal conclusion.
+The target applies MIT OR Apache-2.0, matching the pinned 0.9.3 manifest and both complete upstream license texts. THIRD_PARTY_NOTICES.md carries the pinned Attributions.md notices and source-module map for the eight identified components, including the flo_curves 0.3.1 versus v0.8 attribution link mismatch.
 
+## Proposed C# structure
 ## Proposed C# structure
 - src/VisionCortex/: geometry, image, clustering, partitioning, and tile-map namespaces.
 - tests/VisionCortex.Tests/: baseline fixtures, algorithm invariants, and parity checks.
@@ -40,13 +41,12 @@ The published 0.9.3 source includes LICENSE-MIT and LICENSE-APACHE; its manifest
 5. Compare translated test behavior against Rust expectations and record intentional differences.
 
 ## First-phase non-goals
-No C# implementation yet; no image I/O or wrappers; no algorithm redesign; no collapsing flo_curves or roots versions; no license choice before review; no upstream changes.
+No C# implementation yet; no image I/O or wrappers; no algorithm redesign; no collapsing flo_curves or roots versions; no additional license changes without source and attribution review; no upstream changes.
 ## QA approach
 
 Use the matching Rust release tests as behavioral reference while porting. Translate test intent and fixtures into C# tests, preserve edge cases, and compare numeric or geometric outputs with explicit, source-informed tolerances. Keep C# tests separate from the Rust suite; passing Rust tests alone does not establish C# parity.
 
 
-## License readiness proposal
+## License and notice files applied
 
-Working profile: MIT OR Apache-2.0, matching the pinned manifest and both complete source license files. Carry forward applicable Attributions.md notices for the modules actually ported in THIRD_PARTY_NOTICES.md. Keep the flo_curves 0.3.1 dependency provenance distinct despite the attribution's v0.8 license link.
-Pinned evidence: [manifest](https://github.com/visioncortex/visioncortex/blob/0062088c89645aac76c00e066deb7e8f53980dd7/Cargo.toml), [Attributions.md](https://github.com/visioncortex/visioncortex/blob/0062088c89645aac76c00e066deb7e8f53980dd7/Attributions.md), [MIT text](https://github.com/visioncortex/visioncortex/blob/0062088c89645aac76c00e066deb7e8f53980dd7/LICENSE-MIT), [Apache text](https://github.com/visioncortex/visioncortex/blob/0062088c89645aac76c00e066deb7e8f53980dd7/LICENSE-APACHE). This is a proposal, not a legal conclusion.
+Applied profile: MIT OR Apache-2.0. The repository now contains LICENSE and THIRD_PARTY_NOTICES.md, plus LICENSE-MIT and LICENSE-APACHE. The notice file records the pinned source evidence and third-party material that must be carried forward. No C# implementation has been added.
