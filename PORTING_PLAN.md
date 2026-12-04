@@ -44,3 +44,9 @@ No C# implementation yet; no image I/O or wrappers; no algorithm redesign; no co
 ## QA approach
 
 Use the matching Rust release tests as behavioral reference while porting. Translate test intent and fixtures into C# tests, preserve edge cases, and compare numeric or geometric outputs with explicit, source-informed tolerances. Keep C# tests separate from the Rust suite; passing Rust tests alone does not establish C# parity.
+
+
+## License readiness proposal
+
+Working profile: MIT OR Apache-2.0, matching the pinned manifest and both complete source license files. Carry forward applicable Attributions.md notices for the modules actually ported in THIRD_PARTY_NOTICES.md. Keep the flo_curves 0.3.1 dependency provenance distinct despite the attribution's v0.8 license link.
+Pinned evidence: [manifest](https://github.com/visioncortex/visioncortex/blob/0062088c89645aac76c00e066deb7e8f53980dd7/Cargo.toml), [Attributions.md](https://github.com/visioncortex/visioncortex/blob/0062088c89645aac76c00e066deb7e8f53980dd7/Attributions.md), [MIT text](https://github.com/visioncortex/visioncortex/blob/0062088c89645aac76c00e066deb7e8f53980dd7/LICENSE-MIT), [Apache text](https://github.com/visioncortex/visioncortex/blob/0062088c89645aac76c00e066deb7e8f53980dd7/LICENSE-APACHE). This is a proposal, not a legal conclusion.
