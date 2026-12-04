@@ -7,7 +7,16 @@ Baseline: crate release 0.9.3, source commit 0062088c89645aac76c00e066deb7e8f539
 VisionCortex provides computer-vision and graphics primitives: bounds, binary and color clustering, image and color statistics, fields, paths, points, polar/numeric helpers, sampling, shapes, transforms, disjoint sets, polygon partitioning, and tile maps. Top-level modules include bound, clusters, color_clusters, disjoint_sets, polypartition, and tile_map, with supporting geometry and image modules.
 
 ## Initial source scope
-Source-code snapshot (recheck against the recorded source commit): 6,983 production LOC, 4,277 test LOC, 199 tests.
+Original supplied snapshot (counting method unspecified): 6,983 production LOC, 4,277 test LOC, 199 tests.
+
+Rechecked Rust source inventory at the pinned commit using raw physical line counts:
+
+| Source area | Rust files | Physical lines |
+|---|---:|---:|
+| `src/` | 57 | 12,933 |
+| `tests/` | 3 | 1,055 |
+
+The static test-attribute count is 199 (191 under `src/`, 8 under `tests/`), matching the supplied test count. Physical lines include blank lines, comments, documentation, and inline unit tests; this is a transparent file-line inventory, not normalized production/test SLOC. Test attributes were counted statically; the Rust suite was not run.
 
 Use the matching Rust tests as behavioral QA. Translate representative fixtures and invariants for image labels, cluster membership and color sums, bounds, polygon partitioning, and geometry. Compare deterministic outputs and document numeric tolerances. Passing Rust tests alone does not establish C# parity.
 
