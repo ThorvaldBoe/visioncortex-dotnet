@@ -31,6 +31,8 @@ public sealed class PointTests
         Assert.Equal(new PointI32(1, -1), new PointF64(1.5, -1.5).ToPointI32());
         Assert.Equal(new PointI32(int.MaxValue, int.MinValue), new PointF64(double.PositiveInfinity, double.NegativeInfinity).ToPointI32());
         Assert.Equal(new PointF64(0, 1), new PointF64(1, 0).Rotate(default, Math.PI / 2) with { X = 0 });
+        Assert.Equal("0.1,2.5", new PointF32(.1f, 2.5f).ToSvgString());
+        Assert.Equal("0.1,2.5", new PointF32(.1f, 2.5f).ToSvgString(2));
         Assert.Equal(default, default(PointF64).Normalized());
         Assert.Equal(new PolarF64(Math.PI / 2, 2), new PointF64(0, 2).ToPolarF64());
         Assert.Throws<ArgumentOutOfRangeException>(() => p.ToSvgString(-1));

@@ -68,10 +68,15 @@ public readonly record struct PointF64(double X, double Y)
 public readonly record struct PointF32(float X, float Y)
 {
     public PointF64 ToPointF64() => new(X, Y);
-    public string ToSvgString(int? precision = null)
+    public string ToSvgString(int? precision = null) => $"{Format(X, precision)},{Format(Y, precision)}";
+
+    private static string Format(float value, int? precision)
     {
-        var value = new PointF64(X, Y);
-        return value.ToSvgString(precision);
+        if (precision is null) return value.ToString("G", System.Globalization.CultureInfo.InvariantCulture);
+        if (precision < 0) throw new ArgumentOutOfRangeException(nameof(precision));
+        var formatted = value.ToString("F" + precision.Value, System.Globalization.CultureInfo.InvariantCulture);
+        if (precision == 0 || !formatted.Contains('.', StringComparison.Ordinal)) return formatted;
+        return formatted.TrimEnd('0').TrimEnd('.');
     }
 }
 
