@@ -57,8 +57,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex 0.9.3 Rust test suite fail
 
 $lockFile = Join-Path $PSScriptRoot 'Cargo.lock'
 if (Test-Path $lockFile) {
-    cargo run --offline --locked --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml')
+    cargo run --offline --locked --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml') --bin visioncortex-rust-reference
 } else {
-    cargo run --offline --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml')
+    cargo run --offline --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml') --bin visioncortex-rust-reference
 }
 if ($LASTEXITCODE -ne 0) { throw 'Rust reference harness failed' }

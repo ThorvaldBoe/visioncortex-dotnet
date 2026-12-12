@@ -55,13 +55,13 @@ internal static class FloCurves031
         var a=new (PointF64 A1,PointF64 A2)[u.Count];
         for(var i=0;i<u.Count;i++)
         {
-            var t=u[i];var inv=1-t;var b1=3*t*inv*inv;var b2=3*t*t*inv;a[i]=(tan1*b1,tan2*b2);
+            var t=u[i];var inv=1-t;var b1=3*t*(inv*inv);var b2=3*t*t*inv;a[i]=(tan1*b1,tan2*b2);
         }
         var c00=0.0;var c01=0.0;var c11=0.0;var x0=0.0;var x1=0.0;var last=p[^1];
         for(var i=0;i<p.Count;i++)
         {
             c00+=Dot(a[i].A1,a[i].A1);c01+=Dot(a[i].A1,a[i].A2);c11+=Dot(a[i].A2,a[i].A2);
-            var t=u[i];var inv=1-t;var b0=inv*inv*inv;var b1=3*t*inv*inv;var b2=3*t*t*inv;var b3=t*t*t;
+            var t=u[i];var inv=1-t;var b0=inv*inv*inv;var b1=3*t*(inv*inv);var b2=3*t*t*inv;var b3=t*t*t;
             var tmp=p[i]-((p[0]*b0)+(p[0]*b1)+(last*b2)+(last*b3));
             x0+=Dot(a[i].A1,tmp);x1+=Dot(a[i].A2,tmp);
         }
@@ -95,10 +95,19 @@ internal static class FloCurves031
     private static PointF64 At(Curve c,double t)
     {
         var t2=t*t;var t3=t2*t;var inv=1-t;var inv2=inv*inv;var inv3=inv2*inv;
-        return c.Start*inv3+c.C1*(3*inv2*t)+c.C2*(3*inv*t2)+c.End*t3;
+        // Match flo_curves 0.3.1's basis.rs: the point is scaled by 3 before
+        // the remaining scalar products, so regrouping the coefficient changes
+        // fitted control points by an ULP on some paths.
+        return c.Start*inv3+c.C1*3*inv2*t+c.C2*3*inv*t2+c.End*t3;
     }
     private static PointF64 Lerp(PointF64 a,PointF64 b,double t)=>a*(1-t)+b*t;
     private static PointF64 Unit(PointF64 p){var len=Math.Sqrt(Dot(p,p));return len==0?default:p*(1/len);}
-    private static double Dot(PointF64 a,PointF64 b)=>a.X*b.X+a.Y*b.Y;
+    private static double Dot(PointF64 a,PointF64 b)
+    {
+        // Coordinate::dot in flo_curves 0.3.1 accumulates one component at
+        // a time; keep those roundings rather than expressing the sum as one
+        // combined expression.
+        var result=0.0;result+=a.X*b.X;result+=a.Y*b.Y;return result;
+    }
     private static double Distance(PointF64 a,PointF64 b){var d=a-b;return Math.Sqrt(Dot(d,d));}
 }

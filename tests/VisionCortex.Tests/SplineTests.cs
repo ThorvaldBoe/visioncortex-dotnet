@@ -5,6 +5,53 @@ namespace VisionCortex.Tests;
 public sealed class SplineTests
 {
     [Fact]
+    public void Flo_curves_031_complete_fit_chains_match_pinned_rust_bits()
+    {
+        var output = new List<string>();
+        Emit("sparse", [new(147,165),new(149,168),new(150,329)], 10, output);
+
+        PointF64[] duplicates = [new(0,0),new(5,5),new(5,5),new(10,40)];
+        Emit("duplicates", duplicates, 10, output);
+        output.Add("[single]");
+        output.AddRange(SubdivideSmooth.FitPointsWithBezier(duplicates,10).Select(Format));
+
+        var sharp = new List<PointF64>();
+        for (var i=0;i<=20;i++) sharp.Add(new(i*15.0,i*15.0));
+        for (var i=1;i<=20;i++) sharp.Add(new(300+i*15.0,300-i*15.0));
+        Emit("sharp",sharp,10,output);
+
+        var boundary = Enumerable.Range(0,101).Select(i=>new PointF64(i,(i*i)/1000)).ToArray();
+        Emit("block-boundary",boundary,.5,output);
+
+        var closed = new PathF64([new(147,165),new(149,168),new(150,329),new(147,329),new(147,165)]);
+        var spline = Spline.FromPathF64(closed,Math.PI/4);
+        output.Add("[closed-path]");
+        output.Add($"points={spline.Length}");
+        output.AddRange(spline.Points.Select(Format));
+
+        var actual = string.Join("\n",output)+"\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Spline","flo031-controls.snap")).Replace("\r\n","\n");
+        if(fixture!=actual)
+        {
+            var expectedLines=fixture.Split('\n');var actualLines=actual.Split('\n');var first=0;
+            while(first<Math.Min(expectedLines.Length,actualLines.Length)&&expectedLines[first]==actualLines[first])first++;
+            var expectedLine=first<expectedLines.Length?expectedLines[first]:"<end>";
+            var actualLine=first<actualLines.Length?actualLines[first]:"<end>";
+            Assert.Fail($"Pinned spline controls differ at output line {first+1}: Rust {expectedLine}, .NET {actualLine}");
+        }
+    }
+
+    private static void Emit(string name,IReadOnlyList<PointF64> points,double error,List<string> output)
+    {
+        var curves=SubdivideSmooth.FitPointsWithBeziers(points,error);
+        output.Add($"[{name}]");output.Add($"curves={curves.Length}");
+        foreach(var curve in curves) output.AddRange(curve.Select(Format));
+    }
+
+    private static string Format(PointF64 point)=>
+        $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16} {unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
+
+    [Fact]
     public void Spline_svg_format_matches_pinned_f64_precision_examples()
     {
         var spline=new Spline([new(2.22,2.67),new(3.5,3.48),new(4.19,4.72),new(5.68,5.26)]);
