@@ -46,6 +46,12 @@ public sealed class Matrix
     public double[,] M { get; }
     public int Rows => M.GetLength(0);
     public int Columns => M.GetLength(1);
+    public Matrix(int rows, int columns)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(rows);
+        ArgumentOutOfRangeException.ThrowIfNegative(columns);
+        M = new double[rows, columns];
+    }
     public Matrix(double[,] values) => M = (double[,])values.Clone();
     public static Matrix Identity(int size)
     {
@@ -106,6 +112,22 @@ public sealed class Matrix
             result[i]=sum;
         }
         return result;
+    }
+    public static double DotVV(IReadOnlyList<double> x, IReadOnlyList<double> y)
+    {
+        ArgumentNullException.ThrowIfNull(x);
+        ArgumentNullException.ThrowIfNull(y);
+        if (x.Count == 0 || x.Count != y.Count)
+            throw new ArgumentException("Dot product vectors must have the same nonzero length.");
+        var dot = x[^1] * y[^1];
+        for (var i = x.Count - 2; i >= 1;)
+        {
+            var previous = i - 1;
+            dot += x[i] * y[i] + x[previous] * y[previous];
+            i -= 2;
+        }
+        if ((x.Count & 1) == 0) dot += x[0] * y[0];
+        return dot;
     }
     public bool Equals(Matrix other,double epsilon)
     {

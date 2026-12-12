@@ -24,6 +24,14 @@ public sealed class TransformTests
         Assert.Equal(new[] { 1.0, 13.0, 28.0 }, matrix.Multiply(new[] { 1.0, 2.0, 3.0 }));
         Assert.Equal("Matrix([\n    [1.0, 0.0, 0.0],\n    [0.0, 1.0, 0.0],\n    [0.0, 0.0, 1.0],\n])", Matrix.Identity(3).ToString());
         Assert.Null(new Matrix(new double[,]{{1,2},{2,4}}).Inverse());
+
+        var zero = new Matrix(2, 3);
+        Assert.Equal(2, zero.Rows); Assert.Equal(3, zero.Columns);
+        Assert.Equal(0, zero.M[1, 2]);
+        Assert.Equal(70, Matrix.DotVV(new[] { 1.0, 2.0, 3.0, 4.0 }, new[] { 5.0, 6.0, 7.0, 8.0 }));
+        Assert.Equal(20, Matrix.DotVV(new[] { 1.0, 2.0, 3.0 }, new[] { 2.0, 3.0, 4.0 }));
+        Assert.Equal(21, Matrix.DotVV(new[] { 3.0 }, new[] { 7.0 }));
+        Assert.Throws<ArgumentException>(() => Matrix.DotVV(new[] { 1.0 }, new[] { 1.0, 2.0 }));
     }
 
     [Fact]

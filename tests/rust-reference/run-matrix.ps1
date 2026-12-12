@@ -5,6 +5,7 @@ $sourceRepo = 'C:\Code\rust-library-ports\upstream\visioncortex'
 $baseline = '0062088c89645aac76c00e066deb7e8f53980dd7'
 $targetRoot = Join-Path $repoRoot 'target\rust-reference\matrix'
 $sourceFile = Join-Path $targetRoot 'matrix.rs'
+$wrapperFile = Join-Path $targetRoot 'matrix_reference.rs'
 $testExecutable = Join-Path $targetRoot 'matrix-tests.exe'
 
 if (-not (Test-Path (Join-Path $sourceRepo '.git'))) {
@@ -16,7 +17,28 @@ $source = git -C $sourceRepo show "${baseline}:src/numeric/matrix.rs"
 if ($LASTEXITCODE -ne 0) { throw "Could not read matrix.rs from VisionCortex $baseline" }
 Set-Content -LiteralPath $sourceFile -Value $source -Encoding utf8
 
-rustc --edition=2018 --test $sourceFile -o $testExecutable
+@'
+#![allow(dead_code)]
+
+#[path = "matrix.rs"]
+mod matrix;
+use matrix::Matrix;
+
+#[test]
+fn vector_and_matrix_products_match_pinned_operation_order() {
+    assert_eq!(Matrix::<1, 4>::dot_vv(&[1.0, 2.0, 3.0, 4.0], &[5.0, 6.0, 7.0, 8.0]), 70.0);
+    assert_eq!(Matrix::<1, 3>::dot_vv(&[1.0, 2.0, 3.0], &[2.0, 3.0, 4.0]), 20.0);
+    assert_eq!(Matrix::<1, 1>::dot_vv(&[3.0], &[7.0]), 21.0);
+
+    let a = Matrix::<2, 3>::new([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]);
+    assert_eq!(a.dot_mv(&[7.0, 8.0, 9.0]), [50.0, 122.0]);
+    let b = Matrix::<3, 2>::new([[7.0, 8.0], [9.0, 10.0], [11.0, 12.0]]);
+    assert_eq!(a.dot_mm_small(&b).m, [[58.0, 64.0], [139.0, 154.0]]);
+    assert_eq!(Matrix::<2, 3>::default().m, [[0.0; 3]; 2]);
+}
+'@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
+
+rustc --edition=2018 --test $wrapperFile -o $testExecutable
 if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned matrix tests' }
 & $testExecutable
 if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex matrix tests failed' }
