@@ -45,6 +45,20 @@ impl fmt::Display for BinaryImage {
 
 #[path = "morphology.rs"]
 mod morphology;
+
+#[test]
+fn empty_dimensions_and_excessive_depth_match_pinned_edge_behavior() {
+    for (width, height) in [(0, 0), (0, 3), (3, 0)] {
+        let image = BinaryImage::new_w_h(width, height);
+        let result = morphology::erode_interior(&image, usize::MAX);
+        assert_eq!(result.width, width);
+        assert_eq!(result.height, height);
+        assert_eq!(result.to_string(), "\n".repeat(height));
+    }
+
+    let image = BinaryImage::from_string("*****\n*****\n*****\n*****\n*****\n");
+    assert_eq!(morphology::erode_interior(&image, usize::MAX).to_string(), image.to_string());
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable

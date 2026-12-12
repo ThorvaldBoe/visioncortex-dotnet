@@ -108,4 +108,20 @@ public sealed class ShapeOperationsTests
 """;
         Assert.Equal(expected + "\n", Shape.ErodeInterior(fill, 2).ToString());
     }
+
+    [Fact]
+    public void Erode_handles_empty_dimensions_and_excessive_depth_like_pinned_rust()
+    {
+        foreach (var (width, height) in new[] { (0, 0), (0, 3), (3, 0) })
+        {
+            var empty = new BinaryImage(width, height);
+            var result = Shape.ErodeInterior(empty, int.MaxValue);
+            Assert.Equal(width, result.Width);
+            Assert.Equal(height, result.Height);
+            Assert.Equal(new string('\n', height), result.ToString());
+        }
+
+        var solid = BinaryImage.FromString("*****\n*****\n*****\n*****\n*****\n");
+        Assert.Equal(solid.ToString(), Shape.ErodeInterior(solid, int.MaxValue).ToString());
+    }
 }
