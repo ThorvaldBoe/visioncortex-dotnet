@@ -73,6 +73,23 @@ public sealed partial class ColorClusterRunnerTests
     }
 
     [Fact]
+    public void Negative_runner_batch_size_wraps_like_the_pinned_i32_to_u32_cast()
+    {
+        var input = Solid(2, 2, new(17, 51, 204, 128));
+        var result = new Runner(new RunnerConfig { BatchSize = -1 }, input).Run();
+        var view = result.View();
+        var actual = string.Join('\n', new[]
+        {
+            $"dimensions={view.Width}x{view.Height}",
+            $"output={string.Join(',', view.Output.Select(static index => index.Value))}",
+            $"indices={string.Join(',', view.ClusterIndices.Select(static index => index.Value))}",
+            $"rgba={string.Join(',', view.ToColorImage().Pixels)}"
+        }) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ColorClusters", "negative-batch-size.snap"));
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void RunnerCallbacksAndColorPredicatesAreAppliedToComponentAndHierarchyStages()
     {
         var image = new ColorImage(3, 1);

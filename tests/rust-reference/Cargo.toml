@@ -84,6 +84,10 @@ path = "shape-encoding-maximum.rs"
 name = "color-overflow-release"
 path = "color-overflow-release.rs"
 
+[[bin]]
+name = "color-cluster-config-edges"
+path = "color-cluster-config-edges.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

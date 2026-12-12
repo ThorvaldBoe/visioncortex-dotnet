@@ -15,7 +15,6 @@
     <ProjectReference Include="..\..\src\VisionCortex\VisionCortex.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="Fixtures\ColorClusters\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Spline\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Skeleton\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Paths\*.snap" CopyToOutputDirectory="PreserveNewest" />
@@ -27,5 +26,6 @@
     <None Update="Fixtures\Bounds\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\TileMap\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Color\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\ColorClusters\*.snap" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
