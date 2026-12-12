@@ -29,6 +29,40 @@ public sealed class Cluster
         foreach (var p in Points) image.SetPixel(p.X - Rect.Left, p.Y - Rect.Top, true);
         return image;
     }
+
+    public CompoundPath ToCompoundPath(PathSimplifyMode mode = PathSimplifyMode.None) =>
+        ImageToCompoundPath(new PointI32(Rect.Left, Rect.Top), ToBinaryImage(), mode);
+
+    public static CompoundPath ImageToCompoundPath(PointI32 offset, BinaryImage image, PathSimplifyMode mode = PathSimplifyMode.None)
+    {
+        if (mode == PathSimplifyMode.Spline)
+            throw new NotSupportedException("Spline contour conversion requires the pending spline implementation.");
+        var result = new CompoundPath();
+        foreach (var path in ImageToPaths(image, mode)) result.AddPathI32(path);
+        foreach (var element in result.Paths)
+            if (element is CompoundPathElement.IntegerPath path) path.Value.Offset(offset);
+        return result;
+    }
+
+    public static List<PathI32> ImageToPaths(BinaryImage image, PathSimplifyMode mode = PathSimplifyMode.None)
+    {
+        if (mode == PathSimplifyMode.Spline) throw new ArgumentException("ImageToPaths supports integer path modes only.", nameof(mode));
+        var boundaries = new List<(BinaryImage Image, PointI32 Offset)> { (image.Clone(), new(0, 0)) };
+        foreach (var hole in image.Negative().ToClusters(false).Items)
+        {
+            if (hole.Rect.Left == 0 || hole.Rect.Top == 0 || hole.Rect.Right == image.Width || hole.Rect.Bottom == image.Height) continue;
+            foreach (var p in hole.Points) boundaries[0].Image.SetPixel(p.X, p.Y, true);
+            boundaries.Add((hole.ToBinaryImage(), new(hole.Rect.Left, hole.Rect.Top)));
+        }
+        var paths = new List<PathI32>();
+        for (var i = 0; i < boundaries.Count; i++)
+        {
+            var path = PathI32.ImageToPath(boundaries[i].Image, i == 0, mode);
+            path.Offset(boundaries[i].Offset);
+            if (!path.IsEmpty) paths.Add(path);
+        }
+        return paths;
+    }
 }
 
 public sealed class Clusters

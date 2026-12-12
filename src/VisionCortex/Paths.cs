@@ -82,10 +82,59 @@ public sealed class PathF64
     public PathF64() : this([]) { }
     public PathF64(IEnumerable<PointF64> points) => Path = [.. points];
     public int Count => Path.Count;
+    public PointF64 this[int index] => Path[index];
     public void Add(PointF64 point) => Path.Add(point);
     public PathF64 ToOpen() => Path.Count == 0 || Path[0] != Path[^1] ? new(Path) : new(Path.Take(Path.Count - 1));
     public PathF64 ToClosed() => Path.Count == 0 || Path[0] == Path[^1] ? new(Path) : new(Path.Append(Path[0]));
     public void Offset(PointF64 offset) { for (var i = 0; i < Path.Count; i++) Path[i] = new(Path[i].X + offset.X, Path[i].Y + offset.Y); }
+    public string ToSvgString(bool close, PointF64 offset = default, int? precision = null)
+    {
+        if (Path.Count == 0) return string.Empty;
+        string F(double v) => precision is null ? v.ToString("G", System.Globalization.CultureInfo.InvariantCulture) : v.ToString("F" + precision.Value, System.Globalization.CultureInfo.InvariantCulture).TrimEnd('0').TrimEnd('.');
+        string P(PointF64 p) => $"{F(p.X)},{F(p.Y)}";
+        var count = Math.Max(0, Path.Count - (close ? 2 : 1));
+        var s = $"M{P(new(Path[0].X + offset.X, Path[0].Y + offset.Y))} ";
+        for (var i = 1; i <= count; i++) s += $"L{P(new(Path[i].X + offset.X, Path[i].Y + offset.Y))} ";
+        return close ? s + "Z " : s;
+    }
+}
+
+public abstract record CompoundPathElement
+{
+    private CompoundPathElement() { }
+    public sealed record IntegerPath(PathI32 Value) : CompoundPathElement;
+    public sealed record FloatPath(PathF64 Value) : CompoundPathElement;
+}
+
+/// <summary>Ordered closed paths representing an outer boundary and any holes.</summary>
+public sealed class CompoundPath
+{
+    public List<CompoundPathElement> Paths { get; } = [];
+    public bool IsEmpty => Paths.Count == 0;
+    public void AddPathI32(PathI32 path) => Paths.Add(new CompoundPathElement.IntegerPath(path));
+    public void AddPathF64(PathF64 path) => Paths.Add(new CompoundPathElement.FloatPath(path));
+    public void Append(CompoundPath other) => Paths.AddRange(other.Paths);
+    public void RemoveHoles() { if (Paths.Count > 1) Paths.RemoveRange(1, Paths.Count - 1); }
+    public (string Svg, PointF64 Offset) ToSvgString(bool close, PointF64 offset = default, int? precision = null)
+    {
+        PointF64 origin = default;
+        if (Paths.Count > 0)
+        {
+            origin = Paths[0] switch
+            {
+                CompoundPathElement.IntegerPath p when p.Value.Count > 0 => new(-p.Value[0].X, -p.Value[0].Y),
+                CompoundPathElement.FloatPath p when p.Value.Count > 0 => new(-p.Value[0].X, -p.Value[0].Y),
+                _ => default,
+            };
+        }
+        var svg = string.Concat(Paths.Select(p => p switch
+        {
+            CompoundPathElement.IntegerPath v => v.Value.ToSvgString(close, new((int)origin.X, (int)origin.Y)),
+            CompoundPathElement.FloatPath v => v.Value.ToSvgString(close, origin, precision),
+            _ => string.Empty,
+        }));
+        return (svg, new(offset.X - origin.X, offset.Y - origin.Y));
+    }
 }
 
 /// <summary>Four-direction boundary walker with upstream run-endpoint selection.</summary>

@@ -17,6 +17,12 @@ public sealed partial class BinaryImage
     }
 
     public static BinaryImage NewWH(int width, int height) => new(width, height);
+    public BinaryImage Clone()
+    {
+        var copy = new BinaryImage(Width, Height);
+        Array.Copy(_pixels, copy._pixels, _pixels.Length);
+        return copy;
+    }
     public bool GetPixel(int x, int y) => _pixels[Index(x, y)];
     public bool GetPixelAt(PointI32 point) => GetPixel(point.X, point.Y);
     public bool GetPixelSafe(int x, int y) => InBounds(x, y) && _pixels[y * Width + x];

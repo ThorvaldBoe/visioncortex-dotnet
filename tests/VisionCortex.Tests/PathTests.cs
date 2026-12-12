@@ -35,4 +35,29 @@ public sealed class PathTests
         Assert.Equal(new[] { new PointI32(7,1), new(4,2) }, path.Path);
         Assert.Equal(new[] { new PointF64(7,1), new(4,2) }, path.ToPathF64().Path);
     }
+
+    [Fact]
+    public void Compound_path_svg_uses_first_point_as_local_origin()
+    {
+        var compound = new CompoundPath();
+        compound.AddPathI32(new PathI32([new(1,1), new(2,1), new(2,2), new(1,1)]));
+        var (svg, offset) = compound.ToSvgString(true);
+        Assert.Equal("M0,0 L1,0 L1,1 Z ", svg);
+        Assert.Equal(new PointF64(1,1), offset);
+    }
+
+    [Fact]
+    public void Cluster_contour_conversion_keeps_enclosed_holes_as_ordered_paths()
+    {
+        var image = BinaryImage.FromString("*****\n*---*\n*---*\n*---*\n*****\n");
+        var cluster = Assert.Single(image.ToClusters().Items);
+        var paths = cluster.ToCompoundPath().Paths;
+        Assert.Equal(2, paths.Count);
+        var outer = Assert.IsType<CompoundPathElement.IntegerPath>(paths[0]).Value;
+        var hole = Assert.IsType<CompoundPathElement.IntegerPath>(paths[1]).Value;
+        Assert.Equal(outer[0], outer[^1]);
+        Assert.Equal(hole[0], hole[^1]);
+        Assert.All(hole.Path, p => Assert.InRange(p.X, 1, 4));
+        Assert.All(hole.Path, p => Assert.InRange(p.Y, 1, 4));
+    }
 }
