@@ -1,0 +1,118 @@
+using VisionCortex;
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class FoundationalParityTests
+{
+    private static readonly byte[] WikipediaPixels =
+    [
+        31, 2, 4, 33, 5, 36,
+        12, 26, 9, 10, 29, 25,
+        13, 17, 21, 22, 20, 18,
+        24, 23, 15, 16, 14, 19,
+        30, 8, 28, 27, 11, 7,
+        1, 35, 34, 3, 32, 6,
+    ];
+
+    private static ColorImage GrayImage(int width, int height, IReadOnlyList<byte> pixels)
+    {
+        var image = new ColorImage(width, height);
+        for (var i = 0; i < pixels.Count; i++) image.SetPixelAt(i, new(pixels[i], pixels[i], pixels[i]));
+        return image;
+    }
+
+    [Fact]
+    public void DefaultColorMatchesDerivedRustDefaultAndConstructorAlpha()
+    {
+        Assert.Equal(new Color(0, 0, 0, 0), default(Color));
+        Assert.Equal((byte)255, new Color(2, 3, 4).A);
+        Assert.Equal((byte)17, new Color(2, 3, 4, 17).A);
+    }
+
+    [Fact]
+    public void FieldUsesRowMajorIndicesAndRejectsWrongVectorLength()
+    {
+        var field = Field<int>.WithInitial(3, 2, 1);
+        Assert.Equal((1, 1), field.Locate(4));
+        Assert.Equal(5, field.IndexAt(2, 1));
+        Assert.Equal(1, field.Replace(5, 7));
+        Assert.Equal(7, field.Get(5));
+        Assert.Null(Field<int>.WithVector(2, 2, [1, 2, 3]));
+        Assert.NotNull(Field<int>.WithVector(0, 0, []));
+    }
+
+    [Fact]
+    public void BinaryImagePreservesRowMajorBitsSafeAccessAndText()
+    {
+        var image = BinaryImage.FromString("*-*\n-**");
+        Assert.Equal(3, image.Width);
+        Assert.Equal(2, image.Height);
+        Assert.Equal(4UL, image.Area);
+        Assert.True(image.GetPixel(2, 1));
+        Assert.False(image.GetPixelSafe(-1, 0));
+        Assert.False(image.SetPixelSafe(3, 0, true));
+        Assert.True(image.SetPixelSafe(0, 0, false));
+        Assert.Equal("--*\n-**\n", image.ToString());
+        Assert.Throws<IndexOutOfRangeException>(() => image.GetPixel(3, 0));
+        Assert.Equal(0UL, new BinaryImage(0, 8).Area);
+    }
+
+    [Fact]
+    public void ColorImageStoresRgbaAndAppliesPredicateInRowMajorOrder()
+    {
+        var image = new ColorImage(2, 1);
+        image.SetPixel(0, 0, new(20, 30, 40, 50));
+        image.SetPixelAt(1, new(200, 150, 100));
+        Assert.Equal(new Color(20, 30, 40, 50), image.GetPixel(0, 0));
+        Assert.Equal(new Color(200, 150, 100, 255), image.GetPixelAt(1));
+        Assert.Null(image.GetPixelSafe(-1, 0));
+        Assert.Equal(new[] { false, true }, image.ToBinaryImage(c => c.R >= 100).Pixels);
+    }
+
+    [Fact]
+    public void SummedAreaTableMatchesUpstreamWholeTableAndRegionFixtures()
+    {
+        var sat = SummedAreaTable.FromColorImage(GrayImage(6, 6, WikipediaPixels));
+        Assert.Equal(31u, sat.GetBottomRightSum(0, 0));
+        Assert.Equal(71u, sat.GetBottomRightSum(1, 1));
+        Assert.Equal(101u, sat.GetBottomRightSum(1, 2));
+        Assert.Equal(111u, sat.GetBottomRightSum(5, 0));
+        Assert.Equal(111u, sat.GetBottomRightSum(0, 5));
+        Assert.Equal(666u, sat.GetBottomRightSum(5, 5));
+        Assert.Equal(450u, sat.GetBottomRightSum(4, 4));
+        Assert.Equal(186u, sat.GetBottomRightSum(1, 4));
+        Assert.Equal(254u, sat.GetBottomRightSum(4, 2));
+
+        Assert.Equal(111u, sat.GetRegionSum(new(2, 3), new(4, 4)));
+        Assert.Equal(111u, sat.GetRegionSum(2, 3, 3, 2));
+        Assert.Equal(666u, sat.GetRegionSum(0, 0, 6, 6));
+        Assert.Equal(111u, sat.GetRegionSum(0, 0, 1, 6));
+        Assert.Equal(111u, sat.GetRegionSum(0, 0, 6, 1));
+        Assert.Equal(135u, sat.GetRegionSum(2, 4, 3, 2));
+        Assert.Equal(249u, sat.GetRegionSum(1, 2, 3, 4));
+        Assert.Equal(111.0 / 6.0, sat.GetRegionMean(2, 3, 3, 2), 10);
+        Assert.Equal(0u, sat.GetBottomRightSum(-1, 4));
+    }
+
+    [Fact]
+    public void SummedAreaTableUsesIntegerMeanRgbAndZeroAlphaIsIgnored()
+    {
+        var image = new ColorImage(2, 1);
+        image.SetPixel(0, 0, new(0, 1, 2, 0));
+        image.SetPixel(1, 0, new(255, 255, 255, 0));
+        var sat = SummedAreaTable.FromColorImage(image);
+        Assert.Equal(1u, sat.GetBottomRightSum(0, 0));
+        Assert.Equal(256u, sat.GetBottomRightSum(1, 0));
+    }
+
+    [Fact]
+    public void EmptyAndInvalidRegionsHaveDefinedFailureBehavior()
+    {
+        var empty = SummedAreaTable.FromColorImage(new ColorImage(0, 0));
+        Assert.Equal(0u, empty.GetBottomRightSum(0, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => empty.GetRegionSum(0, 0, 0, 1));
+        var sat = SummedAreaTable.FromColorImage(GrayImage(6, 6, WikipediaPixels));
+        Assert.Throws<ArgumentException>(() => sat.GetRegionSum(new(4, 4), new(3, 5)));
+    }
+}

@@ -1,0 +1,14 @@
+[package]
+name = "visioncortex-rust-reference"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# The runner archives the exact pinned Git object into the ignored target tree.
+# This prevents accidentally testing a newer checkout while keeping upstream read-only.
+visioncortex = { path = "../../target/rust-reference/source-0062088c89645aac76c00e066deb7e8f53980dd7" }
+# Match the package resolution recorded in VTracer 1.0.0's Cargo.lock.
+flo_curves = "=0.3.1"
+roots = "=0.0.6"
+

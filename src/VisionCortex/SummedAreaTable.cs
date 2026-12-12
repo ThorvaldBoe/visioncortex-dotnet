@@ -1,0 +1,55 @@
+namespace VisionCortex;
+
+/// <summary>Inclusive bottom-right summed-area table over integer mean RGB intensity.</summary>
+public sealed class SummedAreaTable
+{
+    private readonly uint[] _sums;
+    public int Width { get; }
+    public int Height { get; }
+    public IReadOnlyList<uint> Sums => _sums;
+
+    private SummedAreaTable(int width, int height, uint[] sums) { Width = width; Height = height; _sums = sums; }
+
+    public static SummedAreaTable FromColorImage(ColorImage image)
+    {
+        var width = image.Width; var height = image.Height;
+        var sums = new uint[checked(width * height)];
+        for (var y = 0; y < height; y++)
+        for (var x = 0; x < width; x++)
+        {
+            var upLeft = Get(sums, width, x - 1, y - 1);
+            var up = Get(sums, width, x, y - 1);
+            var left = Get(sums, width, x - 1, y);
+            var value = image.GetPixel(x, y).MeanRgb;
+            sums[y * width + x] = checked(up + left + value - upLeft);
+        }
+        return new(width, height, sums);
+    }
+
+    public uint GetBottomRightSum(int x, int y) => Get(_sums, Width, x, y, Width, Height);
+    public uint GetRegionSum(PointI32 topLeft, PointI32 bottomRight)
+    {
+        if (topLeft.X > bottomRight.X || topLeft.Y > bottomRight.Y)
+            throw new ArgumentException("Top left and bottom right points are invalid.");
+        var left = GetBottomRightSum(topLeft.X - 1, bottomRight.Y);
+        var up = GetBottomRightSum(bottomRight.X, topLeft.Y - 1);
+        var overlap = GetBottomRightSum(topLeft.X - 1, topLeft.Y - 1);
+        var total = GetBottomRightSum(bottomRight.X, bottomRight.Y);
+        return checked(total + overlap - left - up);
+    }
+    public uint GetRegionSum(int x, int y, int width, int height)
+    {
+        if (width <= 0 || height <= 0) throw new ArgumentOutOfRangeException(nameof(width), "Region dimensions must be positive.");
+        return GetRegionSum(new(x, y), new(checked(x + width - 1), checked(y + height - 1)));
+    }
+    public double GetRegionMean(PointI32 topLeft, PointI32 bottomRight)
+    {
+        var width = bottomRight.X - topLeft.X + 1;
+        var height = bottomRight.Y - topLeft.Y + 1;
+        return GetRegionMean(topLeft.X, topLeft.Y, width, height);
+    }
+    public double GetRegionMean(int x, int y, int width, int height) => (double)GetRegionSum(x, y, width, height) / (width * (double)height);
+
+    private static uint Get(uint[] sums, int stride, int x, int y, int width = int.MaxValue, int height = int.MaxValue) =>
+        x >= 0 && y >= 0 && x < width && y < height ? sums[checked(y * stride + x)] : 0;
+}

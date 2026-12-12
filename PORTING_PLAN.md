@@ -26,8 +26,7 @@ VisionCortex 0.9.3 depends on flo_curves 0.3.x; the recorded dependency resoluti
 ## Licensing and attribution
 The target applies MIT OR Apache-2.0, matching the pinned 0.9.3 manifest and both complete upstream license texts. THIRD_PARTY_NOTICES.md carries the pinned Attributions.md notices and source-module map for the eight identified components, including the flo_curves 0.3.1 versus v0.8 attribution link mismatch.
 
-## Proposed C# structure
-## Proposed C# structure
+## C# structure
 - src/VisionCortex/: geometry, image, clustering, partitioning, and tile-map namespaces.
 - tests/VisionCortex.Tests/: baseline fixtures, algorithm invariants, and parity checks.
 - docs/: module map, attribution inventory, and compatibility decisions.
@@ -40,8 +39,21 @@ The target applies MIT OR Apache-2.0, matching the pinned 0.9.3 manifest and bot
 4. Port clustering, polygon partitioning, and tile maps.
 5. Compare translated test behavior against Rust expectations and record intentional differences.
 
-## First-phase non-goals
-No C# implementation yet; no image I/O or wrappers; no algorithm redesign; no collapsing flo_curves or roots versions; no additional license changes without source and attribution review; no upstream changes.
+## Current status
+The source report is in [docs/VTRACER_SURFACE.md](docs/VTRACER_SURFACE.md). Baselines are VisionCortex 0.9.3 at commit `0062088c89645aac76c00e066deb7e8f53980dd7` (the release commit has no `0.9.3` Git tag) and VTracer tag `1.0.0` at `f045d9e93ad89cbd0339d998a5337d3c8d937a75`. Initial C# implementation is in progress. Neither upstream checkout is modified.
+
+| Milestone | Status |
+|---|---|
+| Repository and baseline inventory | Complete; clean target checkout and both upstream baselines verified |
+| VTracer surface and dependency-path report | Complete initial inventory; see `docs/VTRACER_SURFACE.md` |
+| Foundational C# library and translated regressions | Started: points, RGBA color, `Field<T>`, binary/color images, and summed-area table; 7 .NET tests pass |
+| Exact Rust differential fixtures for the VTracer-used surface | Harness added; blocked in this environment by missing cached crates.io dependencies and unavailable crates.io DNS |
+| Remaining VisionCortex 0.9.3 modules and tests | Not started |
+
+The initial slice is not a complete library port or a claim of full parity. Each completed module group should add full-output fixtures and edge/failure coverage before the next broad slice.
+
+## First-phase boundaries
+No image I/O or wrappers; no algorithm redesign; no collapsing flo_curves or roots versions; no additional license changes without source and attribution review; no upstream changes.
 ## QA approach
 
 Use the matching Rust release tests as behavioral reference while porting. Translate test intent and fixtures into C# tests, preserve edge cases, and compare numeric or geometric outputs with explicit, source-informed tolerances. Keep C# tests separate from the Rust suite; passing Rust tests alone does not establish C# parity.

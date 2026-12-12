@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VisionCortex", "src\VisionCortex\VisionCortex.csproj", "{593F98F3-2EB9-4F3E-BD21-7D84A4B76B8A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VisionCortex.Tests", "tests\VisionCortex.Tests\VisionCortex.Tests.csproj", "{F176EB93-CC53-407D-BF93-6417B690B8CF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{593F98F3-2EB9-4F3E-BD21-7D84A4B76B8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{593F98F3-2EB9-4F3E-BD21-7D84A4B76B8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{593F98F3-2EB9-4F3E-BD21-7D84A4B76B8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{593F98F3-2EB9-4F3E-BD21-7D84A4B76B8A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F176EB93-CC53-407D-BF93-6417B690B8CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F176EB93-CC53-407D-BF93-6417B690B8CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F176EB93-CC53-407D-BF93-6417B690B8CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F176EB93-CC53-407D-BF93-6417B690B8CF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

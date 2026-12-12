@@ -1,0 +1,119 @@
+using System.Text;
+
+namespace VisionCortex;
+
+/// <summary>One bit of state per pixel; C# stores bools separately while preserving upstream indexing.</summary>
+public sealed class BinaryImage
+{
+    private readonly bool[] _pixels;
+    public int Width { get; }
+    public int Height { get; }
+    public IReadOnlyList<bool> Pixels => _pixels;
+
+    public BinaryImage(int width, int height)
+    {
+        ValidateDimensions(width, height);
+        Width = width; Height = height; _pixels = new bool[checked(width * height)];
+    }
+
+    public static BinaryImage NewWH(int width, int height) => new(width, height);
+    public bool GetPixel(int x, int y) => _pixels[Index(x, y)];
+    public bool GetPixelAt(PointI32 point) => GetPixel(point.X, point.Y);
+    public bool GetPixelSafe(int x, int y) => InBounds(x, y) && _pixels[y * Width + x];
+    public bool GetPixelAtSafe(PointI32 point) => GetPixelSafe(point.X, point.Y);
+    public void SetPixel(int x, int y, bool value) => _pixels[Index(x, y)] = value;
+    public void SetPixelAt(PointI32 point, bool value) => SetPixel(point.X, point.Y, value);
+    public void SetPixelIndex(int index, bool value) => _pixels[index] = value;
+    public bool SetPixelSafe(int x, int y, bool value)
+    {
+        if (!InBounds(x, y)) return false;
+        _pixels[y * Width + x] = value;
+        return true;
+    }
+    public void SetPixelAtSafe(PointI32 point, bool value) => SetPixelSafe(point.X, point.Y, value);
+    public ulong Area => (ulong)_pixels.LongCount(static p => p);
+
+    public static BinaryImage FromString(string text)
+    {
+        var lines = text.Split('\n').Select(static line => line.EndsWith('\r') ? line[..^1] : line).ToArray();
+        if (text.EndsWith('\n')) lines = lines[..^1];
+        var width = lines.Length == 0 ? 0 : lines[0].Length;
+        var image = new BinaryImage(width, lines.Length);
+        for (var y = 0; y < lines.Length; y++)
+            for (var x = 0; x < lines[y].Length; x++)
+                image.SetPixel(x, y, lines[y][x] == '*');
+        return image;
+    }
+
+    public override string ToString()
+    {
+        var sb = new StringBuilder();
+        for (var y = 0; y < Height; y++)
+        {
+            for (var x = 0; x < Width; x++) sb.Append(GetPixel(x, y) ? '*' : '-');
+            sb.Append('\n');
+        }
+        return sb.ToString();
+    }
+
+    private int Index(int x, int y)
+    {
+        if (!InBounds(x, y)) throw new IndexOutOfRangeException("Pixel coordinates are outside the image.");
+        return checked(y * Width + x);
+    }
+    private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
+    internal bool[] CopyPixels() => (bool[])_pixels.Clone();
+
+    private static void ValidateDimensions(int width, int height)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(width);
+        ArgumentOutOfRangeException.ThrowIfNegative(height);
+        _ = checked(width * height);
+    }
+}
+
+/// <summary>Row-major RGBA byte image corresponding to VisionCortex ColorImage.</summary>
+public sealed class ColorImage
+{
+    private readonly byte[] _pixels;
+    public int Width { get; }
+    public int Height { get; }
+    public IReadOnlyList<byte> Pixels => _pixels;
+
+    public ColorImage(int width, int height)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(width);
+        ArgumentOutOfRangeException.ThrowIfNegative(height);
+        Width = width; Height = height; _pixels = new byte[checked(width * height * 4)];
+    }
+    public static ColorImage NewWH(int width, int height) => new(width, height);
+    public Color GetPixel(int x, int y) => GetPixelAt(checked(y * Width + x));
+    public Color GetPixelAt(int index)
+    {
+        var i = checked(index * 4);
+        return new(_pixels[i], _pixels[i + 1], _pixels[i + 2], _pixels[i + 3]);
+    }
+    public Color? GetPixelSafe(int x, int y) => InBounds(x, y) ? GetPixel(x, y) : null;
+    public Color? GetPixelAtPointSafe(PointI32 point) => GetPixelSafe(point.X, point.Y);
+    public void SetPixel(int x, int y, Color color) => SetPixelAt(checked(y * Width + x), color);
+    public void SetPixelAt(int index, Color color)
+    {
+        var i = checked(index * 4);
+        _pixels[i] = color.R; _pixels[i + 1] = color.G; _pixels[i + 2] = color.B; _pixels[i + 3] = color.A;
+    }
+    public IEnumerable<Color> PixelsAsColors()
+    {
+        for (var i = 0; i < checked(Width * Height); i++) yield return GetPixelAt(i);
+    }
+    public BinaryImage ToBinaryImage(Func<Color, bool> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+        var image = new BinaryImage(Width, Height);
+        for (var y = 0; y < Height; y++)
+            for (var x = 0; x < Width; x++)
+                image.SetPixel(x, y, predicate(GetPixel(x, y)));
+        return image;
+    }
+    internal byte[] CopyPixels() => (byte[])_pixels.Clone();
+    private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
+}
