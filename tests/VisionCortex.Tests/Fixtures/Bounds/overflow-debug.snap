@@ -5,3 +5,7 @@ new-xywh=panic
 add-xy=panic
 translate=panic
 aspect-doubled=panic
+average-width-wide=panic
+stat-wide=panic
+stat-area-overflow=panic
+expand=panic

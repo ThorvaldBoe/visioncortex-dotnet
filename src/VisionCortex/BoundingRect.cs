@@ -3,9 +3,9 @@ namespace VisionCortex;
 /// <summary>Integer rectangle with exclusive right and bottom edges.</summary>
 public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IBounded
 {
-    public int Width => SubtractI32(Right, Left);
-    public int Height => SubtractI32(Bottom, Top);
-    public int Area => MultiplyI32(Width, Height);
+    public int Width => RustArithmetic.SubtractI32(Right, Left);
+    public int Height => RustArithmetic.SubtractI32(Bottom, Top);
+    public int Area => RustArithmetic.MultiplyI32(Width, Height);
     public bool IsEmpty => Width == 0 && Height == 0;
     public PointI32 TopLeft => new(Left, Top);
     public PointI32 TopRight => new(Right, Top);
@@ -13,7 +13,7 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
     public PointI32 BottomRight => new(Right, Bottom);
     public PointI32 LeftTop => TopLeft;
     public PointI32 RightBottom => BottomRight;
-    public PointI32 Center => new(AddI32(Left, Right) >> 1, AddI32(Top, Bottom) >> 1);
+    public PointI32 Center => new(RustArithmetic.AddI32(Left, Right) >> 1, RustArithmetic.AddI32(Top, Bottom) >> 1);
     public int SquaredDistance(BoundingRect other)
     {
         var dx = (long)Center.X - other.Center.X;
@@ -21,16 +21,16 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
         return unchecked((int)(dx * dx + dy * dy));
     }
     public double AspectRatio => (double)Math.Max(Width, Height) / Math.Min(Width, Height);
-    public int AspectRatioDoubled => MultiplyI32(2, Math.Max(Width, Height)) / Math.Min(Width, Height);
+    public int AspectRatioDoubled => RustArithmetic.MultiplyI32(2, Math.Max(Width, Height)) / Math.Min(Width, Height);
 
     public static BoundingRect NewXYWH(int x, int y, int width, int height) =>
-        new(x, y, AddI32(x, width), AddI32(y, height));
+        new(x, y, RustArithmetic.AddI32(x, width), RustArithmetic.AddI32(y, height));
 
     public void AddXY(int x, int y)
     {
-        if (IsEmpty) { Left = x; Right = AddI32(x, 1); Top = y; Bottom = AddI32(y, 1); return; }
-        if (x < Left) Left = x; else if (AddI32(x, 1) > Right) Right = AddI32(x, 1);
-        if (y < Top) Top = y; else if (AddI32(y, 1) > Bottom) Bottom = AddI32(y, 1);
+        if (IsEmpty) { Left = x; Right = RustArithmetic.AddI32(x, 1); Top = y; Bottom = RustArithmetic.AddI32(y, 1); return; }
+        if (x < Left) Left = x; else if (RustArithmetic.AddI32(x, 1) > Right) Right = RustArithmetic.AddI32(x, 1);
+        if (y < Top) Top = y; else if (RustArithmetic.AddI32(y, 1) > Bottom) Bottom = RustArithmetic.AddI32(y, 1);
     }
 
     public void Merge(BoundingRect other)
@@ -61,13 +61,13 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
     public BoundingRect Squared()
     {
         var width = Width; var height = Height; var size = Math.Max(width, height);
-        return NewXYWH(SubtractI32(Left, SubtractI32(size, width) >> 1),
-            SubtractI32(Top, SubtractI32(size, height) >> 1), size, size);
+        return NewXYWH(RustArithmetic.SubtractI32(Left, RustArithmetic.SubtractI32(size, width) >> 1),
+            RustArithmetic.SubtractI32(Top, RustArithmetic.SubtractI32(size, height) >> 1), size, size);
     }
     public void Translate(PointI32 offset)
     {
-        Left = AddI32(Left, offset.X); Right = AddI32(Right, offset.X);
-        Top = AddI32(Top, offset.Y); Bottom = AddI32(Bottom, offset.Y);
+        Left = RustArithmetic.AddI32(Left, offset.X); Right = RustArithmetic.AddI32(Right, offset.X);
+        Top = RustArithmetic.AddI32(Top, offset.Y); Bottom = RustArithmetic.AddI32(Bottom, offset.Y);
     }
     public BoundingRect ExpandXY(int expandX, int expandY) => BoundingRectHelpers.Expand(this, expandX, expandY);
     public bool HavePointInside(PointI32 p) => Left < p.X && p.X < Right && Top < p.Y && p.Y < Bottom;
@@ -112,28 +112,4 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
 
     BoundingRect IBounded.Bound => this;
 
-    private static int AddI32(int left, int right)
-    {
-#if DEBUG
-        return checked(left + right);
-#else
-        return unchecked(left + right);
-#endif
-    }
-    private static int SubtractI32(int left, int right)
-    {
-#if DEBUG
-        return checked(left - right);
-#else
-        return unchecked(left - right);
-#endif
-    }
-    private static int MultiplyI32(int left, int right)
-    {
-#if DEBUG
-        return checked(left * right);
-#else
-        return unchecked(left * right);
-#endif
-    }
 }

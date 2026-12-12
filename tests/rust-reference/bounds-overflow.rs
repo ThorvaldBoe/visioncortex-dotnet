@@ -1,6 +1,6 @@
 use std::fmt::Display;
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use visioncortex::{BoundingRect, PointI32};
+use visioncortex::{bound, BoundStat, BoundingRect, PointI32};
 
 fn capture<T: Display>(operation: impl FnOnce() -> T) -> String {
     match catch_unwind(AssertUnwindSafe(operation)) {
@@ -35,4 +35,16 @@ fn main() {
     println!("aspect-doubled={}", capture(|| {
         BoundingRect::new_x_y_w_h(0, 0, 1 << 30, 1).aspect_ratio_doubled()
     }));
+    let wide = BoundingRect::new_x_y_w_h(0, 0, 1_500_000_000, 1);
+    println!("average-width-wide={}", capture(|| bound::average_width(&[wide, wide])));
+    println!("stat-wide={}", capture(|| {
+        let s = BoundStat::calculate(&[wide, wide]);
+        format!("{},{},{},{},{}", s.average_area, s.average_width, s.average_height, s.min_width, s.min_height)
+    }));
+    println!("stat-area-overflow={}", capture(|| {
+        let s = BoundStat::calculate(&[BoundingRect::new_x_y_w_h(0, 0, 50_000, 50_000)]);
+        format!("{},{},{}", s.average_area, s.average_width, s.average_height)
+    }));
+    println!("expand={}", capture(|| rect(bound::expand(
+        BoundingRect::new_x_y_w_h(0, 0, 1, 1), i32::MAX, 0))));
 }

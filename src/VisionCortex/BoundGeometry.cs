@@ -56,7 +56,7 @@ public readonly record struct BoundStat(int AverageArea, int AverageWidth, int A
     public static BoundStat Calculate<T>(IReadOnlyList<T> items) where T : IBounded
     {
         ArgumentNullException.ThrowIfNull(items);
-        long area = 0, width = 0, height = 0;
+        var area = 0; var width = 0; var height = 0;
         var minWidth = int.MaxValue;
         var minHeight = int.MaxValue;
         foreach (var item in items)
@@ -64,16 +64,15 @@ public readonly record struct BoundStat(int AverageArea, int AverageWidth, int A
             var bound = item.Bound;
             var w = bound.Width;
             var h = bound.Height;
-            area = unchecked(area + (long)w * h);
-            width = unchecked(width + w);
-            height = unchecked(height + h);
+            area = RustArithmetic.AddI32(area, RustArithmetic.MultiplyI32(w, h));
+            width = RustArithmetic.AddI32(width, w);
+            height = RustArithmetic.AddI32(height, h);
             minWidth = Math.Min(minWidth, w);
             minHeight = Math.Min(minHeight, h);
         }
         // Rust's integer division by zero panics for an empty slice.
         if (items.Count == 0) throw new DivideByZeroException();
-        return new(unchecked((int)(area / items.Count)), unchecked((int)(width / items.Count)),
-            unchecked((int)(height / items.Count)), minWidth, minHeight);
+        return new(area / items.Count, width / items.Count, height / items.Count, minWidth, minHeight);
     }
 }
 
@@ -94,14 +93,14 @@ public static class BoundingRectHelpers
         DisjointSetGrouping.GroupByCachedKey(items, item => Expand(item.Bound, expandX, expandY), static (a, b) => a.Hit(b));
 
     public static BoundingRect Expand(BoundingRect rect, int expandX, int expandY) => new(
-        unchecked(rect.Left - expandX), unchecked(rect.Top - expandY),
-        unchecked(rect.Right + expandX), unchecked(rect.Bottom + expandY));
+        RustArithmetic.SubtractI32(rect.Left, expandX), RustArithmetic.SubtractI32(rect.Top, expandY),
+        RustArithmetic.AddI32(rect.Right, expandX), RustArithmetic.AddI32(rect.Bottom, expandY));
 
     private static int Average<T>(IReadOnlyList<T> items, Func<BoundingRect, int> selector) where T : IBounded
     {
         ArgumentNullException.ThrowIfNull(items);
-        long sum = 0;
-        foreach (var item in items) sum = unchecked(sum + selector(item.Bound));
-        return unchecked((int)(sum / items.Count));
+        var sum = 0;
+        foreach (var item in items) sum = RustArithmetic.AddI32(sum, selector(item.Bound));
+        return sum / items.Count;
     }
 }
