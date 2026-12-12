@@ -12,3 +12,8 @@ visioncortex = { path = "../../target/rust-reference/source-0062088c89645aac76c0
 flo_curves = "=0.3.1"
 roots = "=0.0.6"
 
+[patch.crates-io]
+# The release-tag source is archived locally by run.ps1. This keeps the Rust
+# oracle pinned without requiring a registry copy or touching the upstream clone.
+flo_curves = { path = "../../target/rust-reference/flo_curves-7c051879b42c8ac2d7a63cd3214129af42a9fc58" }
+
