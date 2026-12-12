@@ -41,8 +41,24 @@ public sealed class ColorSumTests
         Assert.Equal(new ColorI32(5, 8, 13), color.Diff(new(5, 12, 17)));
         Assert.Equal(258, color.DistanceSquared(new(5, 12, 17)));
         Assert.Equal(20, color.Grayscale);
-        Assert.Equal(60, color.Absolute);
-        Assert.Equal("#0a141e", new Color(10, 20, 30).ToHexString());
+        Assert.Equal(30, color.Absolute);
+        Assert.Equal("#0A141E", new Color(10, 20, 30).ToHexString());
         Assert.Throws<OverflowException>(() => new ColorI32(int.MaxValue, 0, 0).Add(new(1, 0, 0)));
+    }
+
+    [Fact]
+    public void ColorConversionsAndPaletteMatchUpstreamConventions()
+    {
+        var red = new Color(255, 0, 0, 64);
+        Assert.Equal(new ColorHsv(0, 1, 1), red.ToHsv());
+        Assert.Equal("rgba(255,0,0,0.25098039215686274)", red.ToColorString());
+        Assert.Equal(new byte[] { 255, 0, 0 }, red.RgbBytes);
+        Assert.Equal((byte)64, red.Channel(3));
+        Assert.Null(red.Channel(4));
+        Assert.Equal(Color.Red, Color.FromName(ColorName.Red));
+        Assert.Equal(Color.PaletteColor(0), Color.PaletteColor(8));
+        Assert.Equal(new Color(3, 3, 3, 3), Color.Average4(new(0, 1, 2, 3), new(1, 2, 3, 4), new(2, 3, 4, 5), new(10, 7, 4, 1)));
+        Assert.Equal(13, ColorF64.New(new(3, 4, 12)).Magnitude);
+        Assert.Throws<ArgumentOutOfRangeException>(() => new ColorI32(256, 0, 0).ToColor());
     }
 }
