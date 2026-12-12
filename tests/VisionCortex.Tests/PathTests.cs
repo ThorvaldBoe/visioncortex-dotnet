@@ -204,6 +204,30 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Exported_path_point_list_reducers_match_full_pinned_rust_outputs()
+    {
+        static string I32(IEnumerable<PointI32> points) => string.Join(';', points.Select(p => $"{p.X},{p.Y}"));
+        static string F64(IEnumerable<PointF64> points) => string.Join(';', points.Select(p =>
+            $"{BitConverter.DoubleToUInt64Bits(p.X):x16},{BitConverter.DoubleToUInt64Bits(p.Y):x16}"));
+
+        var integers = new[] { new PointI32(0, 0), new(1, 1), new(2, 0), new(3, 2), new(4, 0), new(5, 0) };
+        var floats = new[] { new PointF64(.25, .5), new(.75, .75), new(1.25, .5), new(1.75, 1.5), new(2.25, .5), new(2.75, .5) };
+        var actual = string.Join('\n', new[]
+        {
+            $"i32-radial|{I32(PathSimplificationAlgorithms.SimplifyRadialDistance(integers, 1))}",
+            $"i32-douglas|{I32(PathSimplificationAlgorithms.SimplifyDouglasPeucker(integers, 1))}",
+            $"i32-reduce|{I32(PathSimplificationAlgorithms.Reduce(integers, 1))}",
+            $"i32-zero-tolerance|{I32(PathSimplificationAlgorithms.Reduce(integers, 0))}",
+            $"f64-radial|{F64(PathSimplificationAlgorithms.SimplifyRadialDistance(floats, .25))}",
+            $"f64-douglas|{F64(PathSimplificationAlgorithms.SimplifyDouglasPeucker(floats, .25))}",
+            $"f64-reduce|{F64(PathSimplificationAlgorithms.Reduce(floats, .5))}",
+            $"f64-zero-tolerance|{F64(PathSimplificationAlgorithms.Reduce(floats, 0))}",
+        }) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", "reduction-algorithms.snap"));
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Public_path_simplifiers_match_the_two_pinned_rust_passes()
     {
         Assert.Equal([Dir.Up, Dir.Right, Dir.Down, Dir.Left], Enum.GetValues<Dir>());
