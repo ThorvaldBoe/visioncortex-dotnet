@@ -32,7 +32,7 @@ mod path {
 }
 #[cfg(test)] mod tests {
     use crate::{PathI32,PointI32};
-    use crate::path::simplify::PathSimplify;
+    use crate::path::simplify::{Dir,PathSimplify};
     fn path(points:&[(i32,i32)])->PathI32 { PathI32{path:points.iter().map(|&(x,y)|PointI32::new(x,y)).collect()} }
     #[test] fn staircase_matches_pinned_source() {
         let p=path(&[(0,0),(1,0),(1,1),(2,1),(2,2),(0,2),(0,0)]);
@@ -42,6 +42,10 @@ mod path {
     #[test] fn penalty_matches_pinned_source() {
         let p=path(&[(0,0),(1,0),(2,2),(3,0)]);
         assert_eq!(PathSimplify::limit_penalties(&p).path,path(&[(0,0),(2,2),(3,0)]).path);
+    }
+    #[test] fn public_direction_enum_order_is_stable() {
+        assert_eq!(Dir::Up as u8,0); assert_eq!(Dir::Right as u8,1);
+        assert_eq!(Dir::Down as u8,2); assert_eq!(Dir::Left as u8,3);
     }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8

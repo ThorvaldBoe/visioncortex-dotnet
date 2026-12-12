@@ -103,6 +103,7 @@ public sealed class PathTests
     [Fact]
     public void Public_path_simplifiers_match_the_two_pinned_rust_passes()
     {
+        Assert.Equal([Dir.Up, Dir.Right, Dir.Down, Dir.Left], Enum.GetValues<Dir>());
         var staircase = new PathI32([new(0,0), new(1,0), new(1,1), new(2,1), new(2,2), new(0,2), new(0,0)]);
         Assert.Equal(new[] { new PointI32(0,0), new(1,0), new(2,1), new(2,2), new(0,2), new(0,0) },
             PathSimplify.RemoveStaircase(staircase, clockwise: true).Path);

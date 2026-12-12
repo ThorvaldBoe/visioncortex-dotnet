@@ -2,6 +2,9 @@ namespace VisionCortex;
 
 public enum PathSimplifyMode { None, Polygon, Spline }
 
+/// <summary>Cardinal direction labels exposed by VisionCortex path simplification.</summary>
+public enum Dir { Up, Right, Down, Left }
+
 /// <summary>Integer polyline with the open/closed and SVG rules used by VisionCortex 0.9.3.</summary>
 public sealed partial class PathI32
 {
