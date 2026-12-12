@@ -49,6 +49,17 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Polygon_mode_image_paths_match_pinned_walker_and_simplifier_outputs()
+    {
+        Assert.Equal([new(0,0),new(2,1),new(0,2),new(0,0)],
+            PathI32.ImageToPath(BinaryImage.FromString("**\n*-\n"),true,PathSimplifyMode.Polygon).Path);
+        Assert.Equal([new(0,0),new(1,2),new(2,0),new(0,0)],
+            PathI32.ImageToPath(BinaryImage.FromString("**\n*-\n"),false,PathSimplifyMode.Polygon).Path);
+        Assert.Equal([new(0,0),new(3,1),new(3,3),new(0,3),new(0,0)],
+            PathI32.ImageToPath(BinaryImage.FromString("***\n*--\n***\n"),true,PathSimplifyMode.Polygon).Path);
+    }
+
+    [Fact]
     public void Path_offset_and_float_conversion_preserve_point_order()
     {
         var path = new PathI32([new(2,3), new(-1,4)]);
