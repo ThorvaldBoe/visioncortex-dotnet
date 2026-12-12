@@ -41,6 +41,43 @@ public sealed class SplineTests
         }
     }
 
+    [Fact]
+    public void Spline_from_image_matches_pinned_rust_controls_end_to_end()
+    {
+        var output=new List<string>();
+        EmitImage("donut",[
+            "*******","*-----*","*-----*","*-----*","*-----*","*-----*","*******"],output);
+        EmitImage("asymmetric",[
+            "---*****---","--*******--","-*********-","***********","*****--****",
+            "*****--****","***********","--*******--","---*****---"],output);
+        EmitImage("jagged-hole",[
+            "---***---","--*****--","-*******-","*********","****-****",
+            "*********","-*******-","--*****--","---***---"],output);
+
+        var actual=string.Join("\n",output)+"\n";
+        var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Spline","image-splines.snap")).Replace("\r\n","\n");
+        if(fixture!=actual)
+        {
+            var expectedLines=fixture.Split('\n');var actualLines=actual.Split('\n');var first=0;
+            while(first<Math.Min(expectedLines.Length,actualLines.Length)&&expectedLines[first]==actualLines[first])first++;
+            var expectedLine=first<expectedLines.Length?expectedLines[first]:"<end>";
+            var actualLine=first<actualLines.Length?actualLines[first]:"<end>";
+            Assert.Fail($"Pinned spline-from-image output differs at line {first+1}: Rust {expectedLine}, .NET {actualLine}");
+        }
+    }
+
+    private static void EmitImage(string name,string[] rows,List<string> output)
+    {
+        var image=BinaryImage.FromString(string.Join("\n",rows));
+        var splines=Cluster.ImageToSplines(image,Math.PI/4,2,10,Math.PI/4);
+        output.Add($"[{name}]");output.Add($"splines={splines.Count}");
+        for(var i=0;i<splines.Count;i++)
+        {
+            output.Add($"spline={i} points={splines[i].Length}");
+            output.AddRange(splines[i].Points.Select(Format));
+        }
+    }
+
     private static void Emit(string name,IReadOnlyList<PointF64> points,double error,List<string> output)
     {
         var curves=SubdivideSmooth.FitPointsWithBeziers(points,error);
