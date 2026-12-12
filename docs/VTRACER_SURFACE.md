@@ -46,7 +46,8 @@ Paths and line numbers below refer to the pinned source trees under `C:\Code\rus
 | Area | Current evidence | Remaining work |
 |---|---|---|
 | Foundational values/images/SAT | C# implementation; 7 .NET tests cover translated VisionCortex examples, full SAT table values, full binary masks, RGBA bytes, and malformed region behavior | Generate and compare the same outputs from the pinned Rust reference; expand overflow and degenerate cases |
-| Binary components and contour/path pipeline | Inventory only | Exact full-output fixtures and edge/failure coverage |
+| Binary connected components and basic image operations | C# scanline clustering and bounds/crop/negative; 6 translated tests cover complete pixel membership/order, masks, and 4/8-connectivity | Differential snapshots from Rust; contour extraction and path fitting remain open |
+| Contour/path pipeline | Inventory only | Exact full-output fixtures and edge/failure coverage |
 | Hierarchical color clustering | Inventory only | Full ordered cluster/output snapshots, incremental-vs-blocking checks, callback/area/keying edges |
 | Remaining VisionCortex modules | Not yet ported | Complete port and module-wide translated Rust test coverage |
 

@@ -1,0 +1,133 @@
+namespace VisionCortex;
+
+/// <summary>Connected set of foreground pixels in absolute source coordinates.</summary>
+public sealed class Cluster
+{
+    public List<PointI32> Points { get; } = [];
+    public BoundingRect Rect { get; internal set; }
+    public int Size => Points.Count;
+    public IEnumerable<PointI32> Iterate() => Points;
+
+    public void Add(PointI32 point)
+    {
+        Points.Add(point);
+        var rect = Rect;
+        rect.AddXY(point.X, point.Y);
+        Rect = rect;
+    }
+    public void Offset(PointI32 offset)
+    {
+        for (var i = 0; i < Points.Count; i++) Points[i] = new(checked(Points[i].X + offset.X), checked(Points[i].Y + offset.Y));
+        var rect = Rect;
+        rect.Translate(offset);
+        Rect = rect;
+    }
+    public BinaryImage ToBinaryImage()
+    {
+        var image = new BinaryImage(Rect.Width, Rect.Height);
+        foreach (var p in Points) image.SetPixel(p.X - Rect.Left, p.Y - Rect.Top, true);
+        return image;
+    }
+}
+
+public sealed class Clusters
+{
+    private readonly List<Cluster> _clusters = [];
+    public IReadOnlyList<Cluster> Items => _clusters;
+    public BoundingRect Rect { get; internal set; }
+    public int Count => _clusters.Count;
+    public bool IsEmpty => _clusters.Count == 0;
+    public Cluster this[int index] => _clusters[index];
+    public Cluster GetCluster(int index) => _clusters[index];
+    public IEnumerable<Cluster> Iterate() => _clusters;
+    public void AddCluster(Cluster cluster) { var rect = Rect; rect.Merge(cluster.Rect); Rect = rect; _clusters.Add(cluster); }
+    internal void AddRange(IEnumerable<Cluster> clusters) { foreach (var cluster in clusters) AddCluster(cluster); }
+}
+
+public sealed partial class BinaryImage
+{
+    /// <summary>Groups set pixels with the upstream scanline algorithm and tie-breaking order.</summary>
+    public Clusters ToClusters(bool diagonal = false)
+    {
+        var pixelCount = checked(Width * Height);
+        if ((ulong)pixelCount > uint.MaxValue) throw new ArgumentOutOfRangeException(nameof(pixelCount), "Image is too large to cluster.");
+
+        var clusters = new List<Cluster>();
+        var bounds = new BoundingRect();
+        var labels = new uint[pixelCount];
+        uint nextLabel = 0;
+
+        bool Pixel(int x, int y) => GetPixelSafe(x, y);
+        uint Label(int x, int y) => x >= 0 && x < Width && y >= 0 && y < Height ? labels[y * Width + x] : 0;
+        void Merge(uint from, uint to)
+        {
+            var source = clusters[checked((int)from)];
+            var target = clusters[checked((int)to)];
+            foreach (var point in source.Points) labels[point.Y * Width + point.X] = to;
+            target.Points.AddRange(source.Points);
+            target.Rect = MergeRects(target.Rect, source.Rect);
+            source.Points.Clear();
+        }
+
+        for (var y = 0; y < Height; y++)
+        for (var x = 0; x < Width; x++)
+        {
+            var current = Pixel(x, y);
+            var up = Pixel(x, y - 1);
+            var left = Pixel(x - 1, y);
+            var upLeft = Pixel(x - 1, y - 1);
+            var labelUp = y > 0 ? Label(x, y - 1) : 0;
+            var labelLeft = x > 0 ? Label(x - 1, y) : 0;
+            var labelUpLeft = x > 0 && y > 0 ? Label(x - 1, y - 1) : 0;
+
+            if ((current || diagonal) && up && left && labelLeft != labelUp)
+            {
+                if (clusters[(int)labelLeft].Size <= clusters[(int)labelUp].Size)
+                {
+                    Merge(labelLeft, labelUp);
+                    if (nextLabel > 0 && labelLeft == nextLabel - 1 && nextLabel == clusters.Count) nextLabel--;
+                    labelLeft = labelUp;
+                }
+                else
+                {
+                    Merge(labelUp, labelLeft);
+                    labelUp = labelLeft;
+                }
+            }
+
+            if (!current) continue;
+            bounds.AddXY(x, y);
+            var point = new PointI32(x, y);
+            if (up)
+            {
+                labels[y * Width + x] = labelUp;
+                clusters[(int)labelUp].Add(point);
+            }
+            else if (left)
+            {
+                labels[y * Width + x] = labelLeft;
+                clusters[(int)labelLeft].Add(point);
+            }
+            else if (upLeft && diagonal)
+            {
+                labels[y * Width + x] = labelUpLeft;
+                clusters[(int)labelUpLeft].Add(point);
+            }
+            else
+            {
+                var cluster = new Cluster();
+                cluster.Add(point);
+                if (nextLabel < clusters.Count) clusters[(int)nextLabel] = cluster;
+                else clusters.Add(cluster);
+                labels[y * Width + x] = nextLabel++;
+            }
+        }
+
+        var result = new Clusters();
+        result.AddRange(clusters.Where(static c => c.Size != 0));
+        result.Rect = bounds;
+        return result;
+    }
+
+    private static BoundingRect MergeRects(BoundingRect left, BoundingRect right) { left.Merge(right); return left; }
+}

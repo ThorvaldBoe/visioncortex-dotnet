@@ -1,0 +1,82 @@
+using VisionCortex;
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class ClusterTests
+{
+    [Fact]
+    public void FourConnectedComponentsRetainScanOrderAndLocalMasks()
+    {
+        var image = BinaryImage.FromString("*--\n-*-\n--*");
+        var clusters = image.ToClusters();
+        Assert.Equal(3, clusters.Count);
+        for (var i = 0; i < 3; i++)
+        {
+            Assert.Equal(1, clusters[i].Size);
+            Assert.Equal(new PointI32(i, i), Assert.Single(clusters[i].Points));
+            Assert.Equal(new BoundingRect(i, i, i + 1, i + 1), clusters[i].Rect);
+            Assert.Equal("*\n", clusters[i].ToBinaryImage().ToString());
+        }
+        Assert.Equal(new BoundingRect(0, 0, 3, 3), clusters.Rect);
+    }
+
+    [Fact]
+    public void EightConnectedComponentsJoinDiagonalPixelsInRowOrder()
+    {
+        var image = BinaryImage.FromString("*--\n-*-\n--*");
+        var clusters = image.ToClusters(diagonal: true);
+        Assert.Equal(1, clusters.Count);
+        Assert.Equal([new PointI32(0, 0), new PointI32(1, 1), new PointI32(2, 2)], clusters[0].Points);
+        Assert.Equal("*--\n-*-\n--*\n", clusters[0].ToBinaryImage().ToString());
+    }
+
+    [Fact]
+    public void ComponentMergePreservesUpstreamLabelMergePointOrder()
+    {
+        var image = BinaryImage.FromString("*-*\n***");
+        var cluster = Assert.Single(image.ToClusters().Items);
+        Assert.Equal(
+            [new PointI32(0, 0), new PointI32(0, 1), new PointI32(1, 1), new PointI32(2, 0), new PointI32(2, 1)],
+            cluster.Points);
+        Assert.Equal(new BoundingRect(0, 0, 3, 2), cluster.Rect);
+    }
+
+    [Fact]
+    public void CropNegativeAndUncropPreservePixelGeometry()
+    {
+        var image = BinaryImage.FromString("-----\n-**--\n--*--\n-----");
+        Assert.Equal(new BoundingRect(1, 1, 3, 3), image.GetBoundingRect());
+        Assert.Equal("**\n-*\n", image.Crop().ToString());
+        Assert.True(image.Negative().GetPixel(0, 0));
+        Assert.False(image.Negative().GetPixel(2, 1));
+        Assert.Equal("-----\n-**--\n--*--\n-----\n", image.Crop().Uncrop(5, 4).ToString());
+    }
+
+    [Fact]
+    public void EmptyAndSolidMasksHaveExpectedBoundsAndComponents()
+    {
+        var empty = new BinaryImage(0, 2);
+        Assert.Equal(default, empty.GetBoundingRect());
+        Assert.Empty(empty.ToClusters().Items);
+        Assert.Equal(0, empty.Crop().Width);
+
+        var solid = BinaryImage.FromString("**\n**");
+        var cluster = Assert.Single(solid.ToClusters().Items);
+        Assert.Equal([new PointI32(0, 0), new PointI32(1, 0), new PointI32(0, 1), new PointI32(1, 1)], cluster.Points);
+        Assert.Equal(new BoundingRect(0, 0, 2, 2), cluster.Rect);
+    }
+
+    [Fact]
+    public void BoundingRectUsesExclusiveEdgesAndTouchInclusiveIntersectionRules()
+    {
+        var rect = new BoundingRect();
+        rect.AddXY(-2, 4);
+        rect.AddXY(0, 5);
+        Assert.Equal(new BoundingRect(-2, 4, 1, 6), rect);
+        Assert.True(rect.Hit(new BoundingRect(1, 6, 3, 8)));
+        Assert.False(rect.Intersect(new BoundingRect(-1, 4, 0, 5)));
+        Assert.True(rect.Contains(new BoundingRect(-2, 4, 1, 6)));
+        Assert.Equal(new BoundingRect(-2, 4, 1, 7), rect.Squared());
+    }
+}

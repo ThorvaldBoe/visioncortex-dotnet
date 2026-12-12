@@ -3,7 +3,7 @@ using System.Text;
 namespace VisionCortex;
 
 /// <summary>One bit of state per pixel; C# stores bools separately while preserving upstream indexing.</summary>
-public sealed class BinaryImage
+public sealed partial class BinaryImage
 {
     private readonly bool[] _pixels;
     public int Width { get; }
