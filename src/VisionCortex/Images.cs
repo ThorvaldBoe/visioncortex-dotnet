@@ -87,6 +87,15 @@ public sealed class ColorImage
         Width = width; Height = height; _pixels = new byte[checked(width * height * 4)];
     }
     public static ColorImage NewWH(int width, int height) => new(width, height);
+    public static ColorImage FromRgbaBytes(int width, int height, byte[] pixels)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(width);
+        ArgumentOutOfRangeException.ThrowIfNegative(height);
+        if (pixels.Length != checked(width * height * 4)) throw new ArgumentException("RGBA byte count does not match image dimensions.", nameof(pixels));
+        var image = new ColorImage(width, height);
+        Array.Copy(pixels, image._pixels, pixels.Length);
+        return image;
+    }
     public Color GetPixel(int x, int y) => GetPixelAt(checked(y * Width + x));
     public Color GetPixelAt(int index)
     {

@@ -14,4 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\VisionCortex\VisionCortex.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="Fixtures\ColorClusters\*.snap" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

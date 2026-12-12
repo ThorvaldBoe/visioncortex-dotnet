@@ -47,7 +47,7 @@ The source report is in [docs/VTRACER_SURFACE.md](docs/VTRACER_SURFACE.md). Base
 | Repository and baseline inventory | Complete; clean target checkout and both upstream baselines verified |
 | VTracer surface and dependency-path report | Complete initial inventory; see `docs/VTRACER_SURFACE.md` |
 | Foundational C# library and translated regressions | In progress: points, color conversions/accumulators, `Field<T>`, binary/color images, summed-area table, bounds, binary operations, and scanline components; 17 .NET tests pass |
-| Exact Rust differential fixtures for the VTracer-used surface | Harness added; blocked in this environment by missing cached crates.io dependencies and unavailable crates.io DNS |
+| Exact Rust differential fixtures for the VTracer-used surface | Color-cluster parity is verified against all 28 pinned Rust snapshots; the local Rust harness is available but cannot currently compile due to missing cached crates.io dependencies and unavailable crates.io DNS |
 | Remaining VisionCortex 0.9.3 modules and tests | Not started |
 
 The initial slice is not a complete library port or a claim of full parity. Each completed module group should add full-output fixtures and edge/failure coverage before the next broad slice.

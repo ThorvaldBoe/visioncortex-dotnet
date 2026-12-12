@@ -1,0 +1,89 @@
+namespace VisionCortex.ColorClusters;
+
+public readonly record struct ClusterIndex(uint Value) : IComparable<ClusterIndex>
+{
+    public int CompareTo(ClusterIndex other) => Value.CompareTo(other.Value);
+    public static implicit operator uint(ClusterIndex index) => index.Value;
+    public override string ToString() => Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+}
+
+public sealed class ColorCluster
+{
+    public List<uint> Indices { get; } = [];
+    public List<uint> Holes { get; } = [];
+    public uint NumHoles { get; internal set; }
+    public uint Depth { get; internal set; }
+    public ColorSum Sum { get; internal set; }
+    public ColorSum ResidueSum { get; internal set; }
+    public BoundingRect Rect { get; internal set; }
+    public ClusterIndex MergedInto { get; internal set; }
+
+    public int Area => Indices.Count;
+    public IEnumerable<uint> Iterate() => Indices;
+    public Color Color => Sum.Average();
+    public Color ResidueColor => ResidueSum.Average();
+
+    public void Add(uint index, Color color, int x, int y)
+    {
+        Indices.Add(index);
+        var sum = Sum;
+        sum.Add(color);
+        Sum = sum;
+        var rect = Rect;
+        rect.AddXY(x, y);
+        Rect = rect;
+    }
+
+    public BinaryImage ToImage(ClustersView parent) => ToImageWithHole(parent.Width, true);
+
+    public BinaryImage ToImageWithHole(uint parentWidth, bool hole)
+    {
+        var image = new BinaryImage(Rect.Width, Rect.Height);
+        foreach (var index in Indices)
+        {
+            var x = checked((int)(index % parentWidth) - Rect.Left);
+            var y = checked((int)(index / parentWidth) - Rect.Top);
+            image.SetPixel(x, y, true);
+        }
+        if (hole)
+            foreach (var index in Holes)
+            {
+                var x = checked((int)(index % parentWidth) - Rect.Left);
+                var y = checked((int)(index / parentWidth) - Rect.Top);
+                image.SetPixel(x, y, false);
+            }
+        return image;
+    }
+
+    public uint Perimeter(ClustersView parent) => (uint)Shape.ImageBoundaryList(ToImage(parent)).Count;
+
+    public void RenderToBinaryImage(ClustersView parent, BinaryImage image)
+    {
+        foreach (var index in Indices) image.SetPixel((int)(index % parent.Width), (int)(index / parent.Width), true);
+    }
+
+    public void RenderToColorImage(ClustersView parent, ColorImage image) => RenderToColorImageWithColor(parent, image, ResidueColor);
+    public void RenderToColorImageWithColor(ClustersView parent, ColorImage image, Color color)
+    {
+        foreach (var index in Indices) image.SetPixel((int)(index % parent.Width), (int)(index / parent.Width), color);
+    }
+
+    public List<ClusterIndex> Neighbours(ClustersView parent)
+    {
+        var neighbors = new SortedSet<ClusterIndex>();
+        foreach (var i in Indices)
+        {
+            var x = i % parent.Width; var y = i / parent.Width;
+            if (y > 0) Add(parent.GetClusterAt(i - parent.Width));
+            if (y < parent.Height - 1) Add(parent.GetClusterAt(i + parent.Width));
+            if (x > 0) Add(parent.GetClusterAt(i - 1));
+            if (x < parent.Width - 1) Add(parent.GetClusterAt(i + 1));
+
+            void Add(ClusterIndex index)
+            {
+                if (index.Value != 0 && index != parent.GetClusterAt(Indices[0])) neighbors.Add(index);
+            }
+        }
+        return [.. neighbors];
+    }
+}

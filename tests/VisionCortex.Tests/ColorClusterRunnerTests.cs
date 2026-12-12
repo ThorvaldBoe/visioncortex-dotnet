@@ -1,0 +1,107 @@
+using System.Buffers.Binary;
+using VisionCortex;
+using VisionCortex.ColorClusters;
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed partial class ColorClusterRunnerTests
+{
+    private static ColorImage Solid(int width, int height, Color color)
+    {
+        var image = new ColorImage(width, height);
+        for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++) image.SetPixel(x, y, color);
+        return image;
+    }
+
+    [Fact]
+    public void SolidFixtureMatchesPinnedRustFullClusterAndRasterSnapshot()
+    {
+        // Expected hashes and aggregate are from tests/parity/solid.snap at
+        // VisionCortex 0062088c89645aac76c00e066deb7e8f53980dd7.
+        var result = new Runner(new RunnerConfig(), Solid(40, 40, new(90, 140, 190))).Run();
+        var view = result.View();
+        Assert.Equal(1, result.OutputLength);
+        Assert.True(view.Output.Count == 1, string.Join(",", view.Output.Select(static index => index.Value)));
+        Assert.Equal(new ClusterIndex(2), view.Output[0]);
+        Assert.Equal(1600, view.ClusterIndices.Count);
+        Assert.All(view.ClusterIndices, index => Assert.Equal(new ClusterIndex(2), index));
+
+        var cluster = Assert.Single(view);
+        Assert.Equal(1600, cluster.Area);
+        Assert.Equal(new Color(90, 140, 190), cluster.Color);
+        Assert.Equal(new Color(90, 140, 190), cluster.ResidueColor);
+        Assert.Equal(new BoundingRect(0, 0, 40, 40), cluster.Rect);
+        Assert.Equal(0u, cluster.Depth);
+        Assert.Empty(cluster.Holes);
+        Assert.Equal(0u, cluster.NumHoles);
+
+        Assert.Equal("38600ac0c31e1b25", HashIndices(view.ClusterIndices));
+        var raster = view.ToColorImage();
+        Assert.Equal("5fb9810cfeb46e25", HashBytes(raster.Pixels));
+        Assert.All(Enumerable.Range(0, 1600), i => Assert.Equal(new Color(90, 140, 190), raster.GetPixelAt(i)));
+    }
+
+    [Fact]
+    public void IncrementalAndBlockingRunnersReturnIdenticalCompleteSolidOutput()
+    {
+        var input = Solid(17, 9, new(17, 51, 204, 128));
+        var blocking = new Runner(new RunnerConfig { BatchSize = 7 }, input).Run();
+        var incremental = new Runner(new RunnerConfig { BatchSize = 7 }, input).Start();
+        var ticks = 0;
+        while (!incremental.Tick())
+        {
+            Assert.InRange(incremental.Progress, 0u, 100u);
+            ticks++;
+        }
+        Assert.True(ticks > 1);
+        var stepped = incremental.Result();
+        Assert.Equal(blocking.View().ClusterIndices, stepped.View().ClusterIndices);
+        Assert.Equal(blocking.View().Output, stepped.View().Output);
+        Assert.Equal(blocking.View().ToColorImage().Pixels, stepped.View().ToColorImage().Pixels);
+        Assert.Throws<InvalidOperationException>(() => incremental.Tick());
+    }
+
+    [Fact]
+    public void RunnerCallbacksAndColorPredicatesAreAppliedToComponentAndHierarchyStages()
+    {
+        var image = new ColorImage(3, 1);
+        image.SetPixel(0, 0, new(0, 0, 0));
+        image.SetPixel(1, 0, new(10, 0, 0));
+        image.SetPixel(2, 0, new(255, 255, 255));
+        var sameCalls = 0;
+        var diffCalls = 0;
+        var deepenCalls = 0;
+        var hollowCalls = 0;
+        var clusters = new Builder().From(image).Diagonal(false).Hierarchical(uint.MaxValue)
+            .BatchSize(3).Key(default).KeyingAction(KeyingAction.Keep)
+            .Same((a, b) => { sameCalls++; return a.R / 10 == b.R / 10 && a.G == b.G && a.B == b.B; })
+            .Diff((a, b) => { diffCalls++; return Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B); })
+            .Deepen((_, _, _) => { deepenCalls++; return false; })
+            .Hollow((_, _, _) => { hollowCalls++; return false; })
+            .Run();
+
+        Assert.True(sameCalls > 0);
+        Assert.True(diffCalls > 0);
+        Assert.True(deepenCalls > 0);
+        Assert.True(hollowCalls > 0);
+        Assert.Single(clusters.View().Output);
+    }
+
+    private static string HashIndices(IReadOnlyList<ClusterIndex> indices)
+    {
+        var bytes = new byte[indices.Count * sizeof(uint)];
+        for (var i = 0; i < indices.Count; i++) BinaryPrimitives.WriteUInt32LittleEndian(bytes.AsSpan(i * 4), indices[i].Value);
+        return HashBytes(bytes);
+    }
+
+    private static string HashBytes(IEnumerable<byte> bytes)
+    {
+        const ulong offset = 0xcbf29ce484222325;
+        const ulong prime = 0x100000001b3;
+        var hash = offset;
+        foreach (var value in bytes) hash = unchecked((hash ^ value) * prime);
+        return hash.ToString("x16", System.Globalization.CultureInfo.InvariantCulture);
+    }
+}
