@@ -177,6 +177,12 @@ public sealed class ShapeEncodingTests
             return $"{size}|{encoding.BitString().Unwrap()}|{encoding.HexString().Unwrap()}";
         }
 
+        static string EncodeGrayscale(ColorImage image)
+        {
+            var (encoding, size) = ShapeEncoding.EncodeGrayscaleImageAsShapeEncodingAndSize(image);
+            return $"{size}|{encoding.BitString().Unwrap()}|{encoding.HexString().Unwrap()}";
+        }
+
         var aboveMaximum = string.Concat(Enumerable.Repeat("00", 13655));
         var output = new[]
         {
@@ -202,7 +208,10 @@ public sealed class ShapeEncodingTests
             $"bit-whitespace={Capture(() => ShapeEncoding.BitStringToBits("1 0"))}",
             $"encode-empty={Encode(new BinaryImage(0, 0))}",
             $"encode-zero-width={Encode(new BinaryImage(0, 3))}",
-            $"encode-zero-height={Encode(new BinaryImage(3, 0))}"
+            $"encode-zero-height={Encode(new BinaryImage(3, 0))}",
+            $"grayscale-empty={EncodeGrayscale(new ColorImage(0, 0))}",
+            $"grayscale-zero-width={EncodeGrayscale(new ColorImage(0, 3))}",
+            $"grayscale-zero-height={EncodeGrayscale(new ColorImage(3, 0))}"
         };
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "parser-edges.snap")).Replace("\r\n", "\n");

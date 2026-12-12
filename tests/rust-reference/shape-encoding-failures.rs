@@ -1,8 +1,14 @@
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use visioncortex::{BinaryImage, ShapeEncoding};
+use visioncortex::{BinaryImage, ColorImage, ShapeEncoding};
 
 fn encode(image: &BinaryImage) -> String {
     let (encoding, size) = ShapeEncoding::encode_binary_image_as_shape_encoding(image);
+    let bits = ShapeEncoding::bits_to_bitstring(&encoding.bits());
+    format!("{size}|{bits}|{}", encoding.hexstring().unwrap())
+}
+
+fn encode_grayscale(image: &ColorImage) -> String {
+    let (encoding, size) = ShapeEncoding::encode_grayscale_image_as_shape_encoding_and_size(image);
     let bits = ShapeEncoding::bits_to_bitstring(&encoding.bits());
     format!("{size}|{bits}|{}", encoding.hexstring().unwrap())
 }
@@ -51,4 +57,7 @@ fn main() {
     println!("encode-empty={}", encode(&BinaryImage::new_w_h(0, 0)));
     println!("encode-zero-width={}", encode(&BinaryImage::new_w_h(0, 3)));
     println!("encode-zero-height={}", encode(&BinaryImage::new_w_h(3, 0)));
+    println!("grayscale-empty={}", encode_grayscale(&ColorImage::new_w_h(0, 0)));
+    println!("grayscale-zero-width={}", encode_grayscale(&ColorImage::new_w_h(0, 3)));
+    println!("grayscale-zero-height={}", encode_grayscale(&ColorImage::new_w_h(3, 0)));
 }
