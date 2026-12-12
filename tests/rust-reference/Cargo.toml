@@ -12,6 +12,10 @@ path = "flo031-controls.rs"
 name = "spline-images"
 path = "spline-images.rs"
 
+[[bin]]
+name = "skeleton-significance"
+path = "skeleton-significance.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

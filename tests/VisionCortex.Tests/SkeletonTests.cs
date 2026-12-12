@@ -6,6 +6,53 @@ namespace VisionCortex.Tests;
 public sealed class SkeletonTests
 {
     [Fact]
+    public void Skeleton_masks_statistics_and_significance_match_pinned_rust_outputs()
+    {
+        var output=new List<string>();
+        Emit("single",["*"],output);
+        Emit("solid-3x3",["***","***","***"],output);
+        Emit("donut",["*******","*-----*","*-----*","*-----*","*-----*","*-----*","*******"],output);
+        Emit("asymmetric",[
+            "---*****---","--*******--","-*********-","***********","*****--****",
+            "*****--****","***********","--*******--","---*****---"],output);
+        Emit("thin-cross",["--*--","--*--","*****","--*--","--*--"],output);
+
+        var actual=string.Join("\n",output)+"\n";
+        var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Skeleton","skeleton-significance.snap")).Replace("\r\n","\n");
+        if(fixture!=actual)
+        {
+            var expectedLines=fixture.Split('\n');var actualLines=actual.Split('\n');var first=0;
+            while(first<Math.Min(expectedLines.Length,actualLines.Length)&&expectedLines[first]==actualLines[first])first++;
+            var expectedLine=first<expectedLines.Length?expectedLines[first]:"<end>";
+            var actualLine=first<actualLines.Length?actualLines[first]:"<end>";
+            Assert.Fail($"Pinned skeleton/significance output differs at line {first+1}: Rust {expectedLine}, .NET {actualLine}");
+        }
+    }
+
+    private static void Emit(string name,string[] rows,List<string> output)
+    {
+        var image=BinaryImage.FromString(string.Join("\n",rows));var skeleton=image.ToSkeleton();
+        output.Add($"[{name}]");output.Add($"size={skeleton.Image.Width}x{skeleton.Image.Height}");
+        for(var y=0;y<skeleton.Image.Height;y++)
+        {
+            var row=new char[skeleton.Image.Width];
+            for(var x=0;x<row.Length;x++)row[x]=skeleton.Image.GetPixel(x,y)?'*':'-';
+            output.Add(new string(row));
+        }
+        var stat=skeleton.Stat;
+        output.Add($"stat={stat.Count},{stat.Mode},{stat.Median},{stat.MedianFrequency},{stat.HistogramBins},{Bits(stat.Mean)},{Bits(stat.Deviation)}");
+        var area=(ulong)image.Width*(ulong)image.Height;
+        output.Add("significance="+string.Join(',',new uint[]{0,1,5,25,uint.MaxValue}.Select(t=>$"{t}:{image.Significance(area,t)}")));
+        var shifted=image.Clone();shifted.SetPixel(0,0,!image.GetPixel(0,0));
+        output.Add($"diff-count={image.DiffAndCount(shifted)}");
+        output.Add($"clustered-diff={image.ClusteredDiff(shifted)}");
+        var boundary=Shape.ImageBoundaryList(image);var first=boundary.Count==0?new PointI32(-1,-1):boundary[0];
+        output.Add($"boundary={boundary.Count} {first.X},{first.Y}");
+    }
+
+    private static string Bits(double value)=>unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16");
+
+    [Fact]
     public void SinglePixelSpeckleIsRemovedAndEmptyStatisticsAreZeroed()
     {
         var skeleton = BinaryImage.FromString("*\n").ToSkeleton();
