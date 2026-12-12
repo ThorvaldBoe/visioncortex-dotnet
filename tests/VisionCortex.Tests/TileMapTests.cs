@@ -34,4 +34,68 @@ public sealed class TileMapTests
         Assert.Equal(6,map.Rows);
         Assert.Throws<ArgumentOutOfRangeException>(() => new TileMap<int>(8,8));
     }
+
+    [Fact]
+    public void Point_queries_keep_same_tile_items_and_clamp_outside_points()
+    {
+        var map = new TileMap<int>(100, 100, 10);
+        map.AddPoint(new(0, 0), 1);
+        map.AddPoint(new(9, 9), 2);
+        map.AddPoint(new(10, 0), 3);
+        map.AddPoint(new(200, 200), 7);
+
+        Assert.Equal(new[] { 1, 2 }, map.QueryPoint(new(0, 0)));
+        Assert.Equal(new[] { 3 }, map.QueryPoint(new(10, 0)));
+        Assert.Equal(new[] { 7 }, map.QueryPoint(new(99, 99)));
+        Assert.Empty(map.QueryPoint(new(50, 50)));
+    }
+
+    [Fact]
+    public void Rectangle_queries_visit_edge_tiles_skip_interiors_and_deduplicate()
+    {
+        var map = new TileMap<int>(100, 100, 10);
+        map.AddPoint(new(5, 5), 1);
+        map.AddPoint(new(15, 5), 2);
+        map.AddPoint(new(25, 5), 3);
+        map.AddPoint(new(50, 50), 9);
+
+        var spanning = map.QueryRect(new(0, 0, 29, 9)).SelectMany(bucket => bucket).Order().ToArray();
+        Assert.Equal(new[] { 1, 2, 3 }, spanning);
+        var large = map.QueryRect(new(0, 0, 99, 99)).SelectMany(bucket => bucket).ToArray();
+        Assert.DoesNotContain(9, large);
+
+        map.AddPoint(new(1, 1), 4);
+        Assert.Single(map.QueryRect(new(0, 0, 5, 5)));
+    }
+
+    [Fact]
+    public void Rectangle_insertion_fills_each_perimeter_tile_and_skips_the_center()
+    {
+        var map = new TileMap<int>(100, 100, 10);
+        map.AddRect(new(0, 0, 29, 29), 7);
+
+        Assert.Empty(map.QueryPoint(new(15, 15)));
+        Assert.Equal(new[] { 7 }, map.QueryPoint(new(5, 5)));
+        Assert.Equal(new[] { 7 }, map.QueryPoint(new(25, 5)));
+        Assert.Equal(new[] { 7 }, map.QueryPoint(new(5, 25)));
+        Assert.Equal(new[] { 7 }, map.QueryPoint(new(25, 25)));
+        Assert.Equal(new[] { 7 }, map.QueryPoint(new(15, 5)));
+        Assert.Equal(new[] { 7 }, map.QueryPoint(new(5, 15)));
+
+        var single = new TileMap<int>(100, 100, 10);
+        single.AddRect(new(0, 0, 5, 5), 3);
+        Assert.Equal(new[] { 3 }, single.QueryPoint(new(0, 0)));
+    }
+
+    [Fact]
+    public void Rectangle_queries_find_crossing_perimeters_without_matching_disjoint_rectangles()
+    {
+        var map = new TileMap<int>(100, 100, 10);
+        map.AddRect(new(0, 0, 49, 49), 1);
+        map.AddRect(new(70, 70, 89, 89), 2);
+
+        var crossing = map.QueryRect(new(15, 15, 59, 59)).SelectMany(bucket => bucket).ToArray();
+        Assert.Contains(1, crossing);
+        Assert.DoesNotContain(2, crossing);
+    }
 }
