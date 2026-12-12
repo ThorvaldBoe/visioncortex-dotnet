@@ -169,6 +169,41 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Floating_path_reduction_matches_full_coordinate_bits_and_tolerance_edges()
+    {
+        static string Capture(string name, PathF64 path, double tolerance)
+        {
+            try
+            {
+                var reduced = path.Reduce(tolerance);
+                return $"{name}|{(reduced is null ? "none" : string.Join(';', reduced.Path.Select(p =>
+                    $"{BitConverter.DoubleToUInt64Bits(p.X):x16},{BitConverter.DoubleToUInt64Bits(p.Y):x16}")))}";
+            }
+            catch (InvalidOperationException)
+            {
+                return $"{name}|panic";
+            }
+        }
+
+        static PathF64 P(params (double X, double Y)[] points) => new(points.Select(p => new PointF64(p.X, p.Y)));
+        var redundant = new[] { (0d,0d),(.4,0d),(4d,0d),(4d,.4),(4d,4d),(0d,4d),(0d,3.6),(0d,0d) };
+        var actual = string.Join('\n', new[]
+        {
+            Capture("fractional-noop", P((.25,.5),(3.25,.5),(3.25,2.5),(.25,2.5),(.25,.5)), .5),
+            Capture("fractional-redundant", P(redundant), 1),
+            Capture("fractional-half-tolerance", P(redundant), .5),
+            Capture("negative-tolerance", P(redundant), -1),
+            Capture("nan-tolerance", P(redundant), double.NaN),
+            Capture("infinite-tolerance", P(redundant), double.PositiveInfinity),
+            Capture("empty-path", new PathF64(), 1),
+            Capture("open-path", P((0d,0d),(1d,0d),(1d,1d)), 1),
+        }) + "\n";
+
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", "f64-reduce.snap"));
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Public_path_simplifiers_match_the_two_pinned_rust_passes()
     {
         Assert.Equal([Dir.Up, Dir.Right, Dir.Down, Dir.Left], Enum.GetValues<Dir>());
