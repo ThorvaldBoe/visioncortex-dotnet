@@ -6,6 +6,36 @@ namespace VisionCortex.Tests;
 public sealed class BoundingRectTests
 {
     [Fact]
+    public void Bounding_rect_i32_overflow_matches_pinned_rust_build_profiles()
+    {
+        static string Capture(Func<string> operation)
+        {
+            try { return operation(); }
+            catch { return "panic"; }
+        }
+        static string Rect(BoundingRect value) => $"{value.Left},{value.Top},{value.Right},{value.Bottom}";
+
+        var lines = new[]
+        {
+            $"width={Capture(() => new BoundingRect(int.MinValue, 0, int.MaxValue, 1).Width.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"area={Capture(() => BoundingRect.NewXYWH(0, 0, 50_000, 50_000).Area.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"center={Capture(() => { var p = new BoundingRect(int.MaxValue - 1, 0, int.MaxValue, 1).Center; return $"{p.X},{p.Y}"; })}",
+            $"new-xywh={Capture(() => Rect(BoundingRect.NewXYWH(int.MaxValue, 0, 1, 1)))}",
+            $"add-xy={Capture(() => { var value = default(BoundingRect); value.AddXY(int.MaxValue, 0); return Rect(value); })}",
+            $"translate={Capture(() => { var value = new BoundingRect(int.MaxValue - 1, 0, int.MaxValue, 1); value.Translate(new(1, 0)); return Rect(value); })}",
+            $"aspect-doubled={Capture(() => BoundingRect.NewXYWH(0, 0, 1 << 30, 1).AspectRatioDoubled.ToString(System.Globalization.CultureInfo.InvariantCulture))}"
+        };
+        var actual = string.Join('\n', lines) + "\n";
+#if DEBUG
+        const string fixtureName = "overflow-debug.snap";
+#else
+        const string fixtureName = "overflow-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Bounds", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void IntegerRectMatchesPinnedGeometryAndBoundaryTraversal()
     {
         var rect = BoundingRect.NewXYWH(0, 0, 5, 6);
