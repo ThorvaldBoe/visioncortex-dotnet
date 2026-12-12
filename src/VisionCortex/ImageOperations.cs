@@ -20,6 +20,29 @@ public sealed partial class BinaryImage
         for(var i=0;i<checked(Width*Height);i++)if(_pixels[i]!=other._pixels[i])count++;
         return count;
     }
+    public uint ClusteredDiff(BinaryImage other) => Diff(other).Significance(Area, uint.MaxValue);
+
+    /// <summary>Computes the upstream cluster and skeleton weighted difference score.</summary>
+    public uint Significance(ulong area, uint threshold)
+    {
+        var clusters = ToClusters(false);
+        ulong diff = 0;
+        const ulong scale = 4UL * 128 * 128;
+        var divisor = unchecked(area * (ulong)Width);
+        var thresholdValue = unchecked((ulong)threshold * divisor);
+        foreach (var cluster in clusters.Items)
+        {
+            var mask = cluster.ToBinaryImage();
+            var boundaryLength = Shape.ImageBoundaryList(mask).Count;
+            var skeleton = mask.ToSkeleton();
+            var mean = skeleton.Stat.Mean <= 0 ? 0UL : skeleton.Stat.Mean >= ulong.MaxValue ? ulong.MaxValue : (ulong)skeleton.Stat.Mean;
+            var contribution = unchecked(scale * (ulong)cluster.Size * mean * (ulong)skeleton.Stat.Count / (ulong)boundaryLength);
+            diff = unchecked(diff + contribution);
+            if (diff >= thresholdValue) break;
+        }
+        if (divisor == 0) throw new DivideByZeroException();
+        return unchecked((uint)(diff / divisor));
+    }
     public static uint Popcount(uint value) => (uint)System.Numerics.BitOperations.PopCount(value);
     private void EnsureSameDimensions(BinaryImage other)
     {

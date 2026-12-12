@@ -1,7 +1,7 @@
 namespace VisionCortex;
 
 /// <summary>A conceptual object represented by a binary image.</summary>
-public sealed class Shape
+public sealed partial class Shape
 {
     public BinaryImage Image { get; }
     public Shape(BinaryImage image) => Image = image ?? throw new ArgumentNullException(nameof(image));
