@@ -60,6 +60,10 @@ path = "image-operation-padding.rs"
 name = "image-format-full-output"
 path = "image-format-full-output.rs"
 
+[[bin]]
+name = "compound-contours"
+path = "compound-contours.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

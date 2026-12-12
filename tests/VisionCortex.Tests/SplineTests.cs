@@ -178,4 +178,50 @@ public sealed class SplineTests
         Assert.All(splines[1].Points,p=>Assert.InRange(p.X,1,6));
         Assert.All(splines[1].Points,p=>Assert.InRange(p.Y,1,6));
     }
+
+    [Fact]
+    public void Cluster_compound_contours_match_complete_pinned_paths_and_spline_bits_with_offset()
+    {
+        var image = new BinaryImage(15, 12);
+        for (var y = 2; y < 9; y++)
+        for (var x = 3; x < 12; x++)
+            if (x == 3 || x == 11 || y == 2 || y == 8) image.SetPixel(x, y, true);
+        var cluster = Assert.Single(image.ToClusters(false).Items);
+        Assert.Equal(3, cluster.Rect.Left);
+        Assert.Equal(2, cluster.Rect.Top);
+
+        var output = new List<string>();
+        EmitCompound("none", cluster.ToCompoundPath(PathSimplifyMode.None), output);
+        EmitCompound("polygon", cluster.ToCompoundPath(PathSimplifyMode.Polygon), output);
+        EmitCompound("spline", cluster.ToCompoundPath(PathSimplifyMode.Spline, Math.PI / 4, 2, 10, Math.PI / 4), output);
+
+        var actual = string.Join("\n", output) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", "cluster-compound-contours.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    private static void EmitCompound(string name, CompoundPath compound, List<string> output)
+    {
+        output.Add($"[{name}] paths={compound.Paths.Count}");
+        for (var index = 0; index < compound.Paths.Count; index++)
+        {
+            switch (compound.Paths[index])
+            {
+                case CompoundPathElement.IntegerPath integer:
+                    output.Add($"path={index} i32" + string.Concat(integer.Value.Path.Select(p => $" {p.X},{p.Y}")));
+                    break;
+                case CompoundPathElement.FloatPath floating:
+                    output.Add($"path={index} f64" + string.Concat(floating.Value.Path.Select(FormatPair)));
+                    break;
+                case CompoundPathElement.SplinePath spline:
+                    output.Add($"path={index} spline" + string.Concat(spline.Value.Points.Select(FormatPair)));
+                    break;
+                default:
+                    throw new InvalidOperationException($"Unknown compound path element {compound.Paths[index].GetType().Name}");
+            }
+        }
+    }
+
+    private static string FormatPair(PointF64 point) =>
+        $" {unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16},{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
 }
