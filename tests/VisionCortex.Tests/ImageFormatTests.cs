@@ -100,6 +100,9 @@ public sealed class ImageFormatTests
         Assert.Null(image.SamplePixelAtSafe(new(-0.01f, 0)));
         Assert.Null(image.SamplePixelAtSafe(new(1.01f, 0)));
         Assert.Throws<IndexOutOfRangeException>(() => image.SamplePixelAt(new(2, 1)));
+        Assert.Equal(new Color(100, 20, 40, 80), image.SamplePixelAt(new(-0.5f, 0.5f)));
+        var positiveNaN = BitConverter.Int32BitsToSingle(0x7fc00000);
+        Assert.Equal(new Color(0, 0, 0, 0), image.SamplePixelAtSafe(new(positiveNaN, 0.5f)));
     }
 
     [Fact]

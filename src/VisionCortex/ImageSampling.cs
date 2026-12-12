@@ -41,8 +41,15 @@ public static class ImageSampling
     public static Color BilinearInterpolate(ColorImage image, PointF32 point)
     {
         ArgumentNullException.ThrowIfNull(image);
-        var x0 = (int)Math.Floor(point.X); var x1 = (int)Math.Ceiling(point.X);
-        var y0 = (int)Math.Floor(point.Y); var y1 = (int)Math.Ceiling(point.Y);
+        // Rust's f32-as-usize conversion saturates: negatives and NaN become zero.
+        static int ToUsizeIndex(float value)
+        {
+            if (float.IsNaN(value) || value <= 0) return 0;
+            if (value >= int.MaxValue) return int.MaxValue;
+            return (int)value;
+        }
+        var x0 = ToUsizeIndex(MathF.Floor(point.X)); var x1 = ToUsizeIndex(MathF.Ceiling(point.X));
+        var y0 = ToUsizeIndex(MathF.Floor(point.Y)); var y1 = ToUsizeIndex(MathF.Ceiling(point.Y));
         var c00 = image.GetPixel(x0, y0); var c01 = image.GetPixel(x0, y1);
         var c10 = image.GetPixel(x1, y0); var c11 = image.GetPixel(x1, y1);
         byte Interpolate(int channel)

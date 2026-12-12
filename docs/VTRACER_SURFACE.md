@@ -37,7 +37,7 @@ Paths and line numbers below refer to the pinned source trees under `C:\Code\rus
 ## Risk and parity requirements
 
 - Rust `usize` and unchecked indexing/panics have no automatic C# equivalent. Preserve valid-input behavior and explicitly test invalid dimensions, invalid region bounds, empty paths/images, and degenerate polygons where the Rust API has meaningful failure behavior.
-- Integer overflow, truncation, alpha handling, and float-to-integer rounding can diverge across runtimes. Compare complete output arrays, cluster membership/order/color sums, contour point lists and cubic control points; separately capture panic/error outcomes for bad inputs.
+- Integer overflow, truncation, alpha handling, and float-to-integer rounding can diverge across runtimes. The C# bilinear sampler now matches Rust's saturating `f32`-to-`usize` indexing for negative/NaN unchecked coordinates and NaN-to-zero channel conversion. Compare complete output arrays, cluster membership/order/color sums, contour point lists and cubic control points; separately capture panic/error outcomes for bad inputs.
 - Several APIs use Rust closures and type-state builders. The C# shape can differ, but callback invocation order, progress/tick boundaries, and results must match.
 - VTracer 1.0.0 contains substantial native frontend and mosaic code in addition to the historic API use. It also re-exports only value types publicly. The direct surface above includes internal crate call sites because those are what the end-to-end consumer compiles against.
 
