@@ -27,7 +27,13 @@ public sealed class ColorSumTests
     public void EmptyColorSumAverageAndUnsignedUnderflowAreFailures()
     {
         Assert.Throws<DivideByZeroException>(() => new ColorSum().Average());
+#if DEBUG
         Assert.Throws<OverflowException>(() => new ColorSum().Subtract(new Color(1, 0, 0)));
+#else
+        var wrapped = new ColorSum();
+        wrapped.Subtract(new Color(1, 0, 0));
+        Assert.Equal(new ColorSum { R = uint.MaxValue, A = uint.MaxValue - 254, Counter = uint.MaxValue }, wrapped);
+#endif
         var sum = new ColorSum();
         sum.Add(new(1, 2, 3));
         sum.Clear();
@@ -35,7 +41,7 @@ public sealed class ColorSumTests
     }
 
     [Fact]
-    public void ColorIntegerHelpersUseRgbOnlyAndCheckedArithmetic()
+    public void ColorIntegerHelpersUseRgbOnlyAndBuildProfileOverflow()
     {
         var color = ColorI32.New(new Color(10, 20, 30, 0));
         Assert.Equal(new ColorI32(5, 8, 13), color.Diff(new(5, 12, 17)));
@@ -43,7 +49,49 @@ public sealed class ColorSumTests
         Assert.Equal(20, color.Grayscale);
         Assert.Equal(30, color.Absolute);
         Assert.Equal("#0A141E", new Color(10, 20, 30).ToHexString());
+#if DEBUG
         Assert.Throws<OverflowException>(() => new ColorI32(int.MaxValue, 0, 0).Add(new(1, 0, 0)));
+#else
+        Assert.Equal(new ColorI32(int.MinValue, 0, 0), new ColorI32(int.MaxValue, 0, 0).Add(new(1, 0, 0)));
+#endif
+    }
+
+    [Fact]
+    public void Color_accumulator_and_integer_color_overflow_follow_Rust_build_profile()
+    {
+#if DEBUG
+        Assert.Throws<OverflowException>(() => new ColorI32(int.MaxValue, 0, 0).Add(new(1, 0, 0)));
+        Assert.Throws<OverflowException>(() => new ColorI32(0, 0, 0).Diff(new(int.MinValue, 0, 0)));
+        Assert.Throws<OverflowException>(() => new ColorI32(int.MaxValue, 0, 0).DistanceSquared(new(0, 0, 0)));
+        Assert.Throws<OverflowException>(() => new ColorI32(int.MinValue, 0, 0).Absolute);
+        Assert.Throws<OverflowException>(() => new ColorSum { R = uint.MaxValue }.Add(new Color(1, 0, 0)));
+        Assert.Throws<OverflowException>(() => { var value = new ColorSum { R = uint.MaxValue }; value.Merge(new ColorSum { R = 1 }); });
+        Assert.Throws<OverflowException>(() => { var value = new ColorSum(); value.Unmerge(new ColorSum { R = 1 }); });
+#else
+        var sum = new ColorSum { R = uint.MaxValue, A = uint.MaxValue, Counter = uint.MaxValue };
+        sum.Add(new Color(2, 3, 4, 5));
+        var underflow = new ColorSum();
+        underflow.Subtract(new Color(1, 0, 0));
+        var merge = new ColorSum { R = uint.MaxValue, Counter = uint.MaxValue };
+        merge.Merge(new ColorSum { R = 1, Counter = 1 });
+        var unmerge = new ColorSum();
+        unmerge.Unmerge(new ColorSum { R = 1, Counter = 1 });
+        var max = new ColorI32(int.MaxValue, 0, 0);
+        var min = new ColorI32(int.MinValue, 0, 0);
+        var output = new[]
+        {
+            $"sum-add={sum.R},{sum.G},{sum.B},{sum.A},{sum.Counter}",
+            $"sum-sub={underflow.R},{underflow.G},{underflow.B},{underflow.A},{underflow.Counter}",
+            $"sum-merge={merge.R},{merge.G},{merge.B},{merge.A},{merge.Counter}",
+            $"sum-unmerge={unmerge.R},{unmerge.G},{unmerge.B},{unmerge.A},{unmerge.Counter}",
+            $"i32-add={max.Add(new(1, 0, 0)).R},0,0",
+            $"i32-diff={new ColorI32(0, 0, 0).Diff(min).R},0,0",
+            $"i32-distance-squared={max.DistanceSquared(new(0, 0, 0))}",
+            $"i32-absolute-min={min.Absolute}"
+        };
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Color", "overflow-release.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, string.Join("\n", output) + "\n");
+#endif
     }
 
     [Fact]
@@ -104,9 +152,18 @@ public sealed class ColorSumTests
     public void ColorSumCheckedAdditionAndUnmergeFailuresMatchDebugRustOverflow()
     {
         var sum = new ColorSum { R = uint.MaxValue };
+#if DEBUG
         Assert.Throws<OverflowException>(() => sum.Add(new Color(1, 0, 0)));
 
         sum = new ColorSum { Counter = 1 };
         Assert.Throws<OverflowException>(() => sum.Unmerge(new ColorSum { Counter = 2 }));
+#else
+        sum.Add(new Color(1, 0, 0));
+        Assert.Equal(0u, sum.R);
+
+        sum = new ColorSum { Counter = 1 };
+        sum.Unmerge(new ColorSum { Counter = 2 });
+        Assert.Equal(uint.MaxValue, sum.Counter);
+#endif
     }
 }

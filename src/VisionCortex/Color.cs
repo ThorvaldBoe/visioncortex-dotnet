@@ -66,19 +66,52 @@ public enum ColorName { Black, White, Red }
 public readonly record struct ColorI32(int R, int G, int B)
 {
     public static ColorI32 New(Color color) => new(color.R, color.G, color.B);
-    public ColorI32 Add(ColorI32 other) => new(checked(R + other.R), checked(G + other.G), checked(B + other.B));
-    public ColorI32 Diff(ColorI32 other) => new(checked(R - other.R), checked(G - other.G), checked(B - other.B));
+    public ColorI32 Add(ColorI32 other) => new(AddI32(R, other.R), AddI32(G, other.G), AddI32(B, other.B));
+    public ColorI32 Diff(ColorI32 other) => new(SubtractI32(R, other.R), SubtractI32(G, other.G), SubtractI32(B, other.B));
     public int DistanceSquared(ColorI32 other)
     {
-        var dr = (long)R - other.R; var dg = (long)G - other.G; var db = (long)B - other.B;
-        return checked((int)(dr * dr + dg * dg + db * db));
+        var difference = Diff(other);
+        return AddI32(AddI32(MultiplyI32(difference.R, difference.R), MultiplyI32(difference.G, difference.G)), MultiplyI32(difference.B, difference.B));
     }
     public int Grayscale => (int)(((long)R + G + B) / 3);
-    public int Absolute => Math.Max(Math.Abs(R), Math.Max(Math.Abs(G), Math.Abs(B)));
+    public int Absolute => Math.Max(AbsoluteI32(R), Math.Max(AbsoluteI32(G), AbsoluteI32(B)));
     public Color ToColor()
     {
         if ((uint)R >= 256 || (uint)G >= 256 || (uint)B >= 256) throw new ArgumentOutOfRangeException(nameof(ColorI32));
         return new((byte)R, (byte)G, (byte)B);
+    }
+
+    private static int AddI32(int left, int right)
+    {
+#if DEBUG
+        return checked(left + right);
+#else
+        return unchecked(left + right);
+#endif
+    }
+    private static int SubtractI32(int left, int right)
+    {
+#if DEBUG
+        return checked(left - right);
+#else
+        return unchecked(left - right);
+#endif
+    }
+    private static int MultiplyI32(int left, int right)
+    {
+#if DEBUG
+        return checked(left * right);
+#else
+        return unchecked(left * right);
+#endif
+    }
+    private static int AbsoluteI32(int value)
+    {
+#if DEBUG
+        return checked(Math.Abs(value));
+#else
+        return value == int.MinValue ? int.MinValue : Math.Abs(value);
+#endif
     }
 }
 
@@ -101,23 +134,23 @@ public struct ColorSum : IEquatable<ColorSum>
 
     public void Add(Color color)
     {
-        R = checked(R + color.R); G = checked(G + color.G); B = checked(B + color.B);
-        A = checked(A + color.A); Counter = checked(Counter + 1);
+        R = AddU32(R, color.R); G = AddU32(G, color.G); B = AddU32(B, color.B);
+        A = AddU32(A, color.A); Counter = AddU32(Counter, 1);
     }
     public void Subtract(Color color)
     {
-        R = checked(R - color.R); G = checked(G - color.G); B = checked(B - color.B);
-        A = checked(A - color.A); Counter = checked(Counter - 1);
+        R = SubtractU32(R, color.R); G = SubtractU32(G, color.G); B = SubtractU32(B, color.B);
+        A = SubtractU32(A, color.A); Counter = SubtractU32(Counter, 1);
     }
     public void Merge(ColorSum other)
     {
-        R = checked(R + other.R); G = checked(G + other.G); B = checked(B + other.B);
-        A = checked(A + other.A); Counter = checked(Counter + other.Counter);
+        R = AddU32(R, other.R); G = AddU32(G, other.G); B = AddU32(B, other.B);
+        A = AddU32(A, other.A); Counter = AddU32(Counter, other.Counter);
     }
     public void Unmerge(ColorSum other)
     {
-        R = checked(R - other.R); G = checked(G - other.G); B = checked(B - other.B);
-        A = checked(A - other.A); Counter = checked(Counter - other.Counter);
+        R = SubtractU32(R, other.R); G = SubtractU32(G, other.G); B = SubtractU32(B, other.B);
+        A = SubtractU32(A, other.A); Counter = SubtractU32(Counter, other.Counter);
     }
     public Color Average() => new(
         unchecked((byte)(R / Counter)), unchecked((byte)(G / Counter)),
@@ -126,4 +159,21 @@ public struct ColorSum : IEquatable<ColorSum>
     public readonly bool Equals(ColorSum other) => R == other.R && G == other.G && B == other.B && A == other.A && Counter == other.Counter;
     public override readonly bool Equals(object? obj) => obj is ColorSum other && Equals(other);
     public override readonly int GetHashCode() => HashCode.Combine(R, G, B, A, Counter);
+
+    private static uint AddU32(uint left, uint right)
+    {
+#if DEBUG
+        return checked(left + right);
+#else
+        return unchecked(left + right);
+#endif
+    }
+    private static uint SubtractU32(uint left, uint right)
+    {
+#if DEBUG
+        return checked(left - right);
+#else
+        return unchecked(left - right);
+#endif
+    }
 }
