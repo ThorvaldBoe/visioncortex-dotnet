@@ -46,9 +46,9 @@ The source report is in [docs/VTRACER_SURFACE.md](docs/VTRACER_SURFACE.md). Base
 |---|---|
 | Repository and baseline inventory | Complete; clean target checkout and both upstream baselines verified |
 | VTracer surface and dependency-path report | Complete initial inventory; see `docs/VTRACER_SURFACE.md` |
-| Foundational C# library and translated regressions | In progress: points, colors/accumulators/statistics, `Field<T>`, binary/color images and set operations, summed-area table, bounds, scanline components, disjoint sets/grouping, tile map, binary/grayscale samplers, rectangular/perspective transforms and matrices, polar coordinates, hierarchical shape encoding/decoding/diff, shape rasterizers/classification/morphology, boundaries, path/spiral walking/reduction/smoothing, flo_curves 0.3.1 fitting, splines, and integer/spline compound contours with enclosed holes; 91 .NET tests pass |
+| Foundational C# library and translated regressions | In progress: points, colors/accumulators/statistics, `Field<T>`, binary/color images and set operations, summed-area table, integer/floating bounds and bound aggregation/grouping, image embedding, scanline components, disjoint sets/grouping, tile map, binary/grayscale samplers, rectangular/perspective transforms and matrices, polar coordinates, hierarchical shape encoding/decoding/diff, shape arc/rasterizer/classification/morphology, boundaries, path/spiral walking/reduction/smoothing, flo_curves 0.3.1 fitting, splines, and integer/spline compound contours with enclosed holes; 98 .NET tests pass |
 | Exact Rust differential fixtures for the VTracer-used surface | Color-cluster parity is verified against all 28 pinned Rust snapshots; the local Rust harness is available but cannot currently compile due to missing cached crates.io dependencies and unavailable crates.io DNS |
-| Remaining VisionCortex 0.9.3 modules and tests | In progress: spline/smoothing now uses the pinned `flo_curves 0.3.1` fit algorithm; remaining bound/image helpers, shape arc/skeleton/processor operations, polygon partitioning, and broader exact numeric/sampling edge parity remain |
+| Remaining VisionCortex 0.9.3 modules and tests | In progress: bounds, embedding and shape arcs now include ported helpers and regressions; shape skeleton/processor operations, polygon partitioning, remaining image helpers, and broader exact numeric/sampling edge parity remain |
 
 The initial slice is not a complete library port or a claim of full parity. Each completed module group should add full-output fixtures and edge/failure coverage before the next broad slice.
 
@@ -61,4 +61,4 @@ Use the matching Rust release tests as behavioral reference while porting. Trans
 
 ## License and notice files applied
 
-Applied profile: MIT OR Apache-2.0. The repository now contains LICENSE and THIRD_PARTY_NOTICES.md, plus LICENSE-MIT and LICENSE-APACHE. The notice file records the pinned source evidence and third-party material that must be carried forward. No C# implementation has been added.
+Applied profile: MIT OR Apache-2.0. The repository contains LICENSE and THIRD_PARTY_NOTICES.md, plus LICENSE-MIT and LICENSE-APACHE. The notice file records the pinned source evidence and third-party material carried forward.
