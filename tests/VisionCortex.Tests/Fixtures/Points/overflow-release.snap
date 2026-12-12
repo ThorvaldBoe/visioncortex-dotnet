@@ -1,0 +1,9 @@
+add=-2147483648,0
+subtract=2147483647,0
+negate=-2147483648,0
+multiply=-1794967296,50000
+dot-product=-1794967295
+dot-sum=-2147483648
+length-squared=-1794967295
+rotate-subtract=-2147483648,-1
+rotate-negate=-2147483648,0

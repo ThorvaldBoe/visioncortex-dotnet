@@ -44,21 +44,21 @@ public readonly record struct PointI32(int X, int Y) : IPointType<PointI32>, ITo
 {
     public static PointI32 From(IPointType point) => point.ToPointI32();
     public static PointI32 New(int x, int y) => new(x, y);
-    public int Dot(PointI32 other) => unchecked(X * other.X + Y * other.Y);
+    public int Dot(PointI32 other) => RustArithmetic.AddI32(RustArithmetic.MultiplyI32(X, other.X), RustArithmetic.MultiplyI32(Y, other.Y));
     public int LengthSquared => Dot(this);
     public PointI32 Translate(PointI32 vector) => this + vector;
     public PointI32 Rotate90(PointI32 origin, bool clockwise) => clockwise
-        ? new(unchecked(-(Y - origin.Y) + origin.X), unchecked((X - origin.X) + origin.Y))
-        : new(unchecked((Y - origin.Y) + origin.X), unchecked(-(X - origin.X) + origin.Y));
+        ? new(RustArithmetic.AddI32(RustArithmetic.NegateI32(RustArithmetic.SubtractI32(Y, origin.Y)), origin.X), RustArithmetic.AddI32(RustArithmetic.SubtractI32(X, origin.X), origin.Y))
+        : new(RustArithmetic.AddI32(RustArithmetic.SubtractI32(Y, origin.Y), origin.X), RustArithmetic.AddI32(RustArithmetic.NegateI32(RustArithmetic.SubtractI32(X, origin.X)), origin.Y));
     public bool IsZero => X == 0 && Y == 0;
     public PointF64 ToPointF64() => new(X, Y);
     public PointI32 ToPointI32() => this;
     public PointUSize ToPointUSize() => new(unchecked((nuint)X), unchecked((nuint)Y));
     public string ToSvgString(int? precision = null) => $"{NumberFormat.Format(X, precision)},{NumberFormat.Format(Y, precision)}";
-    public static PointI32 operator +(PointI32 a, PointI32 b) => new(unchecked(a.X + b.X), unchecked(a.Y + b.Y));
-    public static PointI32 operator -(PointI32 a, PointI32 b) => new(unchecked(a.X - b.X), unchecked(a.Y - b.Y));
-    public static PointI32 operator -(PointI32 p) => new(unchecked(-p.X), unchecked(-p.Y));
-    public static PointI32 operator *(PointI32 p, int scale) => new(unchecked(p.X * scale), unchecked(p.Y * scale));
+    public static PointI32 operator +(PointI32 a, PointI32 b) => new(RustArithmetic.AddI32(a.X, b.X), RustArithmetic.AddI32(a.Y, b.Y));
+    public static PointI32 operator -(PointI32 a, PointI32 b) => new(RustArithmetic.SubtractI32(a.X, b.X), RustArithmetic.SubtractI32(a.Y, b.Y));
+    public static PointI32 operator -(PointI32 p) => new(RustArithmetic.NegateI32(p.X), RustArithmetic.NegateI32(p.Y));
+    public static PointI32 operator *(PointI32 p, int scale) => new(RustArithmetic.MultiplyI32(p.X, scale), RustArithmetic.MultiplyI32(p.Y, scale));
     public static PointI32 operator /(PointI32 p, int scale) => new(p.X / scale, p.Y / scale);
 }
 

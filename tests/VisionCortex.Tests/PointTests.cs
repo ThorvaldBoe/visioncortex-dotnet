@@ -65,4 +65,36 @@ public sealed class PointTests
         Assert.Equal(new PointUSize(4, 6), new PointUSize(1, 2).Translate(new(3, 4)));
         Assert.Equal(new PointI32(6, 8), new PointI32(3, 4) * 2);
     }
+
+    [Fact]
+    public void Point_i32_overflow_matches_pinned_rust_debug_and_release_profiles()
+    {
+        var lines = new[]
+        {
+            $"add={Capture(() => Format(new PointI32(int.MaxValue, 0) + new PointI32(1, 0)))}",
+            $"subtract={Capture(() => Format(new PointI32(int.MinValue, 0) - new PointI32(1, 0)))}",
+            $"negate={Capture(() => Format(-new PointI32(int.MinValue, 0)))}",
+            $"multiply={Capture(() => Format(new PointI32(50_000, 1) * 50_000))}",
+            $"dot-product={Capture(() => new PointI32(50_000, 1).Dot(new(50_000, 1)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"dot-sum={Capture(() => new PointI32(32_768, 32_768).Dot(new(32_768, 32_768)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"length-squared={Capture(() => new PointI32(50_000, 1).LengthSquared.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"rotate-subtract={Capture(() => Format(new PointI32(int.MaxValue, 0).Rotate90(new(int.MinValue, 0), clockwise: true)))}",
+            $"rotate-negate={Capture(() => Format(new PointI32(0, int.MinValue).Rotate90(default, clockwise: true)))}",
+        };
+#if DEBUG
+        const string fixture = "overflow-debug.snap";
+#else
+        const string fixture = "overflow-release.snap";
+#endif
+        var expected = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Points", fixture));
+        Assert.Equal(expected, string.Join('\n', lines) + "\n");
+
+        static string Capture(Func<string> operation)
+        {
+            try { return operation(); }
+            catch (OverflowException) { return "panic"; }
+        }
+
+        static string Format(PointI32 point) => $"{point.X},{point.Y}";
+    }
 }

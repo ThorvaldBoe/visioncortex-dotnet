@@ -1,0 +1,9 @@
+add=panic
+subtract=panic
+negate=panic
+multiply=panic
+dot-product=panic
+dot-sum=panic
+length-squared=panic
+rotate-subtract=panic
+rotate-negate=panic

@@ -29,4 +29,13 @@ internal static class RustArithmetic
         return unchecked(left * right);
 #endif
     }
+
+    public static int NegateI32(int value)
+    {
+#if DEBUG
+        return checked(-value);
+#else
+        return unchecked(-value);
+#endif
+    }
 }
