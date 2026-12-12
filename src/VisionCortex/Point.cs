@@ -1,8 +1,27 @@
 namespace VisionCortex;
 
-/// <summary>Integer point corresponding to VisionCortex <c>PointI32</c>.</summary>
-public readonly record struct PointI32(int X, int Y)
+/// <summary>Point conversions supported by VisionCortex's public point-type contract.</summary>
+public interface IPointType
 {
+    PointF64 ToPointF64();
+    PointI32 ToPointI32();
+}
+
+/// <summary>A point value that can be constructed from another VisionCortex point type.</summary>
+public interface IPointType<TSelf> : IPointType where TSelf : struct, IPointType<TSelf>
+{
+    static abstract TSelf From(IPointType point);
+}
+
+public static class PointTypeExtensions
+{
+    public static TSelf To<TSelf>(this IPointType point) where TSelf : struct, IPointType<TSelf> => TSelf.From(point);
+}
+
+/// <summary>Integer point corresponding to VisionCortex <c>PointI32</c>.</summary>
+public readonly record struct PointI32(int X, int Y) : IPointType<PointI32>
+{
+    public static PointI32 From(IPointType point) => point.ToPointI32();
     public static PointI32 New(int x, int y) => new(x, y);
     public int Dot(PointI32 other) => unchecked(X * other.X + Y * other.Y);
     public int LengthSquared => Dot(this);
@@ -23,8 +42,10 @@ public readonly record struct PointI32(int X, int Y)
 }
 
 /// <summary>Double precision point corresponding to VisionCortex <c>PointF64</c>.</summary>
-public readonly record struct PointF64(double X, double Y)
+public readonly record struct PointF64(double X, double Y) : IPointType<PointF64>
 {
+    public static PointF64 From(IPointType point) => point.ToPointF64();
+    public PointF64 ToPointF64() => this;
     public static PointF64 New(double x, double y) => new(x, y);
     public static PointF64 operator +(PointF64 a, PointF64 b) => new(a.X+b.X,a.Y+b.Y);
     public static PointF64 operator -(PointF64 a, PointF64 b) => new(a.X-b.X,a.Y-b.Y);

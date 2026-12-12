@@ -13,6 +13,9 @@ public sealed class PointTests
         Assert.Equal(11, new PointI32(1, 2).Dot(new(3, 4)));
         Assert.Equal(new PointI32(4, 6), new PointI32(1, 2).Translate(new(3, 4)));
         Assert.Equal(new PointF64(-3, 4), new PointI32(-3, 4).ToPointF64());
+        IPointType pointValue = new PointF64(3.8, -2.2);
+        Assert.Equal(new PointI32(3, -2), pointValue.To<PointI32>());
+        Assert.Equal(new PointF64(3, -2), new PointI32(3, -2).To<PointF64>());
         Assert.Equal(new PointUSize(unchecked((nuint)(-3)), 4), new PointI32(-3, 4).ToPointUSize());
         Assert.True(default(PointI32).IsZero);
         Assert.Equal("-3,4", new PointI32(-3, 4).ToSvgString());
