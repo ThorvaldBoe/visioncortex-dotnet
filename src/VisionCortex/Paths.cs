@@ -50,40 +50,7 @@ public sealed partial class PathI32
 
     public PathI32 Simplify(bool clockwise)
     {
-        // Faithful two-pass simplifier from path/simplify.rs.
-        if (Path.Count == 0) return new();
-        var points = new List<PointI32>();
-        int Length(PointI32 a, PointI32 b) => Math.Abs(a.X - b.X) + Math.Abs(a.Y - b.Y);
-        for (var i = 0; i < Path.Count; i++)
-        {
-            var j = (i + 1) % Path.Count; var h = i > 0 ? i - 1 : Path.Count - 1;
-            var keep = i == 0 || i == Path.Count - 1 || Length(Path[i], Path[h]) != 1 && Length(Path[i], Path[j]) != 1;
-            if (!keep)
-            {
-                var a = Path[h]; var b = Path[i]; var c = Path[j];
-                var area = (long)(b.X - a.X) * (c.Y - a.Y) - (long)(b.Y - a.Y) * (c.X - a.X);
-                keep = area != 0 && (area > 0) == clockwise;
-            }
-            if (keep) points.Add(Path[i]);
-        }
-        var result = new List<PointI32>();
-        var last = 0;
-        double Penalty(PointI32 a, PointI32 b, PointI32 c)
-        {
-            var dx = (double)a.X - b.X; var dy = (double)a.Y - b.Y; var l1 = Math.Sqrt(dx * dx + dy * dy);
-            dx = (double)b.X - c.X; dy = (double)b.Y - c.Y; var l2 = Math.Sqrt(dx * dx + dy * dy);
-            dx = (double)c.X - a.X; dy = (double)c.Y - a.Y; var l3 = Math.Sqrt(dx * dx + dy * dy);
-            var s = (l1 + l2 + l3) / 2; var area = Math.Sqrt(s * (s-l1) * (s-l2) * (s-l3));
-            return area * area / l3;
-        }
-        for (var i = 0; i < points.Count; i++)
-        {
-            if (i == 0) result.Add(points[i]);
-            else if (i != last + 1 && Enumerable.Range(last + 1, i - last - 1).Select(k => Penalty(points[last], points[k], points[i])).DefaultIfEmpty(0).Max() >= 1.0)
-            { last = i - 1; result.Add(points[i - 1]); }
-            if (i == points.Count - 1) result.Add(points[i]);
-        }
-        return new(result);
+        return PathSimplify.LimitPenalties(PathSimplify.RemoveStaircase(this, clockwise));
     }
 }
 

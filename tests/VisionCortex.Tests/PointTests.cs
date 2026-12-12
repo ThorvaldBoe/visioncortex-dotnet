@@ -1,0 +1,38 @@
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class PointTests
+{
+    [Fact]
+    public void Point_integer_geometry_and_conversion_match_pinned_source_cases()
+    {
+        var point = new PointI32(1, 0);
+        Assert.Equal(new PointI32(0, 1), point.Rotate90(default, clockwise: true));
+        Assert.Equal(new PointI32(0, -1), point.Rotate90(default, clockwise: false));
+        Assert.Equal(11, new PointI32(1, 2).Dot(new(3, 4)));
+        Assert.Equal(new PointI32(4, 6), new PointI32(1, 2).Translate(new(3, 4)));
+        Assert.Equal(new PointF64(-3, 4), new PointI32(-3, 4).ToPointF64());
+        Assert.Equal(new PointUSize(unchecked((nuint)(-3)), 4), new PointI32(-3, 4).ToPointUSize());
+        Assert.True(default(PointI32).IsZero);
+        Assert.Equal("-3,4", new PointI32(-3, 4).ToSvgString());
+    }
+
+    [Fact]
+    public void Point_float_geometry_conversion_and_svg_precision_match_rust_tests()
+    {
+        var p = new PointF64(1.21786434, 2.98252586);
+        Assert.Equal("1.22,2.98", p.ToSvgString(2));
+        Assert.Equal("1,3", p.ToSvgString(0));
+        Assert.Equal("100,150", new PointF64(100, 150).ToSvgString(2));
+        Assert.Equal("0.1,0.1", new PointF64(.1, .1).ToSvgString(2));
+        Assert.Equal("0,0.1", new PointF64(0, .1).ToSvgString());
+        Assert.Equal(new PointI32(2, -2), new PointF64(1.5, -1.5).RoundToPointI32());
+        Assert.Equal(new PointI32(1, -1), new PointF64(1.5, -1.5).ToPointI32());
+        Assert.Equal(new PointI32(int.MaxValue, int.MinValue), new PointF64(double.PositiveInfinity, double.NegativeInfinity).ToPointI32());
+        Assert.Equal(new PointF64(0, 1), new PointF64(1, 0).Rotate(default, Math.PI / 2) with { X = 0 });
+        Assert.Equal(default, default(PointF64).Normalized());
+        Assert.Equal(new PolarF64(Math.PI / 2, 2), new PointF64(0, 2).ToPolarF64());
+        Assert.Throws<ArgumentOutOfRangeException>(() => p.ToSvgString(-1));
+    }
+}

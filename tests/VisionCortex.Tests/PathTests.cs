@@ -99,4 +99,21 @@ public sealed class PathTests
         Assert.Null(new PathI32([new(0,0),new(1,0),new(1,1),new(0,1),new(0,0)]).Reduce(2));
         Assert.Throws<InvalidOperationException>(()=>new PathI32().Reduce(1));
     }
+
+    [Fact]
+    public void Public_path_simplifiers_match_the_two_pinned_rust_passes()
+    {
+        var staircase = new PathI32([new(0,0), new(1,0), new(1,1), new(2,1), new(2,2), new(0,2), new(0,0)]);
+        Assert.Equal(new[] { new PointI32(0,0), new(1,0), new(2,1), new(2,2), new(0,2), new(0,0) },
+            PathSimplify.RemoveStaircase(staircase, clockwise: true).Path);
+        Assert.Equal(new[] { new PointI32(0,0), new(1,1), new(0,2), new(0,0) },
+            PathSimplify.RemoveStaircase(staircase, clockwise: false).Path);
+
+        var penalty = new PathI32([new(0,0), new(1,0), new(2,2), new(3,0)]);
+        Assert.Equal(new[] { new PointI32(0,0), new(2,2), new(3,0) }, PathSimplify.LimitPenalties(penalty).Path);
+        Assert.Equal(new[] { new PointI32(0,0), new(3,0) }, PathSimplify.LimitPenalties(new([new(0,0), new(1,0), new(2,0), new(3,0)])).Path);
+        Assert.Empty(PathSimplify.RemoveStaircase(new(), true).Path);
+        Assert.Empty(PathSimplify.LimitPenalties(new()).Path);
+        Assert.Throws<ArgumentNullException>(() => PathSimplify.LimitPenalties(null!));
+    }
 }
