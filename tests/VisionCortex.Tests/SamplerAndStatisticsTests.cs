@@ -61,4 +61,19 @@ public sealed class SamplerAndStatisticsTests
         Assert.Equal(new ColorI32(15,30,40),result.Mean);
         Assert.Equal(7.0710678118654755,result.Deviation.R,12);
     }
+
+    [Fact]
+    public void StatisticIntegerArithmeticThrowsLikeDefaultRustTestBuildOnOverflow()
+    {
+        var sum = new SimpleStatBuilder();
+        for (var i = 0; i < 46_341; i++) sum.Add(46_340);
+        Assert.Throws<OverflowException>(() => sum.Add(46_340));
+
+        var square = new SimpleStatBuilder();
+        Assert.Throws<OverflowException>(() => square.Add(46_341));
+
+        Assert.Throws<OverflowException>(() => SampleStatBuilder.Median([int.MaxValue, int.MaxValue]));
+        Assert.Throws<OverflowException>(() => SampleStatBuilder.MedianFrequency(
+            [1, 2], new Dictionary<int, int> { [1] = int.MaxValue, [2] = 1 }));
+    }
 }
