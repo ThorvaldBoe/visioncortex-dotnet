@@ -75,6 +75,34 @@ public sealed class Shape
         return result;
     }
 
+    public bool IsCircle()
+    {
+        var max=Math.Max(Image.Width,Image.Height);var min=Math.Min(Image.Width,Image.Height);
+        return max-min<=max/4&&IsEllipse();
+    }
+
+    public bool IsEllipse()
+    {
+        if(Image.Width<=4&&Image.Height<=4)return false;
+        var corners=(Image.GetPixel(0,0)?1:0)+(Image.GetPixel(Image.Width-1,0)?1:0)+
+            (Image.GetPixel(Image.Width-1,Image.Height-1)?1:0)+(Image.GetPixel(0,Image.Height-1)?1:0);
+        if(corners>1)return false;
+        var threshold=checked(Image.Width*Image.Height)/2;
+        var diff=Image.Diff(Ellipse(Image.Width,Image.Height).Image);
+        return ClusteredDiff(diff,threshold);
+    }
+
+    private static bool ClusteredDiff(BinaryImage diff,int threshold)
+    {
+        var sum=0;
+        foreach(var cluster in diff.ToClusters(false).Items)
+        {
+            sum=checked(sum+1+3*cluster.Size-2*cluster.Boundary().Count);
+            if(sum>threshold)return false;
+        }
+        return true;
+    }
+
     public BinaryImage ImageBoundary() => ImageBoundary(Image);
     public (BinaryImage Boundary, PointI32? First, uint Length) ImageBoundaryAndPositionLength() => ImageBoundaryAndPositionLength(Image);
 

@@ -79,4 +79,13 @@ public sealed class PathTests
         Assert.Equal(new[] { new PointI32(0,0), new(1,0), new(1,1), new(0,1) }, new SpiralWalker(2));
         Assert.Equal(new[] { new PointI32(1,1), new(2,1), new(2,2), new(1,2), new(0,2), new(0,1), new(0,0), new(1,0), new(2,0), new(3,0), new(3,1), new(3,2), new(3,3), new(2,3), new(1,3), new(0,3) }, new SpiralWalker(4));
     }
+
+    [Fact]
+    public void Circle_and_ellipse_classification_matches_pinned_shape_cases()
+    {
+        Assert.True(Shape.Circle(5,5).IsCircle());
+        Assert.True(Shape.Circle(7,7).IsCircle());
+        Assert.False(Shape.From(BinaryImage.FromString("***\n***\n***\n")).IsCircle());
+        Assert.False(Shape.From(BinaryImage.FromString("*****\n*****\n*****\n*****\n*****\n")).IsCircle());
+    }
 }
