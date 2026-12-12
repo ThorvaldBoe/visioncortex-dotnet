@@ -171,11 +171,13 @@ public sealed class ShapeEncodingTests
             catch { return "panic"; }
         }
 
+        var aboveMaximum = string.Concat(Enumerable.Repeat("00", 13655));
         var output = new[]
         {
             $"hex-empty={Capture(() => ShapeEncoding.HexStringToBits(""))}",
             $"hex-invalid-digit={Capture(() => ShapeEncoding.HexStringToBits("G0"))}",
             $"hex-unsupported-length={Capture(() => ShapeEncoding.HexStringToBits("1234"))}",
+            $"hex-over-maximum={Capture(() => ShapeEncoding.HexStringToBits(aboveMaximum))}",
             $"hex-one-digit={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("A"))}",
             $"hex-eight-one-digit={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("8"))}",
             $"bit-empty={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits(""))}",
