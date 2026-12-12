@@ -72,6 +72,10 @@ path = "tile-map-full-output.rs"
 name = "smooth-open-output"
 path = "smooth-open-output.rs"
 
+[[bin]]
+name = "shape-encoding-failures"
+path = "shape-encoding-failures.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

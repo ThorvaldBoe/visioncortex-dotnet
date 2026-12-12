@@ -161,4 +161,28 @@ public sealed class ShapeEncodingTests
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "full-output.snap"));
         Assert.Equal(fixture, actual);
     }
+
+    [Fact]
+    public void Shape_encoding_parsers_match_pinned_valid_and_failure_edges()
+    {
+        static string Capture(Action operation)
+        {
+            try { operation(); return "return"; }
+            catch { return "panic"; }
+        }
+
+        var output = new[]
+        {
+            $"hex-empty={Capture(() => ShapeEncoding.HexStringToBits(""))}",
+            $"hex-invalid-digit={Capture(() => ShapeEncoding.HexStringToBits("G0"))}",
+            $"hex-unsupported-length={Capture(() => ShapeEncoding.HexStringToBits("1234"))}",
+            $"hex-one-digit={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("A"))}",
+            $"hex-eight-one-digit={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("8"))}",
+            $"bit-empty={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits(""))}",
+            $"bit-invalid-digit={Capture(() => ShapeEncoding.BitStringToBits("102"))}"
+        };
+
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "parser-edges.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, string.Join("\n", output) + "\n");
+    }
 }

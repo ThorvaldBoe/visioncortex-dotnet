@@ -1,0 +1,7 @@
+hex-empty=panic
+hex-invalid-digit=panic
+hex-unsupported-length=panic
+hex-one-digit=10100
+hex-eight-one-digit=1
+bit-empty=
+bit-invalid-digit=panic
