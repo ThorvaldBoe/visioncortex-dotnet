@@ -72,6 +72,12 @@ mod edge_tests {
         assert!(degenerate.0.x.is_infinite() && degenerate.0.y.is_infinite());
         assert!(degenerate.1.coincide());
 
+        let signed_zero = util::find_intersection(
+            &PointF64::new(-0.0, -0.0), &PointF64::new(-0.0, -0.0),
+            &PointF64::new(0.0, 0.0), &PointF64::new(0.0, 0.0)).unwrap();
+        assert!(signed_zero.0.x.is_sign_negative() && signed_zero.0.y.is_sign_negative());
+        assert!(signed_zero.1.coincide());
+
         assert!(!util::Intersection { mua: -1e-3, mub: 1.001 }.outside());
         assert!(util::Intersection { mua: -1.0001e-3, mub: 0.5 }.outside());
     }

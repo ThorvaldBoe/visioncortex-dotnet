@@ -75,6 +75,13 @@ public sealed class PathGeometryTests
         Assert.True(double.IsPositiveInfinity(degenerate.Value.Point.Y));
         Assert.True(degenerate.Value.Intersection.Coincide());
 
+        var signedZero = PathGeometry.FindIntersection(
+            new(-0.0, -0.0), new(-0.0, -0.0), new(0.0, 0.0), new(0.0, 0.0));
+        Assert.NotNull(signedZero);
+        Assert.Equal(long.MinValue, BitConverter.DoubleToInt64Bits(signedZero!.Value.Point.X));
+        Assert.Equal(long.MinValue, BitConverter.DoubleToInt64Bits(signedZero.Value.Point.Y));
+        Assert.True(signedZero.Value.Intersection.Coincide());
+
         Assert.True(new Intersection(-0.001, 1.001).Inside());
         Assert.True(new Intersection(-0.0010001, 0.5).Outside());
     }
