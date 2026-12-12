@@ -110,6 +110,30 @@ public sealed class SamplerAndStatisticsTests
     }
 
     [Fact]
+    public void Samplers_preserve_zero_dimensions_and_fail_on_out_of_range_regions_like_rust()
+    {
+        var emptyBinary = new BinaryImage(0, 2);
+        var emptySquare = new BinaryImageSampler(emptyBinary, 0);
+        Assert.Equal(0, emptySquare.Size);
+        Assert.Equal(string.Empty, emptySquare.Image.ToString());
+        var expanded = new BinaryImageSampler(emptyBinary, 2);
+        Assert.Equal(2, expanded.Size);
+        Assert.Equal("--\n--\n", expanded.Image.ToString());
+
+        var emptyColor = new ColorImage(0, 2);
+        var grayscale = new GrayscaleSampler(emptyColor, 2);
+        Assert.Equal(2, grayscale.Size);
+        Assert.Equal(0, grayscale.Sample(0, 0, 2, 2));
+
+        var binary = new BinaryImageSampler(BinaryImage.FromString("*"), 1);
+        Assert.Throws<IndexOutOfRangeException>(() => binary.Sample(0, 0, 2, 2));
+        var grayImage = new ColorImage(1, 1);
+        grayImage.SetPixel(0, 0, new Color(0, 0, 0));
+        var gray = new GrayscaleSampler(grayImage, 1);
+        Assert.Throws<IndexOutOfRangeException>(() => gray.Sample(0, 0, 2, 2));
+    }
+
+    [Fact]
     public void Statistics_build_mean_mode_median_and_sample_deviation()
     {
         var simple=new SimpleStatBuilder();simple.Add(1);simple.Add(2);simple.Add(3);

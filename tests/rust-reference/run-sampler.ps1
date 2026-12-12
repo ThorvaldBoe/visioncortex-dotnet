@@ -115,6 +115,28 @@ impl ColorImage {
 
 #[path = "sampler.rs"]
 mod sampler;
+
+#[test]
+fn empty_dimensions_and_out_of_range_region_failures_match_edge_contract() {
+    let empty = BinaryImage::new_w_h(0, 2);
+    let zero = sampler::BinaryImageSampler::new_with_size(&empty, 0);
+    assert_eq!(zero.image.width, 0);
+    assert_eq!(zero.image.height, 0);
+    assert_eq!(zero.image.to_string(), "");
+
+    let expanded = sampler::BinaryImageSampler::new_with_size(&empty, 2);
+    assert_eq!(expanded.image.to_string(), "--\n--\n");
+
+    let color = ColorImage::new_w_h(0, 2);
+    let gray = sampler::GrayscaleSampler::new_with_size(&color, 2);
+    assert_eq!(gray.sample(0, 0, 2, 2), 0);
+
+    let binary = sampler::BinaryImageSampler::new_with_size(&BinaryImage::from_string("*"), 1);
+    assert!(std::panic::catch_unwind(|| binary.sample(0, 0, 2, 2)).is_err());
+    let color = ColorImage::new_w_h(1, 1);
+    let gray = sampler::GrayscaleSampler::new_with_size(&color, 1);
+    assert!(std::panic::catch_unwind(|| gray.sample(0, 0, 2, 2)).is_err());
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable
