@@ -170,3 +170,31 @@ public sealed class PathWalker : IEnumerable<PointI32>
     }
     System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 }
+
+/// <summary>Clockwise square spiral beginning at the center of an N by N region.</summary>
+public sealed class SpiralWalker : IEnumerable<PointI32>
+{
+    private readonly int _size;
+    public SpiralWalker(int size) { ArgumentOutOfRangeException.ThrowIfNegative(size); _size = size; }
+    public IEnumerator<PointI32> GetEnumerator()
+    {
+        var area = checked(_size * _size);
+        var x = (_size >> 1) - 1; var y = (_size >> 1) - 1;
+        var gx = 1; var gy = 0; var square = 1; var count = 0; var dir = 0; var step = 0;
+        while (step < area)
+        {
+            if (area == 1) { step++; yield return new(0, 0); continue; }
+            var point = new PointI32(x, y);
+            x += gx; y += gy; count++;
+            if (count >= square)
+            {
+                count = 0; dir = (dir + 1) & 3;
+                if ((dir & 1) == 0) square++;
+                (gx, gy) = dir switch { 0 => (1,0), 1 => (0,1), 2 => (-1,0), _ => (0,-1) };
+            }
+            step++;
+            yield return point;
+        }
+    }
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+}

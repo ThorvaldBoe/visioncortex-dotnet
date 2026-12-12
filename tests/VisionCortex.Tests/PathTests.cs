@@ -70,4 +70,13 @@ public sealed class PathTests
         Assert.Equal("--***--\n*******\n*******\n*******\n--***--\n", Shape.Ellipse(7, 5).Image.ToString());
         Assert.Equal("--*******--\n-*********-\n***********\n***********\n***********\n***********\n***********\n-*********-\n--*******--\n", Shape.RoundedRect(BoundingRect.NewXYWH(0, 0, 11, 9), 4).Image.ToString());
     }
+
+    [Fact]
+    public void Spiral_walker_matches_pinned_small_region_sequences()
+    {
+        Assert.Empty(new SpiralWalker(0));
+        Assert.Equal(new[] { new PointI32(0,0) }, new SpiralWalker(1));
+        Assert.Equal(new[] { new PointI32(0,0), new(1,0), new(1,1), new(0,1) }, new SpiralWalker(2));
+        Assert.Equal(new[] { new PointI32(1,1), new(2,1), new(2,2), new(1,2), new(0,2), new(0,1), new(0,0), new(1,0), new(2,0), new(3,0), new(3,1), new(3,2), new(3,3), new(2,3), new(1,3), new(0,3) }, new SpiralWalker(4));
+    }
 }
