@@ -101,6 +101,36 @@ public sealed class ClusterTests
     }
 
     [Fact]
+    public void BreakClusterMatchesCompletePinnedRustPointsBoundsAndMasks()
+    {
+        static string Capture(string name, string source)
+        {
+            var cluster = Assert.Single(BinaryImage.FromString(source).ToClusters().Items);
+            var result = Cluster.BreakCluster(cluster);
+            var output = result.Items.Select(piece =>
+            {
+                var points = string.Join(';', piece.Points.Select(p => $"{p.X},{p.Y}"));
+                var mask = piece.ToBinaryImage().ToString().Replace("\r", "").Replace("\n", "/").TrimEnd('/');
+                return $"{piece.Rect.Left}:{piece.Rect.Top}:{piece.Rect.Right}:{piece.Rect.Bottom}:{points}:{mask}";
+            });
+            return $"{name}|{result.Count}|{string.Join("||", output)}";
+        }
+
+        var actual = string.Join('\n', new[]
+        {
+            Capture("noop", "***\n***\n-*-"),
+            Capture("split", "***---\n******\n---***"),
+            Capture("split-alt", "---***\n******\n***---"),
+            Capture("cannot-split-small", "*--\n**-\n-**"),
+            Capture("cannot-split-short", "*---\n****\n--**"),
+            Capture("recursive-split", "***---***\n*********\n---***---"),
+        }) + "\n";
+
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Clusters", "break-cluster.snap"));
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void BreakClusterRecursiveAppendsToTheSuppliedOutput()
     {
         var cluster = Assert.Single(BinaryImage.FromString("***---\n******\n---***").ToClusters().Items);

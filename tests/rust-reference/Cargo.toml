@@ -24,6 +24,10 @@ path = "path-reduce.rs"
 name = "path-f64-reduce"
 path = "path-f64-reduce.rs"
 
+[[bin]]
+name = "break-cluster"
+path = "break-cluster.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.
