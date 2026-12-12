@@ -3,7 +3,7 @@ namespace VisionCortex;
 public enum PathSimplifyMode { None, Polygon, Spline }
 
 /// <summary>Integer polyline with the open/closed and SVG rules used by VisionCortex 0.9.3.</summary>
-public sealed class PathI32
+public sealed partial class PathI32
 {
     public List<PointI32> Path { get; }
     public PathI32() : this([]) { }
@@ -76,7 +76,7 @@ public sealed class PathI32
     }
 }
 
-public sealed class PathF64
+public sealed partial class PathF64
 {
     public List<PointF64> Path { get; }
     public PathF64() : this([]) { }
@@ -115,6 +115,23 @@ public sealed class CompoundPath
     public void AddPathF64(PathF64 path) => Paths.Add(new CompoundPathElement.FloatPath(path));
     public void Append(CompoundPath other) => Paths.AddRange(other.Paths);
     public void RemoveHoles() { if (Paths.Count > 1) Paths.RemoveRange(1, Paths.Count - 1); }
+    public CompoundPath Reduce(double tolerance)
+    {
+        var result=new CompoundPath();
+        foreach(var path in Paths)
+        {
+            switch(path)
+            {
+                case CompoundPathElement.IntegerPath p:
+                    if(p.Value.Reduce(tolerance) is { } i)result.AddPathI32(i);
+                    break;
+                case CompoundPathElement.FloatPath p:
+                    if(p.Value.Reduce(tolerance) is { } f)result.AddPathF64(f);
+                    break;
+            }
+        }
+        return result;
+    }
     public (string Svg, PointF64 Offset) ToSvgString(bool close, PointF64 offset = default, int? precision = null)
     {
         PointF64 origin = default;

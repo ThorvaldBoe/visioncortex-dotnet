@@ -88,4 +88,15 @@ public sealed class PathTests
         Assert.False(Shape.From(BinaryImage.FromString("***\n***\n***\n")).IsCircle());
         Assert.False(Shape.From(BinaryImage.FromString("*****\n*****\n*****\n*****\n*****\n")).IsCircle());
     }
+
+    [Fact]
+    public void Closed_path_reduce_preserves_extremes_and_drops_degenerate_shapes()
+    {
+        var path=new PathI32([new(0,0),new(1,0),new(10,0),new(10,9),new(10,10),new(0,10),new(0,9),new(0,0)]);
+        Assert.Equal(new[]{new PointI32(0,0),new(10,0),new(10,10),new(0,10),new(0,0)},path.Reduce(1)!.Path);
+        var square=new PathI32([new(0,0),new(1,0),new(1,1),new(0,1),new(0,0)]);
+        Assert.Equal(square.Path,square.Reduce(.5)!.Path);
+        Assert.Null(new PathI32([new(0,0),new(1,0),new(1,1),new(0,1),new(0,0)]).Reduce(2));
+        Assert.Throws<InvalidOperationException>(()=>new PathI32().Reduce(1));
+    }
 }

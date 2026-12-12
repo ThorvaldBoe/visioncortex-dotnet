@@ -92,6 +92,31 @@ public sealed class Shape
         return ClusteredDiff(diff,threshold);
     }
 
+    public bool IsQuadrilateral()
+    {
+        var compound=Cluster.ImageToCompoundPath(default,Image,PathSimplifyMode.None);
+        if(compound.Paths.Count==0)throw new InvalidOperationException("Shape has no outer contour.");
+        compound.Paths.RemoveRange(1,compound.Paths.Count-1);
+        var reduced=compound.Reduce(Math.Min(Image.Width,Image.Height));
+        if(reduced.Paths.Count==0)return false;
+        if(reduced.Paths[0] is not CompoundPathElement.IntegerPath outer||outer.Value.Count<4)
+            throw new InvalidOperationException("Contour could not be reduced to a quadrilateral.");
+        var path=outer.Value;var p0=new PointI32(path[0].X-1,path[0].Y);
+        var p2=new PointI32(path[2].X,path[2].Y-1);
+        var reference=new BinaryImage(Image.Width,Image.Height);
+        Rasterizers.RasterizeTriangle(p0,new(path[1].X-1,path[1].Y-1),p2,reference);
+        Rasterizers.RasterizeTriangle(p0,p2,new(path[3].X,path[1].Y-1),reference);
+        return ClusteredDiff(Image.Diff(reference),checked(Image.Width*Image.Height)/6);
+    }
+
+    public bool IsIsoscelesTriangle()
+    {
+        if(Image.Width<3&&Image.Height<3)return false;
+        var reference=new BinaryImage(Image.Width,Image.Height);
+        Rasterizers.RasterizeTriangle(new(0,Image.Height),new(Image.Width/2,0),new(Image.Width,Image.Height),reference);
+        return ClusteredDiff(Image.Diff(reference),checked(Image.Width*Image.Height)/3);
+    }
+
     private static bool ClusteredDiff(BinaryImage diff,int threshold)
     {
         var sum=0;
