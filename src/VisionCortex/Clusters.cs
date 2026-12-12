@@ -23,6 +23,64 @@ public sealed class Cluster
         rect.Translate(offset);
         Rect = rect;
     }
+
+    /// <summary>Recursively splits narrow three-pixel bridges when every resulting piece has at least five pixels.</summary>
+    public static Clusters BreakCluster(Cluster cluster)
+    {
+        ArgumentNullException.ThrowIfNull(cluster);
+        var output = new Clusters();
+        BreakClusterRecursive(cluster, output);
+        return output;
+    }
+
+    public static void BreakClusterRecursive(Cluster cluster, Clusters output)
+    {
+        ArgumentNullException.ThrowIfNull(cluster);
+        ArgumentNullException.ThrowIfNull(output);
+        const int breakAtLeast = 5;
+        var image = cluster.ToBinaryImage();
+        var broke = false;
+        if (image.Width >= 2 && image.Height >= 3)
+        {
+            for (var y = 0; y <= image.Height - 3 && !broke; y++)
+            for (var x = 0; x <= image.Width - 2; x++)
+            {
+                if (image.GetPixel(x, y) == image.GetPixel(x + 1, y)
+                    || !image.GetPixel(x, y + 1) || !image.GetPixel(x + 1, y + 1)
+                    || image.GetPixel(x, y + 2) == image.GetPixel(x + 1, y + 2)
+                    || image.GetPixel(x, y) != image.GetPixel(x + 1, y + 2))
+                    continue;
+
+                if (x < image.Width - 2 && image.GetPixel(x + 2, y + 1))
+                {
+                    image.SetPixel(x + 1, y + 1, false);
+                    broke = true;
+                    break;
+                }
+                if (x > 0 && image.GetPixel(x - 1, y + 1))
+                {
+                    image.SetPixel(x, y + 1, false);
+                    broke = true;
+                    break;
+                }
+            }
+        }
+
+        var pieces = image.ToClusters(diagonal: false);
+        if (broke && pieces.Items.Min(static piece => piece.Size) < breakAtLeast) broke = false;
+        if (!broke)
+        {
+            output.AddCluster(cluster);
+            return;
+        }
+
+        foreach (var piece in pieces.Items)
+        {
+            piece.Offset(new(cluster.Rect.Left, cluster.Rect.Top));
+            BreakClusterRecursive(piece, output);
+        }
+    }
+
     public BinaryImage ToBinaryImage()
     {
         var image = new BinaryImage(Rect.Width, Rect.Height);

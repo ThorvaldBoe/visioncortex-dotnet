@@ -67,6 +67,64 @@ public sealed class ClusterTests
         Assert.Equal(new BoundingRect(0, 0, 2, 2), cluster.Rect);
     }
 
+    [Theory]
+    [InlineData("***\n***\n-*-")]
+    [InlineData("***---\n******\n---***")]
+    [InlineData("---***\n******\n***---")]
+    [InlineData("*--\n**-\n-**")]
+    [InlineData("*---\n****\n--**")]
+    [InlineData("***---***\n*********\n---***---")]
+    public void BreakClusterMatchesPinnedRustFixtures(string source)
+    {
+        var cluster = Assert.Single(BinaryImage.FromString(source).ToClusters().Items);
+        var result = Cluster.BreakCluster(cluster);
+
+        switch (source)
+        {
+            case "***\n***\n-*-":
+                AssertBreak(result, ["***\n***\n-*-\n"], [new(0, 0)]);
+                break;
+            case "***---\n******\n---***":
+                AssertBreak(result, ["***\n***\n", "-**\n***\n"], [new(0, 0), new(3, 1)]);
+                break;
+            case "---***\n******\n***---":
+                AssertBreak(result, ["***\n-**\n", "***\n***\n"], [new(3, 0), new(0, 1)]);
+                break;
+            case "*--\n**-\n-**":
+            case "*---\n****\n--**":
+                AssertBreak(result, [source + "\n"], [new(0, 0)]);
+                break;
+            case "***---***\n*********\n---***---":
+                AssertBreak(result, ["***\n***\n", "***\n-**\n", "-**\n***\n"], [new(0, 0), new(6, 0), new(3, 1)]);
+                break;
+        }
+    }
+
+    [Fact]
+    public void BreakClusterRecursiveAppendsToTheSuppliedOutput()
+    {
+        var cluster = Assert.Single(BinaryImage.FromString("***---\n******\n---***").ToClusters().Items);
+        var output = new Clusters();
+        output.AddCluster(Assert.Single(BinaryImage.FromString("*").ToClusters().Items));
+
+        Cluster.BreakClusterRecursive(cluster, output);
+
+        Assert.Equal(3, output.Count);
+        Assert.Equal("*\n", output[0].ToBinaryImage().ToString());
+        Assert.Equal("***\n***\n", output[1].ToBinaryImage().ToString());
+        Assert.Equal("-**\n***\n", output[2].ToBinaryImage().ToString());
+    }
+
+    private static void AssertBreak(Clusters actual, string[] masks, PointI32[] origins)
+    {
+        Assert.Equal(masks.Length, actual.Count);
+        for (var i = 0; i < masks.Length; i++)
+        {
+            Assert.Equal(masks[i], actual[i].ToBinaryImage().ToString());
+            Assert.Equal(origins[i], new PointI32(actual[i].Rect.Left, actual[i].Rect.Top));
+        }
+    }
+
     [Fact]
     public void BoundingRectUsesExclusiveEdgesAndTouchInclusiveIntersectionRules()
     {
