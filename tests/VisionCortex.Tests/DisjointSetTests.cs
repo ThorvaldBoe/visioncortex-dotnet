@@ -24,8 +24,9 @@ public sealed class DisjointSetTests
         var values = new[] { 1,1,7,9,24,1,4,7,3,8 };
         var groups = DisjointSetGrouping.GroupBy(values, (a,b) => Math.Abs(a-b) < 2).Select(g => g.Order().ToArray()).ToArray();
         AssertGroup(groups, 1,1,1); AssertGroup(groups, 3,4); AssertGroup(groups, 7,7,8,9); AssertGroup(groups, 24);
-        var keyed = DisjointSetGrouping.GroupByCachedKey(values, x => x, (a,b) => Math.Abs(a-b) < 2);
-        Assert.Equal(groups.Length, keyed.Count);
+        var keyed = DisjointSetGrouping.GroupByCachedKey(values, x => x, (a,b) => Math.Abs(a-b) < 2)
+            .Select(g => g.Order().ToArray()).ToArray();
+        AssertGroup(keyed, 1,1,1); AssertGroup(keyed, 3,4); AssertGroup(keyed, 7,7,8,9); AssertGroup(keyed, 24);
     }
 
     private static void AssertGroup(int[][] groups, params int[] expected) => Assert.True(groups.Any(g => g.SequenceEqual(expected)), $"Missing group [{string.Join(',', expected)}]");
