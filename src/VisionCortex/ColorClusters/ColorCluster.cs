@@ -1,5 +1,12 @@
 namespace VisionCortex.ColorClusters;
 
+/// <summary>Public constants exported by VisionCortex's color-clustering module.</summary>
+public static class ColorClusterConstants
+{
+    public const uint HierarchicalMax = uint.MaxValue;
+    public static ClusterIndex Zero => default;
+}
+
 public readonly record struct ClusterIndex(uint Value) : IComparable<ClusterIndex>
 {
     public int CompareTo(ClusterIndex other) => Value.CompareTo(other.Value);

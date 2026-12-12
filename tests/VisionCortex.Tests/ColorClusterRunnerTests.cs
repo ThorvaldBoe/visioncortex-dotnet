@@ -7,6 +7,14 @@ namespace VisionCortex.Tests;
 
 public sealed partial class ColorClusterRunnerTests
 {
+    [Fact]
+    public void PublicColorClusteringConstantsMatchThePinnedModuleValues()
+    {
+        Assert.Equal(uint.MaxValue, ColorClusterConstants.HierarchicalMax);
+        Assert.Equal(new ClusterIndex(0), ColorClusterConstants.Zero);
+        Assert.Equal(ColorClusterConstants.HierarchicalMax, new RunnerConfig().Hierarchical);
+    }
+
     private static ColorImage Solid(int width, int height, Color color)
     {
         var image = new ColorImage(width, height);

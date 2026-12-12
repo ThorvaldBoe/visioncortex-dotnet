@@ -5,7 +5,7 @@ public enum KeyingAction { Keep, Discard }
 public sealed record RunnerConfig
 {
     public bool Diagonal { get; init; }
-    public uint Hierarchical { get; init; } = uint.MaxValue;
+    public uint Hierarchical { get; init; } = ColorClusterConstants.HierarchicalMax;
     public int BatchSize { get; init; } = 25600;
     public int GoodMinArea { get; init; } = 16;
     public int GoodMaxArea { get; init; } = 256 * 256;
@@ -72,7 +72,7 @@ public sealed class Builder
 {
     private ColorImage? _image;
     private bool _diagonal = true;
-    private uint _hierarchical = uint.MaxValue;
+    private uint _hierarchical = ColorClusterConstants.HierarchicalMax;
     private uint _batchSize = 10000;
     private Color _key;
     private KeyingAction _keyingAction;
@@ -133,7 +133,6 @@ internal sealed class BuilderImplementation
         public uint Count { get; set; } = count;
     }
 
-    private const uint Zero = 0;
     private readonly bool _diagonal;
     private readonly uint _hierarchical;
     private readonly uint _batchSize;
@@ -309,7 +308,7 @@ internal sealed class BuilderImplementation
             }
 
             var target = infos[0].Index;
-            var deepen = _hierarchical == uint.MaxValue && _deepen(View(), GetCluster(index), infos);
+            var deepen = _hierarchical == ColorClusterConstants.HierarchicalMax && _deepen(View(), GetCluster(index), infos);
             var hollow = _hollow(View(), GetCluster(index), infos);
             if (deepen) _clustersOutput.Add(index);
 
