@@ -54,4 +54,34 @@ public sealed class BoundingRectTests
         Assert.Equal(new[] { b, a }, groups[0]);
         Assert.Throws<DivideByZeroException>(() => BoundStat.Calculate(Array.Empty<BoundingRect>()));
     }
+
+    [Fact]
+    public void BoundaryContainmentAndOverlapRulesMatchPinnedSourceCases()
+    {
+        var rect = BoundingRect.NewXYWH(0, 0, 5, 6);
+        Assert.True(rect.HavePointOnBoundary(new(0, 0)));
+        Assert.True(rect.HavePointOnBoundary(new(5, 6)));
+        Assert.False(rect.HavePointOnBoundary(new(1, 1)));
+        Assert.True(rect.HavePointOnBoundary(new(-2, 0), 2));
+        Assert.False(rect.HavePointOnBoundary(new(-2, 1), 2));
+        Assert.True(rect.HavePointInside(new(1, 1)));
+        Assert.False(rect.HavePointInside(new(0, 1)));
+        Assert.True(rect.HavePointOnBoundaryOrInside(new(0, 1), 0));
+
+        var outer = BoundingRect.NewXYWH(0, 0, 4, 4);
+        var inner = BoundingRect.NewXYWH(0, 0, 2, 2);
+        Assert.True(outer.Contains(inner));
+        Assert.False(inner.Contains(outer));
+        Assert.True(outer.Contains(outer));
+        Assert.False(outer.Intersect(inner));
+        Assert.False(outer.Intersect(outer));
+        Assert.True(outer.Hit(BoundingRect.NewXYWH(4, 4, 2, 2)));
+        Assert.True(outer.Intersect(BoundingRect.NewXYWH(4, 4, 2, 2)));
+        Assert.False(outer.Hit(BoundingRect.NewXYWH(5, 5, 1, 1)));
+        Assert.False(outer.Intersect(BoundingRect.NewXYWH(5, 5, 1, 1)));
+
+        var clipped = BoundingRect.NewXYWH(1, 1, 3, 3);
+        clipped.Clip(BoundingRect.NewXYWH(0, 0, 3, 3));
+        Assert.Equal(BoundingRect.NewXYWH(1, 1, 2, 2), clipped);
+    }
 }
