@@ -28,20 +28,35 @@ use color::{Color, ColorI32, ColorSum};
 #[test]
 fn hsv_dominant_channels_and_achromatic_values() {
     let cases = [
-        (Color::new(255, 0, 0), 0.0),
-        (Color::new(255, 128, 0), 128.0 / 1530.0),
-        (Color::new(255, 0, 128), 701.0 / 765.0),
-        (Color::new(128, 255, 0), 191.0 / 765.0),
-        (Color::new(0, 255, 128), 319.0 / 765.0),
-        (Color::new(0, 128, 255), 446.0 / 765.0),
-        (Color::new(128, 0, 255), 574.0 / 765.0),
-        (Color::new(0, 0, 0), 0.0),
-        (Color::new(64, 64, 64), 0.0),
+        (Color::new(255, 0, 0), 0.0, 1.0, 1.0),
+        (Color::new(255, 128, 0), 128.0 / 1530.0, 1.0, 1.0),
+        (Color::new(255, 0, 128), 701.0 / 765.0, 1.0, 1.0),
+        (Color::new(128, 255, 0), 191.0 / 765.0, 1.0, 1.0),
+        (Color::new(0, 255, 128), 319.0 / 765.0, 1.0, 1.0),
+        (Color::new(0, 128, 255), 446.0 / 765.0, 1.0, 1.0),
+        (Color::new(128, 0, 255), 574.0 / 765.0, 1.0, 1.0),
+        (Color::new(0, 0, 0), 0.0, 0.0, 0.0),
+        (Color::new(64, 64, 64), 0.0, 0.0, 64.0 / 255.0),
     ];
-    for (rgb, hue) in cases {
+    for (rgb, hue, saturation, value) in cases {
         let hsv = rgb.to_hsv();
         assert!((hsv.h - hue).abs() < 1e-12, "{:?}: {:?}", rgb, hsv);
+        assert!((hsv.s - saturation).abs() < 1e-12, "{:?}: {:?}", rgb, hsv);
+        assert!((hsv.v - value).abs() < 1e-12, "{:?}: {:?}", rgb, hsv);
     }
+}
+
+#[test]
+fn rgb_format_and_integer_helpers_match_pinned_values() {
+    let color = Color::new_rgba(10, 20, 30, 64);
+    assert_eq!(color.to_hex_string(), "#0A141E");
+    assert_eq!(color.to_color_string(), "rgba(10,20,30,0.25098039215686274)");
+    assert_eq!(color.rgb_u8(), [10, 20, 30]);
+    let value = ColorI32::new(&color);
+    assert_eq!(value.grayscale(), 20);
+    assert_eq!(value.absolute(), 30);
+    assert_eq!(value.diff(&ColorI32 { r: 5, g: 12, b: 17 }), ColorI32 { r: 5, g: 8, b: 13 });
+    assert_eq!(value.distance_squared(&ColorI32 { r: 5, g: 12, b: 17 }), 258);
 }
 
 #[test]
@@ -87,6 +102,12 @@ fn color_sum_underflow_panics_in_debug() {
 #[should_panic]
 fn color_integer_add_overflow_panics_in_debug() {
     ColorI32 { r: i32::MAX, g: 0, b: 0 }.add(&ColorI32 { r: 1, g: 0, b: 0 });
+}
+
+#[test]
+#[should_panic]
+fn color_integer_conversion_rejects_channels_outside_byte_range() {
+    ColorI32 { r: 256, g: 0, b: 0 }.to_color();
 }
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
