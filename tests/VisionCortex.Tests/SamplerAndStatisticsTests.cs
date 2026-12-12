@@ -30,6 +30,31 @@ public sealed class SamplerAndStatisticsTests
     }
 
     [Fact]
+    public void Binary_sampler_matches_cropped_destinations_and_non_exact_resize_fixtures()
+    {
+        var source = BinaryImage.FromString("--\n*-\n-*");
+        var destination = new BinaryImage(4, 4);
+        BinaryImageSampler.ResampleImageWithCropToImage(
+            source, new(0, 1, 2, 3), destination, new(0, 1, 4, 3));
+        Assert.Equal("----\n**--\n--**\n----\n", destination.ToString());
+
+        var cropped = new BinaryImage(8, 8);
+        cropped.SetPixel(2, 2, true);
+        var cropSampler = new BinaryImageSampler(cropped, 8, new(1, 1, 5, 5));
+        Assert.Equal(4, cropSampler.Sample(0, 0, 8, 8));
+        Assert.Equal(4, cropSampler.Sample(2, 2, 4, 4));
+
+        var nonExact = new BinaryImage(6, 6);
+        nonExact.SetPixel(1, 1, true);
+        Assert.Equal(1, new BinaryImageSampler(nonExact, 8).Sample(0, 0, 8, 8));
+
+        var block = new BinaryImage(3, 3);
+        block.SetPixel(1, 1, true); block.SetPixel(2, 1, true);
+        block.SetPixel(1, 2, true); block.SetPixel(2, 2, true);
+        Assert.Equal("--\n-*\n", BinaryImageSampler.ResampleImage(block, 2, 2).ToString());
+    }
+
+    [Fact]
     public void Grayscale_sampler_uses_red_channel_and_integer_darkness_occupancy()
     {
         var image=ColorImage.FromRgbaBytes(2,2,[0,0,0,255,128,0,0,255,255,0,0,255,64,0,0,255]);
