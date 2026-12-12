@@ -63,6 +63,7 @@ public sealed class ColorCluster
     }
 
     public uint Perimeter(ClustersView parent) => (uint)Shape.ImageBoundaryList(ToImage(parent)).Count;
+    public Shape ToShape(ClustersView parent) => Shape.From(ToImage(parent));
 
     public void RenderToBinaryImage(ClustersView parent, BinaryImage image)
     {

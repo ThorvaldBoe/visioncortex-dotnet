@@ -46,6 +46,7 @@ public sealed partial class ColorClusterRunnerTests
         Assert.Equal(0u, cluster.NumHoles);
 
         Assert.Equal("38600ac0c31e1b25", HashIndices(view.ClusterIndices));
+        Assert.Equal(cluster.ToImage(view).ToString(), cluster.ToShape(view).Image.ToString());
         var raster = view.ToColorImage();
         Assert.Equal("5fb9810cfeb46e25", HashBytes(raster.Pixels));
         Assert.All(Enumerable.Range(0, 1600), i => Assert.Equal(new Color(90, 140, 190), raster.GetPixelAt(i)));
