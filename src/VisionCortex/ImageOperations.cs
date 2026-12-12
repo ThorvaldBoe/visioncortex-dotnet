@@ -2,7 +2,8 @@ namespace VisionCortex;
 
 public sealed partial class BinaryImage
 {
-    public BinaryImage Operation(BinaryImage other, Func<bool, bool, bool> operation)
+    /// <summary>Element-wise boolean convenience operation; the Rust-compatible byte API is <see cref="Operation"/>.</summary>
+    public BinaryImage PixelOperation(BinaryImage other, Func<bool, bool, bool> operation)
     {
         ArgumentNullException.ThrowIfNull(operation);
         EnsureSameDimensions(other);
@@ -11,7 +12,7 @@ public sealed partial class BinaryImage
         return result;
     }
     /// <summary>Applies an operator to the BitVec-compatible packed bytes, including final-byte padding.</summary>
-    public BinaryImage OperationBytes(BinaryImage other, Func<byte, byte, byte> operation)
+    public BinaryImage Operation(BinaryImage other, Func<byte, byte, byte> operation)
     {
         ArgumentNullException.ThrowIfNull(operation);
         EnsureSameDimensions(other);
@@ -21,9 +22,11 @@ public sealed partial class BinaryImage
         return FromBitBytes(Width, Height, output);
     }
 
-    public BinaryImage Diff(BinaryImage other) => OperationBytes(other, static (a,b)=>(byte)(a^b));
-    public BinaryImage Union(BinaryImage other) => OperationBytes(other, static (a,b)=>(byte)(a|b));
-    public BinaryImage Intersect(BinaryImage other) => OperationBytes(other, static (a,b)=>(byte)(a&b));
+    public BinaryImage OperationBytes(BinaryImage other, Func<byte, byte, byte> operation) => Operation(other, operation);
+
+    public BinaryImage Diff(BinaryImage other) => Operation(other, static (a,b)=>(byte)(a^b));
+    public BinaryImage Union(BinaryImage other) => Operation(other, static (a,b)=>(byte)(a|b));
+    public BinaryImage Intersect(BinaryImage other) => Operation(other, static (a,b)=>(byte)(a&b));
     public BinaryImage Difference(BinaryImage other) => Diff(other);
     public int DiffAndCount(BinaryImage other)
     {

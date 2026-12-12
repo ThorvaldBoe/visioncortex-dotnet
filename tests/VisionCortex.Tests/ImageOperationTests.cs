@@ -13,7 +13,7 @@ public sealed class ImageOperationTests
         Assert.Equal("**-\n*-*\n", left.Diff(right).ToString());
         Assert.Equal("***\n*-*\n", left.Union(right).ToString());
         Assert.Equal("--*\n---\n", left.Intersect(right).ToString());
-        Assert.Equal("***\n*-*\n", left.Operation(right, static (a, b) => a || b).ToString());
+        Assert.Equal("***\n*-*\n", left.PixelOperation(right, static (a, b) => a || b).ToString());
         Assert.Throws<ArgumentException>(() => left.Union(new BinaryImage(1, 1)));
     }
 
@@ -40,7 +40,7 @@ public sealed class ImageOperationTests
         Assert.Equal(16, source.Union(zeros).Pixels.Count);
         Assert.Equal(16, source.Intersect(zeros).Pixels.Count);
 
-        var allBits = source.OperationBytes(zeros, static (_, _) => byte.MaxValue);
+        var allBits = source.Operation(zeros, static (_, _) => byte.MaxValue);
         Assert.Equal(16, allBits.Pixels.Count);
         Assert.Equal(16UL, allBits.Area);
         Assert.Equal("***\n***\n***\n", allBits.ToString());
