@@ -45,4 +45,25 @@ public sealed class ImageOperationTests
         Assert.Equal(16UL, allBits.Area);
         Assert.Equal("***\n***\n***\n", allBits.ToString());
     }
+
+    [Fact]
+    public void Upstream_diff_count_and_negative_image_fixtures_match_all_visible_pixels()
+    {
+        var a = BinaryImage.FromString("*-\n--\n");
+        var b = BinaryImage.FromString("--\n-*");
+        Assert.Equal(2, a.DiffAndCount(b));
+
+        a = BinaryImage.FromString("---\n-*-\n---\n");
+        b = BinaryImage.FromString("---\n-*-\n---\n");
+        Assert.Equal(0, a.DiffAndCount(b));
+
+        a = BinaryImage.FromString("*--\n-*-\n---\n");
+        b = BinaryImage.FromString("---\n-*-\n--*\n");
+        Assert.Equal(2, a.DiffAndCount(b));
+
+        a = BinaryImage.FromString("*-*\n-*-\n*-*\n");
+        Assert.Equal("-*-\n*-*\n-*-\n", a.Negative().ToString());
+        Assert.Equal(16, a.Negative().Pixels.Count);
+        Assert.Equal(11UL, a.Negative().Area);
+    }
 }
