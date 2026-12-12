@@ -171,6 +171,12 @@ public sealed class ShapeEncodingTests
             catch { return "panic"; }
         }
 
+        static string Encode(BinaryImage image)
+        {
+            var (encoding, size) = ShapeEncoding.EncodeBinaryImageAsShapeEncoding(image);
+            return $"{size}|{encoding.BitString().Unwrap()}|{encoding.HexString().Unwrap()}";
+        }
+
         var aboveMaximum = string.Concat(Enumerable.Repeat("00", 13655));
         var output = new[]
         {
@@ -193,7 +199,10 @@ public sealed class ShapeEncodingTests
             $"bit-one={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits("1"))}",
             $"bit-nine={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits("000000001"))}",
             $"bit-invalid-digit={Capture(() => ShapeEncoding.BitStringToBits("102"))}",
-            $"bit-whitespace={Capture(() => ShapeEncoding.BitStringToBits("1 0"))}"
+            $"bit-whitespace={Capture(() => ShapeEncoding.BitStringToBits("1 0"))}",
+            $"encode-empty={Encode(new BinaryImage(0, 0))}",
+            $"encode-zero-width={Encode(new BinaryImage(0, 3))}",
+            $"encode-zero-height={Encode(new BinaryImage(3, 0))}"
         };
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "parser-edges.snap")).Replace("\r\n", "\n");

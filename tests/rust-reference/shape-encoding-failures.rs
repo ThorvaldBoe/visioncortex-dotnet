@@ -1,5 +1,11 @@
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use visioncortex::ShapeEncoding;
+use visioncortex::{BinaryImage, ShapeEncoding};
+
+fn encode(image: &BinaryImage) -> String {
+    let (encoding, size) = ShapeEncoding::encode_binary_image_as_shape_encoding(image);
+    let bits = ShapeEncoding::bits_to_bitstring(&encoding.bits());
+    format!("{size}|{bits}|{}", encoding.hexstring().unwrap())
+}
 
 fn capture<T>(operation: impl FnOnce() -> T) -> String {
     match catch_unwind(AssertUnwindSafe(operation)) {
@@ -42,4 +48,7 @@ fn main() {
     println!("bit-nine={nine_bits}");
     println!("bit-invalid-digit={}", capture(|| ShapeEncoding::bitstring_to_bits("102")));
     println!("bit-whitespace={}", capture(|| ShapeEncoding::bitstring_to_bits("1 0")));
+    println!("encode-empty={}", encode(&BinaryImage::new_w_h(0, 0)));
+    println!("encode-zero-width={}", encode(&BinaryImage::new_w_h(0, 3)));
+    println!("encode-zero-height={}", encode(&BinaryImage::new_w_h(3, 0)));
 }
