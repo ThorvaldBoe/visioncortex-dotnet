@@ -114,7 +114,33 @@ public sealed class Matrix
         return true;
     }
     public void Scale(double scalar){for(var i=0;i<Rows;i++)for(var j=0;j<Columns;j++)M[i,j]*=scalar;}
+    public override string ToString()
+    {
+        var rows = new string[Rows];
+        for (var i = 0; i < Rows; i++)
+        {
+            var values = new string[Columns];
+            for (var j = 0; j < Columns; j++) values[j] = FormatDebug(M[i, j]);
+            rows[i] = "    [" + string.Join(", ", values) + "],\n";
+        }
+        return "Matrix([\n" + string.Concat(rows) + "])";
+    }
     private static void SwapRows(double[,] matrix,int a,int b){if(a==b)return;for(var j=0;j<matrix.GetLength(1);j++)(matrix[a,j],matrix[b,j])=(matrix[b,j],matrix[a,j]);}
+    private static string FormatDebug(double value)
+    {
+        if (double.IsNaN(value)) return "NaN";
+        if (double.IsPositiveInfinity(value)) return "inf";
+        if (double.IsNegativeInfinity(value)) return "-inf";
+        var text = value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+        var exponentIndex = text.IndexOf('E');
+        if (exponentIndex >= 0)
+        {
+            var mantissa = text[..exponentIndex];
+            var exponent = int.Parse(text[(exponentIndex + 1)..], System.Globalization.CultureInfo.InvariantCulture);
+            return mantissa + "e" + exponent.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+        return text.Contains('.') ? text : text + ".0";
+    }
 }
 
 /// <summary>Four-point projective transform ported from the 0.9.3 least-squares construction.</summary>

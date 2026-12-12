@@ -21,6 +21,8 @@ public sealed class TransformTests
         Assert.True(matrix.Inverse()!.Equals(expected,1e-7));
         Assert.Equal(3, matrix.Transpose().Rows);
         Assert.Equal(11, Matrix.Multiply(new Matrix(new double[,]{{1,2},{3,4}}),new Matrix(new double[,]{{1},{2}})).M[1,0]);
+        Assert.Equal(new[] { 1.0, 13.0, 28.0 }, matrix.Multiply(new[] { 1.0, 2.0, 3.0 }));
+        Assert.Equal("Matrix([\n    [1.0, 0.0, 0.0],\n    [0.0, 1.0, 0.0],\n    [0.0, 0.0, 1.0],\n])", Matrix.Identity(3).ToString());
         Assert.Null(new Matrix(new double[,]{{1,2},{2,4}}).Inverse());
     }
 
