@@ -52,6 +52,23 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Perspective_transform_debug_and_nonfinite_rounding_match_rust_float_behavior()
+    {
+        Assert.Equal("[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",new PerspectiveTransform().PrintCoeffs());
+
+        var corners=new[]{new PointF64(0,0),new(1,0),new(1,1),new(0,1)};
+        Assert.Equal("[1.0, 0.0, -0.0, 0.0, 1.0, 0.0, 0.0, 0.0]",
+            PerspectiveTransform.FromPointF64(corners,corners).PrintCoeffs());
+
+        var nonfinite=new PerspectiveTransform(
+            [double.NaN,0, 1,0, 1,1, 0,1],
+            [0,0, 1,0, 1,1, 0,1]);
+        Assert.Contains("NaN",nonfinite.PrintCoeffs());
+        var transformed=nonfinite.Transform(new(0.5,0.5));
+        Assert.True(double.IsNaN(transformed.X)||double.IsNaN(transformed.Y));
+    }
+
+    [Fact]
     public void Polar_conversion_uses_radians_and_preserves_radius()
     {
         var p = new PointF64(3,4);

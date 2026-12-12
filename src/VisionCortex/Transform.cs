@@ -148,7 +148,7 @@ public sealed class Matrix
         return "Matrix([\n" + string.Concat(rows) + "])";
     }
     private static void SwapRows(double[,] matrix,int a,int b){if(a==b)return;for(var j=0;j<matrix.GetLength(1);j++)(matrix[a,j],matrix[b,j])=(matrix[b,j],matrix[a,j]);}
-    private static string FormatDebug(double value)
+    internal static string FormatDebug(double value)
     {
         if (double.IsNaN(value)) return "NaN";
         if (double.IsPositiveInfinity(value)) return "inf";
@@ -182,7 +182,7 @@ public sealed class PerspectiveTransform
     }
     public PointF64 Transform(PointF64 p)=>Apply(_coeffs,p);
     public PointF64 TransformInverse(PointF64 p)=>Apply(_inverse,p);
-    public string PrintCoeffs()=>"["+string.Join(", ",_coeffs.Select(x=>x.ToString("G",System.Globalization.CultureInfo.InvariantCulture)))+"]";
+    public string PrintCoeffs()=>"["+string.Join(", ",_coeffs.Select(Matrix.FormatDebug))+"]";
     private static PointF64 Apply(double[] c,PointF64 p)
     {
         var den=c[6]*p.X+c[7]*p.Y+1;
@@ -200,7 +200,7 @@ public sealed class PerspectiveTransform
         var matA=new Matrix(a);var transpose=matA.Transpose();var inverse=Matrix.Multiply(transpose,matA).Inverse();
         if(inverse is null)return [1,0,0,0,1,0,0,0];
         var pseudo=Matrix.Multiply(inverse,transpose);var values=pseudo.Multiply(dst);
-        for(var i=0;i<values.Length;i++)values[i]=Math.Sign(values[i])*Math.Floor(Math.Abs(values[i])*1e10+0.5)/1e10;
+        for(var i=0;i<values.Length;i++)values[i]=Math.Round(values[i]*1e10,MidpointRounding.AwayFromZero)/1e10;
         return values;
     }
 }
