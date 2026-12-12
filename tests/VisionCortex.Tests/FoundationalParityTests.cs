@@ -83,6 +83,35 @@ public sealed class FoundationalParityTests
     }
 
     [Fact]
+    public void Color_and_binary_image_conversion_matches_full_pinned_rgba_and_predicate_order()
+    {
+        var colors = new[]
+        {
+            new Color(1, 2, 3, 4), new Color(10, 20, 30, 40), new Color(11, 0, 0, 255),
+            new Color(12, 1, 2, 0), new Color(200, 150, 100, 7), new Color(0, 0, 0, 255)
+        };
+        var colorImage = new ColorImage(3, 2);
+        for (var i = 0; i < colors.Length; i++) colorImage.SetPixelAt(i, colors[i]);
+
+        var visited = new List<Color>();
+        var binary = colorImage.ToBinaryImage(color =>
+        {
+            visited.Add(color);
+            return color.R > 10 && color.A < 200;
+        });
+        Assert.Equal(colors, visited);
+        Assert.Equal("---\n**-\n", binary.ToString());
+        Assert.Equal(new[] { false, false, false, true, true, false }, binary.Pixels);
+
+        var roundTrip = BinaryImage.FromString("*-*\n-**\n").ToColorImage();
+        Assert.Equal(new byte[]
+        {
+            0,0,0,255, 255,255,255,255, 0,0,0,255,
+            255,255,255,255, 0,0,0,255, 0,0,0,255
+        }, roundTrip.Pixels);
+    }
+
+    [Fact]
     public void SummedAreaTableMatchesUpstreamWholeTableAndRegionFixtures()
     {
         var sat = SummedAreaTable.FromColorImage(GrayImage(6, 6, WikipediaPixels));
