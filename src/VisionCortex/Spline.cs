@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace VisionCortex;
 
 /// <summary>Ordered cubic Bezier chain using the pinned VisionCortex 0.9.3 spline semantics.</summary>
@@ -22,9 +20,9 @@ public sealed class Spline
     {
         if(IsEmpty)return string.Empty;
         if((Points.Count-1)%3!=0)throw new InvalidOperationException("Invalid spline! Length must be 1+3n.");
-        var s=$"M{Format(Points[0].X+offset.X,precision)} {Format(Points[0].Y+offset.Y,precision)} ";
+        var s=$"M{NumberFormat.Format(Points[0].X+offset.X,precision)} {NumberFormat.Format(Points[0].Y+offset.Y,precision)} ";
         for(var i=1;i<Points.Count;i+=3)
-            s+=$"C{Format(Points[i].X+offset.X,precision)} {Format(Points[i].Y+offset.Y,precision)} {Format(Points[i+1].X+offset.X,precision)} {Format(Points[i+1].Y+offset.Y,precision)} {Format(Points[i+2].X+offset.X,precision)} {Format(Points[i+2].Y+offset.Y,precision)} ";
+            s+=$"C{NumberFormat.Format(Points[i].X+offset.X,precision)} {NumberFormat.Format(Points[i].Y+offset.Y,precision)} {NumberFormat.Format(Points[i+1].X+offset.X,precision)} {NumberFormat.Format(Points[i+1].Y+offset.Y,precision)} {NumberFormat.Format(Points[i+2].X+offset.X,precision)} {NumberFormat.Format(Points[i+2].Y+offset.Y,precision)} ";
         return close?s+"Z ":s;
     }
     public static Spline FromPathF64(PathF64 source,double spliceThreshold)
@@ -57,12 +55,5 @@ public sealed class Spline
         if(from==to)return [];
         if(from<to)return points.Skip(from).Take(to-from+1).ToList();
         return points.Skip(from).Concat(points.Take(to+1)).ToList();
-    }
-    private static string Format(double value,int? precision)
-    {
-        if(precision is null)return value.ToString("G",CultureInfo.InvariantCulture);
-        if(precision<0)throw new ArgumentOutOfRangeException(nameof(precision));
-        if(precision==0)return Math.Round(value,0,MidpointRounding.AwayFromZero).ToString("F0",CultureInfo.InvariantCulture);
-        return value.ToString("F"+precision.Value,CultureInfo.InvariantCulture).TrimEnd('0').TrimEnd('.');
     }
 }

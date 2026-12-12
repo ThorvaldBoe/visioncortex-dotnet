@@ -11,6 +11,8 @@ public sealed class SplineTests
         Assert.Equal("M2.22 2.67 C3.5 3.48 4.19 4.72 5.68 5.26 ",spline.ToSvgString(false));
         Assert.Equal("M2.2 2.7 C3.5 3.5 4.2 4.7 5.7 5.3 ",spline.ToSvgString(false,precision:1));
         Assert.Equal("M2 3 C4 3 4 5 6 5 ",spline.ToSvgString(false,precision:0));
+        var halfway=new Spline([new(2.5,3.5),new(0,0),new(0,0),new(0,0)]);
+        Assert.Equal("M2 4 C0 0 0 0 0 0 ",halfway.ToSvgString(false,precision:0));
         Assert.Equal(1,spline.NumCurves);Assert.False(spline.IsEmpty);
         Assert.Throws<InvalidOperationException>(()=>new Spline(Enumerable.Range(0,5).Select(i=>new PointF64(i,0))).ToSvgString(false));
     }
