@@ -47,6 +47,19 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Matrix_inverse_matches_pinned_pivot_and_degenerate_cases()
+    {
+        var pivot = new Matrix(new double[,] { { 0, 2 }, { 1, 3 } }).Inverse()!;
+        Assert.Equal(new[,] { { -1.5, 1.0 }, { 0.5, 0.0 } }, pivot.M);
+        Assert.Null(new Matrix(new double[,] { { 0, 1 }, { 0, 2 } }).Inverse());
+        Assert.Equal(-0.25, new Matrix(new double[,] { { -4 } }).Inverse()!.M[0, 0]);
+
+        var empty = new Matrix(0, 0).Inverse()!;
+        Assert.Equal(0, empty.Rows);
+        Assert.Equal(0, empty.Columns);
+    }
+
+    [Fact]
     public void Perspective_transform_maps_all_four_corners_and_inverts_points()
     {
         var src = new[] { new PointF64(0,0),new(1,0),new(1,1),new(0,1) };

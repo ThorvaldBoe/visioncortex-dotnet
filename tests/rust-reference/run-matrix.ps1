@@ -36,6 +36,15 @@ fn vector_and_matrix_products_match_pinned_operation_order() {
     assert_eq!(a.dot_mm_small(&b).m, [[58.0, 64.0], [139.0, 154.0]]);
     assert_eq!(Matrix::<2, 3>::default().m, [[0.0; 3]; 2]);
 }
+
+#[test]
+fn inverse_matches_pivot_and_degenerate_cases() {
+    let pivot = Matrix::<2, 2>::new([[0.0, 2.0], [1.0, 3.0]]).inv().unwrap();
+    assert_eq!(pivot.m, [[-1.5, 1.0], [0.5, 0.0]]);
+    assert!(Matrix::<2, 2>::new([[0.0, 1.0], [0.0, 2.0]]).inv().is_none());
+    assert_eq!(Matrix::<1, 1>::new([[-4.0]]).inv().unwrap().m, [[-0.25]]);
+    assert_eq!(Matrix::<0, 0>::identity().inv().unwrap().dim(), [0, 0]);
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable
