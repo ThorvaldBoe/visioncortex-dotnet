@@ -185,4 +185,24 @@ public sealed class ShapeEncodingTests
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "parser-edges.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, string.Join("\n", output) + "\n");
     }
+
+    [Fact]
+    public void Maximum_supported_shape_encoding_matches_every_bit_and_decoded_pixel()
+    {
+        var hex = string.Concat(Enumerable.Repeat("0123456789ABCDEF", 1707))[..27308];
+        var bits = ShapeEncoding.HexStringToBits(hex);
+        Assert.Equal(109225, bits.Count);
+        var image = ShapeEncoding.BitsToBinaryImage(bits);
+        var actual = string.Join("\n", new[]
+        {
+            $"hex-length={hex.Length}",
+            $"bit-length={bits.Count}",
+            "[bits]",
+            ShapeEncoding.BitsToBitString(bits),
+            "[decoded-image]"
+        }) + "\n" + image.ToString();
+
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "maximum-supported.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
 }
