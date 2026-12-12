@@ -1,0 +1,152 @@
+namespace VisionCortex;
+
+public interface ITransform
+{
+    PointI32 Transform(PointI32 point);
+    BoundingRect TransformRect(BoundingRect rect);
+}
+
+/// <summary>Integer affine scale and translation between two bounding rectangles.</summary>
+public sealed class RectangularTransform : ITransform
+{
+    public BoundingRect A { get; }
+    public BoundingRect B { get; }
+    public RectangularTransform() : this(default, default) { }
+    public RectangularTransform(BoundingRect a, BoundingRect b) { A = a; B = b; }
+    public static RectangularTransform NewRectRect(BoundingRect a, BoundingRect b) => new(a,b);
+    public static RectangularTransform NewPointPoint(PointI32 a, PointI32 b) => new(BoundingRect.NewXYWH(a.X,a.Y,1,1), BoundingRect.NewXYWH(b.X,b.Y,1,1));
+    public static RectangularTransform NewPoint(PointI32 b) => new(BoundingRect.NewXYWH(0,0,1,1), BoundingRect.NewXYWH(b.X,b.Y,1,1));
+    public PointI32 Transform(PointI32 point)
+    {
+        if (A.IsEmpty || B.IsEmpty) return point;
+        return new(checked((point.X-A.Left)*B.Width/A.Width+B.Left), checked((point.Y-A.Top)*B.Height/A.Height+B.Top));
+    }
+    public BoundingRect TransformRect(BoundingRect rect)
+    {
+        var topLeft = Transform(new(rect.Left,rect.Top)); var bottomRight = Transform(new(rect.Right,rect.Bottom));
+        return new(topLeft.X,topLeft.Y,bottomRight.X,bottomRight.Y);
+    }
+}
+
+public readonly record struct PolarF64(double A, double R)
+{
+    public PointF64 ToPoint() => new(R*Math.Cos(A), R*Math.Sin(A));
+    public static PolarF64 FromPoint(PointF64 point) => new(Math.Atan2(point.Y,point.X), Math.Sqrt(point.X*point.X+point.Y*point.Y));
+}
+
+/// <summary>Runtime-sized matrix implementing the operations used by VisionCortex numeric transforms.</summary>
+public sealed class Matrix
+{
+    public double[,] M { get; }
+    public int Rows => M.GetLength(0);
+    public int Columns => M.GetLength(1);
+    public Matrix(double[,] values) => M = (double[,])values.Clone();
+    public static Matrix Identity(int size)
+    {
+        var m = new double[size,size]; for (var i=0;i<size;i++) m[i,i]=1; return new(m);
+    }
+    public Matrix Transpose()
+    {
+        var result = new double[Columns,Rows];
+        for(var i=0;i<Rows;i++) for(var j=0;j<Columns;j++) result[j,i]=M[i,j];
+        return new(result);
+    }
+    public Matrix? Inverse()
+    {
+        if (Rows != Columns) throw new InvalidOperationException("Matrix must be square.");
+        var n=Rows; var a=(double[,])M.Clone(); var inverse=Identity(n).M;
+        for(var j=0;j<n;j++)
+        {
+            var pivot=j; var best=-1.0;
+            for(var i=j;i<n;i++) { var v=Math.Abs(a[i,j]); if(v>best){pivot=i;best=v;} }
+            SwapRows(a,pivot,j); SwapRows(inverse,pivot,j);
+            var divisor=a[j,j]; if(divisor==0.0)return null;
+            for(var k=j;k<n;k++)a[j,k]/=divisor;
+            for(var k=n-1;k>=0;k--)inverse[j,k]/=divisor;
+            for(var i=n-1;i>=0;i--) if(i!=j)
+            {
+                var factor=a[i,j];
+                for(var k=j+1;k<n;k++)a[i,k]-=a[j,k]*factor;
+                for(var k=n-1;k>=0;k--)inverse[i,k]-=inverse[j,k]*factor;
+            }
+        }
+        return new(inverse);
+    }
+    public static Matrix Multiply(Matrix x, Matrix y)
+    {
+        if(x.Columns!=y.Rows)throw new ArgumentException("Matrix dimensions do not align.");
+        var z=new double[x.Rows,y.Columns];
+        for(var i=0;i<x.Rows;i++)for(var j=0;j<y.Columns;j++)
+        {
+            var sum=x.M[i,x.Columns-1]*y.M[x.Columns-1,j];
+            for(var k=x.Columns-2;k>=1;)
+            {
+                var k0=k-1; sum+=x.M[i,k]*y.M[k,j]+x.M[i,k0]*y.M[k0,j]; k-=2;
+            }
+            if(x.Columns>1 && ((x.Columns-2)&1)==0)sum+=x.M[i,0]*y.M[0,j];
+            z[i,j]=sum;
+        }
+        return new(z);
+    }
+    public double[] Multiply(IReadOnlyList<double> vector)
+    {
+        if(vector.Count!=Columns)throw new ArgumentException("Vector length does not match matrix width.");
+        var result=new double[Rows];
+        for(var i=0;i<Rows;i++)
+        {
+            var sum=M[i,Columns-1]*vector[Columns-1];
+            for(var k=Columns-2;k>=1;){var k0=k-1;sum+=M[i,k]*vector[k]+M[i,k0]*vector[k0];k-=2;}
+            if(Columns>1 && ((Columns-2)&1)==0)sum+=M[i,0]*vector[0];
+            result[i]=sum;
+        }
+        return result;
+    }
+    public bool Equals(Matrix other,double epsilon)
+    {
+        if(Rows!=other.Rows||Columns!=other.Columns)return false;
+        for(var i=0;i<Rows;i++)for(var j=0;j<Columns;j++)if(Math.Abs(M[i,j]-other.M[i,j])>epsilon)return false;
+        return true;
+    }
+    public void Scale(double scalar){for(var i=0;i<Rows;i++)for(var j=0;j<Columns;j++)M[i,j]*=scalar;}
+    private static void SwapRows(double[,] matrix,int a,int b){if(a==b)return;for(var j=0;j<matrix.GetLength(1);j++)(matrix[a,j],matrix[b,j])=(matrix[b,j],matrix[a,j]);}
+}
+
+/// <summary>Four-point projective transform ported from the 0.9.3 least-squares construction.</summary>
+public sealed class PerspectiveTransform
+{
+    private readonly double[] _coeffs; private readonly double[] _inverse;
+    public PerspectiveTransform() { _coeffs=new double[8]; _inverse=new double[8]; }
+    public PerspectiveTransform(double[] source,double[] destination)
+    {
+        if(source.Length!=8||destination.Length!=8)throw new ArgumentException("Exactly four x/y points are required.");
+        _coeffs=Coefficients(source,destination); _inverse=Coefficients(destination,source);
+    }
+    public static PerspectiveTransform FromPointF64(IReadOnlyList<PointF64> source,IReadOnlyList<PointF64> destination)
+    {
+        if(source.Count!=4||destination.Count!=4)throw new ArgumentException("Exactly four points are required.");
+        return new(source.SelectMany(p=>new[]{p.X,p.Y}).ToArray(),destination.SelectMany(p=>new[]{p.X,p.Y}).ToArray());
+    }
+    public PointF64 Transform(PointF64 p)=>Apply(_coeffs,p);
+    public PointF64 TransformInverse(PointF64 p)=>Apply(_inverse,p);
+    public string PrintCoeffs()=>"["+string.Join(", ",_coeffs.Select(x=>x.ToString("G",System.Globalization.CultureInfo.InvariantCulture)))+"]";
+    private static PointF64 Apply(double[] c,PointF64 p)
+    {
+        var den=c[6]*p.X+c[7]*p.Y+1;
+        return new((c[0]*p.X+c[1]*p.Y+c[2])/den,(c[3]*p.X+c[4]*p.Y+c[5])/den);
+    }
+    private static double[] Coefficients(double[] src,double[] dst)
+    {
+        var a=new double[8,8];
+        for(var i=0;i<4;i++)
+        {
+            var x=src[i*2];var y=src[i*2+1];
+            a[i*2,0]=x;a[i*2,1]=y;a[i*2,2]=1;a[i*2,6]=-dst[i*2]*x;a[i*2,7]=-dst[i*2]*y;
+            a[i*2+1,3]=x;a[i*2+1,4]=y;a[i*2+1,5]=1;a[i*2+1,6]=-dst[i*2+1]*x;a[i*2+1,7]=-dst[i*2+1]*y;
+        }
+        var matA=new Matrix(a);var transpose=matA.Transpose();var inverse=Matrix.Multiply(transpose,matA).Inverse();
+        if(inverse is null)return [1,0,0,0,1,0,0,0];
+        var pseudo=Matrix.Multiply(inverse,transpose);var values=pseudo.Multiply(dst);
+        for(var i=0;i<values.Length;i++)values[i]=Math.Sign(values[i])*Math.Floor(Math.Abs(values[i])*1e10+0.5)/1e10;
+        return values;
+    }
+}

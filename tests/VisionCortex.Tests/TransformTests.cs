@@ -1,0 +1,54 @@
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class TransformTests
+{
+    [Fact]
+    public void Rectangular_transform_matches_scale_and_offset_examples()
+    {
+        var a = BoundingRect.NewXYWH(1,1,2,2);
+        Assert.Equal(new PointI32(3,3), RectangularTransform.NewRectRect(a,BoundingRect.NewXYWH(2,2,2,2)).Transform(new(2,2)));
+        Assert.Equal(new PointI32(4,4), RectangularTransform.NewRectRect(a,BoundingRect.NewXYWH(2,2,4,4)).Transform(new(2,2)));
+        Assert.Equal(new BoundingRect(2,2,6,6), RectangularTransform.NewRectRect(a,BoundingRect.NewXYWH(2,2,4,4)).TransformRect(a));
+    }
+
+    [Fact]
+    public void Matrix_transpose_multiply_inverse_and_singular_behavior()
+    {
+        var matrix = new Matrix(new double[,] { { 1,0,0 }, { 3,5,0 }, { 2,1,8 } });
+        var expected = new Matrix(new double[,] { {1,0,0}, {-0.6,0.2,0}, {-0.175,-0.025,0.125} });
+        Assert.True(matrix.Inverse()!.Equals(expected,1e-7));
+        Assert.Equal(3, matrix.Transpose().Rows);
+        Assert.Equal(11, Matrix.Multiply(new Matrix(new double[,]{{1,2},{3,4}}),new Matrix(new double[,]{{1},{2}})).M[1,0]);
+        Assert.Null(new Matrix(new double[,]{{1,2},{2,4}}).Inverse());
+    }
+
+    [Fact]
+    public void Perspective_transform_maps_all_four_corners_and_inverts_points()
+    {
+        var src = new[] { new PointF64(0,0),new(1,0),new(1,1),new(0,1) };
+        var dst = new[] { new PointF64(2,3),new(5,4),new(4,8),new(1,6) };
+        var transform = PerspectiveTransform.FromPointF64(src,dst);
+        for(var i=0;i<4;i++)
+        {
+            var actual=transform.Transform(src[i]);
+            Assert.InRange(Math.Abs(actual.X-dst[i].X),0,1e-8);
+            Assert.InRange(Math.Abs(actual.Y-dst[i].Y),0,1e-8);
+            var back=transform.TransformInverse(actual);
+            Assert.InRange(Math.Abs(back.X-src[i].X),0,1e-8);
+            Assert.InRange(Math.Abs(back.Y-src[i].Y),0,1e-8);
+        }
+    }
+
+    [Fact]
+    public void Polar_conversion_uses_radians_and_preserves_radius()
+    {
+        var p = new PointF64(3,4);
+        var polar=PolarF64.FromPoint(p);
+        Assert.Equal(5,polar.R,12);
+        var back=polar.ToPoint();
+        Assert.Equal(p.X,back.X,12);
+        Assert.Equal(p.Y,back.Y,12);
+    }
+}
