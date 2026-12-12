@@ -27,6 +27,25 @@ pub struct BoundingRect { pub left: i32, pub top: i32, pub right: i32, pub botto
 
 #[path = "tile_map.rs"]
 mod tile_map;
+
+#[cfg(test)]
+mod edge_tests {
+    use crate::tile_map::TileMap;
+    use std::panic::{catch_unwind, AssertUnwindSafe};
+
+    #[test]
+    fn invalid_default_and_explicit_dimensions_fail_like_pinned_rust() {
+        for width in 0..10 {
+            assert!(catch_unwind(|| TileMap::<i32>::new(width, width)).is_err());
+        }
+        assert!(catch_unwind(|| TileMap::<i32>::with_tile_size(10, 10, 0)).is_err());
+        assert!(catch_unwind(|| TileMap::<i32>::with_tile_size(10, 10, -1)).is_err());
+
+        let mut empty = TileMap::<i32>::with_tile_size(0, 0, 10);
+        assert!(catch_unwind(AssertUnwindSafe(|| empty.add_point(crate::PointI32::new(0, 0), 1))).is_err());
+        assert!(catch_unwind(AssertUnwindSafe(|| empty.query_rect(&crate::BoundingRect { left: 0, top: 0, right: 0, bottom: 0 }))).is_err());
+    }
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable

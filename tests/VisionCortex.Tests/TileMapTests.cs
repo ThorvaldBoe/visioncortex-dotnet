@@ -36,6 +36,20 @@ public sealed class TileMapTests
     }
 
     [Fact]
+    public void Default_and_explicit_empty_dimensions_match_pinned_failure_behavior()
+    {
+        for (var dimension = 0; dimension < 10; dimension++)
+            Assert.Throws<ArgumentOutOfRangeException>(() => new TileMap<int>(dimension, dimension));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new TileMap<int>(10, 10, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new TileMap<int>(10, 10, -1));
+
+        var empty = new TileMap<int>(0, 0, 10);
+        Assert.Equal((0, 0), (empty.Columns, empty.Rows));
+        Assert.Throws<InvalidOperationException>(() => empty.AddPoint(new(0, 0), 1));
+        Assert.Throws<InvalidOperationException>(() => empty.QueryRect(new(0, 0, 0, 0)));
+    }
+
+    [Fact]
     public void Point_queries_keep_same_tile_items_and_clamp_outside_points()
     {
         var map = new TileMap<int>(100, 100, 10);
