@@ -2,6 +2,27 @@ namespace VisionCortex;
 
 public sealed partial class BinaryImage
 {
+    public BinaryImage Diff(BinaryImage other) => Operation(other, static (a,b)=>a!=b);
+    public BinaryImage Union(BinaryImage other) => Operation(other, static (a,b)=>a||b);
+    public BinaryImage Intersect(BinaryImage other) => Operation(other, static (a,b)=>a&&b);
+    public int DiffAndCount(BinaryImage other)
+    {
+        EnsureSameDimensions(other);var count=0;
+        for(var i=0;i<checked(Width*Height);i++)if(_pixels[i]!=other._pixels[i])count++;
+        return count;
+    }
+    public static uint Popcount(uint value) => (uint)System.Numerics.BitOperations.PopCount(value);
+    private BinaryImage Operation(BinaryImage other,Func<bool,bool,bool> operation)
+    {
+        EnsureSameDimensions(other);var result=new BinaryImage(Width,Height);
+        for(var i=0;i<checked(Width*Height);i++)result._pixels[i]=operation(_pixels[i],other._pixels[i]);
+        return result;
+    }
+    private void EnsureSameDimensions(BinaryImage other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        if(Width!=other.Width||Height!=other.Height)throw new ArgumentException("Image dimensions must match.",nameof(other));
+    }
     public BoundingRect GetBoundingRect()
     {
         var rect = new BoundingRect();

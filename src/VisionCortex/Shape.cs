@@ -53,6 +53,28 @@ public sealed class Shape
         return new(image);
     }
 
+    /// <summary>Returns the outermost boundary layers up to depth, clearing deeper interior pixels.</summary>
+    public static BinaryImage ErodeInterior(BinaryImage image, int depth)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(depth);
+        var bin=image.CopyPixels();var keep=new bool[bin.Length];var width=image.Width;var height=image.Height;
+        for(var layer=0;layer<depth;layer++)
+        {
+            var boundary=new bool[bin.Length];var any=false;
+            for(var y=0;y<height;y++)for(var x=0;x<width;x++)
+            {
+                var i=y*width+x;
+                if(bin[i]&&(x==0||!bin[i-1]||x==width-1||!bin[i+1]||y==0||!bin[i-width]||y==height-1||!bin[i+width]))
+                { boundary[i]=true;keep[i]=true;any=true; }
+            }
+            if(!any)break;
+            for(var i=0;i<bin.Length;i++)if(boundary[i])bin[i]=false;
+        }
+        var result=new BinaryImage(width,height);
+        for(var i=0;i<keep.Length;i++)if(keep[i])result.SetPixelIndex(i,true);
+        return result;
+    }
+
     public BinaryImage ImageBoundary() => ImageBoundary(Image);
     public (BinaryImage Boundary, PointI32? First, uint Length) ImageBoundaryAndPositionLength() => ImageBoundaryAndPositionLength(Image);
 
