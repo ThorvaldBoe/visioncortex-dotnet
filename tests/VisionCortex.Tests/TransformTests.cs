@@ -14,6 +14,18 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Rectangular_transform_keeps_rust_integer_truncation_and_empty_passthrough()
+    {
+        var transform=RectangularTransform.NewRectRect(
+            BoundingRect.NewXYWH(0,0,3,3),BoundingRect.NewXYWH(10,20,1,1));
+        Assert.Equal(new PointI32(10,20),transform.Transform(new(-1,-1)));
+        Assert.Equal(new PointI32(10,20),transform.Transform(new(2,2)));
+
+        var empty=RectangularTransform.NewRectRect(default,BoundingRect.NewXYWH(10,20,5,5));
+        Assert.Equal(new PointI32(-7,12),empty.Transform(new(-7,12)));
+    }
+
+    [Fact]
     public void Matrix_transpose_multiply_inverse_and_singular_behavior()
     {
         var matrix = new Matrix(new double[,] { { 1,0,0 }, { 3,5,0 }, { 2,1,8 } });
