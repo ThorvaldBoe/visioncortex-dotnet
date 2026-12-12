@@ -52,7 +52,7 @@ pub mod polypartition {
         assert!(edges.insert(low.clone()).is_some()); assert!(edges.insert(high.clone()).is_some());
         assert!(edges.insert(ScanLineEdge{index:2,..low.clone()}).is_none());
         assert_eq!(edges.len(),2); assert!(edges.find(&low).is_ok());
-        assert!(edges.lower_bound(&ScanLineEdge{index:0,p1:PointF64::new(4.,8.),p2:PointF64::new(4.,9.)})<=2);
+        assert_eq!(edges.lower_bound(&ScanLineEdge{index:0,p1:PointF64::new(0.,8.),p2:PointF64::new(0.,9.)}),2);
         edges.remove(&high); assert_eq!(edges.len(),1);
     }
     #[test] fn public_sweep_and_optimal_helpers_are_available() {

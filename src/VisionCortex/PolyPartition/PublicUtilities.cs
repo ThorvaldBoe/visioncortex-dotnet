@@ -3,7 +3,7 @@ using VisionCortex;
 namespace VisionCortex.PolyPartition;
 
 /// <summary>Vertex links used by the monotone polygon sweep.</summary>
-public sealed class MonotoneVertex
+public sealed record MonotoneVertex
 {
     public PointF64 P { get; set; }
     public int Previous { get; set; }
@@ -43,7 +43,7 @@ public sealed class ScanLineEdge : IComparable<ScanLineEdge>, IEquatable<ScanLin
     }
     public bool Equals(ScanLineEdge? other) => other is not null && IsSamePositionAs(other);
     public override bool Equals(object? obj) => obj is ScanLineEdge other && Equals(other);
-    public override int GetHashCode() => HashCode.Combine(P1, P2);
+    public override int GetHashCode() => 0;
 }
 
 /// <summary>Reference-stable mutable edge cell, corresponding to the upstream Rc&lt;RefCell&lt;ScanLineEdge&gt;&gt;.</summary>
