@@ -7,6 +7,7 @@ public sealed class Cluster
     public BoundingRect Rect { get; internal set; }
     public int Size => Points.Count;
     public IEnumerable<PointI32> Iterate() => Points;
+    public List<PointI32> Boundary() => Shape.ImageBoundaryList(ToBinaryImage());
 
     public void Add(PointI32 point)
     {
