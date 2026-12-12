@@ -38,6 +38,27 @@ public sealed class PathGeometryTests
         Assert.False(new Intersection(-0.0011, 0.5).Inside());
     }
 
+    [Fact]
+    public void Intersection_negligible_boundary_and_nonfinite_inputs_match_pinned_rust()
+    {
+        var exactEpsilon = PathGeometry.FindIntersection(
+            new(0, 0), new(1, 0), new(0, 0), new(1, 1e-7));
+        Assert.NotNull(exactEpsilon);
+        Assert.Equal(0, exactEpsilon!.Value.Intersection.Mua);
+
+        var belowEpsilon = PathGeometry.FindIntersection(
+            new(0, 0), new(1, 0), new(0, 0), new(1, 0.999e-7));
+        Assert.NotNull(belowEpsilon);
+        Assert.True(belowEpsilon!.Value.Intersection.Coincide());
+
+        var nonfinite = PathGeometry.FindIntersection(
+            new(double.NaN, 0), new(1, 0), new(0, 1), new(1, 1));
+        Assert.NotNull(nonfinite);
+        Assert.True(double.IsNaN(nonfinite!.Value.Point.X));
+        Assert.True(double.IsNaN(nonfinite.Value.Intersection.Mua));
+        Assert.True(double.IsNaN(nonfinite.Value.Intersection.Mub));
+    }
+
     private static void AssertIntersection(PointF64 p1, PointF64 p2, PointF64 p3, PointF64 p4,
         PointF64 expectedPoint, double mua, double mub)
     {

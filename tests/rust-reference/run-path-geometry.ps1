@@ -32,6 +32,33 @@ pub struct PointI32 { pub x: i32, pub y: i32 }
 
 #[path = "util.rs"]
 mod util;
+
+#[cfg(test)]
+mod edge_tests {
+    use crate::{PointF64, util};
+
+    #[test]
+    fn nonfinite_coordinates_and_negligible_boundary_match_pinned_behavior() {
+        let exact_epsilon = util::find_intersection(
+            &PointF64::new(0.0, 0.0), &PointF64::new(1.0, 0.0),
+            &PointF64::new(0.0, 0.0), &PointF64::new(1.0, 1e-7));
+        assert!(exact_epsilon.is_some());
+        assert_eq!(exact_epsilon.unwrap().1.mua, 0.0);
+
+        let below_epsilon = util::find_intersection(
+            &PointF64::new(0.0, 0.0), &PointF64::new(1.0, 0.0),
+            &PointF64::new(0.0, 0.0), &PointF64::new(1.0, 0.999e-7));
+        let (_, intersection) = below_epsilon.unwrap();
+        assert!(intersection.coincide());
+
+        let nonfinite = util::find_intersection(
+            &PointF64::new(f64::NAN, 0.0), &PointF64::new(1.0, 0.0),
+            &PointF64::new(0.0, 1.0), &PointF64::new(1.0, 1.0));
+        let (point, intersection) = nonfinite.unwrap();
+        assert!(point.x.is_nan());
+        assert!(intersection.mua.is_nan() && intersection.mub.is_nan());
+    }
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 -A deprecated --test $wrapperFile -o $testExecutable
