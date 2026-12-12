@@ -218,13 +218,25 @@ public sealed class PathTests
             $"i32-douglas|{I32(PathSimplificationAlgorithms.SimplifyDouglasPeucker(integers, 1))}",
             $"i32-reduce|{I32(PathSimplificationAlgorithms.Reduce(integers, 1))}",
             $"i32-zero-tolerance|{I32(PathSimplificationAlgorithms.Reduce(integers, 0))}",
+            $"empty-radial|{I32(PathSimplificationAlgorithms.SimplifyRadialDistance(Array.Empty<PointI32>(), 1))}",
+            $"empty-reduce|{I32(PathSimplificationAlgorithms.Reduce(Array.Empty<PointI32>(), 1))}",
+            $"empty-douglas|{CaptureEmptyDouglasPeucker()}",
             $"f64-radial|{F64(PathSimplificationAlgorithms.SimplifyRadialDistance(floats, .25))}",
             $"f64-douglas|{F64(PathSimplificationAlgorithms.SimplifyDouglasPeucker(floats, .25))}",
             $"f64-reduce|{F64(PathSimplificationAlgorithms.Reduce(floats, .5))}",
             $"f64-zero-tolerance|{F64(PathSimplificationAlgorithms.Reduce(floats, 0))}",
+            $"f64-negative-tolerance|{F64(PathSimplificationAlgorithms.Reduce(floats, -.5))}",
+            $"f64-nan-tolerance|{F64(PathSimplificationAlgorithms.Reduce(floats, double.NaN))}",
+            $"f64-infinite-tolerance|{F64(PathSimplificationAlgorithms.Reduce(floats, double.PositiveInfinity))}",
         }) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", "reduction-algorithms.snap"));
         Assert.Equal(fixture, actual);
+
+        static string CaptureEmptyDouglasPeucker()
+        {
+            try { PathSimplificationAlgorithms.SimplifyDouglasPeucker(Array.Empty<PointI32>(), 1); return "returned"; }
+            catch (InvalidOperationException) { return "panic"; }
+        }
     }
 
     [Fact]
