@@ -1,0 +1,11 @@
+reduce-noop|0,0;1,0;1,1;0,1;0,0
+reduce-empty-shape|none
+reduce-noop-2|0,0;10,0;10,10;0,10;0,0
+reduce|0,0;10,0;10,10;0,10;0,0
+reduce-shuffle|0,0;10,0;10,10;0,10;0,0
+diamond-noop|0,0;1,1;0,2;-1,1;0,0
+diamond|0,0;10,10;0,20;-10,10;0,0
+triangle-noop|0,0;1,1;0,1;0,0
+triangle-degenerate|none
+empty-path|panic
+open-path|panic

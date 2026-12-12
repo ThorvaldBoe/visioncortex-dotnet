@@ -133,6 +133,42 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Path_reduction_matches_all_pinned_closed_path_outputs_and_failure_cases()
+    {
+        static string Capture(string name, PathI32 path, double tolerance)
+        {
+            try
+            {
+                var reduced = path.Reduce(tolerance);
+                return $"{name}|{(reduced is null ? "none" : string.Join(';', reduced.Path.Select(p => $"{p.X},{p.Y}")))}";
+            }
+            catch (InvalidOperationException)
+            {
+                return $"{name}|panic";
+            }
+        }
+
+        static PathI32 P(params (int X, int Y)[] points) => new(points.Select(p => new PointI32(p.X, p.Y)));
+        var actual = string.Join('\n', new[]
+        {
+            Capture("reduce-noop", P((0,0),(1,0),(1,1),(0,1),(0,0)), .5),
+            Capture("reduce-empty-shape", P((0,0),(1,0),(1,1),(0,1),(0,0)), 2),
+            Capture("reduce-noop-2", P((0,0),(1,0),(10,0),(10,9),(10,10),(0,10),(0,9),(0,0)), .5),
+            Capture("reduce", P((0,0),(1,0),(10,0),(10,9),(10,10),(0,10),(0,9),(0,0)), 1),
+            Capture("reduce-shuffle", P((0,0),(1,0),(10,0),(10,10),(9,9),(0,9),(0,10),(0,0)), 1),
+            Capture("diamond-noop", P((0,0),(1,1),(0,2),(-1,1),(0,0)), .5),
+            Capture("diamond", P((0,0),(10,10),(9,9),(0,20),(0,19),(-10,10),(-10,9),(0,0)), 2),
+            Capture("triangle-noop", P((0,0),(1,1),(0,1),(0,0)), .5),
+            Capture("triangle-degenerate", P((0,0),(10,10),(0,1),(0,0)), 2),
+            Capture("empty-path", new PathI32(), 1),
+            Capture("open-path", P((0,0),(1,0),(1,1)), 1),
+        }) + "\n";
+
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", "reduce.snap"));
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Public_path_simplifiers_match_the_two_pinned_rust_passes()
     {
         Assert.Equal([Dir.Up, Dir.Right, Dir.Down, Dir.Left], Enum.GetValues<Dir>());
