@@ -40,6 +40,10 @@ path = "image-embedding-full.rs"
 name = "sampler-full-output"
 path = "sampler-full-output.rs"
 
+[[bin]]
+name = "sat-full-output"
+path = "sat-full-output.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

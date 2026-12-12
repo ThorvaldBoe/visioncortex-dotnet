@@ -127,4 +127,54 @@ public sealed class FoundationalParityTests
         var sat = SummedAreaTable.FromColorImage(GrayImage(6, 6, WikipediaPixels));
         Assert.Throws<ArgumentException>(() => sat.GetRegionSum(new(4, 4), new(3, 5)));
     }
+
+    [Fact]
+    public void SummedAreaTableMatchesPinnedFullTableEveryRegionAndFailureResults()
+    {
+        var image = new ColorImage(4, 3);
+        for (var y = 0; y < 3; y++)
+        for (var x = 0; x < 4; x++)
+        {
+            var i = y * 4 + x;
+            image.SetPixel(x, y, new Color((byte)(i * 19 % 256), (byte)(i * 37 + 11), (byte)(i * 53 + 7)));
+        }
+        var sat = SummedAreaTable.FromColorImage(image);
+        var lines = new List<string>
+        {
+            $"table|{sat.Width}|{sat.Height}|{string.Join(',', sat.Sums)}",
+        };
+
+        var bottomRight = new List<uint>();
+        for (var y = -1; y <= sat.Height; y++)
+        for (var x = -1; x <= sat.Width; x++) bottomRight.Add(sat.GetBottomRightSum(x, y));
+        lines.Add($"bottom-right-grid|{string.Join(',', bottomRight)}");
+
+        for (var top = 0; top < sat.Height; top++)
+        for (var bottom = top; bottom < sat.Height; bottom++)
+        for (var left = 0; left < 4; left++)
+        for (var right = left; right < 4; right++)
+        {
+            var x = left; var y = top; var width = right - left + 1; var height = bottom - top + 1;
+            var sum = sat.GetRegionSum(x, y, width, height);
+            var mean = sat.GetRegionMean(x, y, width, height);
+            lines.Add($"region|{x},{y},{width},{height}|{sum}|{BitConverter.DoubleToUInt64Bits(mean):x16}");
+        }
+
+        var reversed = RecordFailure(() => sat.GetRegionSum(new(2, 1), new(1, 2)));
+        lines.Add($"reversed-region|{reversed}");
+        var zeroWidth = RecordFailure(() => sat.GetRegionSum(0, 0, 0, 1));
+        lines.Add($"zero-width|{zeroWidth}");
+        var empty = SummedAreaTable.FromColorImage(new ColorImage(0, 0));
+        lines.Add($"empty|{empty.Width}|{empty.Height}|{empty.Sums.Count}");
+
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Sat", "full-output.snap"));
+        Assert.Equal(fixture, actual);
+
+        static string RecordFailure(Action action)
+        {
+            try { action(); return "returned"; }
+            catch (ArgumentException) { return "panic"; }
+        }
+    }
 }
