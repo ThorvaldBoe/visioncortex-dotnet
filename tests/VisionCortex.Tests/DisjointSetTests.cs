@@ -7,6 +7,12 @@ public sealed class DisjointSetTests
     [Fact]
     public void Forest_union_find_counts_sets_and_reports_item_indices()
     {
+        Assert.Equal("Label(7)", Label.From((nuint)7).ToString());
+        Assert.True(Label.From((nuint)2).CompareTo(Label.From((nuint)3)) < 0);
+        var labels = new Forests<int>();
+        labels.MakeSet(17);
+        Assert.Equal(Label.From((nuint)0), labels.FindSet(17));
+
         var forest = new Forests<int>();
         for (var i = 1; i <= 10; i++) forest.MakeSet(i);
         foreach (var (a,b) in new[] { (2,4), (5,7), (1,3), (8,9), (1,2), (5,6), (2,3) }) forest.Union(a,b);

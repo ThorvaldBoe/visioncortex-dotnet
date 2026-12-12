@@ -1,34 +1,45 @@
 namespace VisionCortex;
 
+/// <summary>Opaque 32-bit representative label used by a disjoint-set forest.</summary>
+public readonly record struct Label : IComparable<Label>
+{
+    private readonly uint _value;
+    internal int Index => checked((int)_value);
+    private Label(uint value) => _value = value;
+    public static Label From(nuint value) => new(unchecked((uint)value));
+    public int CompareTo(Label other) => _value.CompareTo(other._value);
+    public override string ToString() => $"Label({_value})";
+}
+
 /// <summary>Union-find forest with path compression and union by rank.</summary>
 public sealed class Forests<T> where T : notnull
 {
-    private readonly List<int> _parents = [];
+    private readonly List<Label> _parents = [];
     private readonly List<ushort> _ranks = [];
-    private readonly Dictionary<T, int> _labels = [];
+    private readonly Dictionary<T, Label> _labels = [];
     public int CountSets()
     {
-        var roots = new HashSet<int>();
-        for (var i = 0; i < _parents.Count; i++) roots.Add(FindRoot(i));
+        var roots = new HashSet<Label>();
+        for (var i = 0; i < _parents.Count; i++) roots.Add(FindRoot(_parents[i]));
         return roots.Count;
     }
     public void MakeSet(T item)
     {
         if (_labels.ContainsKey(item)) return;
-        var id = _parents.Count; _labels.Add(item, id); _parents.Add(id); _ranks.Add(0);
+        var label = Label.From((nuint)_parents.Count); _labels.Add(item, label); _parents.Add(label); _ranks.Add(0);
     }
-    public int? FindSet(T item) => _labels.TryGetValue(item, out var label) ? FindRoot(label) : null;
+    public Label? FindSet(T item) => _labels.TryGetValue(item, out var label) ? FindRoot(label) : null;
     public void Union(T item1, T item2)
     {
         var x = FindSet(item1); var y = FindSet(item2);
         if (x is null || y is null) return;
-        if (_ranks[x.Value] > _ranks[y.Value]) _parents[y.Value] = x.Value;
-        else if (_ranks[x.Value] < _ranks[y.Value]) _parents[x.Value] = y.Value;
-        else { _parents[x.Value] = y.Value; _ranks[y.Value] = checked((ushort)(_ranks[y.Value] + 1)); }
+        if (_ranks[x.Value.Index] > _ranks[y.Value.Index]) _parents[y.Value.Index] = x.Value;
+        else if (_ranks[x.Value.Index] < _ranks[y.Value.Index]) _parents[x.Value.Index] = y.Value;
+        else { _parents[x.Value.Index] = y.Value; _ranks[y.Value.Index] = checked((ushort)(_ranks[y.Value.Index] + 1)); }
     }
     public List<List<int>> GroupItems(IReadOnlyList<T> items)
     {
-        var groups = new Dictionary<int, List<int>>(); var missing = new List<int>();
+        var groups = new Dictionary<Label, List<int>>(); var missing = new List<int>();
         for (var i = 0; i < items.Count; i++)
         {
             var root = FindSet(items[i]);
@@ -39,11 +50,11 @@ public sealed class Forests<T> where T : notnull
         if (missing.Count > 0) result.Add(missing);
         return result;
     }
-    private int FindRoot(int label)
+    private Label FindRoot(Label label)
     {
         var root = label;
-        while (_parents[root] != root) root = _parents[root];
-        while (_parents[label] != label) { var next = _parents[label]; _parents[label] = root; label = next; }
+        while (_parents[root.Index] != root) root = _parents[root.Index];
+        while (_parents[label.Index] != label) { var next = _parents[label.Index]; _parents[label.Index] = root; label = next; }
         return root;
     }
 }
@@ -59,7 +70,7 @@ public static class DisjointSetGrouping
         for (var j = i + 1; j < items.Count; j++)
             if (shouldGroup(items[i], items[j])) sets.Union(i, j);
         var indexToRoot = Enumerable.Range(0, items.Count).ToDictionary(i => i, i => sets.FindSet(i)!.Value);
-        var rootToGroup = new Dictionary<int, int>(); var result = new List<List<T>>();
+        var rootToGroup = new Dictionary<Label, int>(); var result = new List<List<T>>();
         for (var i = items.Count - 1; i >= 0; i--)
         {
             var root = indexToRoot[i];
