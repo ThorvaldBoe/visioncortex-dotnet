@@ -17,6 +17,17 @@ public sealed partial class PathI32
     public PathI32 ToClosed() => Path.Count == 0 || Path[0] == Path[^1] ? new(Path) : new(Path.Append(Path[0]));
     public void Offset(PointI32 offset) { for (var i = 0; i < Path.Count; i++) Path[i] = new(checked(Path[i].X + offset.X), checked(Path[i].Y + offset.Y)); }
     public PathF64 ToPathF64() => new(Path.Select(static p => new PointF64(p.X, p.Y)));
+    public PathF64 Smooth(double cornerThreshold,double outsetRatio,double segmentLength,int maxIterations)
+    {
+        if(maxIterations<=0)throw new ArgumentOutOfRangeException(nameof(maxIterations),"At least one smoothing iteration is required.");
+        var corners=SubdivideSmooth.FindCorners(this,cornerThreshold,true);var path=ToPathF64();
+        for(var i=0;i<maxIterations;i++)
+        {
+            var result=SubdivideSmooth.SubdivideKeepCorners(path,corners,outsetRatio,segmentLength,true);
+            path=result.Path;corners=result.Corners;if(result.Done)break;
+        }
+        return path;
+    }
 
     public string ToSvgString(bool close, PointI32 offset = default)
     {
@@ -87,6 +98,18 @@ public sealed partial class PathF64
     public PathF64 ToOpen() => Path.Count == 0 || Path[0] != Path[^1] ? new(Path) : new(Path.Take(Path.Count - 1));
     public PathF64 ToClosed() => Path.Count == 0 || Path[0] == Path[^1] ? new(Path) : new(Path.Append(Path[0]));
     public void Offset(PointF64 offset) { for (var i = 0; i < Path.Count; i++) Path[i] = new(Path[i].X + offset.X, Path[i].Y + offset.Y); }
+    public PathF64 Smooth(double cornerThreshold,double outsetRatio,double segmentLength,int maxIterations)
+    {
+        if(maxIterations<=0)throw new ArgumentOutOfRangeException(nameof(maxIterations),"At least one smoothing iteration is required.");
+        var corners=SubdivideSmooth.FindCorners(this,cornerThreshold,true);var path=new PathF64();
+        for(var i=0;i<maxIterations;i++)
+        {
+            // Keep the source 0.9.3 receiver behavior: subdivision reads `self` each pass.
+            var result=SubdivideSmooth.SubdivideKeepCorners(this,corners,outsetRatio,segmentLength,true);
+            path=result.Path;corners=result.Corners;if(result.Done)break;
+        }
+        return path;
+    }
     public string ToSvgString(bool close, PointF64 offset = default, int? precision = null)
     {
         if (Path.Count == 0) return string.Empty;
@@ -104,6 +127,7 @@ public abstract record CompoundPathElement
     private CompoundPathElement() { }
     public sealed record IntegerPath(PathI32 Value) : CompoundPathElement;
     public sealed record FloatPath(PathF64 Value) : CompoundPathElement;
+    public sealed record SplinePath(Spline Value) : CompoundPathElement;
 }
 
 /// <summary>Ordered closed paths representing an outer boundary and any holes.</summary>
@@ -113,6 +137,7 @@ public sealed class CompoundPath
     public bool IsEmpty => Paths.Count == 0;
     public void AddPathI32(PathI32 path) => Paths.Add(new CompoundPathElement.IntegerPath(path));
     public void AddPathF64(PathF64 path) => Paths.Add(new CompoundPathElement.FloatPath(path));
+    public void AddSpline(Spline spline) => Paths.Add(new CompoundPathElement.SplinePath(spline));
     public void Append(CompoundPath other) => Paths.AddRange(other.Paths);
     public void RemoveHoles() { if (Paths.Count > 1) Paths.RemoveRange(1, Paths.Count - 1); }
     public CompoundPath Reduce(double tolerance)
@@ -128,7 +153,20 @@ public sealed class CompoundPath
                 case CompoundPathElement.FloatPath p:
                     if(p.Value.Reduce(tolerance) is { } f)result.AddPathF64(f);
                     break;
+                case CompoundPathElement.SplinePath:
+                    throw new NotSupportedException("VisionCortex 0.9.3 does not implement reducing spline elements.");
             }
+        }
+        return result;
+    }
+    public CompoundPath Smooth(double cornerThreshold,double outsetRatio,double segmentLength)
+    {
+        var result=new CompoundPath();
+        foreach(var path in Paths)switch(path)
+        {
+            case CompoundPathElement.IntegerPath p:result.AddPathF64(p.Value.Smooth(cornerThreshold,outsetRatio,segmentLength,10));break;
+            case CompoundPathElement.FloatPath p:result.AddPathF64(p.Value.Smooth(cornerThreshold,outsetRatio,segmentLength,10));break;
+            case CompoundPathElement.SplinePath:throw new NotSupportedException("VisionCortex 0.9.3 does not implement smoothing spline elements.");
         }
         return result;
     }
@@ -141,6 +179,7 @@ public sealed class CompoundPath
             {
                 CompoundPathElement.IntegerPath p when p.Value.Count > 0 => new(-p.Value[0].X, -p.Value[0].Y),
                 CompoundPathElement.FloatPath p when p.Value.Count > 0 => new(-p.Value[0].X, -p.Value[0].Y),
+                CompoundPathElement.SplinePath p when p.Value.Points.Count > 0 => new(-p.Value.Points[0].X, -p.Value.Points[0].Y),
                 _ => default,
             };
         }
@@ -148,6 +187,7 @@ public sealed class CompoundPath
         {
             CompoundPathElement.IntegerPath v => v.Value.ToSvgString(close, new((int)origin.X, (int)origin.Y)),
             CompoundPathElement.FloatPath v => v.Value.ToSvgString(close, origin, precision),
+            CompoundPathElement.SplinePath v => v.Value.ToSvgString(close, origin, precision),
             _ => string.Empty,
         }));
         return (svg, new(offset.X - origin.X, offset.Y - origin.Y));

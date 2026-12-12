@@ -10,4 +10,12 @@ public readonly record struct PointI32(int X, int Y)
 public readonly record struct PointF64(double X, double Y)
 {
     public static PointF64 New(double x, double y) => new(x, y);
+    public static PointF64 operator +(PointF64 a, PointF64 b) => new(a.X+b.X,a.Y+b.Y);
+    public static PointF64 operator -(PointF64 a, PointF64 b) => new(a.X-b.X,a.Y-b.Y);
+    public static PointF64 operator -(PointF64 p) => new(-p.X,-p.Y);
+    public static PointF64 operator *(PointF64 p,double scale) => new(p.X*scale,p.Y*scale);
+    public static PointF64 operator *(double scale,PointF64 p) => p*scale;
+    public static PointF64 operator /(PointF64 p,double scale) => new(p.X/scale,p.Y/scale);
+    public double Dot(PointF64 other) => X*other.X+Y*other.Y;
+    public double Length => Math.Sqrt(Dot(this));
 }
