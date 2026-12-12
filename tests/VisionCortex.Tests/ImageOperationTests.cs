@@ -25,4 +25,24 @@ public sealed class ImageOperationTests
         Assert.Equal("-----\n-***-\n-***-\n-***-\n-----\n", pixel.Stroke(4).ToString());
         Assert.Equal("-\n", pixel.Stroke(0).ToString());
     }
+
+    [Fact]
+    public void BitVec_byte_operations_preserve_padding_and_negative_inverts_it()
+    {
+        var source = BinaryImage.FromString("*--\n---\n---\n");
+        var inverted = source.Negative();
+        Assert.Equal("-**\n***\n***\n", inverted.ToString());
+        Assert.Equal(16, inverted.Pixels.Count);
+        Assert.Equal(15UL, inverted.Area);
+
+        var zeros = new BinaryImage(3, 3);
+        Assert.Equal(16, source.Diff(zeros).Pixels.Count);
+        Assert.Equal(16, source.Union(zeros).Pixels.Count);
+        Assert.Equal(16, source.Intersect(zeros).Pixels.Count);
+
+        var allBits = source.OperationBytes(zeros, static (_, _) => byte.MaxValue);
+        Assert.Equal(16, allBits.Pixels.Count);
+        Assert.Equal(16UL, allBits.Area);
+        Assert.Equal("***\n***\n***\n", allBits.ToString());
+    }
 }

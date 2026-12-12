@@ -18,12 +18,18 @@ public sealed partial class BinaryImage
         Width = width; Height = height; _pixels = new bool[checked(width * height)];
     }
 
+    private BinaryImage(int width, int height, bool[] pixels, bool allowPaddedBits)
+    {
+        ValidateDimensions(width, height);
+        if (pixels.Length < checked(width * height) || !allowPaddedBits && pixels.Length != checked(width * height))
+            throw new ArgumentException("Pixel buffer does not match image dimensions.", nameof(pixels));
+        Width = width; Height = height; _pixels = pixels;
+    }
+
     public static BinaryImage NewWH(int width, int height) => new(width, height);
     public BinaryImage Clone()
     {
-        var copy = new BinaryImage(Width, Height);
-        Array.Copy(_pixels, copy._pixels, _pixels.Length);
-        return copy;
+        return new BinaryImage(Width, Height, (bool[])_pixels.Clone(), allowPaddedBits: true);
     }
     public bool GetPixel(int x, int y) => _pixels[Index(x, y)];
     public bool GetPixelAt(PointI32 point) => GetPixel(point.X, point.Y);
@@ -101,6 +107,21 @@ public sealed partial class BinaryImage
     }
     private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
     internal bool[] CopyPixels() => (bool[])_pixels.Clone();
+
+    private static byte[] ToBitBytes(bool[] pixels)
+    {
+        var bytes = new byte[(pixels.Length + 7) / 8];
+        for (var i = 0; i < pixels.Length; i++)
+            if (pixels[i]) bytes[i >> 3] |= (byte)(1 << (7 - (i & 7)));
+        return bytes;
+    }
+
+    private static BinaryImage FromBitBytes(int width, int height, byte[] bytes)
+    {
+        var pixels = new bool[checked(bytes.Length * 8)];
+        for (var i = 0; i < pixels.Length; i++) pixels[i] = (bytes[i >> 3] & (1 << (7 - (i & 7)))) != 0;
+        return new BinaryImage(width, height, pixels, allowPaddedBits: true);
+    }
 
     private static void ValidateDimensions(int width, int height)
     {

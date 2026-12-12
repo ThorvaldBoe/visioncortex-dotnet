@@ -10,9 +10,20 @@ public sealed partial class BinaryImage
         for (var i = 0; i < checked(Width * Height); i++) result._pixels[i] = operation(_pixels[i], other._pixels[i]);
         return result;
     }
-    public BinaryImage Diff(BinaryImage other) => Operation(other, static (a,b)=>a!=b);
-    public BinaryImage Union(BinaryImage other) => Operation(other, static (a,b)=>a||b);
-    public BinaryImage Intersect(BinaryImage other) => Operation(other, static (a,b)=>a&&b);
+    /// <summary>Applies an operator to the BitVec-compatible packed bytes, including final-byte padding.</summary>
+    public BinaryImage OperationBytes(BinaryImage other, Func<byte, byte, byte> operation)
+    {
+        ArgumentNullException.ThrowIfNull(operation);
+        EnsureSameDimensions(other);
+        var left = ToBitBytes(_pixels); var right = ToBitBytes(other._pixels);
+        var output = new byte[left.Length];
+        for (var i = 0; i < output.Length; i++) output[i] = operation(left[i], right[i]);
+        return FromBitBytes(Width, Height, output);
+    }
+
+    public BinaryImage Diff(BinaryImage other) => OperationBytes(other, static (a,b)=>(byte)(a^b));
+    public BinaryImage Union(BinaryImage other) => OperationBytes(other, static (a,b)=>(byte)(a|b));
+    public BinaryImage Intersect(BinaryImage other) => OperationBytes(other, static (a,b)=>(byte)(a&b));
     public BinaryImage Difference(BinaryImage other) => Diff(other);
     public int DiffAndCount(BinaryImage other)
     {
@@ -82,9 +93,9 @@ public sealed partial class BinaryImage
 
     public BinaryImage Negative()
     {
-        var result = new BinaryImage(Width, Height);
-        for (var i = 0; i < checked(Width * Height); i++) result.SetPixelIndex(i, !_pixels[i]);
-        return result;
+        var bytes = ToBitBytes(_pixels);
+        for (var i = 0; i < bytes.Length; i++) bytes[i] = (byte)~bytes[i];
+        return FromBitBytes(Width, Height, bytes);
     }
 
     /// <summary>Expands set pixels using the pinned version's circular-brush stroke.</summary>
