@@ -65,6 +65,51 @@ public sealed class SamplerAndStatisticsTests
     }
 
     [Fact]
+    public void Binary_and_grayscale_sampler_outputs_match_pinned_rust_regions_and_masks()
+    {
+        static string Regions(int size, Func<int, int, int, int, int> sample)
+        {
+            var values = new List<int> { sample(0, 0, size, size) };
+            var half = size / 2;
+            values.Add(sample(0, 0, half, half));
+            for (var y = 0; y < size; y++)
+            for (var x = 0; x < size; x++) values.Add(sample(x, y, x + 1, y + 1));
+            return string.Join(',', values);
+        }
+
+        static string Binary(string name, string source, int size, BoundingRect? crop)
+        {
+            var input = BinaryImage.FromString(source);
+            var sampler = crop is null
+                ? new BinaryImageSampler(input, size)
+                : new BinaryImageSampler(input, size, crop.Value);
+            var rect = sampler.BoundingRect;
+            var mask = sampler.Image.ToString().Replace("\r", "").Replace("\n", "/").TrimEnd('/');
+            return $"{name}|{sampler.Size}|{rect.Left},{rect.Top},{rect.Right},{rect.Bottom}|{mask}|{Regions(sampler.Size, sampler.Sample)}";
+        }
+
+        static string Gray(string name, byte[] values, int width, int height, int size)
+        {
+            var image = new ColorImage(width, height);
+            for (var i = 0; i < values.Length; i++) image.SetPixel(i % width, i / width, new Color(values[i], (byte)0, (byte)0));
+            var sampler = new GrayscaleSampler(image, size);
+            return $"{name}|{sampler.Size}|{string.Join(',', values)}|{Regions(size, sampler.Sample)}";
+        }
+
+        var actual = string.Join('\n', new[]
+        {
+            Binary("binary-upscale", "*-\n-*", 4, null),
+            Binary("binary-nonsquare", "*-*\n--*", 5, null),
+            Binary("binary-crop", "*---*\n-**--\n--*-*", 5, new BoundingRect(1, 0, 4, 3)),
+            Gray("gray-nonsquare", [0,64,128,192,255,17], 3, 2, 5),
+            Gray("gray-tall", [255,128,0,64,192,32,220,11], 2, 4, 3),
+        }) + "\n";
+
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Samplers", "full-output.snap"));
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Statistics_build_mean_mode_median_and_sample_deviation()
     {
         var simple=new SimpleStatBuilder();simple.Add(1);simple.Add(2);simple.Add(3);
