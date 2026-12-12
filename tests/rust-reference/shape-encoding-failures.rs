@@ -60,4 +60,14 @@ fn main() {
     println!("grayscale-empty={}", encode_grayscale(&ColorImage::new_w_h(0, 0)));
     println!("grayscale-zero-width={}", encode_grayscale(&ColorImage::new_w_h(0, 3)));
     println!("grayscale-zero-height={}", encode_grayscale(&ColorImage::new_w_h(3, 0)));
+
+    let bits = ShapeEncoding::bitstring_to_bits("10101");
+    let one_pixel = ShapeEncoding::bits_to_binary_image_with_limit(&bits, 1);
+    let partial = ShapeEncoding::bits_to_binary_image_with_limit(&bits, 3);
+    let full = ShapeEncoding::bits_to_binary_image_with_limit(&bits, 5);
+    println!("decode-limit-one={}x{}:{}", one_pixel.width, one_pixel.height, if one_pixel.get_pixel(0, 0) { '1' } else { '0' });
+    println!("decode-limit-partial={}x{}:{}", partial.width, partial.height, if partial.get_pixel(0, 0) { '1' } else { '0' });
+    println!("decode-limit-full={}x{}:{}", full.width, full.height, (0..full.height).map(|y| (0..full.width).map(|x| if full.get_pixel(x, y) { '1' } else { '0' }).collect::<String>()).collect::<Vec<_>>().join("/"));
+    println!("decode-limit-empty={}", capture(|| ShapeEncoding::bits_to_binary_image_with_limit(&bits, 0)));
+    println!("decode-limit-too-long={}", capture(|| ShapeEncoding::bits_to_binary_image_with_limit(&bits, 6)));
 }

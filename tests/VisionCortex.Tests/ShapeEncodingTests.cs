@@ -183,6 +183,14 @@ public sealed class ShapeEncodingTests
             return $"{size}|{encoding.BitString().Unwrap()}|{encoding.HexString().Unwrap()}";
         }
 
+        static string DecodeLimit(IReadOnlyList<bool> bits, int limit)
+        {
+            var image = ShapeEncoding.BitsToBinaryImageWithLimit(bits, limit);
+            var rows = Enumerable.Range(0, image.Height).Select(y => string.Concat(
+                Enumerable.Range(0, image.Width).Select(x => image.GetPixel(x, y) ? '1' : '0')));
+            return $"{image.Width}x{image.Height}:{string.Join('/', rows)}";
+        }
+
         var aboveMaximum = string.Concat(Enumerable.Repeat("00", 13655));
         var output = new[]
         {
@@ -211,7 +219,12 @@ public sealed class ShapeEncodingTests
             $"encode-zero-height={Encode(new BinaryImage(3, 0))}",
             $"grayscale-empty={EncodeGrayscale(new ColorImage(0, 0))}",
             $"grayscale-zero-width={EncodeGrayscale(new ColorImage(0, 3))}",
-            $"grayscale-zero-height={EncodeGrayscale(new ColorImage(3, 0))}"
+            $"grayscale-zero-height={EncodeGrayscale(new ColorImage(3, 0))}",
+            $"decode-limit-one={DecodeLimit(ShapeEncoding.BitStringToBits("10101"), 1)}",
+            $"decode-limit-partial={DecodeLimit(ShapeEncoding.BitStringToBits("10101"), 3)}",
+            $"decode-limit-full={DecodeLimit(ShapeEncoding.BitStringToBits("10101"), 5)}",
+            $"decode-limit-empty={Capture(() => ShapeEncoding.BitsToBinaryImageWithLimit(ShapeEncoding.BitStringToBits("10101"), 0))}",
+            $"decode-limit-too-long={Capture(() => ShapeEncoding.BitsToBinaryImageWithLimit(ShapeEncoding.BitStringToBits("10101"), 6))}"
         };
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "parser-edges.snap")).Replace("\r\n", "\n");
