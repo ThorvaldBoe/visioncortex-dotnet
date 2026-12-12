@@ -18,6 +18,8 @@ public readonly record struct PointI32(int X, int Y)
     public static PointI32 operator +(PointI32 a, PointI32 b) => new(unchecked(a.X + b.X), unchecked(a.Y + b.Y));
     public static PointI32 operator -(PointI32 a, PointI32 b) => new(unchecked(a.X - b.X), unchecked(a.Y - b.Y));
     public static PointI32 operator -(PointI32 p) => new(unchecked(-p.X), unchecked(-p.Y));
+    public static PointI32 operator *(PointI32 p, int scale) => new(unchecked(p.X * scale), unchecked(p.Y * scale));
+    public static PointI32 operator /(PointI32 p, int scale) => new(p.X / scale, p.Y / scale);
 }
 
 /// <summary>Double precision point corresponding to VisionCortex <c>PointF64</c>.</summary>
@@ -67,6 +69,28 @@ public readonly record struct PointF64(double X, double Y)
 /// <summary>Single precision point used by color image interpolation.</summary>
 public readonly record struct PointF32(float X, float Y)
 {
+    public static PointF32 operator +(PointF32 a, PointF32 b) => new(a.X + b.X, a.Y + b.Y);
+    public static PointF32 operator -(PointF32 a, PointF32 b) => new(a.X - b.X, a.Y - b.Y);
+    public static PointF32 operator -(PointF32 p) => new(-p.X, -p.Y);
+    public static PointF32 operator *(PointF32 p, float scale) => new(p.X * scale, p.Y * scale);
+    public static PointF32 operator *(float scale, PointF32 p) => p * scale;
+    public static PointF32 operator /(PointF32 p, float scale) => new(p.X / scale, p.Y / scale);
+    public float Dot(PointF32 other) => X * other.X + Y * other.Y;
+    public float LengthSquared => Dot(this);
+    public float Norm => MathF.Sqrt(LengthSquared);
+    public float DistanceTo(PointF32 other) => (this - other).Norm;
+    public PointF32 Translate(PointF32 vector) => this + vector;
+    public PointF32 Rotate(PointF32 origin, float angle)
+    {
+        var c = MathF.Cos(angle); var s = MathF.Sin(angle);
+        var x = X - origin.X; var y = Y - origin.Y;
+        return new(c * x - s * y + origin.X, s * x + c * y + origin.Y);
+    }
+    public PointF32 RotateAboutOrigin(float angle) => Rotate(default, angle);
+    public PointF32 GetNormalized() => Norm == 0 ? default : this / Norm;
+    public PointF32 Normalized() => GetNormalized();
+    public bool IsZero => X == 0 && Y == 0;
+    public PolarF32 ToPolar() => new(MathF.Atan2(Y, X), Norm);
     public PointF64 ToPointF64() => new(X, Y);
     public string ToSvgString(int? precision = null) => $"{Format(X, precision)},{Format(Y, precision)}";
 
@@ -82,10 +106,26 @@ public readonly record struct PointF32(float X, float Y)
 
 public readonly record struct PointU8(byte X, byte Y)
 {
+    public byte Dot(PointU8 other) => unchecked((byte)(X * other.X + Y * other.Y));
+    public byte LengthSquared => Dot(this);
+    public PointU8 Translate(PointU8 vector) => this + vector;
+    public bool IsZero => X == 0 && Y == 0;
+    public static PointU8 operator +(PointU8 a, PointU8 b) => new(unchecked((byte)(a.X + b.X)), unchecked((byte)(a.Y + b.Y)));
+    public static PointU8 operator -(PointU8 a, PointU8 b) => new(unchecked((byte)(a.X - b.X)), unchecked((byte)(a.Y - b.Y)));
+    public static PointU8 operator *(PointU8 p, byte scale) => new(unchecked((byte)(p.X * scale)), unchecked((byte)(p.Y * scale)));
+    public static PointU8 operator /(PointU8 p, byte scale) => new((byte)(p.X / scale), (byte)(p.Y / scale));
     public string ToSvgString() => $"{X},{Y}";
 }
 
 public readonly record struct PointUSize(nuint X, nuint Y)
 {
+    public nuint Dot(PointUSize other) => unchecked(X * other.X + Y * other.Y);
+    public nuint LengthSquared => Dot(this);
+    public PointUSize Translate(PointUSize vector) => this + vector;
+    public bool IsZero => X == 0 && Y == 0;
+    public static PointUSize operator +(PointUSize a, PointUSize b) => new(unchecked(a.X + b.X), unchecked(a.Y + b.Y));
+    public static PointUSize operator -(PointUSize a, PointUSize b) => new(unchecked(a.X - b.X), unchecked(a.Y - b.Y));
+    public static PointUSize operator *(PointUSize p, nuint scale) => new(unchecked(p.X * scale), unchecked(p.Y * scale));
+    public static PointUSize operator /(PointUSize p, nuint scale) => new(p.X / scale, p.Y / scale);
     public string ToSvgString() => $"{X},{Y}";
 }

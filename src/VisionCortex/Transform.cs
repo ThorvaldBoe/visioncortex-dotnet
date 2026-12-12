@@ -34,6 +34,12 @@ public readonly record struct PolarF64(double A, double R)
     public static PolarF64 FromPoint(PointF64 point) => new(Math.Atan2(point.Y,point.X), Math.Sqrt(point.X*point.X+point.Y*point.Y));
 }
 
+public readonly record struct PolarF32(float A, float R)
+{
+    public PointF32 ToPoint() => new(R * MathF.Cos(A), R * MathF.Sin(A));
+    public static PolarF32 FromPoint(PointF32 point) => new(MathF.Atan2(point.Y, point.X), point.Norm);
+}
+
 /// <summary>Runtime-sized matrix implementing the operations used by VisionCortex numeric transforms.</summary>
 public sealed class Matrix
 {

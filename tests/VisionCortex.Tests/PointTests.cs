@@ -37,4 +37,23 @@ public sealed class PointTests
         Assert.Equal(new PolarF64(Math.PI / 2, 2), new PointF64(0, 2).ToPolarF64());
         Assert.Throws<ArgumentOutOfRangeException>(() => p.ToSvgString(-1));
     }
+
+    [Fact]
+    public void Remaining_point_aliases_support_their_rust_numeric_operations()
+    {
+        var f = new PointF32(3, 4);
+        Assert.Equal(25, f.Dot(f));
+        Assert.Equal(5, f.Norm);
+        Assert.Equal(new PointF32(.6f, .8f), f.Normalized());
+        Assert.Equal(new PolarF32(MathF.Atan2(4, 3), 5), f.ToPolar());
+        var rotated = new PointF32(1, 0).Rotate(default, MathF.PI / 2);
+        Assert.InRange(rotated.X, -0.000001f, 0.000001f);
+        Assert.InRange(rotated.Y, .999999f, 1.000001f);
+
+        Assert.Equal((byte)25, new PointU8(3, 4).Dot(new(3, 4)));
+        Assert.Equal(new PointU8(4, 6), new PointU8(1, 2).Translate(new(3, 4)));
+        Assert.Equal((nuint)25, new PointUSize(3, 4).Dot(new(3, 4)));
+        Assert.Equal(new PointUSize(4, 6), new PointUSize(1, 2).Translate(new(3, 4)));
+        Assert.Equal(new PointI32(6, 8), new PointI32(3, 4) * 2);
+    }
 }
