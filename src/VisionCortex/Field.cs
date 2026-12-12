@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace VisionCortex;
 
 /// <summary>A row-major vector with VisionCortex's two-dimensional indexing helpers.</summary>
@@ -53,6 +55,21 @@ public sealed class Field<T>
     public (int X, int Y) Locate(int index) => (index % Width, index / Width);
     public int IndexAt(int x, int y) => checked(Width * y + x);
     public IEnumerator<T> GetEnumerator() => _data.GetEnumerator();
+
+    /// <summary>Returns a mutable row-major view, corresponding to Rust's <c>iter_mut</c>.</summary>
+    public Span<T> AsSpan() => CollectionsMarshal.AsSpan(_data);
+
+    /// <summary>Returns a read-only row-major view over the field values.</summary>
+    public ReadOnlySpan<T> AsReadOnlySpan() => CollectionsMarshal.AsSpan(_data);
+
+    /// <summary>Updates one element when its linear index is in range.</summary>
+    public bool TryUpdate(int index, Func<T, T> update)
+    {
+        ArgumentNullException.ThrowIfNull(update);
+        if ((uint)index >= (uint)_data.Count) return false;
+        _data[index] = update(_data[index]);
+        return true;
+    }
 
     private static void ValidateDimensions(int width, int height)
     {

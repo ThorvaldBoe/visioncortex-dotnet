@@ -43,6 +43,18 @@ public sealed class FoundationalParityTests
     }
 
     [Fact]
+    public void FieldMutableSpanAndIndexedUpdateChangeTheStoredElements()
+    {
+        var field = Field<int>.WithInitial(3, 2, 1);
+        var mutable = field.AsSpan();
+        for (var i = 0; i < mutable.Length; i++) mutable[i] = i;
+        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5 }, field.AsReadOnlySpan().ToArray());
+        Assert.True(field.TryUpdate(4, static value => value * 2));
+        Assert.False(field.TryUpdate(6, static value => value * 2));
+        Assert.Equal(8, field.Get(4));
+    }
+
+    [Fact]
     public void BinaryImagePreservesRowMajorBitsSafeAccessAndText()
     {
         var image = BinaryImage.FromString("*-*\n-**");
