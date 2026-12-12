@@ -1,7 +1,9 @@
 use visioncortex::{Color, ColorImage};
-use visioncortex::color_clusters::{Runner, RunnerConfig};
+use visioncortex::color_clusters::{color_same, Runner, RunnerConfig};
+use std::panic::{catch_unwind, AssertUnwindSafe};
 
 fn main() {
+    std::panic::set_hook(Box::new(|_| {}));
     let mut image = ColorImage::new_w_h(2, 2);
     for y in 0..2 {
         for x in 0..2 {
@@ -19,4 +21,28 @@ fn main() {
     println!("output={output}");
     println!("indices={indices}");
     println!("rgba={pixels}");
+
+    let red = Color::new_rgba(255, 0, 0, 255);
+    let cyan = Color::new_rgba(0, 255, 255, 255);
+    for shift in [-1, 8, 32] {
+        let result = catch_unwind(AssertUnwindSafe(|| color_same(red, cyan, shift, 0)));
+        if cfg!(debug_assertions) {
+            assert!(result.is_err(), "shift {shift} should panic in a debug Rust build");
+            println!("color-same-shift-{shift}=panic");
+        } else {
+            match result {
+                Ok(value) => {
+                    assert!(!value, "shift {shift} should match the pinned release result");
+                    println!("color-same-shift-{shift}={value}");
+                }
+                Err(_) => println!("color-same-shift-{shift}=panic"),
+            }
+        }
+    }
+
+    let mut invalid = RunnerConfig::default();
+    invalid.is_same_color_a = 8;
+    let builder = catch_unwind(AssertUnwindSafe(|| Runner::new(invalid, ColorImage::new()).builder()));
+    assert!(builder.is_err(), "is_same_color_a >= 8 must fail while building");
+    println!("builder-shift-eight=panic");
 }

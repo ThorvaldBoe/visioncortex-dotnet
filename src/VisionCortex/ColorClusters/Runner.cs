@@ -30,18 +30,23 @@ public sealed class Runner(RunnerConfig config, ColorImage image)
 
     public Runner() : this(new RunnerConfig(), new ColorImage(0, 0)) { }
     public void Init(ColorImage image) => _image = image;
-    public Builder Builder() => new Builder()
-        .From(_image)
-        .Diagonal(Config.Diagonal)
-        .Hierarchical(Config.Hierarchical)
-        .BatchSize(unchecked((uint)Config.BatchSize))
-        .Key(Config.KeyColor)
-        .KeyingAction(Config.KeyingAction)
-        .Same((a, b) => ColorSame(a, b, Config.IsSameColorA, Config.IsSameColorB))
-        .Diff(ColorDiff)
-        .Deepen((view, patch, neighbors) => PatchGood(view, patch, Config.GoodMinArea, Config.GoodMaxArea)
-            && neighbors[0].Diff > Config.DeepenDiff)
-        .Hollow((_, _, neighbors) => neighbors.Count <= Config.HollowNeighbours);
+    public Builder Builder()
+    {
+        if (Config.IsSameColorA >= 8)
+            throw new InvalidOperationException("is_same_color_a must be less than 8.");
+        return new Builder()
+            .From(_image)
+            .Diagonal(Config.Diagonal)
+            .Hierarchical(Config.Hierarchical)
+            .BatchSize(unchecked((uint)Config.BatchSize))
+            .Key(Config.KeyColor)
+            .KeyingAction(Config.KeyingAction)
+            .Same((a, b) => ColorSame(a, b, Config.IsSameColorA, Config.IsSameColorB))
+            .Diff(ColorDiff)
+            .Deepen((view, patch, neighbors) => PatchGood(view, patch, Config.GoodMinArea, Config.GoodMaxArea)
+                && neighbors[0].Diff > Config.DeepenDiff)
+            .Hollow((_, _, neighbors) => neighbors.Count <= Config.HollowNeighbours);
+    }
     public IncrementalBuilder Start() => Builder().Start();
     public Clusters Run() => Builder().Run();
 
@@ -53,7 +58,11 @@ public sealed class Runner(RunnerConfig config, ColorImage image)
 
     public static bool ColorSame(Color a, Color b, int shift, int threshold)
     {
+#if DEBUG
         if ((uint)shift >= 8) throw new ArgumentOutOfRangeException(nameof(shift));
+#else
+        shift &= 7;
+#endif
         var dr = ((int)(a.R >> shift)) - (b.R >> shift);
         var dg = ((int)(a.G >> shift)) - (b.G >> shift);
         var db = ((int)(a.B >> shift)) - (b.B >> shift);

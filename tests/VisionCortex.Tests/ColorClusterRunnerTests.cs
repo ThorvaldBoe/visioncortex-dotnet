@@ -90,6 +90,24 @@ public sealed partial class ColorClusterRunnerTests
     }
 
     [Fact]
+    public void Color_same_shift_edges_and_runner_configuration_guard_follow_rust_build_profile()
+    {
+        var red = new Color(255, 0, 0);
+        var cyan = new Color(0, 255, 255);
+#if DEBUG
+        Assert.Throws<ArgumentOutOfRangeException>(() => Runner.ColorSame(red, cyan, -1, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Runner.ColorSame(red, cyan, 8, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Runner.ColorSame(red, cyan, 32, 0));
+#else
+        Assert.False(Runner.ColorSame(red, cyan, -1, 0));
+        Assert.False(Runner.ColorSame(red, cyan, 8, 0));
+        Assert.False(Runner.ColorSame(red, cyan, 32, 0));
+#endif
+        var runner = new Runner(new RunnerConfig { IsSameColorA = 8 }, new ColorImage());
+        Assert.Throws<InvalidOperationException>(() => runner.Builder());
+    }
+
+    [Fact]
     public void RunnerCallbacksAndColorPredicatesAreAppliedToComponentAndHierarchyStages()
     {
         var image = new ColorImage(3, 1);
