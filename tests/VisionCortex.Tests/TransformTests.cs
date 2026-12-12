@@ -40,6 +40,7 @@ public sealed class TransformTests
         var src = new[] { new PointF64(0,0),new(1,0),new(1,1),new(0,1) };
         var dst = new[] { new PointF64(2,3),new(5,4),new(4,8),new(1,6) };
         var transform = PerspectiveTransform.FromPointF64(src,dst);
+        Assert.Equal("[1.9285714286, -1.0714285714, 2.0, 0.1428571429, 2.5714285714, 3.0, -0.2142857143, -0.0714285714]",transform.PrintCoeffs());
         for(var i=0;i<4;i++)
         {
             var actual=transform.Transform(src[i]);

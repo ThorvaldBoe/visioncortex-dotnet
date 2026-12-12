@@ -38,6 +38,13 @@ mod numeric {
         assert_eq!(t.print_coeffs(), "[1.0, 0.0, -0.0, 0.0, 1.0, 0.0, 0.0, 0.0]");
         for p in corners { let q=t.transform(p); assert!((q.x-p.x).abs()<1e-9); assert!((q.y-p.y).abs()<1e-9); }
     }
+    #[test] fn skewed_quad_prints_full_coefficients_for_dotnet_fixture() {
+        let src=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
+        let dst=[PointF64::new(2.0,3.0),PointF64::new(5.0,4.0),PointF64::new(4.0,8.0),PointF64::new(1.0,6.0)];
+        let t=PerspectiveTransform::from_point_f64(&src,&dst);
+        assert_eq!(t.print_coeffs(), "[1.9285714286, -1.0714285714, 2.0, 0.1428571429, 2.5714285714, 3.0, -0.2142857143, -0.0714285714]");
+        for (p,want) in src.iter().zip(dst) { let q=t.transform(*p); assert!((q.x-want.x).abs()<1e-9); assert!((q.y-want.y).abs()<1e-9); }
+    }
     #[test] fn singular_and_default_coefficients_pin_fallbacks() {
         let zero=[0.0;8];
         assert_eq!(PerspectiveTransform::new(zero,zero).print_coeffs(), "[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]");
@@ -56,5 +63,5 @@ mod numeric {
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable
 if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned perspective tests' }
-& $testExecutable
+& $testExecutable --nocapture
 if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex perspective tests failed' }
