@@ -1,0 +1,167 @@
+using VisionCortex;
+using VisionCortex.PolyPartition;
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+/// <summary>Port of the pinned Rust polygon render-equivalence test with the same seed and thresholds.</summary>
+public sealed class PolygonRandomizedParityTests
+{
+    private const int Canvas = 320;
+
+    [Fact]
+    public void Three_triangulators_tile_two_hundred_pinned_random_simple_polygons()
+    {
+        var rng = new Lcg(0xC0FFEE);
+        for (var iteration = 0; iteration < 200; iteration++)
+        {
+            var polygon = RandomSimplePolygon(rng);
+            var count = polygon.NumPoints;
+            var ear = EarClipping.TriangulateAll([polygon]).Value!;
+            var monotone = MonotonePartitioning.TriangulateAll([polygon]).Value!;
+            var optimal = OptimalTriangulation.TriangulateAll([polygon]).Value!;
+
+            Assert.Equal(count - 2, ear.Count);
+            Assert.Equal(count - 2, monotone.Count);
+            Assert.Equal(count - 2, optimal.Count);
+
+            var earImage = RenderTriangles(ear);
+            var monotoneImage = RenderTriangles(monotone);
+            var optimalImage = RenderTriangles(optimal);
+            var reference = RenderEvenOdd(polygon.Props.Points);
+            Assert.True(Area(earImage) > 0, $"iteration {iteration}: empty ear-clipping raster");
+            Assert.True(IoU(earImage, monotoneImage) >= .99, $"iteration {iteration}: ear/monotone IoU {IoU(earImage,monotoneImage):F4}");
+            Assert.True(IoU(earImage, optimalImage) >= .99, $"iteration {iteration}: ear/optimal IoU {IoU(earImage,optimalImage):F4}");
+            Assert.True(IoU(earImage, reference) >= .90, $"iteration {iteration}: ear/even-odd IoU {IoU(earImage,reference):F4}");
+            Assert.True(IoU(monotoneImage, reference) >= .90, $"iteration {iteration}: monotone/even-odd IoU {IoU(monotoneImage,reference):F4}");
+            Assert.True(IoU(optimalImage, reference) >= .90, $"iteration {iteration}: optimal/even-odd IoU {IoU(optimalImage,reference):F4}");
+        }
+    }
+
+    [Fact]
+    public void Polygon_algorithms_handle_the_pinned_degenerate_cases_without_throwing()
+    {
+        PointF64[][] cases =
+        [
+            [],
+            [new(1,1)],
+            [new(0,0),new(1,1)],
+            [new(0,0),new(1,0),new(2,0)],
+            [new(0,0),new(0,0),new(1,0),new(1,1)],
+            [new(5,5),new(5,5),new(5,5)],
+        ];
+
+        foreach (var points in cases) ExerciseAll(Polygon.FromPointsAndIsHole(points,false));
+    }
+
+    [Fact]
+    public void Polygon_algorithms_handle_one_thousand_pinned_random_arbitrary_inputs_without_throwing()
+    {
+        var rng=new Lcg(0xBADC0DE);
+        for(var iteration=0;iteration<1000;iteration++)
+        {
+            var count=rng.Range(0,16);
+            var points=new PointF64[count];
+            for(var i=0;i<count;i++)points[i]=new(rng.Range(0,300),rng.Range(0,300));
+            ExerciseAll(Polygon.FromPointsAndIsHole(points,rng.NextDouble()<.3));
+        }
+    }
+
+    private static void ExerciseAll(Polygon polygon)
+    {
+        _=EarClipping.Triangulate(polygon);
+        _=MonotoneTriangulation.Triangulate(polygon);
+        _=OptimalTriangulation.Triangulate(polygon);
+        _=HoleRemoval.RemoveHoles([polygon]);
+        _=EarClipping.TriangulateAll([polygon]);
+        _=MonotonePartitioning.TriangulateAll([polygon]);
+        _=OptimalTriangulation.TriangulateAll([polygon]);
+    }
+
+    private static Polygon RandomSimplePolygon(Lcg rng)
+    {
+        var count = rng.Range(3, 13);
+        var points = new List<PointF64>(count);
+        for (var k = 0; k < count; k++)
+        {
+            var baseAngle = k * Math.Tau / count;
+            var jitter = (rng.NextDouble() - .5) * (Math.Tau / count) * .8;
+            var angle = baseAngle + jitter;
+            var radius = 40 + rng.NextDouble() * 100;
+            points.Add(new(160 + radius * Math.Cos(angle), 160 + radius * Math.Sin(angle)));
+        }
+        var polygon = Polygon.FromPointsAndIsHole(points, false);
+        polygon.Props.SetOrientation(Orientation.CounterClockwise);
+        return polygon;
+    }
+
+    private static BinaryImage RenderTriangles(IReadOnlyList<Polygon> triangles)
+    {
+        var image = new BinaryImage(Canvas, Canvas);
+        foreach (var triangle in triangles)
+        {
+            var a = triangle.GetPoint(0).RoundToPointI32();
+            var b = triangle.GetPoint(1).RoundToPointI32();
+            var c = triangle.GetPoint(2).RoundToPointI32();
+            Rasterizers.RasterizeTriangle(a, b, c, image);
+        }
+        return image;
+    }
+
+    private static BinaryImage RenderEvenOdd(IReadOnlyList<PointF64> points)
+    {
+        var image = new BinaryImage(Canvas, Canvas);
+        for (var y = 0; y < Canvas; y++)
+        for (var x = 0; x < Canvas; x++)
+            if (Contains(points, x + .5, y + .5)) image.SetPixel(x, y, true);
+        return image;
+    }
+
+    private static bool Contains(IReadOnlyList<PointF64> points, double x, double y)
+    {
+        var inside = false;
+        var previous = points.Count - 1;
+        for (var current = 0; current < points.Count; current++)
+        {
+            var a = points[current];
+            var b = points[previous];
+            if ((a.Y > y) != (b.Y > y) && x < (b.X - a.X) * (y - a.Y) / (b.Y - a.Y) + a.X)
+                inside = !inside;
+            previous = current;
+        }
+        return inside;
+    }
+
+    private static long Area(BinaryImage image)
+    {
+        long area = 0;
+        for (var y = 0; y < image.Height; y++)
+        for (var x = 0; x < image.Width; x++) if (image.GetPixel(x, y)) area++;
+        return area;
+    }
+
+    private static double IoU(BinaryImage a, BinaryImage b)
+    {
+        long intersection = 0, union = 0;
+        for (var y = 0; y < a.Height; y++)
+        for (var x = 0; x < a.Width; x++)
+        {
+            var pa = a.GetPixel(x, y); var pb = b.GetPixel(x, y);
+            if (pa && pb) intersection++;
+            if (pa || pb) union++;
+        }
+        return union == 0 ? 1 : (double)intersection / union;
+    }
+
+    private sealed class Lcg(ulong seed)
+    {
+        private ulong _state = seed ^ 0x9E3779B97F4A7C15;
+        public ulong NextUInt64()
+        {
+            _state = unchecked(_state * 6364136223846793005 + 1442695040888963407);
+            return _state;
+        }
+        public double NextDouble() => (NextUInt64() >> 11) / 9007199254740992.0;
+        public int Range(int lower, int upper) => lower + (int)(NextUInt64() % (uint)(upper - lower));
+    }
+}

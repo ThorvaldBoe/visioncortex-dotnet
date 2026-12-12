@@ -22,6 +22,20 @@ if (-not (Test-Path $snapshot)) {
     tar -xf $archive -C $snapshot
     if ($LASTEXITCODE -ne 0) { throw "Could not extract VisionCortex $baseline" }
 }
+
+# Git archives preserve the committed LF snapshots, but Windows extraction can
+# materialize CRLF. The Rust snapshot formatter emits LF, so canonicalize only
+# the ignored archive's fixture copies before running the exact pinned tests.
+$paritySnapshots = Join-Path $snapshot 'tests\parity'
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+if (Test-Path $paritySnapshots) {
+    foreach ($fixture in Get-ChildItem -LiteralPath $paritySnapshots -Filter '*.snap' -File) {
+        $contents = [System.IO.File]::ReadAllText($fixture.FullName)
+        if ($contents.Contains("`r`n")) {
+            [System.IO.File]::WriteAllText($fixture.FullName, $contents.Replace("`r`n", "`n"), $utf8NoBom)
+        }
+    }
+}
 if (-not (Test-Path (Join-Path $floRepo '.git'))) {
     throw "flo_curves full clone not found at $floRepo"
 }
@@ -35,6 +49,12 @@ if (-not (Test-Path $floSnapshot)) {
 }
 
 $env:CARGO_TARGET_DIR = $build
+$sourceManifest = Join-Path $snapshot 'Cargo.toml'
+$floSource = $floSnapshot.Replace('\', '/')
+$floPatch = 'patch.crates-io.flo_curves.path="' + $floSource + '"'
+cargo test --offline --manifest-path $sourceManifest --config $floPatch
+if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex 0.9.3 Rust test suite failed' }
+
 $lockFile = Join-Path $PSScriptRoot 'Cargo.lock'
 if (Test-Path $lockFile) {
     cargo run --offline --locked --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml')
