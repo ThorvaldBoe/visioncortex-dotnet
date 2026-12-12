@@ -19,6 +19,10 @@ public sealed class PointTests
         Assert.Equal(new PointUSize(unchecked((nuint)(-3)), 4), new PointI32(-3, 4).ToPointUSize());
         Assert.True(default(PointI32).IsZero);
         Assert.Equal("-3,4", new PointI32(-3, 4).ToSvgString());
+        IToSvgString svgPoint = new PointI32(-3, 4);
+        Assert.Equal("-3,4", svgPoint.ToSvgString(3));
+        Assert.Equal("1.22", NumberFormat.Format(1.21786434, 2));
+        Assert.Equal("3", NumberFormat.Format(3, 2));
     }
 
     [Fact]
@@ -26,6 +30,8 @@ public sealed class PointTests
     {
         var p = new PointF64(1.21786434, 2.98252586);
         Assert.Equal("1.22,2.98", p.ToSvgString(2));
+        IToSvgString svgPoint = p;
+        Assert.Equal("1.22,2.98", svgPoint.ToSvgString(2));
         Assert.Equal("1,3", p.ToSvgString(0));
         Assert.Equal("100,150", new PointF64(100, 150).ToSvgString(2));
         Assert.Equal("0.1,0.1", new PointF64(.1, .1).ToSvgString(2));

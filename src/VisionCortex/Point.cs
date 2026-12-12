@@ -18,8 +18,29 @@ public static class PointTypeExtensions
     public static TSelf To<TSelf>(this IPointType point) where TSelf : struct, IPointType<TSelf> => TSelf.From(point);
 }
 
+/// <summary>Formats scalar coordinates with the integer and floating-point rules used in path SVG output.</summary>
+public static class NumberFormat
+{
+    public static string Format(int value, int? precision = null) => value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    public static string Format(double value, int? precision = null)
+    {
+        if (precision is null) return value.ToString("G", System.Globalization.CultureInfo.InvariantCulture);
+        if (precision < 0) throw new ArgumentOutOfRangeException(nameof(precision));
+        var formatted = value.ToString("F" + precision.Value, System.Globalization.CultureInfo.InvariantCulture);
+        if (precision == 0 || !formatted.Contains('.', StringComparison.Ordinal)) return formatted;
+        return formatted.TrimEnd('0').TrimEnd('.');
+    }
+}
+
+/// <summary>Point values that can format themselves as SVG coordinate pairs.</summary>
+public interface IToSvgString
+{
+    string ToSvgString(int? precision = null);
+}
+
 /// <summary>Integer point corresponding to VisionCortex <c>PointI32</c>.</summary>
-public readonly record struct PointI32(int X, int Y) : IPointType<PointI32>
+public readonly record struct PointI32(int X, int Y) : IPointType<PointI32>, IToSvgString
 {
     public static PointI32 From(IPointType point) => point.ToPointI32();
     public static PointI32 New(int x, int y) => new(x, y);
@@ -33,7 +54,7 @@ public readonly record struct PointI32(int X, int Y) : IPointType<PointI32>
     public PointF64 ToPointF64() => new(X, Y);
     public PointI32 ToPointI32() => this;
     public PointUSize ToPointUSize() => new(unchecked((nuint)X), unchecked((nuint)Y));
-    public string ToSvgString() => $"{X},{Y}";
+    public string ToSvgString(int? precision = null) => $"{NumberFormat.Format(X, precision)},{NumberFormat.Format(Y, precision)}";
     public static PointI32 operator +(PointI32 a, PointI32 b) => new(unchecked(a.X + b.X), unchecked(a.Y + b.Y));
     public static PointI32 operator -(PointI32 a, PointI32 b) => new(unchecked(a.X - b.X), unchecked(a.Y - b.Y));
     public static PointI32 operator -(PointI32 p) => new(unchecked(-p.X), unchecked(-p.Y));
@@ -42,7 +63,7 @@ public readonly record struct PointI32(int X, int Y) : IPointType<PointI32>
 }
 
 /// <summary>Double precision point corresponding to VisionCortex <c>PointF64</c>.</summary>
-public readonly record struct PointF64(double X, double Y) : IPointType<PointF64>
+public readonly record struct PointF64(double X, double Y) : IPointType<PointF64>, IToSvgString
 {
     public static PointF64 From(IPointType point) => point.ToPointF64();
     public PointF64 ToPointF64() => this;
@@ -66,7 +87,7 @@ public readonly record struct PointF64(double X, double Y) : IPointType<PointF64
     public PointI32 RoundToPointI32() => new(ToInt32(Math.Round(X, MidpointRounding.AwayFromZero)), ToInt32(Math.Round(Y, MidpointRounding.AwayFromZero)));
     public PointF32 ToPointF32() => new((float)X, (float)Y);
     public PolarF64 ToPolarF64() => PolarF64.FromPoint(this);
-    public string ToSvgString(int? precision = null) => $"{Format(X, precision)},{Format(Y, precision)}";
+    public string ToSvgString(int? precision = null) => $"{NumberFormat.Format(X, precision)},{NumberFormat.Format(Y, precision)}";
     public PointF64 Rotate(PointF64 origin, double angle)
     {
         var c = Math.Cos(angle); var s = Math.Sin(angle);
@@ -77,14 +98,6 @@ public readonly record struct PointF64(double X, double Y) : IPointType<PointF64
     public static PointF64 FromBiggestComponents(PointF64 a, PointF64 b) => new(Math.Max(a.X, b.X), Math.Max(a.Y, b.Y));
     public static PointF64 FromSmallestComponents(PointF64 a, PointF64 b) => new(Math.Min(a.X, b.X), Math.Min(a.Y, b.Y));
     private static int ToInt32(double value) => double.IsNaN(value) ? 0 : value <= int.MinValue ? int.MinValue : value >= int.MaxValue ? int.MaxValue : (int)value;
-    private static string Format(double value, int? precision)
-    {
-        if (precision is null) return value.ToString("G", System.Globalization.CultureInfo.InvariantCulture);
-        if (precision < 0) throw new ArgumentOutOfRangeException(nameof(precision));
-        var formatted = value.ToString("F" + precision.Value, System.Globalization.CultureInfo.InvariantCulture);
-        if (precision == 0 || !formatted.Contains('.', StringComparison.Ordinal)) return formatted;
-        return formatted.TrimEnd('0').TrimEnd('.');
-    }
 }
 
 /// <summary>Single precision point used by color image interpolation.</summary>
