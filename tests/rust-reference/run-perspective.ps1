@@ -58,6 +58,17 @@ mod numeric {
         let q=t.transform(PointF64::new(0.5,0.5));
         assert!(q.x.is_nan() || q.y.is_nan());
     }
+    #[test] fn degenerate_quadrilaterals_print_complete_pinned_outputs() {
+        let unit=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
+        let collinear=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(2.0,0.0),PointF64::new(3.0,0.0)];
+        let repeated=[PointF64::new(0.0,0.0),PointF64::new(0.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
+        let skinny=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1e-12),PointF64::new(0.0,1e-12)];
+        for (name, source) in [("collinear", collinear), ("repeated", repeated), ("skinny", skinny)] {
+            let transform=PerspectiveTransform::from_point_f64(&source,&unit);
+            let point=transform.transform(PointF64::new(0.5,0.5));
+            println!("{name}|{}|{:?}|{:?}|{:016x}|{:016x}", transform.print_coeffs(), point.x, point.y, point.x.to_bits(), point.y.to_bits());
+        }
+    }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 

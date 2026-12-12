@@ -95,6 +95,39 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Perspective_transform_degenerate_and_skinny_quadrilaterals_match_full_pinned_outputs()
+    {
+        PointF64[] destination = [new(0, 0), new(1, 0), new(1, 1), new(0, 1)];
+        PointF64[][] sources =
+        [
+            [new(0, 0), new(1, 0), new(2, 0), new(3, 0)],
+            [new(0, 0), new(0, 0), new(1, 1), new(0, 1)],
+            [new(0, 0), new(1, 0), new(1, 1e-12), new(0, 1e-12)]
+        ];
+        string[] coefficients =
+        [
+            "[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]",
+            "[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]",
+            "[1.0, -0.0017089844, 0.0, -0.0, 999999999999.996, 0.0, 0.0, -0.0024414063]"
+        ];
+        string[] pointBits =
+        [
+            "3fe0000000000000|3fe0000000000000",
+            "3fe0000000000000|3fe0000000000000",
+            "3fdffbfebf9be048|425d23afc8f1ec73"
+        ];
+
+        for (var i = 0; i < sources.Length; i++)
+        {
+            var transform = PerspectiveTransform.FromPointF64(sources[i], destination);
+            Assert.Equal(coefficients[i], transform.PrintCoeffs());
+            var point = transform.Transform(new(0.5, 0.5));
+            var bits = $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
+            Assert.Equal(pointBits[i], bits);
+        }
+    }
+
+    [Fact]
     public void Polar_conversion_uses_radians_and_preserves_radius()
     {
         var p = new PointF64(3,4);
