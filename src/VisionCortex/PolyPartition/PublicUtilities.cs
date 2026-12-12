@@ -1,0 +1,173 @@
+using VisionCortex;
+
+namespace VisionCortex.PolyPartition;
+
+/// <summary>Vertex links used by the monotone polygon sweep.</summary>
+public sealed class MonotoneVertex
+{
+    public PointF64 P { get; set; }
+    public int Previous { get; set; }
+    public int Next { get; set; }
+}
+
+/// <summary>An edge ordered by its sweep-line position and then vertex index.</summary>
+public sealed class ScanLineEdge : IComparable<ScanLineEdge>, IEquatable<ScanLineEdge>
+{
+    public int Index { get; set; }
+    public PointF64 P1 { get; set; }
+    public PointF64 P2 { get; set; }
+
+    public ScanLineEdge() { }
+    public ScanLineEdge(int index, PointF64 p1, PointF64 p2) => (Index, P1, P2) = (index, p1, p2);
+
+    public bool IsSamePositionAs(ScanLineEdge other) =>
+        PolygonPredicates.PointApproximately(P1, other.P1) && PolygonPredicates.PointApproximately(P2, other.P2);
+
+    public bool IsLeftOf(ScanLineEdge other)
+    {
+        if (IsSamePositionAs(other)) return Index < other.Index;
+        if (PolygonPredicates.Approximately(other.P1.Y, other.P2.Y))
+        {
+            if (PolygonPredicates.Approximately(P1.Y, P2.Y)) return P1.Y < other.P1.Y;
+            return PolygonPredicates.IsConvex(P1, P2, other.P1);
+        }
+        if (PolygonPredicates.Approximately(P1.Y, P2.Y) || P1.Y < other.P1.Y)
+            return !PolygonPredicates.IsConvex(other.P1, other.P2, P1);
+        return PolygonPredicates.IsConvex(P1, P2, other.P1);
+    }
+
+    public int CompareTo(ScanLineEdge? other)
+    {
+        if (other is null) return 1;
+        return IsSamePositionAs(other) ? 0 : IsLeftOf(other) ? -1 : 1;
+    }
+    public bool Equals(ScanLineEdge? other) => other is not null && IsSamePositionAs(other);
+    public override bool Equals(object? obj) => obj is ScanLineEdge other && Equals(other);
+    public override int GetHashCode() => HashCode.Combine(P1, P2);
+}
+
+/// <summary>Reference-stable mutable edge cell, corresponding to the upstream Rc&lt;RefCell&lt;ScanLineEdge&gt;&gt;.</summary>
+public sealed class EdgeVecPtr(ScanLineEdge value)
+{
+    public ScanLineEdge Value { get; } = value ?? throw new ArgumentNullException(nameof(value));
+}
+
+/// <summary>Sorted edge collection with duplicate suppression and lower-bound lookup.</summary>
+public sealed class EdgeVec
+{
+    public List<EdgeVecPtr> Vec { get; } = [];
+    public int Count => Vec.Count;
+    public int Len() => Vec.Count;
+    public bool IsEmpty() => Vec.Count == 0;
+    public ScanLineEdge? GetEdgeCopy(int index) => (uint)index < (uint)Vec.Count ? Copy(Vec[index].Value) : null;
+
+    public EdgeVecPtr? Insert(ScanLineEdge edge)
+    {
+        ArgumentNullException.ThrowIfNull(edge);
+        var (found, index) = Find(edge);
+        if (found is not null) return null;
+        var ptr = new EdgeVecPtr(edge);
+        Vec.Insert(index, ptr);
+        return ptr;
+    }
+
+    public void Remove(ScanLineEdge edge)
+    {
+        ArgumentNullException.ThrowIfNull(edge);
+        var (found, _) = Find(edge);
+        if (found is { } index) Vec.RemoveAt(index);
+    }
+
+    public int LowerBound(ScanLineEdge edge) => Find(edge).InsertIndex;
+
+    /// <summary>Returns the matching index, if present, and otherwise the insertion point.</summary>
+    public (int? FoundIndex, int InsertIndex) Find(ScanLineEdge edge)
+    {
+        ArgumentNullException.ThrowIfNull(edge);
+        var low = 0; var high = Vec.Count;
+        while (low < high)
+        {
+            var mid = low + (high - low) / 2;
+            var compare = Vec[mid].Value.CompareTo(edge);
+            if (compare < 0) low = mid + 1;
+            else high = mid;
+        }
+        return low < Vec.Count && Vec[low].Value.CompareTo(edge) == 0 ? (low, low) : (null, low);
+    }
+
+    private static ScanLineEdge Copy(ScanLineEdge edge) => new(edge.Index, edge.P1, edge.P2);
+}
+
+/// <summary>Public helper operations exported by VisionCortex's polygon utility module.</summary>
+public static class PolygonUtilities
+{
+    public static bool IsAbove(PointF64 first, PointF64 second) =>
+        first.Y < second.Y || PolygonPredicates.Approximately(first.Y, second.Y) && first.X < second.X;
+
+    public static void AddDiagonal(List<MonotoneVertex> vertices, ref int numVertices,
+        int index1, int index2, List<VertexType> vertexTypes, List<EdgeVecPtr?> edgePointers, List<int> helpers)
+    {
+        ArgumentNullException.ThrowIfNull(vertices);
+        ArgumentNullException.ThrowIfNull(vertexTypes);
+        ArgumentNullException.ThrowIfNull(edgePointers);
+        ArgumentNullException.ThrowIfNull(helpers);
+        var firstCopy = numVertices++;
+        var secondCopy = numVertices++;
+        vertices[firstCopy].P = vertices[index1].P;
+        vertices[secondCopy].P = vertices[index2].P;
+        vertices[secondCopy].Next = vertices[index2].Next;
+        vertices[firstCopy].Next = vertices[index1].Next;
+        vertices[vertices[index2].Next].Previous = secondCopy;
+        vertices[vertices[index1].Next].Previous = firstCopy;
+        vertices[index1].Next = secondCopy;
+        vertices[secondCopy].Previous = index1;
+        vertices[index2].Next = firstCopy;
+        vertices[firstCopy].Previous = index2;
+
+        vertexTypes[firstCopy] = vertexTypes[index1];
+        edgePointers[firstCopy] = edgePointers[index1];
+        helpers[firstCopy] = helpers[index1];
+        if (edgePointers[firstCopy] is { } firstEdge) firstEdge.Value.Index = firstCopy;
+        vertexTypes[secondCopy] = vertexTypes[index2];
+        edgePointers[secondCopy] = edgePointers[index2];
+        helpers[secondCopy] = helpers[index2];
+        if (edgePointers[secondCopy] is { } secondEdge) secondEdge.Value.Index = secondCopy;
+    }
+
+    public static void UpdateVertexReflexity(int index, List<PartitionVertex> vertices)
+    {
+        ArgumentNullException.ThrowIfNull(vertices);
+        var vertex = vertices[index];
+        var previous = vertices[vertex.Previous].GetInfo();
+        var next = vertices[vertex.Next].GetInfo();
+        vertex.Info = vertex.Info with { IsConvex = !PolygonPredicates.IsReflex(previous.Point, vertex.Info.Point, next.Point) };
+    }
+
+    public static void UpdateVertex(int index, List<PartitionVertex> vertices)
+    {
+        ArgumentNullException.ThrowIfNull(vertices);
+        var vertex = vertices[index];
+        var previous = vertices[vertex.Previous].GetInfo();
+        var next = vertices[vertex.Next].GetInfo();
+        var info = vertex.GetInfo();
+        var convex = PolygonPredicates.IsConvex(previous.Point, info.Point, next.Point);
+        var v1 = PolygonPredicates.Normalize(previous.Point - info.Point);
+        var v3 = PolygonPredicates.Normalize(next.Point - info.Point);
+        var angle = v1.X * v3.X + v1.Y * v3.Y;
+        var isEar = convex;
+        if (isEar)
+        {
+            foreach (var candidate in vertices)
+            {
+                var point = candidate.GetInfo().Point;
+                if (PolygonPredicates.PointApproximately(point, info.Point) ||
+                    PolygonPredicates.PointApproximately(point, previous.Point) ||
+                    PolygonPredicates.PointApproximately(point, next.Point)) continue;
+                if (!PolygonPredicates.IsInside(previous.Point, info.Point, next.Point, point)) continue;
+                isEar = false;
+                break;
+            }
+        }
+        vertex.Info = info with { IsConvex = convex, IsEar = isEar, Angle = angle };
+    }
+}

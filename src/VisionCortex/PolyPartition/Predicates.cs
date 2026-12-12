@@ -7,6 +7,8 @@ public static class PolygonPredicates
 {
     public static bool Approximately(double a, double b) => Math.Abs(a - b) <= 1e-7;
     public static bool PointApproximately(PointF64 a, PointF64 b) => Approximately(a.X, b.X) && Approximately(a.Y, b.Y);
+    public static bool F64Approximately(double a, double b) => Approximately(a, b);
+    public static bool PointF64Approximately(PointF64 a, PointF64 b) => PointApproximately(a, b);
     public static bool IsConvex(PointF64 p1, PointF64 p2, PointF64 p3)
     {
         var value = (p3.Y - p1.Y) * (p2.X - p1.X) - (p3.X - p1.X) * (p2.Y - p1.Y);

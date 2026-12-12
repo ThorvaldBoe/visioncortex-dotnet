@@ -1,0 +1,69 @@
+using VisionCortex;
+using VisionCortex.PolyPartition;
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class PolygonUtilitiesTests
+{
+    [Fact]
+    public void PublicEdgeVectorMaintainsApproximateSortAndDuplicateRules()
+    {
+        var edges = new EdgeVec();
+        var low = new ScanLineEdge(1, new(0, 0), new(0, 3));
+        var high = new ScanLineEdge(4, new(0, 4), new(0, 7));
+        Assert.Same(low, edges.Insert(low)!.Value);
+        Assert.Same(high, edges.Insert(high)!.Value);
+        Assert.Null(edges.Insert(new(2, new(0, 0), new(0, 3))));
+        Assert.Equal((0, 0), edges.Find(new(0, new(0, 0), new(0, 3))));
+        Assert.Equal(1, edges.LowerBound(new(0, new(0, 1), new(0, 2))));
+        Assert.Equal(2, edges.LowerBound(new(0, new(0, 8), new(0, 9))));
+        Assert.Equal(2, edges.Count);
+        edges.Remove(high);
+        Assert.Equal(1, edges.Count);
+    }
+
+    [Fact]
+    public void AddDiagonalDuplicatesRingVerticesAndKeepsEdgeReferencesLive()
+    {
+        var vertices = Enumerable.Range(0, 6).Select(_ => new MonotoneVertex()).ToList();
+        for (var i = 0; i < 4; i++)
+        {
+            vertices[i].P = new(i, i % 2);
+            vertices[i].Previous = (i + 3) % 4;
+            vertices[i].Next = (i + 1) % 4;
+        }
+        var first = new EdgeVecPtr(new(0, new(0, 0), new(1, 0)));
+        var second = new EdgeVecPtr(new(2, new(2, 0), new(3, 0)));
+        var types = Enumerable.Repeat(VertexType.Regular, 6).ToList();
+        var pointers = new List<EdgeVecPtr?> { first, null, second, null, null, null };
+        var helpers = new List<int> { 10, 11, 12, 13, 0, 0 };
+        var count = 4;
+
+        PolygonUtilities.AddDiagonal(vertices, ref count, 0, 2, types, pointers, helpers);
+
+        Assert.Equal(6, count);
+        Assert.Equal(5, vertices[0].Next);
+        Assert.Equal(4, vertices[2].Next);
+        Assert.Equal(4, vertices[1].Previous);
+        Assert.Equal(5, vertices[3].Previous);
+        Assert.Equal(vertices[0].P, vertices[4].P);
+        Assert.Equal(vertices[2].P, vertices[5].P);
+        Assert.Same(first, pointers[4]);
+        Assert.Same(second, pointers[5]);
+        Assert.Equal(4, first.Value.Index);
+        Assert.Equal(5, second.Value.Index);
+        Assert.Equal(10, helpers[4]);
+        Assert.Equal(12, helpers[5]);
+    }
+
+    [Fact]
+    public void ExportedPolygonPredicatesAndSweepOrderingMatchTheirRustContracts()
+    {
+        Assert.True(PolygonPredicates.F64Approximately(2.0, 2.0 + 1e-8));
+        Assert.True(PolygonPredicates.PointF64Approximately(new(2, 3), new(2 + 1e-8, 3)));
+        Assert.True(PolygonUtilities.IsAbove(new(1, 0), new(2, 0)));
+        Assert.False(PolygonUtilities.IsAbove(new(3, 0), new(2, 0)));
+        Assert.True(new ScanLineEdge(0, new(1, 0), new(1, 3)).IsLeftOf(new(1, new(0, 0), new(0, 3))));
+    }
+}
