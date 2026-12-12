@@ -10,6 +10,8 @@ public sealed partial class BinaryImage
     public int Height { get; }
     public IReadOnlyList<bool> Pixels => _pixels;
 
+    public BinaryImage() : this(0, 0) { }
+
     public BinaryImage(int width, int height)
     {
         ValidateDimensions(width, height);
@@ -38,6 +40,36 @@ public sealed partial class BinaryImage
     }
     public void SetPixelAtSafe(PointI32 point, bool value) => SetPixelSafe(point.X, point.Y, value);
     public ulong Area => (ulong)_pixels.LongCount(static p => p);
+
+    /// <summary>Nearest-neighbor inverse-map rotation, with dimensions rounded like Rust f64::round.</summary>
+    public BinaryImage Rotate(double angle)
+    {
+        static int RoundedDimension(double value) => double.IsNaN(value) || value <= 0
+            ? 0 : value >= int.MaxValue ? int.MaxValue : (int)Math.Round(value, MidpointRounding.AwayFromZero);
+        var c = Math.Abs(Math.Cos(angle)); var s = Math.Abs(Math.Sin(angle));
+        var rotatedWidth = RoundedDimension(Width * c + Height * s);
+        var rotatedHeight = RoundedDimension(Width * s + Height * c);
+        var rotated = new BinaryImage(rotatedWidth, rotatedHeight);
+        var origin = new PointF64(rotatedWidth / 2.0, rotatedHeight / 2.0);
+        var offset = new PointF64(((long)rotatedWidth - Width) / 2.0, ((long)rotatedHeight - Height) / 2.0);
+        for (var y = 0; y < rotatedHeight; y++)
+        for (var x = 0; x < rotatedWidth; x++)
+        {
+            var point = new PointF64(x, y).Rotate(origin, -angle) - offset;
+            var sourceX = (int)Math.Round(point.X, MidpointRounding.AwayFromZero);
+            var sourceY = (int)Math.Round(point.Y, MidpointRounding.AwayFromZero);
+            rotated.SetPixel(x, y, GetPixelSafe(sourceX, sourceY));
+        }
+        return rotated;
+    }
+
+    public void PasteFrom(BinaryImage source, PointI32 offset)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        for (var y = 0; y < source.Height; y++)
+        for (var x = 0; x < source.Width; x++)
+            if (source.GetPixel(x, y)) SetPixel(checked(x + offset.X), checked(y + offset.Y), true);
+    }
 
     public static BinaryImage FromString(string text)
     {
@@ -86,6 +118,8 @@ public sealed class ColorImage
     public int Height { get; }
     public IReadOnlyList<byte> Pixels => _pixels;
 
+    public ColorImage() : this(0, 0) { }
+
     public ColorImage(int width, int height)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(width);
@@ -129,6 +163,9 @@ public sealed class ColorImage
                 image.SetPixel(x, y, predicate(GetPixel(x, y)));
         return image;
     }
+
+    public Color SamplePixelAt(PointF32 point) => ImageSampling.BilinearInterpolate(this, point);
+    public Color? SamplePixelAtSafe(PointF32 point) => ImageSampling.BilinearInterpolateSafe(this, point);
     internal byte[] CopyPixels() => (byte[])_pixels.Clone();
     private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
 }

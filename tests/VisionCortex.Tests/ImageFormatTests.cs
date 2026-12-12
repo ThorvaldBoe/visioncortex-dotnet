@@ -1,0 +1,45 @@
+using VisionCortex;
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class ImageFormatTests
+{
+    [Fact]
+    public void RotateAtZeroPreservesCompleteMaskAndPasteUsesSignedOffset()
+    {
+        var source = BinaryImage.FromString("*--\n-**\n");
+        Assert.Equal(source.ToString(), source.Rotate(0).ToString());
+        var canvas = new BinaryImage(5, 4);
+        canvas.PasteFrom(source, new(2, 1));
+        Assert.Equal("-----\n--*--\n---**\n-----\n", canvas.ToString());
+        Assert.Throws<IndexOutOfRangeException>(() => canvas.PasteFrom(source, new(-1, 0)));
+    }
+
+    [Fact]
+    public void BilinearSamplerInterpolatesAllRgbaChannelsAndChecksBounds()
+    {
+        var image = new ColorImage(2, 2);
+        image.SetPixel(0, 0, new(0, 0, 0, 0));
+        image.SetPixel(1, 0, new(100, 20, 40, 80));
+        image.SetPixel(0, 1, new(200, 40, 80, 160));
+        image.SetPixel(1, 1, new(255, 60, 120, 240));
+        Assert.Equal(new Color(138, 30, 60, 120), image.SamplePixelAt(new(0.5f, 0.5f)));
+        Assert.Equal(new Color(100, 20, 40, 80), image.SamplePixelAt(new(1, 0)));
+        Assert.Null(image.SamplePixelAtSafe(new(-0.01f, 0)));
+        Assert.Null(image.SamplePixelAtSafe(new(1.01f, 0)));
+        Assert.Throws<IndexOutOfRangeException>(() => image.SamplePixelAt(new(2, 1)));
+    }
+
+    [Fact]
+    public void ScalarFieldAndMonoImageUseRowMajorCoordinates()
+    {
+        var mono = new MonoImage(3, 2);
+        mono.SetPixel(2, 1, 514);
+        Assert.Equal((ushort)514, mono.GetPixel(2, 1));
+        Assert.Throws<IndexOutOfRangeException>(() => mono.GetPixel(3, 1));
+        var field = new ScalarField<int>(2, 2);
+        field.SetPixel(1, 0, 42);
+        Assert.Equal(42, field.GetPixel(1, 0));
+    }
+}
