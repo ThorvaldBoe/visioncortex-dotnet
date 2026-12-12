@@ -12,7 +12,15 @@ fn main() {
     std::panic::set_hook(Box::new(|_| {}));
     let valid_odd_hex = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::hexstring_to_bits("A"));
     let valid_odd_eight = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::hexstring_to_bits("8"));
+    let valid_zero_nibble = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::hexstring_to_bits("0"));
+    let valid_zero_byte = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::hexstring_to_bits("00"));
+    let valid_one_byte = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::hexstring_to_bits("80"));
+    let valid_lowercase = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::hexstring_to_bits("a"));
+    let valid_short_encoding = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::hexstring_to_bits("00000000"));
     let empty_bits = ShapeEncoding::bitstring_to_bits("");
+    let one_bit = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::bitstring_to_bits("1"));
+    let zero_bit = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::bitstring_to_bits("0"));
+    let nine_bits = ShapeEncoding::bits_to_bitstring(&ShapeEncoding::bitstring_to_bits("000000001"));
     let above_maximum = "00".repeat(13655);
     println!("hex-empty={}", capture(|| ShapeEncoding::hexstring_to_bits("")));
     println!("hex-invalid-digit={}", capture(|| ShapeEncoding::hexstring_to_bits("G0")));
@@ -20,6 +28,18 @@ fn main() {
     println!("hex-over-maximum={}", capture(|| ShapeEncoding::hexstring_to_bits(&above_maximum)));
     println!("hex-one-digit={valid_odd_hex}");
     println!("hex-eight-one-digit={valid_odd_eight}");
+    println!("hex-zero-nibble={valid_zero_nibble}");
+    println!("hex-zero-byte={valid_zero_byte}");
+    println!("hex-one-byte={valid_one_byte}");
+    println!("hex-lowercase={valid_lowercase}");
+    println!("hex-short-supported={valid_short_encoding}");
+    println!("hex-invalid-prefix={}", capture(|| ShapeEncoding::hexstring_to_bits("0x")));
+    println!("hex-whitespace={}", capture(|| ShapeEncoding::hexstring_to_bits(" 8")));
+    println!("hex-extra-byte-unsupported={}", capture(|| ShapeEncoding::hexstring_to_bits("8000")));
     println!("bit-empty={}", ShapeEncoding::bits_to_bitstring(&empty_bits));
+    println!("bit-zero={zero_bit}");
+    println!("bit-one={one_bit}");
+    println!("bit-nine={nine_bits}");
     println!("bit-invalid-digit={}", capture(|| ShapeEncoding::bitstring_to_bits("102")));
+    println!("bit-whitespace={}", capture(|| ShapeEncoding::bitstring_to_bits("1 0")));
 }

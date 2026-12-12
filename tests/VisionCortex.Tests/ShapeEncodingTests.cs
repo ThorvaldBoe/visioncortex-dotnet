@@ -180,8 +180,20 @@ public sealed class ShapeEncodingTests
             $"hex-over-maximum={Capture(() => ShapeEncoding.HexStringToBits(aboveMaximum))}",
             $"hex-one-digit={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("A"))}",
             $"hex-eight-one-digit={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("8"))}",
+            $"hex-zero-nibble={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("0"))}",
+            $"hex-zero-byte={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("00"))}",
+            $"hex-one-byte={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("80"))}",
+            $"hex-lowercase={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("a"))}",
+            $"hex-short-supported={ShapeEncoding.BitsToBitString(ShapeEncoding.HexStringToBits("00000000"))}",
+            $"hex-invalid-prefix={Capture(() => ShapeEncoding.HexStringToBits("0x"))}",
+            $"hex-whitespace={Capture(() => ShapeEncoding.HexStringToBits(" 8"))}",
+            $"hex-extra-byte-unsupported={Capture(() => ShapeEncoding.HexStringToBits("8000"))}",
             $"bit-empty={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits(""))}",
-            $"bit-invalid-digit={Capture(() => ShapeEncoding.BitStringToBits("102"))}"
+            $"bit-zero={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits("0"))}",
+            $"bit-one={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits("1"))}",
+            $"bit-nine={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits("000000001"))}",
+            $"bit-invalid-digit={Capture(() => ShapeEncoding.BitStringToBits("102"))}",
+            $"bit-whitespace={Capture(() => ShapeEncoding.BitStringToBits("1 0"))}"
         };
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "parser-edges.snap")).Replace("\r\n", "\n");
