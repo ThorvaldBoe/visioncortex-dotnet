@@ -8,6 +8,51 @@ public sealed class Shape
     public static Shape From(BinaryImage image) => new(image);
     public BoundingRect Rect => new(0, 0, Image.Width, Image.Height);
 
+    public static Shape Circle(int width, int height)
+    {
+        var diameter = Math.Min(width, height);
+        var radius = diameter / 2;
+        var limit = radius + diameter % 2;
+        var cx = width / 2; var cy = height / 2;
+        var image = new BinaryImage(width, height);
+        for (var yy = -radius; yy <= radius; yy++)
+        for (var xx = -radius; xx <= radius; xx++)
+            if (Math.Floor(Math.Sqrt((double)xx * xx + (double)yy * yy) + 0.5) < limit)
+                image.SetPixel(cx + xx, cy + yy, true);
+        return new(image);
+    }
+
+    public static Shape Ellipse(int width, int height)
+    {
+        var rx2 = (double)((long)width * width / 4); var ry2 = (double)((long)height * height / 4);
+        var cx = width / 2; var cy = height / 2;
+        var image = new BinaryImage(width, height);
+        for (var y = 0; y < height; y++)
+        for (var x = 0; x < width; x++)
+        {
+            var dx = (double)(x - cx); var dy = (double)(y - cy);
+            if (Math.Sqrt(dx * dx / rx2 + dy * dy / ry2) < 1.0) image.SetPixel(x, y, true);
+        }
+        return new(image);
+    }
+
+    public static Shape RoundedRect(BoundingRect rect, int radius)
+    {
+        var width = rect.Width; var height = rect.Height;
+        var w = (double)width; var h = (double)height;
+        var r = Math.Max(0, Math.Min(radius, Math.Min(w, h) / 2));
+        var image = new BinaryImage(width, height);
+        for (var y = 0; y < height; y++)
+        for (var x = 0; x < width; x++)
+        {
+            var px = x + 0.5; var py = y + 0.5;
+            var nx = Math.Max(r, Math.Min(px, w-r)); var ny = Math.Max(r, Math.Min(py, h-r));
+            var dx = px - nx; var dy = py - ny;
+            if (dx * dx + dy * dy <= r * r) image.SetPixel(x, y, true);
+        }
+        return new(image);
+    }
+
     public BinaryImage ImageBoundary() => ImageBoundary(Image);
     public (BinaryImage Boundary, PointI32? First, uint Length) ImageBoundaryAndPositionLength() => ImageBoundaryAndPositionLength(Image);
 

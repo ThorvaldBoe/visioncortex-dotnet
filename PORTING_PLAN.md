@@ -46,7 +46,7 @@ The source report is in [docs/VTRACER_SURFACE.md](docs/VTRACER_SURFACE.md). Base
 |---|---|
 | Repository and baseline inventory | Complete; clean target checkout and both upstream baselines verified |
 | VTracer surface and dependency-path report | Complete initial inventory; see `docs/VTRACER_SURFACE.md` |
-| Foundational C# library and translated regressions | In progress: points, colors/accumulators, `Field<T>`, binary/color images, summed-area table, bounds, binary operations, scanline components, shape boundaries, paths/walking, polygon simplification and integer compound contours with enclosed holes; 53 .NET tests pass |
+| Foundational C# library and translated regressions | In progress: points, colors/accumulators, `Field<T>`, binary/color images, summed-area table, bounds, binary operations, scanline components, shape rasterizers, boundaries, paths/walking, polygon simplification and integer compound contours with enclosed holes; 54 .NET tests pass |
 | Exact Rust differential fixtures for the VTracer-used surface | Color-cluster parity is verified against all 28 pinned Rust snapshots; the local Rust harness is available but cannot currently compile due to missing cached crates.io dependencies and unavailable crates.io DNS |
 | Remaining VisionCortex 0.9.3 modules and tests | In progress: integer compound paths and hole traversal are present; spline/smoothing, remaining shape algorithms, polygon partitioning, disjoint sets, tile maps, numeric and sampling modules remain |
 

@@ -60,4 +60,14 @@ public sealed class PathTests
         Assert.All(hole.Path, p => Assert.InRange(p.X, 1, 4));
         Assert.All(hole.Path, p => Assert.InRange(p.Y, 1, 4));
     }
+
+    [Fact]
+    public void Shape_rasterizers_match_pinned_circle_ellipse_and_rounded_rect_fixtures()
+    {
+        Assert.Equal("***\n***\n***\n", Shape.Circle(3, 3).Image.ToString());
+        Assert.Equal("-***-\n*****\n*****\n*****\n-***-\n", Shape.Circle(5, 5).Image.ToString());
+        Assert.Equal("--***--\n-*****-\n*******\n*******\n*******\n-*****-\n--***--\n", Shape.Circle(7, 7).Image.ToString());
+        Assert.Equal("--***--\n*******\n*******\n*******\n--***--\n", Shape.Ellipse(7, 5).Image.ToString());
+        Assert.Equal("--*******--\n-*********-\n***********\n***********\n***********\n***********\n***********\n-*********-\n--*******--\n", Shape.RoundedRect(BoundingRect.NewXYWH(0, 0, 11, 9), 4).Image.ToString());
+    }
 }
