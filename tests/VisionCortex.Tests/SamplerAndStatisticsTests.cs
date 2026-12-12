@@ -1,0 +1,64 @@
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class SamplerAndStatisticsTests
+{
+    [Fact]
+    public void Binary_sampler_matches_upstream_crop_resize_and_region_examples()
+    {
+        var source=BinaryImage.FromString("*---\n-*-\n--*-\n----\n");
+        var sampler=new BinaryImageSampler(source,2,new(1,1,3,3));
+        Assert.Equal(2,sampler.Size);
+        Assert.Equal("* -".Replace(" ","")+"\n-*\n",sampler.Image.ToString());
+        Assert.Equal(1,sampler.Sample(0,0,1,1));
+        Assert.Equal(1,sampler.Sample(1,1,2,2));
+
+        var tiny=BinaryImage.FromString("*-\n-*\n");
+        Assert.Equal("**--\n--**\n",BinaryImageSampler.ResampleImage(tiny,4,2).ToString());
+        Assert.Equal("**-\n--*\n",BinaryImageSampler.ResampleImage(tiny,3,2).ToString());
+    }
+
+    [Fact]
+    public void Binary_sampler_square_resize_centers_aspect_ratio_and_counts_occupancy()
+    {
+        var image=BinaryImage.FromString("----\n-*--\n----\n----\n");
+        var sampler=new BinaryImageSampler(image,8);
+        Assert.Equal(4,sampler.Sample(0,0,8,8));
+        Assert.Equal(4,sampler.Sample(2,2,4,4));
+        Assert.Equal(0,sampler.Sample(4,4,8,8));
+    }
+
+    [Fact]
+    public void Grayscale_sampler_uses_red_channel_and_integer_darkness_occupancy()
+    {
+        var image=ColorImage.FromRgbaBytes(2,2,[0,0,0,255,128,0,0,255,255,0,0,255,64,0,0,255]);
+        var sampler=new GrayscaleSampler(image,2);
+        Assert.Equal(2,sampler.Sample(0,0,2,2));
+        Assert.Equal(1,sampler.Sample(0,0,1,1));
+        Assert.Equal(0,sampler.Sample(1,0,2,1));
+    }
+
+    [Fact]
+    public void Statistics_build_mean_mode_median_and_sample_deviation()
+    {
+        var simple=new SimpleStatBuilder();simple.Add(1);simple.Add(2);simple.Add(3);
+        Assert.Equal(new SimpleStat(3,2,1),simple.Build());
+        var sample=new SampleStatBuilder();foreach(var x in new[]{1,2,2,3})sample.Add(x);
+        Assert.Equal(new SampleStat(4,2,2,2,3,2,Math.Sqrt(2.0/3)),sample.Build());
+        Assert.Equal(2,sample.Percentile(50));
+        Assert.Equal(2,SampleStatBuilder.MedianFrequency([1,2],new Dictionary<int,int>{{1,3},{2,1}}));
+    }
+
+    [Fact]
+    public void Empty_stats_and_color_channel_stats_match_upstream_defaults()
+    {
+        Assert.Equal(new SimpleStat(0,0,0),new SimpleStatBuilder().Build());
+        var empty=new SampleStatBuilder().Build();
+        Assert.Equal(new SampleStat(0,0,0,0,0,0,0),empty);
+        var colors=new ColorStatBuilder();colors.Add(new(10,20,30));colors.Add(new(20,40,50));
+        var result=colors.Build();
+        Assert.Equal(new ColorI32(15,30,40),result.Mean);
+        Assert.Equal(7.0710678118654755,result.Deviation.R,12);
+    }
+}

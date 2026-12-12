@@ -46,9 +46,9 @@ The source report is in [docs/VTRACER_SURFACE.md](docs/VTRACER_SURFACE.md). Base
 |---|---|
 | Repository and baseline inventory | Complete; clean target checkout and both upstream baselines verified |
 | VTracer surface and dependency-path report | Complete initial inventory; see `docs/VTRACER_SURFACE.md` |
-| Foundational C# library and translated regressions | In progress: points, colors/accumulators, `Field<T>`, binary/color images, summed-area table, bounds, binary operations, scanline components, disjoint sets/grouping, tile map, rectangular/perspective transforms and matrices, polar coordinates, shape rasterizers, boundaries, path/spiral walking, polygon simplification and integer compound contours with enclosed holes; 64 .NET tests pass |
+| Foundational C# library and translated regressions | In progress: points, colors/accumulators/statistics, `Field<T>`, binary/color images, summed-area table, bounds, binary operations, scanline components, disjoint sets/grouping, tile map, binary/grayscale samplers, rectangular/perspective transforms and matrices, polar coordinates, shape rasterizers, boundaries, path/spiral walking, polygon simplification and integer compound contours with enclosed holes; 69 .NET tests pass |
 | Exact Rust differential fixtures for the VTracer-used surface | Color-cluster parity is verified against all 28 pinned Rust snapshots; the local Rust harness is available but cannot currently compile due to missing cached crates.io dependencies and unavailable crates.io DNS |
-| Remaining VisionCortex 0.9.3 modules and tests | In progress: disjoint sets/grouping, tile map, base numeric matrix/perspective and integer compound paths are present; spline/smoothing, remaining shape algorithms, polygon partitioning, matrix/perspective edge parity and sampling modules remain |
+| Remaining VisionCortex 0.9.3 modules and tests | In progress: disjoint sets/grouping, tile map, samplers, statistics, base numeric matrix/perspective and integer compound paths are present; spline/smoothing, remaining shape algorithms, polygon partitioning, and broader exact numeric/sampling edge parity remain |
 
 The initial slice is not a complete library port or a claim of full parity. Each completed module group should add full-output fixtures and edge/failure coverage before the next broad slice.
 
