@@ -84,4 +84,69 @@ public sealed class BoundingRectTests
         clipped.Clip(BoundingRect.NewXYWH(0, 0, 3, 3));
         Assert.Equal(BoundingRect.NewXYWH(1, 1, 2, 2), clipped);
     }
+
+    [Fact]
+    public void BoundsAndAggregatesMatchFullPinnedRustGeometryAndFailureOutputs()
+    {
+        static string Rect(BoundingRect rect) => $"{rect.Left},{rect.Top},{rect.Right},{rect.Bottom}";
+        static string Point(PointI32 point) => $"{point.X},{point.Y}";
+        static string Bits(double value) => BitConverter.DoubleToUInt64Bits(value).ToString("x16", System.Globalization.CultureInfo.InvariantCulture);
+
+        var rects = new[]
+        {
+            BoundingRect.NewXYWH(-2, 1, 5, 4),
+            BoundingRect.NewXYWH(4, 0, 3, 2),
+            BoundingRect.NewXYWH(4, 4, 1, 1),
+            BoundingRect.NewXYWH(-4, -1, 1, 1),
+            default(BoundingRect),
+        };
+        var lines = new List<string>();
+        for (var i = 0; i < rects.Length; i++)
+        {
+            var rect = rects[i];
+            lines.Add($"rect|{i}|{Rect(rect)}|{rect.Width}|{rect.Height}|{rect.Area}|{rect.IsEmpty.ToString().ToLowerInvariant()}|{Point(rect.Center)}|{Rect(BoundingRectHelpers.Expand(rect, 1, 2))}");
+            lines.Add($"square|{i}|{Rect(rect.Squared())}");
+        }
+
+        var relationships = new List<string>();
+        foreach (var a in rects)
+        foreach (var b in rects)
+            relationships.Add($"{a.Hit(b).ToString().ToLowerInvariant()}/{a.Intersect(b).ToString().ToLowerInvariant()}/{a.Contains(b).ToString().ToLowerInvariant()}");
+        lines.Add($"pairwise|{string.Join(',', relationships)}");
+
+        var r = rects[0];
+        var boundary = r.BoundaryPointsFrom(new(r.Left, r.Top), true);
+        lines.Add($"boundary|{string.Join(';', boundary.Select(Point))}");
+        lines.Add($"closest|{Point(r.ClosestPointInside(new(r.Left, r.Top)))}|{Point(r.ClosestPointOutside(new(r.Left, r.Top)))}");
+
+        var stat = BoundStat.Calculate(rects[..4]);
+        lines.Add($"stats|{stat.AverageArea},{stat.AverageWidth},{stat.AverageHeight},{stat.MinWidth},{stat.MinHeight}");
+        lines.Add($"averages|{BoundingRectHelpers.AverageWidth(rects[..4])},{BoundingRectHelpers.AverageHeight(rects[..4])}");
+        lines.Add($"enclosing|{Rect(BoundingRectHelpers.EnclosingBound(rects[..4]))}|{Rect(BoundingRectHelpers.EnclosingBound(Array.Empty<BoundingRect>()))}");
+        var groups = BoundingRectHelpers.MergeExpand(rects[..4], 1, 1);
+        lines.Add($"groups|{string.Join('/', groups.Select(group => string.Join('~', group.Select(Rect))))}");
+
+        var floating = BoundingRectF64.Empty;
+        floating.AddPoint(new(1.25, -2.5));
+        floating.AddPoint(new(3.1, 4.01));
+        floating.Merge(BoundingRectF64.NewXYWH(-1.1, .25, .3, 1.0));
+        lines.Add($"float|{Bits(floating.LeftTop.X)}|{Bits(floating.LeftTop.Y)}|{Bits(floating.RightBottom.X)}");
+        var floatRect = floating.ToRect();
+        lines.Add($"float-values|{Bits(floating.RightBottom.Y)}|{Bits(floating.Width)}|{Bits(floating.Height)}|{floatRect.Left}|{floatRect.Top}|{floatRect.Right},{floatRect.Bottom}");
+        var extreme = new BoundingRectF64(new(double.NegativeInfinity, double.NaN), new(double.PositiveInfinity, double.NaN)).ToRect();
+        lines.Add($"float-cast-edge|{Rect(extreme)}");
+
+        lines.Add($"empty-average|{RecordFailure(() => BoundingRectHelpers.AverageWidth(Array.Empty<BoundingRect>()))}");
+        lines.Add($"invalid-closest|{RecordFailure(() => r.ClosestPointInside(new(0, 0)))}");
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Bounds", "full-output.snap"));
+        Assert.Equal(fixture, actual);
+
+        static string RecordFailure(Action action)
+        {
+            try { action(); return "returned"; }
+            catch (ArgumentException) { return "panic"; }
+            catch (DivideByZeroException) { return "panic"; }
+        }
+    }
 }

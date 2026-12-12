@@ -39,8 +39,14 @@ public record struct BoundingRectF64(PointF64 LeftTop, PointF64 RightBottom) : I
     }
 
     public BoundingRect ToRect() => new(
-        (int)Math.Floor(LeftTop.X), (int)Math.Floor(LeftTop.Y),
-        (int)Math.Ceiling(RightBottom.X), (int)Math.Ceiling(RightBottom.Y));
+        RustFloatToInt32(Math.Floor(LeftTop.X)), RustFloatToInt32(Math.Floor(LeftTop.Y)),
+        RustFloatToInt32(Math.Ceiling(RightBottom.X)), RustFloatToInt32(Math.Ceiling(RightBottom.Y)));
+
+    private static int RustFloatToInt32(double value) =>
+        double.IsNaN(value) ? 0 :
+        value <= int.MinValue ? int.MinValue :
+        value >= int.MaxValue ? int.MaxValue :
+        (int)value;
 
     BoundingRect IBounded.Bound => ToRect();
 }
