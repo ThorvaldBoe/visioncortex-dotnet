@@ -200,6 +200,28 @@ public sealed class SplineTests
         Assert.Equal(fixture, actual);
     }
 
+    [Fact]
+    public void Open_smoothing_corners_splices_and_full_subdivision_match_pinned_bits()
+    {
+        var path = new PathF64([new(0, 0), new(10, 0), new(10, 10)]);
+        var corners = SubdivideSmooth.FindCorners(path, 1, false);
+        var splices = SubdivideSmooth.FindSplicePoints(path, 1, false);
+        var (subdivided, outputCorners, done) = SubdivideSmooth.SubdivideKeepCorners(path, new bool[path.Path.Count], 8, 1, false);
+        var output = new List<string>
+        {
+            $"corners={Flags(corners)}",
+            $"splices={Flags(splices)}",
+            $"done={done.ToString().ToLowerInvariant()} output-corners={Flags(outputCorners)}",
+            $"subdivided={subdivided.Path.Count}{string.Concat(subdivided.Path.Select(FormatPair))}"
+        };
+
+        var actual = string.Join("\n", output) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Spline", "smooth-open-output.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    private static string Flags(IEnumerable<bool> flags) => string.Concat(flags.Select(static value => value ? '1' : '0'));
+
     private static void EmitCompound(string name, CompoundPath compound, List<string> output)
     {
         output.Add($"[{name}] paths={compound.Paths.Count}");
