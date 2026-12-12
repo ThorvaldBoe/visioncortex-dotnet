@@ -64,6 +64,10 @@ path = "image-format-full-output.rs"
 name = "compound-contours"
 path = "compound-contours.rs"
 
+[[bin]]
+name = "tile-map-full-output"
+path = "tile-map-full-output.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

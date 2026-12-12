@@ -1,0 +1,50 @@
+use std::fmt::Write;
+use visioncortex::{BoundingRect, PointI32, TileMap};
+
+struct Lcg(u64);
+impl Lcg {
+    fn new(seed: u64) -> Self { Self(seed ^ 0x9E37_79B9_7F4A_7C15) }
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        self.0
+    }
+    fn range(&mut self, low: i32, high: i32) -> i32 { low + (self.next() % (high - low) as u64) as i32 }
+}
+
+fn main() {
+    let mut map = TileMap::with_tile_size(83, 61, 9);
+    let mut rng = Lcg::new(0x51A7);
+    let mut rects = Vec::new();
+    for i in 0..20 {
+        let x = rng.range(-12, 96);
+        let y = rng.range(-12, 74);
+        let w = rng.range(1, 38);
+        let h = rng.range(1, 34);
+        let rect = BoundingRect::new_x_y_w_h(x, y, w, h);
+        map.add_rect(&rect, 1000 + i);
+        rects.push(rect);
+    }
+    let mut points = Vec::new();
+    for i in 0..30 {
+        let point = PointI32::new(rng.range(-12, 96), rng.range(-12, 74));
+        map.add_point(point, i);
+        points.push(point);
+    }
+
+    let mut out = String::new();
+    writeln!(out, "grid={}x{} size={}", (83 + 8) / 9, (61 + 8) / 9, 9).unwrap();
+    for (i, point) in points.iter().enumerate() {
+        let values = map.query_point(point).iter().map(ToString::to_string).collect::<Vec<_>>().join(",");
+        writeln!(out, "point={i} {},{} [{values}]", point.x, point.y).unwrap();
+    }
+    for (i, rect) in rects.iter().enumerate() {
+        let mut buckets = map.query_rect(rect).iter().map(|bucket| {
+            let mut values = bucket.to_vec();
+            values.sort();
+            values.iter().map(ToString::to_string).collect::<Vec<_>>().join(",")
+        }).collect::<Vec<_>>();
+        buckets.sort();
+        writeln!(out, "rect={i} [{}]", buckets.join("/" )).unwrap();
+    }
+    print!("{out}");
+}

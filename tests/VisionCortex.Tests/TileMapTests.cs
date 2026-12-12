@@ -98,4 +98,57 @@ public sealed class TileMapTests
         Assert.Contains(1, crossing);
         Assert.DoesNotContain(2, crossing);
     }
+
+    [Fact]
+    public void Seeded_rectangles_and_points_match_complete_pinned_tile_queries()
+    {
+        var map = new TileMap<int>(83, 61, 9);
+        var rng = new Lcg(0x51A7);
+        var rectangles = new List<BoundingRect>();
+        for (var i = 0; i < 20; i++)
+        {
+            var x = rng.Range(-12, 96); var y = rng.Range(-12, 74);
+            var width = rng.Range(1, 38); var height = rng.Range(1, 34);
+            var rect = BoundingRect.NewXYWH(x, y, width, height);
+            map.AddRect(rect, 1000 + i);
+            rectangles.Add(rect);
+        }
+        var points = new List<PointI32>();
+        for (var i = 0; i < 30; i++)
+        {
+            var point = new PointI32(rng.Range(-12, 96), rng.Range(-12, 74));
+            map.AddPoint(point, i);
+            points.Add(point);
+        }
+
+        var output = new List<string> { $"grid={map.Columns}x{map.Rows} size={map.TileSize}" };
+        for (var i = 0; i < points.Count; i++)
+            output.Add($"point={i} {points[i].X},{points[i].Y} [{string.Join(',', map.QueryPoint(points[i]))}]");
+        for (var i = 0; i < rectangles.Count; i++)
+        {
+            var buckets = map.QueryRect(rectangles[i])
+                .Select(bucket => string.Join(',', bucket.Order()))
+                .Order(StringComparer.Ordinal);
+            output.Add($"rect={i} [{string.Join('/', buckets)}]");
+        }
+
+        var actual = string.Join("\n", output) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "TileMap", "tile-map-full-output.snap")).Replace("\r\n", "\n");
+        var expectedLines = fixture.Split('\n');
+        var actualLines = actual.Split('\n');
+        var firstDifference = Enumerable.Range(0, Math.Min(expectedLines.Length, actualLines.Length))
+            .FirstOrDefault(index => expectedLines[index] != actualLines[index]);
+        Assert.True(fixture == actual, $"TileMap output differs at line {firstDifference + 1}: Rust [{expectedLines[firstDifference]}], .NET [{actualLines[firstDifference]}]");
+    }
+
+    private sealed class Lcg(ulong seed)
+    {
+        private ulong _state = seed ^ 0x9E3779B97F4A7C15;
+        private ulong Next()
+        {
+            _state = unchecked(_state * 6364136223846793005 + 1442695040888963407);
+            return _state;
+        }
+        public int Range(int low, int high) => low + (int)(Next() % (uint)(high - low));
+    }
 }
