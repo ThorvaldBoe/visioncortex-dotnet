@@ -66,4 +66,15 @@ public sealed class ImageOperationTests
         Assert.Equal(16, a.Negative().Pixels.Count);
         Assert.Equal(11UL, a.Negative().Area);
     }
+
+    [Fact]
+    public void Diff_and_count_includes_the_packed_bitvec_padding_bits()
+    {
+        var empty = new BinaryImage(3, 3);
+        var negative = empty.Negative();
+        Assert.Equal(16, empty.DiffAndCount(negative));
+
+        var onePixel = BinaryImage.FromString("*--\n---\n---\n");
+        Assert.Equal(16, onePixel.DiffAndCount(onePixel.Negative()));
+    }
 }

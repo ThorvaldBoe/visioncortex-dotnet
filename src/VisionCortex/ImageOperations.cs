@@ -30,8 +30,12 @@ public sealed partial class BinaryImage
     public BinaryImage Difference(BinaryImage other) => Diff(other);
     public int DiffAndCount(BinaryImage other)
     {
-        EnsureSameDimensions(other);var count=0;
-        for(var i=0;i<checked(Width*Height);i++)if(_pixels[i]!=other._pixels[i])count++;
+        EnsureSameDimensions(other);
+        var left = ToBitBytes(_pixels);
+        var right = ToBitBytes(other._pixels);
+        var count = 0;
+        for (var i = 0; i < left.Length; i++)
+            count += System.Numerics.BitOperations.PopCount((uint)(left[i] ^ right[i]));
         return count;
     }
     public uint ClusteredDiff(BinaryImage other) => Diff(other).Significance(Area, uint.MaxValue);
