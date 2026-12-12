@@ -1,7 +1,13 @@
 namespace VisionCortex;
 
+/// <summary>Provides indexed channel access for color values.</summary>
+public interface IColorType<TValue> where TValue : struct
+{
+    TValue? Channel(int index);
+}
+
 /// <summary>RGBA color with 8-bit channels. <see cref="New"/> defaults alpha to 255.</summary>
-public readonly record struct Color(byte R, byte G, byte B, byte A)
+public readonly record struct Color(byte R, byte G, byte B, byte A) : IColorType<byte>
 {
     public Color(byte r, byte g, byte b) : this(r, g, b, 255) { }
 

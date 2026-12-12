@@ -55,6 +55,9 @@ public sealed class ColorSumTests
         Assert.Equal(new byte[] { 255, 0, 0 }, red.RgbBytes);
         Assert.Equal((byte)64, red.Channel(3));
         Assert.Null(red.Channel(4));
+        IColorType<byte> colorChannels = red;
+        Assert.Equal((byte)64, colorChannels.Channel(3));
+        Assert.Null(colorChannels.Channel(4));
         Assert.Equal(Color.Red, Color.FromName(ColorName.Red));
         Assert.Equal(Color.PaletteColor(0), Color.PaletteColor(8));
         Assert.Equal(new Color(3, 3, 3, 3), Color.Average4(new(0, 1, 2, 3), new(1, 2, 3, 4), new(2, 3, 4, 5), new(10, 7, 4, 1)));
