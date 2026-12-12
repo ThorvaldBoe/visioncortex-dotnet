@@ -28,6 +28,27 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Path_walker_matches_full_pinned_winding_sequences_for_rectangle_concavity_and_hole()
+    {
+        static PointI32[] Walk(string mask,PointI32 start,bool clockwise) =>
+            new PathWalker(BinaryImage.FromString(mask),start,clockwise).ToArray();
+
+        const string rectangle="***\n***\n";
+        Assert.Equal([new(0,0),new(3,0),new(3,2),new(0,2),new(0,0)],Walk(rectangle,new(0,0),true));
+        Assert.Equal([new(0,0),new(0,2),new(3,2),new(3,0),new(0,0)],Walk(rectangle,new(0,0),false));
+
+        const string concave="***\n*--\n***\n";
+        Assert.Equal([new(0,0),new(3,0),new(3,1),new(1,1),new(1,2),new(3,2),new(3,3),new(0,3),new(0,0)],
+            Walk(concave,new(0,0),true));
+        Assert.Equal([new(0,0),new(0,3),new(3,3),new(3,2),new(1,2),new(1,1),new(3,1),new(3,0),new(0,0)],
+            Walk(concave,new(0,0),false));
+
+        const string ring="*****\n*---*\n*---*\n*---*\n*****\n";
+        Assert.Equal([new(0,0),new(5,0),new(5,5),new(0,5),new(0,0)],Walk(ring,new(0,0),true));
+        Assert.Equal([new(1,1),new(4,1),new(4,4),new(1,4),new(1,1)],Walk(ring,new(1,1),true));
+    }
+
+    [Fact]
     public void Path_offset_and_float_conversion_preserve_point_order()
     {
         var path = new PathI32([new(2,3), new(-1,4)]);

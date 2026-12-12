@@ -180,17 +180,24 @@ public sealed class PathWalker : IEnumerable<PointI32>
         while (true)
         {
             if (curr == _start && length > 0) yield break;
-            var chosen = -1; var dir = -1;
-            var candidates = _clockwise ? new[] {0,2,4,6} : new[] {6,4,2,0};
-            foreach (var k in candidates)
+            var dir = -1;
+            while (true)
             {
-                var ahead = AheadOf(curr, (uint)k);
-                if (ahead == prev || ahead == prevPrev) continue;
-                var (a,b) = SideVecs((uint)k);
-                if (_image.GetPixelSafe(curr.X+a.X,curr.Y+a.Y) != _image.GetPixelSafe(curr.X+b.X,curr.Y+b.Y))
-                { if (dir != -1 && dir != k) break; chosen = k; dir = k; prevPrev = prev; prev = curr; curr = ahead; length++; }
+                var go = -1;
+                var candidates = _clockwise ? new[] {0,2,4,6} : new[] {6,4,2,0};
+                foreach (var k in candidates)
+                {
+                    var ahead = AheadOf(curr, (uint)k);
+                    if (ahead == prev || ahead == prevPrev) continue;
+                    var (a,b) = SideVecs((uint)k);
+                    if (_image.GetPixelSafe(curr.X+a.X,curr.Y+a.Y) != _image.GetPixelSafe(curr.X+b.X,curr.Y+b.Y))
+                    { go = k; break; }
+                }
+                if (go == -1) throw new InvalidOperationException("no way to go?");
+                if (dir != -1 && dir != go) break;
+                dir = go;
+                prevPrev = prev; prev = curr; curr = AheadOf(curr, (uint)go); length++;
             }
-            if (chosen == -1) throw new InvalidOperationException("no way to go?");
             if (length > 1_000_000) throw new InvalidOperationException("STUCK: shape should be broken down first without diagonally connected component");
             yield return curr;
         }
