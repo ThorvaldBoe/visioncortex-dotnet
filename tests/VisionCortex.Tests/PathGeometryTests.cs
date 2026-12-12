@@ -57,6 +57,26 @@ public sealed class PathGeometryTests
         Assert.True(double.IsNaN(nonfinite!.Value.Point.X));
         Assert.True(double.IsNaN(nonfinite.Value.Intersection.Mua));
         Assert.True(double.IsNaN(nonfinite.Value.Intersection.Mub));
+
+        var infinite = PathGeometry.FindIntersection(
+            new(double.PositiveInfinity, 0), new(1, 0), new(0, 1), new(1, 1));
+        Assert.NotNull(infinite);
+        Assert.True(double.IsNaN(infinite!.Value.Point.X));
+        Assert.True(double.IsNaN(infinite.Value.Point.Y));
+        Assert.True(double.IsNaN(infinite.Value.Intersection.Mua));
+        Assert.True(double.IsNaN(infinite.Value.Intersection.Mub));
+
+        var maximum = double.MaxValue;
+        var degenerate = PathGeometry.FindIntersection(
+            new(maximum, maximum), new(maximum, maximum),
+            new(maximum, maximum), new(maximum, maximum));
+        Assert.NotNull(degenerate);
+        Assert.True(double.IsPositiveInfinity(degenerate!.Value.Point.X));
+        Assert.True(double.IsPositiveInfinity(degenerate.Value.Point.Y));
+        Assert.True(degenerate.Value.Intersection.Coincide());
+
+        Assert.True(new Intersection(-0.001, 1.001).Inside());
+        Assert.True(new Intersection(-0.0010001, 0.5).Outside());
     }
 
     private static void AssertIntersection(PointF64 p1, PointF64 p2, PointF64 p3, PointF64 p4,

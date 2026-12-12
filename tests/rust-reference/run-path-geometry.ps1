@@ -57,6 +57,23 @@ mod edge_tests {
         let (point, intersection) = nonfinite.unwrap();
         assert!(point.x.is_nan());
         assert!(intersection.mua.is_nan() && intersection.mub.is_nan());
+
+        let infinite = util::find_intersection(
+            &PointF64::new(f64::INFINITY, 0.0), &PointF64::new(1.0, 0.0),
+            &PointF64::new(0.0, 1.0), &PointF64::new(1.0, 1.0));
+        let (point, intersection) = infinite.unwrap();
+        assert!(point.x.is_nan() && point.y.is_nan());
+        assert!(intersection.mua.is_nan() && intersection.mub.is_nan());
+
+        let maximum = f64::MAX;
+        let degenerate = util::find_intersection(
+            &PointF64::new(maximum, maximum), &PointF64::new(maximum, maximum),
+            &PointF64::new(maximum, maximum), &PointF64::new(maximum, maximum)).unwrap();
+        assert!(degenerate.0.x.is_infinite() && degenerate.0.y.is_infinite());
+        assert!(degenerate.1.coincide());
+
+        assert!(!util::Intersection { mua: -1e-3, mub: 1.001 }.outside());
+        assert!(util::Intersection { mua: -1.0001e-3, mub: 0.5 }.outside());
     }
 }
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
