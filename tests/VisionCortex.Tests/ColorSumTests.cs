@@ -61,4 +61,49 @@ public sealed class ColorSumTests
         Assert.Equal(13, ColorF64.New(new(3, 4, 12)).Magnitude);
         Assert.Throws<ArgumentOutOfRangeException>(() => new ColorI32(256, 0, 0).ToColor());
     }
+
+    [Theory]
+    [InlineData(255, 0, 0, 0, 1, 1)]
+    [InlineData(255, 128, 0, 128.0 / 1530, 1, 1)]
+    [InlineData(255, 0, 128, 701.0 / 765, 1, 1)]
+    [InlineData(128, 255, 0, 191.0 / 765, 1, 1)]
+    [InlineData(0, 255, 128, 319.0 / 765, 1, 1)]
+    [InlineData(0, 128, 255, 446.0 / 765, 1, 1)]
+    [InlineData(128, 0, 255, 574.0 / 765, 1, 1)]
+    [InlineData(0, 0, 0, 0, 0, 0)]
+    [InlineData(64, 64, 64, 0, 0, 64.0 / 255)]
+    public void HsvConversionCoversEachDominantChannelAndAchromaticCases(
+        byte r, byte g, byte b, double hue, double saturation, double value)
+    {
+        var actual = new Color(r, g, b).ToHsv();
+        Assert.Equal(hue, actual.H, 12);
+        Assert.Equal(saturation, actual.S, 12);
+        Assert.Equal(value, actual.V, 12);
+    }
+
+    [Fact]
+    public void PaletteMatchesEveryPinnedColorAndWrapsByEight()
+    {
+        Color[] expected =
+        [
+            new(216, 51, 74), new(255, 232, 96), new(160, 212, 104), new(72, 207, 173),
+            new(79, 193, 233), new(93, 156, 236), new(128, 103, 183), new(172, 146, 236),
+        ];
+
+        for (var index = 0; index < expected.Length; index++)
+        {
+            Assert.Equal(expected[index], Color.PaletteColor(index));
+            Assert.Equal(expected[index], Color.PaletteColor(index + 8));
+        }
+    }
+
+    [Fact]
+    public void ColorSumCheckedAdditionAndUnmergeFailuresMatchDebugRustOverflow()
+    {
+        var sum = new ColorSum { R = uint.MaxValue };
+        Assert.Throws<OverflowException>(() => sum.Add(new Color(1, 0, 0)));
+
+        sum = new ColorSum { Counter = 1 };
+        Assert.Throws<OverflowException>(() => sum.Unmerge(new ColorSum { Counter = 2 }));
+    }
 }
