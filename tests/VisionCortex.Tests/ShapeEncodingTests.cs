@@ -96,4 +96,69 @@ public sealed class ShapeEncodingTests
         var bin=ShapeEncoding.EncodeAsShapeEncoding(new BinaryImageSampler(binary,4));
         Assert.Equal(bin.Seq[0],gray.Seq[0]);Assert.Equal(bin.Seq[1],gray.Seq[1]);Assert.NotEqual(bin.Seq[2],gray.Seq[2]);
     }
+
+    [Fact]
+    public void Pinned_shape_encoding_oracle_matches_all_layers_strings_decode_and_diffs()
+    {
+        static (string Line, bool[] Bits) Serialize(string name, ShapeEncoding encoding, int size)
+        {
+            var layers = string.Join('/', encoding.Seq.Select(ShapeEncoding.BitsToBitString));
+            var bits = encoding.Bits();
+            var bitString = ShapeEncoding.BitsToBitString(bits);
+            var hex = encoding.HexString().Unwrap();
+            var trim = encoding.HexStringTrim().Unwrap();
+            var decoded = ShapeEncoding.DecodeFrom(new ShapeEncodingString.Hex(hex)).Image.ToString()
+                .Replace("\r", "").Replace("\n", "/").TrimEnd('/');
+            return ($"{name}|{size}|{layers}|{bitString}|{hex}|{trim}|{decoded}", bits.ToArray());
+        }
+
+        static (string Line, bool[] Bits) Binary(string name, string source)
+        {
+            var image = BinaryImage.FromString(source);
+            var (encoding, size) = ShapeEncoding.EncodeBinaryImageAsShapeEncoding(image);
+            return Serialize(name, encoding, size);
+        }
+
+        var rows = new List<string>();
+        foreach (var (name, source) in new[]
+        {
+            ("one", "*"),
+            ("two-diagonal", "*-\n-*"),
+            ("four-diagonal", "*---\n-*--\n--*-\n---*"),
+            ("four-mixed", "*-**\n-**-\n*--*\n--**"),
+        }) rows.Add(Binary(name, source).Line);
+
+        var gray = new ColorImage(4, 4);
+        for (var y = 0; y < 4; y++)
+        for (var x = 0; x < 4; x++)
+        {
+            var value = (x / 2, y / 2) switch { (0,0)=>127,(1,0)=>63,(0,1)=>191,_=>0 };
+            gray.SetPixel(x, y, new Color((byte)value, (byte)value, (byte)value));
+        }
+        var (grayEncoding, graySize) = ShapeEncoding.EncodeGrayscaleImageAsShapeEncodingAndSize(gray);
+        rows.Add(Serialize("grayscale", grayEncoding, graySize).Line);
+
+        const string upscaledMask = "**--****\n**--****\n--****--\n--****--\n**----**\n**----**\n----****\n----****";
+        var (upscaled, highBits) = Binary("eight-upscaled", upscaledMask);
+        rows.Add(upscaled);
+
+        (string Name, ShapeEncodingString Left, ShapeEncodingString Right)[] diffCases =
+        {
+            ("bit-same", new ShapeEncodingString.Bit("1"), new ShapeEncodingString.Bit("1")),
+            ("bit-prefix", new ShapeEncodingString.Bit("10010"), new ShapeEncodingString.Bit("10001")),
+            ("bit-weighted", new ShapeEncodingString.Bit("10010"), new ShapeEncodingString.Bit("00001")),
+            ("hex-pair", new ShapeEncodingString.Hex("5051040"), new ShapeEncodingString.Hex("5051000")),
+        };
+        foreach (var (name, left, right) in diffCases) rows.Add($"{name}|{left.Diff(right)}");
+
+        var a = ShapeEncoding.BitStringToBits("10010");
+        var b = ShapeEncoding.BitStringToBits("00001");
+        rows.Add($"diff-layers|{string.Join(',', Enumerable.Range(0, 3).Select(layer => ShapeEncoding.ShapeEncodingDiffLayer(a, b, layer)))}");
+        var lowBits = Binary("four-mixed", "*-**\n-**-\n*--*\n--**").Bits;
+        rows.Add($"upscale-prefix|{string.Concat(lowBits.Zip(highBits.Take(lowBits.Length), (x,y) => x == y ? '1' : '0'))}");
+
+        var actual = string.Join('\n', rows) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "full-output.snap"));
+        Assert.Equal(fixture, actual);
+    }
 }

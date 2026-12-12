@@ -20,5 +20,6 @@
     <None Update="Fixtures\Skeleton\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Paths\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Clusters\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\ShapeEncoding\*.snap" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
