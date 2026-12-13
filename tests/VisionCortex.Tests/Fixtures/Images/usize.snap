@@ -1,0 +1,4 @@
+binary=2x2;pixels=true,true,false;invalid=panic
+color=2x1;pixels=7,8,9,10,1,2,3,4;invalid=panic
+binary=2x2;pixels=true,true,false;invalid=panic
+color=2x1;pixels=7,8,9,10,1,2,3,4;invalid=panic

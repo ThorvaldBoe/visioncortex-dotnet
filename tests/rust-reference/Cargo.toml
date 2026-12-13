@@ -189,6 +189,10 @@ name = "sampler-usize"
 path = "sampler-usize.rs"
 
 [[bin]]
+name = "image-usize"
+path = "image-usize.rs"
+
+[[bin]]
 name = "shape-geometry"
 path = "shape-geometry.rs"
 

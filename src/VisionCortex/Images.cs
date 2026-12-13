@@ -8,6 +8,8 @@ public sealed partial class BinaryImage
     private readonly bool[] _pixels;
     public int Width { get; }
     public int Height { get; }
+    public nuint WidthUSize => (nuint)Width;
+    public nuint HeightUSize => (nuint)Height;
     public IReadOnlyList<bool> Pixels => _pixels;
 
     public BinaryImage() : this(0, 0) { }
@@ -16,6 +18,12 @@ public sealed partial class BinaryImage
     {
         ValidateDimensions(width, height);
         Width = width; Height = height; _pixels = new bool[checked(width * height)];
+    }
+
+    public BinaryImage(nuint width,nuint height)
+    {
+        var area=RustArithmetic.MultiplyNUInt(width,height);
+        Width=checked((int)width);Height=checked((int)height);_pixels=new bool[checked((int)area)];
     }
 
     private BinaryImage(int width, int height, bool[] pixels, bool allowPaddedBits)
@@ -32,12 +40,15 @@ public sealed partial class BinaryImage
         return new BinaryImage(Width, Height, (bool[])_pixels.Clone(), allowPaddedBits: true);
     }
     public bool GetPixel(int x, int y) => _pixels[Index(x, y)];
+    public bool GetPixel(nuint x,nuint y) => _pixels[NativeIndex(x,y)];
     public bool GetPixelAt(PointI32 point) => GetPixel(point.X, point.Y);
     public bool GetPixelSafe(int x, int y) => InBounds(x, y) && _pixels[y * Width + x];
     public bool GetPixelAtSafe(PointI32 point) => GetPixelSafe(point.X, point.Y);
     public void SetPixel(int x, int y, bool value) => _pixels[Index(x, y)] = value;
+    public void SetPixel(nuint x,nuint y,bool value) => _pixels[NativeIndex(x,y)] = value;
     public void SetPixelAt(PointI32 point, bool value) => SetPixel(point.X, point.Y, value);
     public void SetPixelIndex(int index, bool value) => _pixels[index] = value;
+    public void SetPixelIndex(nuint index,bool value) => _pixels[checked((int)index)] = value;
     public bool SetPixelSafe(int x, int y, bool value)
     {
         if (!InBounds(x, y)) return false;
@@ -116,6 +127,12 @@ public sealed partial class BinaryImage
         if (index >= _pixels.Length) throw new IndexOutOfRangeException("Pixel index is outside the image buffer.");
         return (int)index;
     }
+    private int NativeIndex(nuint x,nuint y)
+    {
+        var index=RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,(nuint)Width),x);
+        if(index>=(nuint)_pixels.Length)throw new IndexOutOfRangeException("Pixel index is outside the image buffer.");
+        return (int)index;
+    }
     private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
     internal bool[] CopyPixels() => (bool[])_pixels.Clone();
 
@@ -148,6 +165,8 @@ public sealed class ColorImage
     private readonly byte[] _pixels;
     public int Width { get; }
     public int Height { get; }
+    public nuint WidthUSize => (nuint)Width;
+    public nuint HeightUSize => (nuint)Height;
     public IReadOnlyList<byte> Pixels => _pixels;
 
     public ColorImage() : this(0, 0) { }
@@ -157,6 +176,12 @@ public sealed class ColorImage
         ArgumentOutOfRangeException.ThrowIfNegative(width);
         ArgumentOutOfRangeException.ThrowIfNegative(height);
         Width = width; Height = height; _pixels = new byte[checked(width * height * 4)];
+    }
+    public ColorImage(nuint width,nuint height)
+    {
+        var area=RustArithmetic.MultiplyNUInt(width,height);
+        var byteCount=RustArithmetic.MultiplyNUInt(area,4);
+        Width=checked((int)width);Height=checked((int)height);_pixels=new byte[checked((int)byteCount)];
     }
     public static ColorImage NewWH(int width, int height) => new(width, height);
     public static ColorImage FromRgbaBytes(int width, int height, byte[] pixels)
@@ -169,6 +194,12 @@ public sealed class ColorImage
         return image;
     }
     public Color GetPixel(int x, int y) => GetPixelAt(checked(y * Width + x));
+    public Color GetPixel(nuint x,nuint y) => GetPixelAt(RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,(nuint)Width),x));
+    public Color GetPixelAt(nuint index)
+    {
+        var i=NativeByteOffset(index);
+        return new(_pixels[i],_pixels[i+1],_pixels[i+2],_pixels[i+3]);
+    }
     public Color GetPixelAt(int index)
     {
         var i = checked(index * 4);
@@ -177,10 +208,23 @@ public sealed class ColorImage
     public Color? GetPixelSafe(int x, int y) => InBounds(x, y) ? GetPixel(x, y) : null;
     public Color? GetPixelAtPointSafe(PointI32 point) => GetPixelSafe(point.X, point.Y);
     public void SetPixel(int x, int y, Color color) => SetPixelAt(checked(y * Width + x), color);
+    public void SetPixel(nuint x,nuint y,Color color) => SetPixelAt(RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,(nuint)Width),x),color);
+    public void SetPixelAt(nuint index,Color color)
+    {
+        var i=NativeByteOffset(index);
+        _pixels[i]=color.R;_pixels[i+1]=color.G;_pixels[i+2]=color.B;_pixels[i+3]=color.A;
+    }
     public void SetPixelAt(int index, Color color)
     {
         var i = checked(index * 4);
         _pixels[i] = color.R; _pixels[i + 1] = color.G; _pixels[i + 2] = color.B; _pixels[i + 3] = color.A;
+    }
+    private int NativeByteOffset(nuint index)
+    {
+        var offset=RustArithmetic.MultiplyNUInt(index,4);
+        var last=RustArithmetic.AddNUInt(offset,3);
+        if(last>=(nuint)_pixels.Length)throw new IndexOutOfRangeException("Pixel index is outside the image buffer.");
+        return (int)offset;
     }
     public ColorImageIter Iter() => new(this);
     public IEnumerable<Color> PixelsAsColors()
