@@ -53,7 +53,7 @@ public static class PathSimplify
                 return RustArithmetic.MultiplyI32(delta, delta);
             }
             static double Length(PointI32 left, PointI32 right) =>
-                Math.Sqrt(RustArithmetic.AddI32(Square(left.X, right.X), Square(left.Y, right.Y)));
+                Math.Sqrt((double)Square(left.X, right.X) + Square(left.Y, right.Y));
 
             var l1 = Length(a, b);
             var l2 = Length(b, c);
@@ -80,7 +80,10 @@ public static class PathSimplify
             {
                 var maxPenalty = 0.0;
                 for (var j = last + 1; j < i; j++)
-                    maxPenalty = Math.Max(maxPenalty, EvaluatePenalty(points[last], points[j], points[i]));
+                {
+                    var penalty = EvaluatePenalty(points[last], points[j], points[i]);
+                    if (!double.IsNaN(penalty)) maxPenalty = Math.Max(maxPenalty, penalty);
+                }
                 if (maxPenalty >= tolerance)
                 {
                     last = i - 1;

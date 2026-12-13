@@ -396,4 +396,62 @@ public sealed class PathTests
             catch (OverflowException) { return "panic"; }
         }
     }
+
+    [Fact]
+    public void Seeded_public_path_simplifiers_match_complete_pinned_outputs_and_failures()
+    {
+        static ulong Next(ref ulong state)
+        {
+            state = unchecked(state * 6364136223846793005UL + 1442695040888963407UL);
+            return state;
+        }
+        static int Coordinate(ref ulong state, int caseIndex, int index)
+        {
+            var value = Next(ref state);
+            return ((caseIndex + index) % 5) switch
+            {
+                0 => (int)(value % 201) - 100,
+                1 => (int)(value % 60001) - 30000,
+                2 => new[] { int.MinValue, int.MinValue + 1, -1, 0, 1, int.MaxValue - 1, int.MaxValue }[(int)(value % 7)],
+                _ => unchecked((int)(uint)value),
+            };
+        }
+        static string Points(IEnumerable<PointI32> points) => string.Join(';', points.Select(point => $"{point.X},{point.Y}"));
+        static string Capture(Func<PathI32> simplify)
+        {
+            try { return "ok:" + Points(simplify().Path); }
+            catch (OverflowException) { return "panic"; }
+        }
+
+        var state = 0x51A7_5EED_0D15_CA11UL;
+        var lines = new List<string>(256);
+        for (var caseIndex = 0; caseIndex < 256; caseIndex++)
+        {
+            var length = 3 + (int)(Next(ref state) % 20);
+            var points = new PointI32[length];
+            for (var index = 0; index < length; index++)
+                points[index] = new(Coordinate(ref state, caseIndex, index), Coordinate(ref state, caseIndex, index + 1));
+            var path = new PathI32(points);
+            lines.Add($"case={caseIndex:000}|input={Points(points)}" +
+                $"|stair-cw={Capture(() => PathSimplify.RemoveStaircase(path, true))}" +
+                $"|stair-ccw={Capture(() => PathSimplify.RemoveStaircase(path, false))}" +
+                $"|penalties={Capture(() => PathSimplify.LimitPenalties(path))}");
+        }
+
+        var actual = string.Join('\n', lines) + "\n";
+#if DEBUG
+        const string fixtureName = "simplify-random-debug.snap";
+#else
+        const string fixtureName = "simplify-random-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", fixtureName)).Replace("\r\n", "\n");
+        if (fixture != actual)
+        {
+            var expectedLines = fixture.Split('\n');
+            var actualLines = actual.Split('\n');
+            var first = 0;
+            while (first < Math.Min(expectedLines.Length, actualLines.Length) && expectedLines[first] == actualLines[first]) first++;
+            Assert.Fail($"Path simplification output differs at line {first + 1}: Rust [{expectedLines.ElementAtOrDefault(first)}], .NET [{actualLines.ElementAtOrDefault(first)}]");
+        }
+    }
 }
