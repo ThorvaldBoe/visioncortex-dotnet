@@ -41,6 +41,15 @@ public sealed class ColorSumTests
     }
 
     [Fact]
+    public void ColorSumAverageUsesUnsignedIntegerDivisionBeforeByteTruncation()
+    {
+        var thirds = new ColorSum { R = 1024, G = 1, B = uint.MaxValue, A = 255, Counter = 3 };
+        Assert.Equal(new Color(85, 0, 85, 85), thirds.Average());
+        var wideDivisor = new ColorSum { R = uint.MaxValue, G = 65535, B = 256, Counter = 256 };
+        Assert.Equal(new Color(255, 255, 1, 0), wideDivisor.Average());
+    }
+
+    [Fact]
     public void ColorIntegerHelpersUseRgbOnlyAndBuildProfileOverflow()
     {
         var color = ColorI32.New(new Color(10, 20, 30, 0));
@@ -76,6 +85,8 @@ public sealed class ColorSumTests
         merge.Merge(new ColorSum { R = 1, Counter = 1 });
         var unmerge = new ColorSum();
         unmerge.Unmerge(new ColorSum { R = 1, Counter = 1 });
+        var thirdsAverage = new ColorSum { R = 1024, G = 1, B = uint.MaxValue, A = 255, Counter = 3 }.Average();
+        var wideDivisorAverage = new ColorSum { R = uint.MaxValue, G = 65535, B = 256, Counter = 256 }.Average();
         var max = new ColorI32(int.MaxValue, 0, 0);
         var min = new ColorI32(int.MinValue, 0, 0);
         var output = new[]
@@ -84,6 +95,8 @@ public sealed class ColorSumTests
             $"sum-sub={underflow.R},{underflow.G},{underflow.B},{underflow.A},{underflow.Counter}",
             $"sum-merge={merge.R},{merge.G},{merge.B},{merge.A},{merge.Counter}",
             $"sum-unmerge={unmerge.R},{unmerge.G},{unmerge.B},{unmerge.A},{unmerge.Counter}",
+            $"sum-average-thirds={thirdsAverage.R},{thirdsAverage.G},{thirdsAverage.B},{thirdsAverage.A}",
+            $"sum-average-wide-divisor={wideDivisorAverage.R},{wideDivisorAverage.G},{wideDivisorAverage.B},{wideDivisorAverage.A}",
             $"i32-add={max.Add(new(1, 0, 0)).R},0,0",
             $"i32-diff={new ColorI32(0, 0, 0).Diff(min).R},0,0",
             $"i32-distance-squared={max.DistanceSquared(new(0, 0, 0))}",

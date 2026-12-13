@@ -87,6 +87,14 @@ fn color_sum_accumulates_merges_and_truncates_average() {
 }
 
 #[test]
+fn color_sum_average_divides_u32_then_truncates_to_u8() {
+    let thirds = ColorSum { r: 1024, g: 1, b: u32::MAX, a: 255, counter: 3 };
+    assert_eq!(thirds.average(), Color::new_rgba(85, 0, 85, 85));
+    let wide_divisor = ColorSum { r: u32::MAX, g: 65535, b: 256, a: 0, counter: 256 };
+    assert_eq!(wide_divisor.average(), Color::new_rgba(255, 255, 1, 0));
+}
+
+#[test]
 #[should_panic]
 fn empty_color_sum_average_panics() {
     ColorSum::new().average();

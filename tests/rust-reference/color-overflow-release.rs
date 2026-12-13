@@ -17,6 +17,11 @@ fn main() {
     unmerge.unmerge(&ColorSum { r: 1, g: 0, b: 0, a: 0, counter: 1 });
     println!("sum-unmerge={},{},{},{},{}", unmerge.r, unmerge.g, unmerge.b, unmerge.a, unmerge.counter);
 
+    let thirds = ColorSum { r: 1024, g: 1, b: u32::MAX, a: 255, counter: 3 }.average();
+    println!("sum-average-thirds={},{},{},{}", thirds.r, thirds.g, thirds.b, thirds.a);
+    let wide_divisor = ColorSum { r: u32::MAX, g: 65535, b: 256, a: 0, counter: 256 }.average();
+    println!("sum-average-wide-divisor={},{},{},{}", wide_divisor.r, wide_divisor.g, wide_divisor.b, wide_divisor.a);
+
     let max = ColorI32 { r: i32::MAX, g: 0, b: 0 };
     let one = ColorI32 { r: 1, g: 0, b: 0 };
     let min = ColorI32 { r: i32::MIN, g: 0, b: 0 };
