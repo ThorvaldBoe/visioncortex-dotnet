@@ -33,6 +33,10 @@ fn main() {
     binary("binary-upscale", "*-\n-*", 4, None);
     binary("binary-nonsquare", "*-*\n--*", 5, None);
     binary("binary-crop", "*---*\n-**--\n--*-*\n", 5, Some(BoundingRect::new_x_y_w_h(1, 0, 3, 3)));
+    binary("binary-wide", "*-**-*", 7, None);
+    binary("binary-tall-narrow", "*\n-\n*\n-\n*", 7, None);
     grayscale("gray-nonsquare", &[0,64,128,192,255,17], 3, 2, 5);
     grayscale("gray-tall", &[255,128,0,64,192,32,220,11], 2, 4, 3);
+    grayscale("gray-wide", &[0,40,80,120,160,200,240], 7, 1, 5);
+    grayscale("gray-tall-narrow", &[255,210,170,130,90,50,10], 1, 7, 5);
 }

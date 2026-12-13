@@ -101,8 +101,12 @@ public sealed class SamplerAndStatisticsTests
             Binary("binary-upscale", "*-\n-*", 4, null),
             Binary("binary-nonsquare", "*-*\n--*", 5, null),
             Binary("binary-crop", "*---*\n-**--\n--*-*", 5, new BoundingRect(1, 0, 4, 3)),
+            Binary("binary-wide", "*-**-*", 7, null),
+            Binary("binary-tall-narrow", "*\n-\n*\n-\n*", 7, null),
             Gray("gray-nonsquare", [0,64,128,192,255,17], 3, 2, 5),
             Gray("gray-tall", [255,128,0,64,192,32,220,11], 2, 4, 3),
+            Gray("gray-wide", [0,40,80,120,160,200,240], 7, 1, 5),
+            Gray("gray-tall-narrow", [255,210,170,130,90,50,10], 1, 7, 5),
         }) + "\n";
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Samplers", "full-output.snap"));
