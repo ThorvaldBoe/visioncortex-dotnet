@@ -12,7 +12,7 @@ public sealed class ShapeOperationsTests
         Assert.Equal("*--\n*--\n",a.Diff(b).ToString());
         Assert.Equal("*-*\n**-\n",a.Union(b).ToString());
         Assert.Equal("--*\n-*-\n",a.Intersect(b).ToString());
-        Assert.Equal(2,a.DiffAndCount(b));
+        Assert.Equal((nuint)2,a.DiffAndCount(b));
         Assert.Equal(12u, BinaryImage.Popcount(0xF0F0000Fu));
         Assert.Throws<ArgumentException>(()=>a.Diff(new BinaryImage(1,1)));
     }

@@ -51,15 +51,15 @@ public sealed class ImageOperationTests
     {
         var a = BinaryImage.FromString("*-\n--\n");
         var b = BinaryImage.FromString("--\n-*");
-        Assert.Equal(2, a.DiffAndCount(b));
+        Assert.Equal((nuint)2, a.DiffAndCount(b));
 
         a = BinaryImage.FromString("---\n-*-\n---\n");
         b = BinaryImage.FromString("---\n-*-\n---\n");
-        Assert.Equal(0, a.DiffAndCount(b));
+        Assert.Equal((nuint)0, a.DiffAndCount(b));
 
         a = BinaryImage.FromString("*--\n-*-\n---\n");
         b = BinaryImage.FromString("---\n-*-\n--*\n");
-        Assert.Equal(2, a.DiffAndCount(b));
+        Assert.Equal((nuint)2, a.DiffAndCount(b));
 
         a = BinaryImage.FromString("*-*\n-*-\n*-*\n");
         Assert.Equal("-*-\n*-*\n-*-\n", a.Negative().ToString());
@@ -72,10 +72,10 @@ public sealed class ImageOperationTests
     {
         var empty = new BinaryImage(3, 3);
         var negative = empty.Negative();
-        Assert.Equal(16, empty.DiffAndCount(negative));
+        Assert.Equal((nuint)16, empty.DiffAndCount(negative));
 
         var onePixel = BinaryImage.FromString("*--\n---\n---\n");
-        Assert.Equal(16, onePixel.DiffAndCount(onePixel.Negative()));
+        Assert.Equal((nuint)16, onePixel.DiffAndCount(onePixel.Negative()));
     }
 
     [Fact]
