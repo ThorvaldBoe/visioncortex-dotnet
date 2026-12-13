@@ -39,4 +39,8 @@ fn main() {
     }
     let spiral_first = SpiralWalker::new(128).take(8).map(|(x, y)| format!("{x},{y}")).collect::<Vec<_>>().join(";");
     println!("spiral-first|{spiral_first}");
+    for size in [3usize, 5, 7, 9, 16] {
+        let points = SpiralWalker::new(size).map(|(x, y)| format!("{x},{y}")).collect::<Vec<_>>().join(";");
+        println!("spiral|{size}|{points}");
+    }
 }

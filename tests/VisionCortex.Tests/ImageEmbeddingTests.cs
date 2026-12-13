@@ -163,6 +163,11 @@ public sealed class ImageEmbeddingTests
         }
         var spiral = string.Join(';', new SpiralWalker(128).Take(8).Select(static point => $"{point.X},{point.Y}"));
         lines.Add($"spiral-first|{spiral}");
+        foreach (var size in new[] { 3, 5, 7, 9, 16 })
+        {
+            var points = string.Join(';', new SpiralWalker(size).Select(static point => $"{point.X},{point.Y}"));
+            lines.Add($"spiral|{size}|{points}");
+        }
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Embedding", "malformed-access.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
