@@ -83,6 +83,32 @@ public sealed class SplineTests
         output.Add("[single]");
         output.AddRange(SubdivideSmooth.FitPointsWithBezier(duplicates,10).Select(Format));
 
+        var fitEdges = new (string Name, PointF64[] Points, double Error)[]
+        {
+            ("empty", [], 10),
+            ("singleton", [new(3,-4)], 10),
+            ("two-points", [new(-2,1),new(8,5)], 10),
+            ("three-collinear", [new(0,0),new(3,6),new(9,18)], 1),
+            ("negative-tolerance", [new(0,0),new(1,3),new(4,2),new(7,0)], -1),
+            ("nan-tolerance", [new(0,0),new(1,3),new(4,2),new(7,0)], double.NaN),
+            ("infinite-tolerance", [new(0,0),new(1,3),new(4,2),new(7,0)], double.PositiveInfinity),
+        };
+        foreach (var (name, points, error) in fitEdges)
+        {
+            try
+            {
+                var curves = SubdivideSmooth.FitPointsWithBeziers(points, error);
+                output.Add($"fit-edge|{name}|multi=return:{string.Join("/",curves.Select(curve=>string.Join(";",curve.Select(Format))))}");
+            }
+            catch { output.Add($"fit-edge|{name}|multi=panic"); }
+            try
+            {
+                var curve = SubdivideSmooth.FitPointsWithBezier(points, error);
+                output.Add($"fit-edge|{name}|single=return:{string.Join(";",curve.Select(Format))}");
+            }
+            catch { output.Add($"fit-edge|{name}|single=panic"); }
+        }
+
         var sharp = new List<PointF64>();
         for (var i=0;i<=20;i++) sharp.Add(new(i*15.0,i*15.0));
         for (var i=1;i<=20;i++) sharp.Add(new(300+i*15.0,300-i*15.0));

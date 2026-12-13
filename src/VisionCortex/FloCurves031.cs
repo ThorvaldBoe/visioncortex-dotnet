@@ -37,7 +37,6 @@ internal static class FloCurves031
         }
         if(error<=maxError)return [[curve.Start,curve.C1,curve.C2,curve.End]];
         // The pinned fitter chooses an interior maximum-error sample as the recursive split.
-        split=Math.Clamp(split,1,points.Count-2);
         var center=Unit(((points[split-1]-points[split])+(points[split]-points[split+1]))*.5);
         var left=FitCubic(points.Take(split+1).ToList(),startTangent,center,maxError);
         var right=FitCubic(points.Skip(split).ToList(),center*-1.0,endTangent,maxError);
