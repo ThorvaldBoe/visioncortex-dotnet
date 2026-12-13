@@ -271,6 +271,19 @@ public sealed class TileMapTests
         output.Add($"over-two-million-outside [{string.Join(',', overTwoMillion.QueryPoint(new(3000, 2000)))}]");
         output.Add($"over-two-million-perimeter-count={largeBoundary.Length} [{string.Join('/', largeBoundary)}]");
 
+        var fourMillion = new TileMap<int>(4096, 1024, 1);
+        fourMillion.AddPoint(new(4095, 1023), 21);
+        fourMillion.AddPoint(new(5000, 2000), 22);
+        var edgeRect = BoundingRect.NewXYWH(4093, 1020, 3, 3);
+        fourMillion.AddRect(edgeRect, 23);
+        output.Add($"four-million-grid={fourMillion.Columns}x{fourMillion.Rows} buckets={(long)fourMillion.Columns * fourMillion.Rows}");
+        output.Add($"four-million-last [{string.Join(',', fourMillion.QueryPoint(new(4095, 1023)))}]");
+        output.Add($"four-million-outside [{string.Join(',', fourMillion.QueryPoint(new(5000, 2000)))}]");
+        var largestBoundary = fourMillion.QueryRect(edgeRect)
+            .Select(bucket => string.Join(',', bucket.Order()))
+            .Order(StringComparer.Ordinal).ToArray();
+        output.Add($"four-million-perimeter-count={largestBoundary.Length} [{string.Join('/', largestBoundary)}]");
+
         var actual = string.Join("\n", output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "TileMap", "tile-map-full-output.snap")).Replace("\r\n", "\n");
         var expectedLines = fixture.Split('\n');
