@@ -166,6 +166,33 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Checkerboard_components_pin_four_connected_paths_and_eight_connected_failure()
+    {
+        var image = BinaryImage.FromString("*-*\n-*-\n*-*");
+        var fourConnected = image.ToClusters(diagonal: false);
+        Assert.Equal(5, fourConnected.Count);
+        Assert.Equal(new[]
+        {
+            new BoundingRect(0,0,1,1), new(2,0,3,1), new(1,1,2,2), new(0,2,1,3), new(2,2,3,3),
+        }, fourConnected.Items.Select(cluster => cluster.Rect));
+        PointI32[][] paths =
+        [
+            [new(0,0), new(1,0), new(1,1), new(0,1), new(0,0)],
+            [new(2,0), new(3,0), new(3,1), new(2,1), new(2,0)],
+            [new(1,1), new(2,1), new(2,2), new(1,2), new(1,1)],
+            [new(0,2), new(1,2), new(1,3), new(0,3), new(0,2)],
+            [new(2,2), new(3,2), new(3,3), new(2,3), new(2,2)],
+        ];
+        for (var i = 0; i < paths.Length; i++)
+            Assert.Equal(paths[i], Assert.IsType<CompoundPathElement.IntegerPath>(fourConnected[i].ToCompoundPath().Paths[0]).Value.Path);
+
+        var eightConnected = Assert.Single(image.ToClusters(diagonal: true).Items);
+        Assert.Equal(5, eightConnected.Size);
+        Assert.Equal(new BoundingRect(0,0,3,3), eightConnected.Rect);
+        Assert.Throws<InvalidOperationException>(() => eightConnected.ToCompoundPath());
+    }
+
+    [Fact]
     public void Contour_offset_overflow_matches_rust_build_profile()
     {
         var image = BinaryImage.FromString("*");

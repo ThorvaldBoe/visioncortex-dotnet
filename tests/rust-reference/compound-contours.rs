@@ -1,4 +1,5 @@
 use std::fmt::Write;
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use visioncortex::{clusters::Cluster, BinaryImage, CompoundPathElement, PathSimplifyMode, PointI32};
 
 fn image() -> BinaryImage {
@@ -45,11 +46,16 @@ fn emit_diagonal_case(name: &str, image: &BinaryImage, diagonal: bool, out: &mut
     writeln!(out, "[{name}] clusters={}", clusters.len()).unwrap();
     for (index, cluster) in clusters.iter().enumerate() {
         writeln!(out, "cluster={index} size={} rect={},{},{},{}", cluster.size(), cluster.rect.left, cluster.rect.top, cluster.rect.right, cluster.rect.bottom).unwrap();
-        emit(&format!("{name}-{index}"), &cluster.to_compound_path(PathSimplifyMode::None, 0.0, 0.0, 0, 0.0), out);
+        let path = catch_unwind(AssertUnwindSafe(|| cluster.to_compound_path(PathSimplifyMode::None, 0.0, 0.0, 0, 0.0)));
+        match path {
+            Ok(path) => emit(&format!("{name}-{index}"), &path, out),
+            Err(_) => writeln!(out, "[{name}-{index}] contour=panic").unwrap(),
+        }
     }
 }
 
 fn main() {
+    std::panic::set_hook(Box::new(|_| {}));
     let image = image();
     let cluster = image.to_clusters(false).clusters.remove(0);
     assert_eq!(cluster.rect.left, 3);
@@ -70,6 +76,9 @@ fn main() {
     let diagonal = BinaryImage::from_string("*-\n-*");
     emit_diagonal_case("diagonal-four", &diagonal, false, &mut out);
     emit_diagonal_case("diagonal-eight", &diagonal, true, &mut out);
+    let checkerboard = BinaryImage::from_string("*-*\n-*-\n*-*");
+    emit_diagonal_case("checkerboard-four", &checkerboard, false, &mut out);
+    emit_diagonal_case("checkerboard-eight", &checkerboard, true, &mut out);
     let mut corner_touch = BinaryImage::new_w_h(7, 7);
     for y in 1..6 {
         for x in 1..6 {
