@@ -133,4 +133,10 @@ fn main() {
         .collect();
     let broad_refs: Vec<&str> = broad_rows.iter().map(String::as_str).collect();
     emit("larger-mixed-512x512", &broad_refs);
+
+    let mut over_512 = vec![vec!['-'; 513]; 513];
+    over_512[512][512] = '*';
+    let over_512_rows: Vec<String> = over_512.into_iter().map(|row| row.into_iter().collect()).collect();
+    let over_512_refs: Vec<&str> = over_512_rows.iter().map(String::as_str).collect();
+    emit("single-pixel-513x513", &over_512_refs);
 }

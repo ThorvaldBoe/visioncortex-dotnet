@@ -128,6 +128,11 @@ public sealed class SkeletonTests
         }).ToArray();
         Emit("larger-mixed-512x512", broadRows, output);
 
+        var over512 = new char[513][];
+        for (var y = 0; y < over512.Length; y++) over512[y] = Enumerable.Repeat('-', 513).ToArray();
+        over512[512][512] = '*';
+        Emit("single-pixel-513x513", over512.Select(static row => new string(row)).ToArray(), output);
+
         var actual=string.Join("\n",output)+"\n";
         var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Skeleton","skeleton-significance.snap")).Replace("\r\n","\n");
         if(fixture!=actual)
