@@ -49,6 +49,63 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Seeded_rectangular_transforms_match_all_coordinates_and_profile_failures()
+    {
+        static ulong Next(ref ulong state)
+        {
+            state = unchecked(state * 6364136223846793005UL + 1442695040888963407UL);
+            return state;
+        }
+        static int Coord(ref ulong state) => unchecked((int)Next(ref state));
+        static string CapturePoint(RectangularTransform transform, PointI32 point)
+        {
+            try { var output = transform.Transform(point); return $"ok:{output.X},{output.Y}"; }
+            catch (Exception) { return "panic"; }
+        }
+        static string CaptureRect(RectangularTransform transform, BoundingRect rect)
+        {
+            try { var output = transform.TransformRect(rect); return $"ok:{output.Left},{output.Top},{output.Right},{output.Bottom}"; }
+            catch (Exception) { return "panic"; }
+        }
+
+        var state = 0x5452_414e_5346_5631UL;
+        var lines = new List<string>(256);
+        for (var caseIndex = 0; caseIndex < 256; caseIndex++)
+        {
+            var aLeft = (int)(Next(ref state) % 2_000_001) - 1_000_000;
+            var aTop = (int)(Next(ref state) % 2_000_001) - 1_000_000;
+            var aWidth = 1 + (int)(Next(ref state) % 65535);
+            var aHeight = 1 + (int)(Next(ref state) % 65535);
+            var bWidth = 1 + (int)(Next(ref state) % 65535);
+            var bHeight = 1 + (int)(Next(ref state) % 65535);
+            var bLeft = Math.Clamp(Coord(ref state), int.MinValue, int.MaxValue - bWidth);
+            var bTop = Math.Clamp(Coord(ref state), int.MinValue, int.MaxValue - bHeight);
+            var a = new BoundingRect(aLeft, aTop, aLeft + aWidth, aTop + aHeight);
+            var b = new BoundingRect(bLeft, bTop, bLeft + bWidth, bTop + bHeight);
+            var transform = RectangularTransform.NewRectRect(a, b);
+            var point = new PointI32(Coord(ref state), Coord(ref state));
+            var rect = new BoundingRect(Coord(ref state), Coord(ref state), Coord(ref state), Coord(ref state));
+            lines.Add($"random-transform={caseIndex:000}|a={a.Left},{a.Top},{a.Right},{a.Bottom}|b={b.Left},{b.Top},{b.Right},{b.Bottom}|p={point.X},{point.Y}|point={CapturePoint(transform, point)}|r={rect.Left},{rect.Top},{rect.Right},{rect.Bottom}|rect={CaptureRect(transform, rect)}");
+        }
+
+        var actual = string.Join('\n', lines) + "\n";
+#if DEBUG
+        const string fixtureName = "rectangular-random-debug.snap";
+#else
+        const string fixtureName = "rectangular-random-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Transforms", fixtureName)).Replace("\r\n", "\n");
+        if (fixture != actual)
+        {
+            var expectedLines = fixture.Split('\n');
+            var actualLines = actual.Split('\n');
+            var first = 0;
+            while (first < Math.Min(expectedLines.Length, actualLines.Length) && expectedLines[first] == actualLines[first]) first++;
+            Assert.Fail($"Rectangular transform differs at line {first + 1}: Rust [{expectedLines.ElementAtOrDefault(first)}], .NET [{actualLines.ElementAtOrDefault(first)}]");
+        }
+    }
+
+    [Fact]
     public void Matrix_transpose_multiply_inverse_and_singular_behavior()
     {
         var matrix = new Matrix(new double[,] { { 1,0,0 }, { 3,5,0 }, { 2,1,8 } });
