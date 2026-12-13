@@ -104,15 +104,17 @@ public sealed class PolygonRandomizedParityTests
             }
             catch (Exception) { return "panic"; }
         }
-        static void EmitTouchingHoles(string name, PointF64[][] holePoints, List<string> lines)
+        static void EmitPolygonSet(string name, PointF64[] outerPoints, PointF64[][] holePoints, List<string> lines)
         {
-            var outer = Polygon.FromPointsAndIsHole([new(0, 0), new(10, 0), new(10, 10), new(0, 10)], false);
+            var outer = Polygon.FromPointsAndIsHole(outerPoints, false);
             var input = new[] { outer }.Concat(holePoints.Select(points => Polygon.FromPointsAndIsHole(points, true))).ToArray();
             lines.Add($"[{name}]|remove-holes={Detailed(() => HoleRemoval.RemoveHoles(input))}" +
                 $"|ear-all={Detailed(() => EarClipping.TriangulateAll(input))}" +
                 $"|monotone-all={Detailed(() => MonotonePartitioning.TriangulateAll(input))}" +
                 $"|optimal-all={Detailed(() => OptimalTriangulation.TriangulateAll(input))}");
         }
+        static void EmitTouchingHoles(string name, PointF64[][] holePoints, List<string> lines) =>
+            EmitPolygonSet(name, [new(0, 0), new(10, 0), new(10, 10), new(0, 10)], holePoints, lines);
         static void EmitTouchingHole(string name, PointF64[] holePoints, List<string> lines) =>
             EmitTouchingHoles(name, [holePoints], lines);
 
@@ -130,6 +132,8 @@ public sealed class PolygonRandomizedParityTests
         EmitTouchingHoles("two-holes-share-opposite-edges", [
             [new(0, 3), new(3, 3), new(3, 7), new(0, 7)],
             [new(7, 3), new(10, 3), new(10, 7), new(7, 7)]], lines);
+        EmitPolygonSet("collinear-outer-with-hole", [new(0, 0), new(5, 0), new(10, 0)], [
+            [new(2, 1), new(3, 2), new(4, 1)]], lines);
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "outcomes.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);

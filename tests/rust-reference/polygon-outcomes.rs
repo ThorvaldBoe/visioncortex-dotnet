@@ -46,10 +46,9 @@ fn detailed<T: PolygonInterface>(result: Result<Vec<T>, impl std::fmt::Display>)
     }
 }
 
-fn run_touching_holes(name: &str, hole_sets: &[&[(f64, f64)]]) {
+fn run_polygon_set(name: &str, outer_points: &[(f64, f64)], hole_sets: &[&[(f64, f64)]]) {
     let outer = Polygon::from_points_and_is_hole(
-        [(0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0)]
-            .iter().map(|&(x, y)| PointF64::new(x, y)).collect(), false,
+        outer_points.iter().map(|&(x, y)| PointF64::new(x, y)).collect(), false,
     );
     let mut input = vec![outer];
     for hole_points in hole_sets {
@@ -66,6 +65,10 @@ fn run_touching_holes(name: &str, hole_sets: &[&[(f64, f64)]]) {
     print!("|optimal-all={}", catch_unwind(AssertUnwindSafe(|| detailed(triangulate_opt_vec(input))))
         .unwrap_or_else(|_| "panic".to_string()));
     println!();
+}
+
+fn run_touching_holes(name: &str, hole_sets: &[&[(f64, f64)]]) {
+    run_polygon_set(name, &[(0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0)], hole_sets);
 }
 
 fn run_touching_hole(name: &str, hole_points: &[(f64, f64)]) {
@@ -87,5 +90,8 @@ fn main() {
     run_touching_holes("two-holes-share-opposite-edges", &[
         &[(0.0, 3.0), (3.0, 3.0), (3.0, 7.0), (0.0, 7.0)],
         &[(7.0, 3.0), (10.0, 3.0), (10.0, 7.0), (7.0, 7.0)],
+    ]);
+    run_polygon_set("collinear-outer-with-hole", &[(0.0, 0.0), (5.0, 0.0), (10.0, 0.0)], &[
+        &[(2.0, 1.0), (3.0, 2.0), (4.0, 1.0)],
     ]);
 }
