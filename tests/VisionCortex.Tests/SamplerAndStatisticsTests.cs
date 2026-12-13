@@ -5,6 +5,39 @@ namespace VisionCortex.Tests;
 public sealed class SamplerAndStatisticsTests
 {
     [Fact]
+    public void SamplersExposeNativeSizedDimensionsAndSampleCoordinates()
+    {
+        static string Capture(Func<nuint> call)
+        {
+            try { return call().ToString(System.Globalization.CultureInfo.InvariantCulture); }
+            catch (IndexOutOfRangeException) { return "panic"; }
+        }
+        var binaryImage = BinaryImage.FromString("*-*\n-**");
+        var binary = new BinaryImageSampler(binaryImage);
+        ISampler binaryInterface = binary;
+        Assert.Equal((nuint)binary.Size, binary.SizeUSize);
+        Assert.Equal((nuint)binary.Sample(0, 0, binary.Size, binary.Size), binary.Sample((nuint)0, (nuint)0, binary.SizeUSize, binary.SizeUSize));
+        Assert.Equal((nuint)binary.Sample(0, 0, binary.Size, binary.Size), binaryInterface.Sample((nuint)0, (nuint)0, binary.SizeUSize, binary.SizeUSize));
+        Assert.Equal((nuint)0, binary.Sample(nuint.MaxValue, nuint.MaxValue, nuint.MaxValue, nuint.MaxValue));
+        Assert.Throws<IndexOutOfRangeException>(() => binary.Sample(nuint.MaxValue - 1, 0, nuint.MaxValue, 1));
+
+        var colors = new ColorImage(2, 2);
+        colors.SetPixel(0, 0, new(0, 0, 0));
+        colors.SetPixel(1, 0, new(127, 127, 127));
+        colors.SetPixel(0, 1, new(255, 255, 255));
+        colors.SetPixel(1, 1, new(64, 64, 64));
+        var grayscale = new GrayscaleSampler(colors, (nuint)2);
+        ISampler grayscaleInterface = grayscale;
+        Assert.Equal((nuint)2, grayscale.Sample((nuint)0, (nuint)0, (nuint)2, (nuint)2));
+        Assert.Equal((nuint)grayscale.Size, grayscale.SizeUSize);
+        Assert.Equal((nuint)grayscale.Sample(0, 0, 2, 2), grayscaleInterface.Sample((nuint)0, (nuint)0, (nuint)2, (nuint)2));
+        var profile = $"binary=size={binary.SizeUSize};full={binary.Sample((nuint)0,(nuint)0,binary.SizeUSize,binary.SizeUSize)};empty={binary.Sample(nuint.MaxValue,nuint.MaxValue,nuint.MaxValue,nuint.MaxValue)};invalid={Capture(() => binary.Sample(nuint.MaxValue-1,0,nuint.MaxValue,1))}\n" +
+            $"gray=size={grayscale.SizeUSize};full={grayscale.Sample((nuint)0,(nuint)0,(nuint)2,(nuint)2)};empty={grayscale.Sample(nuint.MaxValue,nuint.MaxValue,nuint.MaxValue,nuint.MaxValue)};invalid={Capture(() => grayscale.Sample(nuint.MaxValue-1,0,nuint.MaxValue,1))}\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Samplers", "usize.snap")).Replace("\r\n", "\n");
+        Assert.Equal(profile + profile, fixture);
+    }
+
+    [Fact]
     public void Binary_sampler_matches_upstream_crop_resize_and_region_examples()
     {
         var source=BinaryImage.FromString("*---\n-*-\n--*-\n----\n");

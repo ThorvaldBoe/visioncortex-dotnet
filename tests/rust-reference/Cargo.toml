@@ -185,6 +185,10 @@ name = "spiral-usize"
 path = "spiral-usize.rs"
 
 [[bin]]
+name = "sampler-usize"
+path = "sampler-usize.rs"
+
+[[bin]]
 name = "shape-geometry"
 path = "shape-geometry.rs"
 

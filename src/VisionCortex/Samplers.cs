@@ -4,6 +4,8 @@ public interface ISampler
 {
     int Size { get; }
     int Sample(int left, int top, int right, int bottom);
+    nuint SizeUSize => (nuint)Size;
+    nuint Sample(nuint left,nuint top,nuint right,nuint bottom) => (nuint)Sample(checked((int)left),checked((int)top),checked((int)right),checked((int)bottom));
 }
 
 public sealed class BinaryImageSampler : ISampler
@@ -11,6 +13,8 @@ public sealed class BinaryImageSampler : ISampler
     public BinaryImage Image { get; }
     public BinaryImageSampler(BinaryImage image) : this(image, Math.Max(image.Width,image.Height)) { }
     public BinaryImageSampler(BinaryImage image,int samplerSize) : this(image,samplerSize,default) { }
+    public BinaryImageSampler(BinaryImage image,nuint samplerSize) : this(image,MaterializeSquareSize(samplerSize),default) { }
+    public BinaryImageSampler(BinaryImage image,nuint samplerSize,BoundingRect crop) : this(image,MaterializeSquareSize(samplerSize),crop) { }
     public BinaryImageSampler(BinaryImage image,int samplerSize,BoundingRect crop)
     {
         if(crop.Width!=crop.Height)throw new ArgumentException("Crop region must be square.",nameof(crop));
@@ -19,11 +23,24 @@ public sealed class BinaryImageSampler : ISampler
         else Image=ResampleSquareImage(image,crop,samplerSize);
     }
     public int Size=>Image.Width;
+    public nuint SizeUSize=>(nuint)Image.Width;
     public BoundingRect BoundingRect=>Image.GetBoundingRect();
     public int Sample(int left,int top,int right,int bottom)
     {
         var count=0;
         for(var y=top;y<bottom;y++)for(var x=left;x<right;x++)if(Image.GetPixel(x,y))count++;
+        return count;
+    }
+    public nuint Sample(nuint left,nuint top,nuint right,nuint bottom)
+    {
+        nuint count=0;
+        for(var y=top;y<bottom;y=RustArithmetic.AddNUInt(y,1))
+        for(var x=left;x<right;x=RustArithmetic.AddNUInt(x,1))
+        {
+            var index=RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,(nuint)Image.Width),x);
+            if(index>=(nuint)Image.Pixels.Count)throw new IndexOutOfRangeException();
+            if(Image.Pixels[(int)index])count=RustArithmetic.AddNUInt(count,1);
+        }
         return count;
     }
     public static BinaryImage ResampleSquareImage(BinaryImage image,BoundingRect crop,int newSize)
@@ -39,6 +56,8 @@ public sealed class BinaryImageSampler : ISampler
         }
         return result;
     }
+    public static BinaryImage ResampleSquareImage(BinaryImage image,BoundingRect crop,nuint newSize) =>
+        ResampleSquareImage(image,crop,MaterializeSquareSize(newSize));
     public static BinaryImage ResampleImage(BinaryImage image,int width,int height)=>ResampleImageWithCrop(image,default,width,height);
     public static BinaryImage ResampleImageWithCrop(BinaryImage image,BoundingRect crop,int width,int height)
     {
@@ -59,12 +78,19 @@ public sealed class BinaryImageSampler : ISampler
             if(!overlay||pixel)destination.SetPixel(RustArithmetic.AddI32(destinationRect.Left,x),RustArithmetic.AddI32(destinationRect.Top,y),pixel);
         }
     }
+    private static int MaterializeSquareSize(nuint size)
+    {
+        _=RustArithmetic.MultiplyNUInt(size,size);
+        return checked((int)size);
+    }
 }
 
 public sealed class GrayscaleSampler : ISampler
 {
     private readonly byte[] _red;
     public int Size { get; }
+    public nuint SizeUSize=>(nuint)Size;
+    public GrayscaleSampler(ColorImage image,nuint size) : this(image,MaterializeSize(size)) { }
     public GrayscaleSampler(ColorImage image,int size)
     {
         Size=size;_red=new byte[checked(size*size)];
@@ -88,5 +114,22 @@ public sealed class GrayscaleSampler : ISampler
             sum=RustArithmetic.AddU32(sum,(uint)(255-_red[(int)index]));
         }
         return (int)(sum/255);
+    }
+    public nuint Sample(nuint left,nuint top,nuint right,nuint bottom)
+    {
+        uint sum=0;
+        for(var y=top;y<bottom;y=RustArithmetic.AddNUInt(y,1))
+        for(var x=left;x<right;x=RustArithmetic.AddNUInt(x,1))
+        {
+            var index=RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,(nuint)Size),x);
+            if(index>=(nuint)_red.Length)throw new IndexOutOfRangeException();
+            sum=RustArithmetic.AddU32(sum,(uint)(255-_red[(int)index]));
+        }
+        return (nuint)(sum/255);
+    }
+    private static int MaterializeSize(nuint size)
+    {
+        _=RustArithmetic.MultiplyNUInt(size,size);
+        return checked((int)size);
     }
 }
