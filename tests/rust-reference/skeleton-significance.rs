@@ -115,4 +115,22 @@ fn main() {
         .collect();
     let larger_refs: Vec<&str> = larger_rows.iter().map(String::as_str).collect();
     emit("larger-mixed-257x193", &larger_refs);
+
+    let mut broad = BinaryImage::new_w_h(512, 512);
+    let mut state = 0xA4C3_1F29u32;
+    for y in 0..512 {
+        for x in 0..512 {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            broad.set_pixel(x, y, state & 1 == 0);
+        }
+    }
+    for y in 128..384 { for x in 128..384 { broad.set_pixel(x, y, true); } }
+    for x in 0..512 { broad.set_pixel(x, 32, true); }
+    let broad_rows: Vec<String> = (0..broad.height)
+        .map(|y| (0..broad.width).map(|x| if broad.get_pixel(x, y) { '*' } else { '-' }).collect())
+        .collect();
+    let broad_refs: Vec<&str> = broad_rows.iter().map(String::as_str).collect();
+    emit("larger-mixed-512x512", &broad_refs);
 }
