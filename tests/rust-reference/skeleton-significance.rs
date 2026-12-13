@@ -54,4 +54,20 @@ fn main() {
         "---------------", "---**----------", "---**----------",
     ]);
     emit("diagonally-touching-blocks", &["**----", "**----", "----**", "----**"]);
+
+    let mut state = 0x5A17_2026u32;
+    let rows: Vec<String> = (0..19)
+        .map(|_| {
+            (0..31)
+                .map(|_| {
+                    state ^= state << 13;
+                    state ^= state >> 17;
+                    state ^= state << 5;
+                    if state & 7 < 4 { '*' } else { '-' }
+                })
+                .collect()
+        })
+        .collect();
+    let row_refs: Vec<&str> = rows.iter().map(String::as_str).collect();
+    emit("seeded-random", &row_refs);
 }

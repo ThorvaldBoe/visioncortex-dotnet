@@ -20,6 +20,21 @@ public sealed class SkeletonTests
             "---------------","-***-----*****-","-***-----*****-","---------*****-",
             "---------------","---**----------","---**----------"],output);
         Emit("diagonally-touching-blocks",["**----","**----","----**","----**"],output);
+        uint state = 0x5A17_2026;
+        var randomRows = new string[19];
+        for (var y = 0; y < randomRows.Length; y++)
+        {
+            var row = new char[31];
+            for (var x = 0; x < row.Length; x++)
+            {
+                state ^= state << 13;
+                state ^= state >> 17;
+                state ^= state << 5;
+                row[x] = (state & 7) < 4 ? '*' : '-';
+            }
+            randomRows[y] = new string(row);
+        }
+        Emit("seeded-random",randomRows,output);
 
         var actual=string.Join("\n",output)+"\n";
         var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Skeleton","skeleton-significance.snap")).Replace("\r\n","\n");
