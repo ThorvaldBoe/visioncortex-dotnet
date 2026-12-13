@@ -39,7 +39,7 @@ public sealed class PolygonRandomizedParityTests
     }
 
     [Fact]
-    public void First_twelve_pinned_random_polygons_match_every_triangulation_coordinate_bit()
+    public void All_two_hundred_pinned_random_polygons_match_every_triangulation_coordinate_bit()
     {
         static string Bits(double value) => unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16");
         static void EmitPolygon(string name, Polygon polygon, List<string> lines)
@@ -55,7 +55,7 @@ public sealed class PolygonRandomizedParityTests
 
         var rng = new Lcg(0xC0FFEE);
         var lines = new List<string>();
-        for (var iteration = 0; iteration < 12; iteration++)
+        for (var iteration = 0; iteration < 200; iteration++)
         {
             var polygon = RandomSimplePolygon(rng);
             lines.Add($"[iter={iteration:00}]");

@@ -48,7 +48,7 @@ fn emit_group(name: &str, polygons: &[Polygon], output: &mut String) {
 fn main() {
     let mut rng = Lcg::new(0xC0FFEE);
     let mut output = String::new();
-    for iteration in 0..12 {
+    for iteration in 0..200 {
         let polygon = random_simple_polygon(&mut rng);
         writeln!(output, "[iter={iteration:02}]").unwrap();
         emit_polygon("input", &polygon, &mut output);
