@@ -110,4 +110,13 @@ internal static class RustArithmetic
         return unchecked(left - right);
 #endif
     }
+
+    public static ulong AddU64(ulong left, ulong right)
+    {
+#if DEBUG
+        return checked(left + right);
+#else
+        return unchecked(left + right);
+#endif
+    }
 }

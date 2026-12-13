@@ -157,17 +157,23 @@ public sealed class SamplerAndStatisticsTests
     }
 
     [Fact]
-    public void StatisticIntegerArithmeticThrowsLikeDefaultRustTestBuildOnOverflow()
+    public void StatisticIntegerArithmeticMatchesRustBuildProfileOnOverflow()
     {
         var sum = new SimpleStatBuilder();
         for (var i = 0; i < 46_341; i++) sum.Add(46_340);
-        Assert.Throws<OverflowException>(() => sum.Add(46_340));
-
         var square = new SimpleStatBuilder();
+#if DEBUG
+        Assert.Throws<OverflowException>(() => sum.Add(46_340));
         Assert.Throws<OverflowException>(() => square.Add(46_341));
-
         Assert.Throws<OverflowException>(() => SampleStatBuilder.Median([int.MaxValue, int.MaxValue]));
         Assert.Throws<OverflowException>(() => SampleStatBuilder.MedianFrequency(
             [1, 2], new Dictionary<int, int> { [1] = int.MaxValue, [2] = 1 }));
+#else
+        sum.Add(46_340);
+        square.Add(46_341);
+        Assert.Equal(-1, SampleStatBuilder.Median([int.MaxValue, int.MaxValue]));
+        Assert.Equal(-1_073_741_824, SampleStatBuilder.MedianFrequency(
+            [1, 2], new Dictionary<int, int> { [1] = int.MaxValue, [2] = 1 }));
+#endif
     }
 }

@@ -8,10 +8,10 @@ public sealed class SimpleStatBuilder
     private int _sum;private ulong _squareSum;private uint _count;
     public void Add(int value)
     {
-        _sum = checked(_sum + value);
-        var square = unchecked((ulong)checked(value * value));
-        _squareSum = checked(_squareSum + square);
-        _count = checked(_count + 1);
+        _sum = RustArithmetic.AddI32(_sum, value);
+        var square = unchecked((ulong)RustArithmetic.MultiplyI32(value, value));
+        _squareSum = RustArithmetic.AddU64(_squareSum, square);
+        _count = RustArithmetic.AddU32(_count, 1);
     }
     public SimpleStat Build()
     {
@@ -24,7 +24,7 @@ public sealed class SimpleStatBuilder
 public sealed class SampleStatBuilder
 {
     private readonly SimpleStatBuilder _simple=new();private readonly List<int> _sequence=[];private readonly Dictionary<int,int> _histogram=[];
-    public void Add(int value){_simple.Add(value);_histogram[value]=checked(_histogram.GetValueOrDefault(value)+1);_sequence.Add(value);}
+    public void Add(int value){_simple.Add(value);_histogram[value]=RustArithmetic.AddI32(_histogram.GetValueOrDefault(value),1);_sequence.Add(value);}
     public SampleStat Build()
     {
         var basic=_simple.Build();_sequence.Sort();
@@ -36,12 +36,12 @@ public sealed class SampleStatBuilder
     public static int Median(IReadOnlyList<int> sorted)
     {
         if(sorted.Count==0)return 0;var mid=sorted.Count/2;
-        return sorted.Count%2==0?checked(sorted[mid-1]+sorted[mid])/2:sorted[mid];
+        return sorted.Count%2==0?RustArithmetic.AddI32(sorted[mid-1],sorted[mid])/2:sorted[mid];
     }
     public static int MedianFrequency(IReadOnlyList<int> sorted,IReadOnlyDictionary<int,int> histogram)
     {
         if(sorted.Count==0)return 0;var mid=sorted.Count/2;
-        return sorted.Count%2==0?checked(histogram.GetValueOrDefault(sorted[mid-1])+histogram.GetValueOrDefault(sorted[mid]))/2:histogram.GetValueOrDefault(sorted[mid]);
+        return sorted.Count%2==0?RustArithmetic.AddI32(histogram.GetValueOrDefault(sorted[mid-1]),histogram.GetValueOrDefault(sorted[mid]))/2:histogram.GetValueOrDefault(sorted[mid]);
     }
 }
 
