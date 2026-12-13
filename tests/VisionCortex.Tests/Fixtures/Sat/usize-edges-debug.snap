@@ -1,0 +1,5 @@
+sum-x-cast-wrap=60
+sum-max-cast=panic
+sum-add-wrap=panic
+sum-zero-width=panic
+mean-area-overflow-bits=panic

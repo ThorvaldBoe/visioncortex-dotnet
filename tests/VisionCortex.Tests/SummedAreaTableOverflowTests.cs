@@ -29,6 +29,30 @@ public sealed class SummedAreaTableOverflowTests
     }
 
     [Fact]
+    public void Summed_area_pointer_sized_queries_match_rust_cast_and_overflow_order()
+    {
+        var image = new ColorImage(1, 1);
+        image.SetPixel(0, 0, new(30, 60, 90));
+        var table = SummedAreaTable.FromColorImage(image);
+        var wrap = (nuint)1 << 32;
+        var actual = string.Join('\n', new[]
+        {
+            $"sum-x-cast-wrap={Capture(() => table.GetRegionSum(wrap, 0, 1, 1))}",
+            $"sum-max-cast={Capture(() => table.GetRegionSum(nuint.MaxValue, 0, 1, 1))}",
+            $"sum-add-wrap={Capture(() => table.GetRegionSum(nuint.MaxValue, 0, 2, 1))}",
+            $"sum-zero-width={Capture(() => table.GetRegionSum(0, 0, 0, 1))}",
+            $"mean-area-overflow-bits={CaptureF64Bits(() => table.GetRegionMean(0, 0, wrap + 1, wrap + 1))}"
+        }) + "\n";
+#if DEBUG
+        const string fixtureName = "usize-edges-debug.snap";
+#else
+        const string fixtureName = "usize-edges-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Sat", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Summed_area_accumulation_matches_pinned_u32_overflow_profiles()
     {
         const int width = 16_843_010;
@@ -53,6 +77,12 @@ public sealed class SummedAreaTableOverflowTests
     private static string Capture(Func<double> operation)
     {
         try { return operation().ToString("R", System.Globalization.CultureInfo.InvariantCulture); }
+        catch (Exception) { return "panic"; }
+    }
+
+    private static string CaptureF64Bits(Func<double> operation)
+    {
+        try { return unchecked((ulong)BitConverter.DoubleToInt64Bits(operation())).ToString("x16", System.Globalization.CultureInfo.InvariantCulture); }
         catch (Exception) { return "panic"; }
     }
 }

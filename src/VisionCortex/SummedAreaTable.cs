@@ -59,6 +59,22 @@ public sealed class SummedAreaTable
     }
     public double GetRegionMean(int x, int y, int width, int height) => (double)GetRegionSum(x, y, width, height) / (width * (double)height);
 
+    /// <summary>Queries the region using Rust's pointer-sized unsigned coordinates and dimensions.</summary>
+    public uint GetRegionSum(nuint x, nuint y, nuint width, nuint height)
+    {
+        var right = RustArithmetic.SubtractNUInt(RustArithmetic.AddNUInt(x, width), 1);
+        var bottom = RustArithmetic.SubtractNUInt(RustArithmetic.AddNUInt(y, height), 1);
+        return GetRegionSum(new(unchecked((int)x), unchecked((int)y)),
+            new(unchecked((int)right), unchecked((int)bottom)));
+    }
+
+    /// <summary>Computes the mean using Rust's pointer-sized unsigned region arithmetic.</summary>
+    public double GetRegionMean(nuint x, nuint y, nuint width, nuint height)
+    {
+        var sum = GetRegionSum(x, y, width, height);
+        return sum / (double)RustArithmetic.MultiplyNUInt(width, height);
+    }
+
     private static uint Get(uint[] sums, int stride, int x, int y, int width = int.MaxValue, int height = int.MaxValue) =>
         x >= 0 && y >= 0 && x < width && y < height ? sums[checked(y * stride + x)] : 0;
 }
