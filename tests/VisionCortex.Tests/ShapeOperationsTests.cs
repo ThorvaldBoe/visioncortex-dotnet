@@ -186,6 +186,23 @@ public sealed class ShapeOperationsTests
         foreach (var depth in new[] { 0, 1, 2, 8, 32, 193, int.MaxValue })
             lines.Add($"large-mixed depth={depth}\n{Shape.ErodeInterior(largeMixed, depth)}");
 
+        var largerMixed = new BinaryImage(513, 385);
+        var largerState = 0x19D3_5B7Fu;
+        for (var y = 0; y < largerMixed.Height; y++)
+        for (var x = 0; x < largerMixed.Width; x++)
+        {
+            largerState ^= largerState << 13;
+            largerState ^= largerState >> 17;
+            largerState ^= largerState << 5;
+            largerMixed.SetPixel(x, y, (largerState & 7) < 4);
+        }
+        for (var y = 60; y < 320; y++)
+        for (var x = 100; x < 410; x++) largerMixed.SetPixel(x, y, true);
+        for (var x = 0; x < largerMixed.Width; x++) largerMixed.SetPixel(x, 20, true);
+        lines.Add($"larger-mixed=513x385\n{largerMixed}");
+        foreach (var depth in new[] { 0, 1, 2, 16, 64, 192, int.MaxValue })
+            lines.Add($"larger-mixed depth={depth}\n{Shape.ErodeInterior(largerMixed, depth)}");
+
         foreach (var (width, height) in new[] { (0, 0), (0, 5), (6, 0), (1, 1), (1, 9), (9, 1), (2, 13), (13, 2), (3, 3), (4, 7), (7, 4), (17, 11), (41, 5), (5, 41) })
         {
             var generated = new BinaryImage(width, height);
