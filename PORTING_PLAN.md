@@ -40,7 +40,7 @@ The target applies MIT OR Apache-2.0, matching the pinned 0.9.3 manifest and bot
 5. Compare translated test behavior against Rust expectations and record intentional differences.
 
 ## Current status
-The source report is in [docs/VTRACER_SURFACE.md](docs/VTRACER_SURFACE.md). Baselines are VisionCortex 0.9.3 at commit `0062088c89645aac76c00e066deb7e8f53980dd7` (the release commit has no `0.9.3` Git tag) and VTracer tag `1.0.0` at `f045d9e93ad89cbd0339d998a5337d3c8d937a75`. C# implementations now span the baseline's public module groups; full parity remains in progress. Neither upstream checkout is modified.
+The source report is in [docs/VTRACER_SURFACE.md](docs/VTRACER_SURFACE.md). Baselines are VisionCortex 0.9.3 at commit `0062088c89645aac76c00e066deb7e8f53980dd7` (the release commit has no `0.9.3` Git tag) and VTracer tag `1.0.0` at `f045d9e93ad89cbd0339d998a5337d3c8d937a75`. C# implementations now span the baseline's public module groups; full parity remains in progress. Neither upstream checkout is modified. The latest bounds edge comparison preserves the Rust `i32` overflow in closest-point area validation.
 
 | Milestone | Status |
 |---|---|

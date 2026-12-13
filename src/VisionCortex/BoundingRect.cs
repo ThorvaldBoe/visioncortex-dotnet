@@ -83,7 +83,7 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
 
     public PointI32 ClosestPointInside(PointI32 p)
     {
-        if (!HavePointOnBoundary(p) || (long)Width * Height <= 1) throw new ArgumentException("Point must be on the boundary of a rectangle with area greater than one.", nameof(p));
+        if (!HavePointOnBoundary(p) || Area <= 1) throw new ArgumentException("Point must be on the boundary of a rectangle with area greater than one.", nameof(p));
         return p + new PointI32(p.X == Left ? 1 : p.X == Right ? -1 : 0, p.Y == Top ? 1 : p.Y == Bottom ? -1 : 0);
     }
 

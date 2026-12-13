@@ -16,6 +16,7 @@ public sealed class BoundingRectTests
         static string Rect(BoundingRect value) => $"{value.Left},{value.Top},{value.Right},{value.Bottom}";
         static string ClosestOutsideMax() { var p = new BoundingRect(0, 0, int.MaxValue, 1).ClosestPointOutside(new(int.MaxValue, 0)); return $"{p.X},{p.Y}"; }
         static string ClosestOutsideMin() { var p = new BoundingRect(int.MinValue, 0, int.MinValue + 1, 1).ClosestPointOutside(new(int.MinValue, 0)); return $"{p.X},{p.Y}"; }
+        static string ClosestInsideAreaOverflow() { var p = BoundingRect.NewXYWH(0, 0, 50_000, 50_000).ClosestPointInside(new(0, 0)); return $"{p.X},{p.Y}"; }
 
         var lines = new[]
         {
@@ -34,6 +35,7 @@ public sealed class BoundingRectTests
             $"squared-distance-sum={Capture(() => default(BoundingRect).SquaredDistance(new(32_768, 32_768, 32_768, 32_768)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
             $"closest-outside-max={Capture(ClosestOutsideMax)}",
             $"closest-outside-min={Capture(ClosestOutsideMin)}",
+            $"closest-inside-area-overflow={Capture(ClosestInsideAreaOverflow)}",
             $"boundary-tolerance-cast={Capture(() => new BoundingRect(0, 0, 10, 10).HavePointOnBoundary(new(0, 0), uint.MaxValue).ToString().ToLowerInvariant())}",
             $"boundary-tolerance-overflow={Capture(() => new BoundingRect(0, int.MinValue, 10, int.MinValue + 10).HavePointOnBoundary(new(0, int.MinValue), 1).ToString().ToLowerInvariant())}"
         };
