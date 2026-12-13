@@ -5,27 +5,39 @@ namespace VisionCortex.PolyPartition;
 /// <summary>Vertex links used by the monotone polygon sweep.</summary>
 public sealed record MonotoneVertex
 {
+    private nuint _previous;
+    private nuint _next;
     public PointF64 P { get; set; }
-    public int Previous { get; set; }
-    public int Next { get; set; }
+    public int Previous { get => checked((int)_previous); set => _previous = (nuint)value; }
+    public int Next { get => checked((int)_next); set => _next = (nuint)value; }
+    public nuint PreviousUSize { get => _previous; set => _previous = value; }
+    public nuint NextUSize { get => _next; set => _next = value; }
 }
 
 /// <summary>An edge ordered by its sweep-line position and then vertex index.</summary>
 public sealed class ScanLineEdge : IComparable<ScanLineEdge>, IEquatable<ScanLineEdge>
 {
-    public int Index { get; set; }
+    private nuint _index;
+    public nuint IndexUSize { get => _index; set => _index = value; }
     public PointF64 P1 { get; set; }
     public PointF64 P2 { get; set; }
 
     public ScanLineEdge() { }
-    public ScanLineEdge(int index, PointF64 p1, PointF64 p2) => (Index, P1, P2) = (index, p1, p2);
+    public ScanLineEdge(int index, PointF64 p1, PointF64 p2) => (IndexUSize, P1, P2) = ((nuint)index, p1, p2);
+    public ScanLineEdge(nuint index, PointF64 p1, PointF64 p2) => (IndexUSize, P1, P2) = (index, p1, p2);
+
+    public int Index
+    {
+        get => checked((int)_index);
+        set => _index = (nuint)value;
+    }
 
     public bool IsSamePositionAs(ScanLineEdge other) =>
         PolygonPredicates.PointApproximately(P1, other.P1) && PolygonPredicates.PointApproximately(P2, other.P2);
 
     public bool IsLeftOf(ScanLineEdge other)
     {
-        if (IsSamePositionAs(other)) return Index < other.Index;
+        if (IsSamePositionAs(other)) return IndexUSize < other.IndexUSize;
         if (PolygonPredicates.Approximately(other.P1.Y, other.P2.Y))
         {
             if (PolygonPredicates.Approximately(P1.Y, P2.Y)) return P1.Y < other.P1.Y;
@@ -57,9 +69,10 @@ public sealed class EdgeVec
 {
     public List<EdgeVecPtr> Vec { get; } = [];
     public int Count => Vec.Count;
-    public int Len() => Vec.Count;
+    public nuint Len() => (nuint)Vec.Count;
     public bool IsEmpty() => Vec.Count == 0;
     public ScanLineEdge? GetEdgeCopy(int index) => (uint)index < (uint)Vec.Count ? Copy(Vec[index].Value) : null;
+    public ScanLineEdge? GetEdgeCopy(nuint index) => index < (nuint)Vec.Count ? Copy(Vec[(int)index].Value) : null;
 
     public EdgeVecPtr? Insert(ScanLineEdge edge)
     {
@@ -79,6 +92,7 @@ public sealed class EdgeVec
     }
 
     public int LowerBound(ScanLineEdge edge) => Find(edge).InsertIndex;
+    public nuint LowerBoundUSize(ScanLineEdge edge) => (nuint)Find(edge).InsertIndex;
 
     /// <summary>Returns the matching index, if present, and otherwise the insertion point.</summary>
     public (int? FoundIndex, int InsertIndex) Find(ScanLineEdge edge)
@@ -95,7 +109,14 @@ public sealed class EdgeVec
         return low < Vec.Count && Vec[low].Value.CompareTo(edge) == 0 ? (low, low) : (null, low);
     }
 
-    private static ScanLineEdge Copy(ScanLineEdge edge) => new(edge.Index, edge.P1, edge.P2);
+    /// <summary>Rust usize-shaped result for source-compatible callers.</summary>
+    public (nuint? FoundIndex, nuint InsertIndex) FindUSize(ScanLineEdge edge)
+    {
+        var (found, insertion) = Find(edge);
+        return (found is { } index ? (nuint)index : null, (nuint)insertion);
+    }
+
+    private static ScanLineEdge Copy(ScanLineEdge edge) => new(edge.IndexUSize, edge.P1, edge.P2);
 }
 
 /// <summary>Public helper operations exported by VisionCortex's polygon utility module.</summary>
@@ -134,6 +155,17 @@ public static class PolygonUtilities
         if (edgePointers[secondCopy] is { } secondEdge) secondEdge.Value.Index = secondCopy;
     }
 
+    /// <summary>Native-sized overload matching the Rust usize indices.</summary>
+    public static void AddDiagonal(List<MonotoneVertex> vertices, ref nuint numVertices,
+        nuint index1, nuint index2, List<VertexType> vertexTypes, List<EdgeVecPtr?> edgePointers, List<nuint> helpers)
+    {
+        var count = checked((int)numVertices);
+        var helperIndices = helpers.Select(checkedIndex => checked((int)checkedIndex)).ToList();
+        AddDiagonal(vertices, ref count, checked((int)index1), checked((int)index2), vertexTypes, edgePointers, helperIndices);
+        for (var i = 0; i < helperIndices.Count; i++) helpers[i] = (nuint)helperIndices[i];
+        numVertices = (nuint)count;
+    }
+
     public static void UpdateVertexReflexity(int index, List<PartitionVertex> vertices)
     {
         ArgumentNullException.ThrowIfNull(vertices);
@@ -142,6 +174,9 @@ public static class PolygonUtilities
         var next = vertices[vertex.Next].GetInfo();
         vertex.Info = vertex.Info with { IsConvex = !PolygonPredicates.IsReflex(previous.Point, vertex.Info.Point, next.Point) };
     }
+
+    public static void UpdateVertexReflexity(nuint index, List<PartitionVertex> vertices) =>
+        UpdateVertexReflexity(checked((int)index), vertices);
 
     public static void UpdateVertex(int index, List<PartitionVertex> vertices)
     {
@@ -170,4 +205,7 @@ public static class PolygonUtilities
         }
         vertex.Info = info with { IsConvex = convex, IsEar = isEar, Angle = angle };
     }
+
+    public static void UpdateVertex(nuint index, List<PartitionVertex> vertices) =>
+        UpdateVertex(checked((int)index), vertices);
 }

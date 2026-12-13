@@ -43,5 +43,12 @@ public sealed class PolygonModelTests
         Assert.Equal(info, vertex.GetInfo());
         Assert.Equal(0, vertex.Previous);
         Assert.Equal(0, vertex.Next);
+
+        vertex.PreviousUSize = nuint.MaxValue;
+        vertex.NextUSize = nuint.MaxValue;
+        Assert.Equal(nuint.MaxValue, vertex.PreviousUSize);
+        Assert.Equal(nuint.MaxValue, vertex.NextUSize);
+        Assert.Throws<OverflowException>(() => _ = vertex.Previous);
+        Assert.Throws<OverflowException>(() => _ = vertex.Next);
     }
 }

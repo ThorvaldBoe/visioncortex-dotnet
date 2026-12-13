@@ -177,6 +177,10 @@ name = "polygon-predicates"
 path = "polygon-predicates.rs"
 
 [[bin]]
+name = "polygon-utility-usize"
+path = "polygon-utility-usize.rs"
+
+[[bin]]
 name = "shape-geometry"
 path = "shape-geometry.rs"
 

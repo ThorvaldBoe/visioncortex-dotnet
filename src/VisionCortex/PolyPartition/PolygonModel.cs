@@ -94,9 +94,13 @@ public sealed record PartitionVertexInfo(bool IsActive, bool IsConvex, bool IsEa
 
 public sealed class PartitionVertex
 {
+    private nuint _previous;
+    private nuint _next;
     public PartitionVertexInfo Info { get; set; } = new(false, false, false, default, 0);
-    public int Previous { get; set; }
-    public int Next { get; set; }
+    public int Previous { get => checked((int)_previous); set => _previous = (nuint)value; }
+    public int Next { get => checked((int)_next); set => _next = (nuint)value; }
+    public nuint PreviousUSize { get => _previous; set => _previous = value; }
+    public nuint NextUSize { get => _next; set => _next = value; }
     public PartitionVertexInfo GetInfo() => Info with { };
     public void SetInfo(PartitionVertexInfo info) => Info = info ?? throw new ArgumentNullException(nameof(info));
 }

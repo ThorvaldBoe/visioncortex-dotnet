@@ -24,6 +24,31 @@ public sealed class PolygonUtilitiesTests
     }
 
     [Fact]
+    public void PublicSweepUtilitiesRetainNativeSizedIndices()
+    {
+        var edges = new EdgeVec();
+        var maximum = new ScanLineEdge(nuint.MaxValue, new(0, 0), new(0, 1));
+        Assert.NotNull(edges.Insert(maximum));
+        var copy = edges.GetEdgeCopy((nuint)0)!;
+        var same = edges.FindUSize(new(0, new(0, 0), new(0, 1)));
+        var missing = edges.FindUSize(new(0, new(1, 0), new(1, 1)));
+        Assert.Equal(nuint.MaxValue, copy.IndexUSize);
+        Assert.Equal(((nuint?)0, (nuint)0), same);
+        Assert.Equal(((nuint?)null, (nuint)0), missing);
+        Assert.Null(edges.GetEdgeCopy(nuint.MaxValue));
+        Assert.Equal((nuint)1, edges.Len());
+        var vertex = new MonotoneVertex { PreviousUSize = nuint.MaxValue, NextUSize = nuint.MaxValue };
+
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "utility-usize.snap")).Replace("\r\n", "\n");
+        var actual = $"vertex={vertex.PreviousUSize}:{vertex.NextUSize}\nlen={edges.Len()};copy={copy.IndexUSize};same=Ok({same.FoundIndex});missing=Err({missing.InsertIndex});lower={edges.LowerBoundUSize(new(0, new(1, 0), new(1, 1)))}\n";
+        Assert.Equal(fixture, actual);
+        Assert.Equal(nuint.MaxValue, vertex.PreviousUSize);
+        Assert.Equal(nuint.MaxValue, vertex.NextUSize);
+        Assert.Throws<OverflowException>(() => _ = vertex.Previous);
+        Assert.Throws<OverflowException>(() => _ = vertex.Next);
+    }
+
+    [Fact]
     public void AddDiagonalDuplicatesRingVerticesAndKeepsEdgeReferencesLive()
     {
         var vertices = Enumerable.Range(0, 6).Select(_ => new MonotoneVertex()).ToList();
