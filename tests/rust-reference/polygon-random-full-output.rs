@@ -103,6 +103,18 @@ fn main() {
     emit_group("monotone", &triangulate_mono_vec(vec![polygon.clone()]).unwrap(), &mut output);
     emit_group("optimal", &triangulate_opt_vec(vec![polygon]).unwrap(), &mut output);
 
+    let half = 322i32;
+    let height = half * half + 1;
+    let mut points = Vec::new();
+    for x in -half..=half { points.push(PointF64::new(x as f64, (height - x * x) as f64)); }
+    for x in (-half..=half).rev() { points.push(PointF64::new(x as f64, (x * x - height) as f64)); }
+    let mut polygon = Polygon::from_points_and_is_hole(points, false);
+    polygon.props_mut().set_orientation(Orientation::CounterClockwise);
+    writeln!(output, "[above-643-vertex-count] n={}", polygon.num_points()).unwrap();
+    emit_polygon("input", &polygon, &mut output);
+    emit_outcome("ear", triangulate_ec_vec(vec![polygon.clone()]), &mut output);
+    emit_outcome("monotone", triangulate_mono_vec(vec![polygon.clone()]), &mut output);
+
     let half = 160i32;
     let height = half * half + 1;
     let mut points = Vec::new();
