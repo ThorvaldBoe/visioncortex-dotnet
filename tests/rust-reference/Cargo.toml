@@ -180,6 +180,7 @@ path = "polygon-predicates.rs"
 name = "polygon-utility-usize"
 path = "polygon-utility-usize.rs"
 
+
 [[bin]]
 name = "spiral-usize"
 path = "spiral-usize.rs"

@@ -159,11 +159,39 @@ public static class PolygonUtilities
     public static void AddDiagonal(List<MonotoneVertex> vertices, ref nuint numVertices,
         nuint index1, nuint index2, List<VertexType> vertexTypes, List<EdgeVecPtr?> edgePointers, List<nuint> helpers)
     {
-        var count = checked((int)numVertices);
-        var helperIndices = helpers.Select(checkedIndex => checked((int)checkedIndex)).ToList();
-        AddDiagonal(vertices, ref count, checked((int)index1), checked((int)index2), vertexTypes, edgePointers, helperIndices);
-        for (var i = 0; i < helperIndices.Count; i++) helpers[i] = (nuint)helperIndices[i];
-        numVertices = (nuint)count;
+        ArgumentNullException.ThrowIfNull(vertices);
+        ArgumentNullException.ThrowIfNull(vertexTypes);
+        ArgumentNullException.ThrowIfNull(edgePointers);
+        ArgumentNullException.ThrowIfNull(helpers);
+
+        var first = checked((int)numVertices);
+        numVertices = RustArithmetic.AddNUInt(numVertices, 1);
+        var second = checked((int)numVertices);
+        numVertices = RustArithmetic.AddNUInt(numVertices, 1);
+        var source1 = checked((int)index1);
+        var source2 = checked((int)index2);
+        var next1 = checked((int)vertices[source1].NextUSize);
+        var next2 = checked((int)vertices[source2].NextUSize);
+
+        vertices[first].P = vertices[source1].P;
+        vertices[second].P = vertices[source2].P;
+        vertices[second].NextUSize = vertices[source2].NextUSize;
+        vertices[first].NextUSize = vertices[source1].NextUSize;
+        vertices[next2].PreviousUSize = (nuint)second;
+        vertices[next1].PreviousUSize = (nuint)first;
+        vertices[source1].NextUSize = (nuint)second;
+        vertices[second].PreviousUSize = (nuint)source1;
+        vertices[source2].NextUSize = (nuint)first;
+        vertices[first].PreviousUSize = (nuint)source2;
+
+        vertexTypes[first] = vertexTypes[source1];
+        edgePointers[first] = edgePointers[source1];
+        helpers[first] = helpers[source1];
+        if (edgePointers[first] is { } firstEdge) firstEdge.Value.IndexUSize = (nuint)first;
+        vertexTypes[second] = vertexTypes[source2];
+        edgePointers[second] = edgePointers[source2];
+        helpers[second] = helpers[source2];
+        if (edgePointers[second] is { } secondEdge) secondEdge.Value.IndexUSize = (nuint)second;
     }
 
     public static void UpdateVertexReflexity(int index, List<PartitionVertex> vertices)

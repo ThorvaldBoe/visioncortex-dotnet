@@ -25,7 +25,7 @@ AverageShape parity also checks empty and identical inputs, mismatched-dimension
 
 `BoundingRect.HavePointOnBoundary` and `HavePointOnBoundaryOrInside` accept native-sized `nuint` tolerances like Rust `usize`. Exact Debug/Release fixtures cover values above `u32::MAX`, their truncating cast to `i32`, and subsequent arithmetic overflow behavior.
 
-The exported polygon utilities also retain native-sized Rust indices: `PartitionVertex` and `MonotoneVertex` expose `PreviousUSize`/`NextUSize`, `ScanLineEdge` exposes `IndexUSize`, and `EdgeVec` exposes `Len`, `GetEdgeCopy(nuint)`, `FindUSize`, and `LowerBoundUSize`. The exact-source `run-polygon-utility-usize.ps1` fixture compares `usize::MAX` sweep vertex links and edge indices plus found/missing search results.
+The exported polygon utilities also retain native-sized Rust indices: `PartitionVertex` and `MonotoneVertex` expose `PreviousUSize`/`NextUSize`, `ScanLineEdge` exposes `IndexUSize`, and `EdgeVec` exposes `Len`, `GetEdgeCopy(nuint)`, `FindUSize`, and `LowerBoundUSize`. The exact-source `run-polygon-utility-usize.ps1` fixture compares `usize::MAX` sweep vertex links, edge indices, and copied `AddDiagonal` helper values, plus found/missing search results and complete ring updates.
 
 Path and spline APIs now expose native-sized length metadata through `LengthUSize` (and spline `NumCurvesUSize`) while retaining .NET `int` indexing. Smoothing and cluster/color-cluster image-to-spline entry points accept `nuint` iteration counts end to end. `SpiralWalker` accepts native `nuint` sizes and computes area with Rust Debug panic/Release wrap behavior, pinned at `usize::MAX` by `run-spiral-usize.ps1`.
 

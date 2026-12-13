@@ -41,10 +41,22 @@ public sealed class PolygonUtilitiesTests
         var vertex = new MonotoneVertex { PreviousUSize = nuint.MaxValue, NextUSize = nuint.MaxValue };
         var state = new DPState { Visible = true, Weight = 1.5, BestVertexUSize = nuint.MaxValue };
         var diagonal = new Diagonal(nuint.MaxValue, (nuint)0);
+        var ring = Enumerable.Range(0, 6).Select(i => new MonotoneVertex
+        {
+            P = new(i, i % 2),
+            PreviousUSize = (nuint)(i < 4 ? (i + 3) % 4 : 0),
+            NextUSize = (nuint)(i < 4 ? (i + 1) % 4 : 0),
+        }).ToList();
+        nuint count = 4;
+        var types = Enumerable.Repeat(VertexType.Regular, 6).ToList();
+        var pointers = new List<EdgeVecPtr?> { null, null, null, null, null, null };
+        var helpers = new List<nuint> { nuint.MaxValue, 1, nuint.MaxValue - 1, 3, 4, 5 };
+        PolygonUtilities.AddDiagonal(ring, ref count, 0, 2, types, pointers, helpers);
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "utility-usize.snap")).Replace("\r\n", "\n");
         var actual = $"vertex={vertex.PreviousUSize}:{vertex.NextUSize}\nlen={edges.Len()};copy={copy.IndexUSize};same=Ok({same.FoundIndex});missing=Err({missing.InsertIndex});lower={edges.LowerBoundUSize(new(0, new(1, 0), new(1, 1)))}\n";
         actual += $"dp={state.Visible.ToString().ToLowerInvariant()}:{state.Weight.ToString(CultureInfo.InvariantCulture)}:{state.BestVertexUSize};diagonal={diagonal.Index1USize}:{diagonal.Index2USize}\n";
+        actual += $"add_diagonal=count:{count};links={ring[0].PreviousUSize}:{ring[0].NextUSize}:{ring[2].PreviousUSize},{ring[2].NextUSize}:{ring[4].PreviousUSize}:{ring[4].NextUSize};helpers={helpers[4]}:{helpers[5]};points={ring[4].P.X}:{ring[5].P.X}\n";
         Assert.Equal(fixture, actual);
         Assert.Equal(nuint.MaxValue, vertex.PreviousUSize);
         Assert.Equal(nuint.MaxValue, vertex.NextUSize);
@@ -53,6 +65,8 @@ public sealed class PolygonUtilitiesTests
         Assert.Throws<OverflowException>(() => _ = state.BestVertex);
         Assert.Equal(nuint.MaxValue, diagonal.Index1USize);
         Assert.Throws<OverflowException>(() => _ = diagonal.Index1);
+        Assert.Equal(nuint.MaxValue, helpers[4]);
+        Assert.Equal(nuint.MaxValue - 1, helpers[5]);
     }
 
     [Fact]
