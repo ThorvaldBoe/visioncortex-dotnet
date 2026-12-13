@@ -49,5 +49,30 @@ fn main() {
             emit(&format!("{hole_name}-{mode_name}"), &path, &mut output);
         }
     }
+
+    let multi_image = ColorImage::new_w_h(20, 12);
+    let multi_clusters = Runner::new(RunnerConfig::default(), multi_image).run();
+    let multi_view = multi_clusters.view();
+    let mut multi = Cluster::new();
+    for y in 1..=6 {
+        for x in 1..=6 {
+            if x == 1 || x == 6 || y == 1 || y == 6 {
+                multi.add((y * 20 + x) as u32, &color, x as i32, y as i32);
+            }
+        }
+    }
+    for y in 2..=5 { for x in 2..=5 { multi.holes.push((y * 20 + x) as u32); } }
+    for y in 2..=4 { for x in 10..=12 { multi.add((y * 20 + x) as u32, &color, x as i32, y as i32); } }
+    multi.add((9 * 20 + 17) as u32, &color, 17, 9);
+    for (hole, hole_name) in [(true, "multi-with-hole"), (false, "multi-filled") ] {
+        for (mode, mode_name, corner, length, iterations, splice) in [
+            (PathSimplifyMode::None, "none", 0.0, 0.0, 0, 0.0),
+            (PathSimplifyMode::Polygon, "polygon", 0.0, 0.0, 0, 0.0),
+            (PathSimplifyMode::Spline, "spline", std::f64::consts::FRAC_PI_4, 2.0, 10, std::f64::consts::FRAC_PI_4),
+        ] {
+            let path = multi.to_compound_path(&multi_view, hole, mode, corner, length, iterations, splice);
+            emit(&format!("{hole_name}-{mode_name}"), &path, &mut output);
+        }
+    }
     print!("{output}");
 }

@@ -93,6 +93,23 @@ public sealed partial class ColorClusterRunnerTests
             Emit($"{holeName}-polygon", cluster.ToCompoundPath(view, hole, PathSimplifyMode.Polygon, 0, 0, 0, 0), lines);
             Emit($"{holeName}-spline", cluster.ToCompoundPath(view, hole, PathSimplifyMode.Spline, Math.PI / 4, 2, 10, Math.PI / 4), lines);
         }
+
+        var multiView = new Runner(new RunnerConfig(), Solid(20, 12, color)).Run().View();
+        var multi = new ColorCluster();
+        for (var y = 1; y <= 6; y++)
+        for (var x = 1; x <= 6; x++)
+            if (x == 1 || x == 6 || y == 1 || y == 6) multi.Add((uint)(y * 20 + x), color, x, y);
+        for (var y = 2; y <= 5; y++)
+        for (var x = 2; x <= 5; x++) multi.Holes.Add((uint)(y * 20 + x));
+        for (var y = 2; y <= 4; y++)
+        for (var x = 10; x <= 12; x++) multi.Add((uint)(y * 20 + x), color, x, y);
+        multi.Add((uint)(9 * 20 + 17), color, 17, 9);
+        foreach (var (hole, holeName) in new[] { (true, "multi-with-hole"), (false, "multi-filled") })
+        {
+            Emit($"{holeName}-none", multi.ToCompoundPath(multiView, hole, PathSimplifyMode.None, 0, 0, 0, 0), lines);
+            Emit($"{holeName}-polygon", multi.ToCompoundPath(multiView, hole, PathSimplifyMode.Polygon, 0, 0, 0, 0), lines);
+            Emit($"{holeName}-spline", multi.ToCompoundPath(multiView, hole, PathSimplifyMode.Spline, Math.PI / 4, 2, 10, Math.PI / 4), lines);
+        }
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ColorClusters", "compound-path.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
