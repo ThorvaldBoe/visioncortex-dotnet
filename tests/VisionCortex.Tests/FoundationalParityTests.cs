@@ -43,6 +43,25 @@ public sealed class FoundationalParityTests
     }
 
     [Fact]
+    public void Field_nuint_index_overloads_preserve_large_rust_usize_calculations()
+    {
+        if (IntPtr.Size != 8) return;
+
+        var field = Field<int>.WithInitial(3, 2, 7);
+        var y = (nuint)1_500_000_000;
+        var index = unchecked((nuint)4_500_000_000UL);
+
+        Assert.Equal(index, field.IndexAt(0, y));
+        Assert.Equal(((nuint)0, y), field.Locate(index));
+        Assert.Equal(0, field.Peek(index));
+        Assert.False(field.TryPeek(index, out _));
+        Assert.Equal(0, field.Replace(index, 9));
+        field.Set(index, 9);
+        Assert.False(field.TryUpdate(index, static value => value + 1));
+        Assert.Equal(7, field.Get(0));
+    }
+
+    [Fact]
     public void Field_vector_constructor_checks_large_native_sized_products_without_i32_overflow()
     {
         Assert.Null(Field<int>.WithVector(int.MaxValue, int.MaxValue, []));

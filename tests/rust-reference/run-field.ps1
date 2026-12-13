@@ -24,6 +24,21 @@ mod parity_tests {
     fn large_native_dimension_product_does_not_overflow_i32() {
         assert!(Field::<i32>::with_vec(i32::MAX as usize, i32::MAX as usize, Vec::new()).is_none());
     }
+
+    #[test]
+    fn native_sized_indices_keep_large_linear_values_and_out_of_range_semantics() {
+        let mut field = Field::with_initial(3, 2, 7i32);
+        let y = 1_500_000_000usize;
+        let index = field.index_at(0, y);
+        assert_eq!(index, 4_500_000_000usize);
+        assert_eq!(field.locate(index), (0, y));
+        assert_eq!(field.peek(index), None);
+        assert_eq!(field.peek_mut(index), None);
+        assert_eq!(field.get(index), None);
+        assert_eq!(field.replace(index, 9), None);
+        field.set(index, &9);
+        assert_eq!(field.peek(0), Some(&7));
+    }
 }
 '@
 Set-Content -LiteralPath $sourceFile -Value $source -Encoding utf8
