@@ -160,7 +160,7 @@ public sealed partial class Shape
 
     public static (BinaryImage Boundary, PointI32? First, uint Length) ImageBoundaryAndPositionLength(BinaryImage image)
     {
-        var boundary = new BinaryImage(image.Width, image.Height);
+        var boundary = new BinaryImage(image.WidthUSize, image.HeightUSize);
         PointI32? first = null;
         uint length = 0;
         for (var y = 0; y < image.Height; y++)
@@ -181,16 +181,18 @@ public sealed partial class Shape
     public static List<PointI32> ImageBoundaryListTranspose(BinaryImage image, bool transpose)
     {
         var result = new List<PointI32>();
+        var width = unchecked((int)image.WidthUSize);
+        var height = unchecked((int)image.HeightUSize);
         if (transpose)
         {
-            for (var x = 0; x < image.Width; x++)
-            for (var y = 0; y < image.Height; y++)
+            for (var x = 0; x < width; x++)
+            for (var y = 0; y < height; y++)
                 if (IsBoundary(image, x, y)) result.Add(new(x, y));
         }
         else
         {
-            for (var y = 0; y < image.Height; y++)
-            for (var x = 0; x < image.Width; x++)
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++)
                 if (IsBoundary(image, x, y)) result.Add(new(x, y));
         }
         return result;

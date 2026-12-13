@@ -45,6 +45,7 @@ fn main() {
 
     for (name, image) in [
         ("empty", BinaryImage::new_w_h(0, 0)),
+        ("native-empty-wide", BinaryImage::new_w_h(usize::MAX, 0)),
         ("solid", BinaryImage::from_string("***\n***\n***\n")),
         ("asymmetric", BinaryImage::from_string("*--*\n**-*\n-***\n")),
     ] {

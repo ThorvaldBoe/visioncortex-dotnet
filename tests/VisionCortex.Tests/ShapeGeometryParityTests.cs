@@ -55,6 +55,7 @@ public sealed class ShapeGeometryParityTests
         foreach (var (name, image) in new[]
         {
             ("empty", new BinaryImage(0, 0)),
+            ("native-empty-wide", new BinaryImage(nuint.MaxValue, 0)),
             ("solid", BinaryImage.FromString("***\n***\n***\n")),
             ("asymmetric", BinaryImage.FromString("*--*\n**-*\n-***\n")),
         })
