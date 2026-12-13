@@ -178,11 +178,23 @@ fn run() {
         }
     }
     emit("diagonally-dominant-256", Matrix::new(dominant256));
+
+    let mut dominant512 = [[0.0; 512]; 512];
+    for row in 0..512 {
+        for column in 0..512 {
+            dominant512[row][column] = if row == column {
+                512.0 + row as f64
+            } else {
+                (((row * 83 + column * 109) % 509) as f64 - 254.0) / 32768.0
+            };
+        }
+    }
+    emit("diagonally-dominant-512", Matrix::new(dominant512));
 }
 
 fn main() {
     std::thread::Builder::new()
-        .stack_size(16 * 1024 * 1024)
+        .stack_size(128 * 1024 * 1024)
         .spawn(run)
         .expect("could not start large-matrix reference thread")
         .join()

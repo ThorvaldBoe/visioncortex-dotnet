@@ -221,7 +221,7 @@ public sealed class TransformTests
     }
 
     [Fact]
-    public void Matrix_inverse_from_eight_through_sixty_four_dimension_outputs_match_pinned_bits()
+    public void Matrix_inverse_outputs_through_512_dimension_match_pinned_bits()
     {
         static string Bits(Matrix? matrix)
         {
@@ -318,6 +318,11 @@ public sealed class TransformTests
         for (var column = 0; column < 256; column++)
             dominant256[row, column] = row == column ? 256.0 + row : (((row * 47 + column * 61) % 251) - 125.0) / 16384.0;
 
+        var dominant512 = new double[512, 512];
+        for (var row = 0; row < 512; row++)
+        for (var column = 0; column < 512; column++)
+            dominant512[row, column] = row == column ? 512.0 + row : (((row * 83 + column * 109) % 509) - 254.0) / 32768.0;
+
         var output = new[]
         {
             $"diagonally-dominant={Bits(new Matrix(dominant).Inverse())}",
@@ -335,7 +340,8 @@ public sealed class TransformTests
             $"diagonally-dominant-96={Bits(new Matrix(dominant96).Inverse())}",
             $"diagonally-dominant-128={Bits(new Matrix(dominant128).Inverse())}",
             $"diagonally-dominant-192={Bits(new Matrix(dominant192).Inverse())}",
-            $"diagonally-dominant-256={Bits(new Matrix(dominant256).Inverse())}"
+            $"diagonally-dominant-256={Bits(new Matrix(dominant256).Inverse())}",
+            $"diagonally-dominant-512={Bits(new Matrix(dominant512).Inverse())}"
         };
         var actual = string.Join('\n', output) + "\n";
 #if DEBUG
