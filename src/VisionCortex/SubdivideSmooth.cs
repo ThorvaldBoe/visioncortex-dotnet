@@ -93,7 +93,7 @@ public static class SubdivideSmooth
     private static PointF64 FindNewPoint(PointF64 pi,PointF64 pj,PointF64 p1,PointF64 p2,double outset)
     {
         var outer=Midpoint(pi,pj);var inner=Midpoint(p1,p2);var vector=outer-inner;var magnitude=vector.Length/outset;
-        if(magnitude<double.Epsilon)return outer;return outer+Normalize(vector)*magnitude;
+        if(magnitude<Math.ScaleB(1.0,-52))return outer;return outer+Normalize(vector)*magnitude;
     }
     private static PointF64[] RetractHandles(PointF64 a,PointF64 b,PointF64 c,PointF64 d)
     {

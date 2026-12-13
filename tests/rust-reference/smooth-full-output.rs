@@ -1,7 +1,14 @@
 use visioncortex::{PathF64, PointF64, SubdivideSmooth};
 
 fn bits(points: &[PointF64]) -> String {
-    points.iter().map(|p| format!(" {:016x},{:016x}", p.x.to_bits(), p.y.to_bits())).collect()
+    points.iter().map(|p| format!(" {:016x},{:016x}", canonical_bits(p.x), canonical_bits(p.y))).collect()
+}
+
+fn canonical_bits(value: f64) -> u64 {
+    let bits = value.to_bits();
+    if bits & 0x7ff0_0000_0000_0000 == 0x7ff0_0000_0000_0000 && bits & 0x000f_ffff_ffff_ffff != 0 {
+        0x7ff8_0000_0000_0000
+    } else { bits }
 }
 
 fn flags(values: &[bool]) -> String {
@@ -39,6 +46,19 @@ fn main() {
         emit(&format!("{name}-low"), &points, closed, 0.6, 8.0, 1.0);
         emit(&format!("{name}-high"), &points, closed, 1.5, 4.0, 2.0);
     }
+
+    let parameter_path = vec![p(0.0, 0.0), p(3.0, 0.0), p(3.0, 3.0), p(8.0, 3.0), p(8.0, 8.0)];
+    for (name, threshold, outset, segment) in [
+        ("negative", -1.0, -2.0, -1.0),
+        ("zero-outset", 0.0, 0.0, 1.0),
+        ("nan", f64::NAN, f64::NAN, f64::NAN),
+        ("positive-infinity", f64::INFINITY, f64::INFINITY, f64::INFINITY),
+        ("negative-infinity", f64::NEG_INFINITY, -1.0, 0.0),
+    ] {
+        emit(&format!("parameter-{name}"), &parameter_path, false, threshold, outset, segment);
+    }
+    let epsilon_path = vec![p(-2.0, 0.0), p(-1.0, 0.0), p(1.0, 0.0), p(0.0, 0.0)];
+    emit("parameter-sub-epsilon", &epsilon_path, false, 0.6, 1e17, 1.5);
 }
 
 fn p(x: f64, y: f64) -> PointF64 { PointF64::new(x, y) }

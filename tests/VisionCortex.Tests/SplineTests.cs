@@ -67,6 +67,18 @@ public sealed class SplineTests
             EmitSmooth($"{item.Name}-high", item.Points, item.Closed, 1.5, 4, 2, output);
         }
 
+        var parameterPath = new[] { new PointF64(0,0),new(3,0),new(3,3),new(8,3),new(8,8) };
+        foreach (var (name, threshold, outset, segment) in new (string Name,double Threshold,double Outset,double Segment)[]
+        {
+            ("negative",-1,-2,-1),
+            ("zero-outset",0,0,1),
+            ("nan",double.NaN,double.NaN,double.NaN),
+            ("positive-infinity",double.PositiveInfinity,double.PositiveInfinity,double.PositiveInfinity),
+            ("negative-infinity",double.NegativeInfinity,-1,0),
+        })
+            EmitSmooth($"parameter-{name}",parameterPath,false,threshold,outset,segment,output);
+        EmitSmooth("parameter-sub-epsilon",[new(-2,0),new(-1,0),new(1,0),new(0,0)],false,.6,1e17,1.5,output);
+
         var actual = string.Join("\n", output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Spline", "smooth-full-output.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
@@ -406,6 +418,12 @@ public sealed class SplineTests
         }
     }
 
-    private static string FormatPair(PointF64 point) =>
-        $" {unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16},{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
+    private static ulong CanonicalBits(double value)
+    {
+        var bits=unchecked((ulong)BitConverter.DoubleToInt64Bits(value));
+        return (bits&0x7ff0000000000000UL)==0x7ff0000000000000UL&&(bits&0x000fffffffffffffUL)!=0
+            ?0x7ff8000000000000UL:bits;
+    }
+
+    private static string FormatPair(PointF64 point) => $" {CanonicalBits(point.X):x16},{CanonicalBits(point.Y):x16}";
 }

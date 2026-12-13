@@ -2,14 +2,18 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $env:CARGO_TARGET_DIR = Join-Path $repoRoot 'target\rust-reference\build'
 $fixture = Join-Path $repoRoot 'tests\VisionCortex.Tests\Fixtures\Spline\smooth-full-output.snap'
-$actualLines = @(cargo run --offline --locked --quiet --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml') --bin smooth-full-output)
-if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex smoothing and fit oracle failed' }
-$actual = [string]::Join("`n", $actualLines) + "`n"
+$manifest = Join-Path $PSScriptRoot 'Cargo.toml'
+$debugLines = @(& cargo run --offline --locked --quiet --manifest-path $manifest --bin smooth-full-output)
+if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex Debug smoothing and fit oracle failed' }
+$debugActual = [string]::Join("`n", $debugLines) + "`n"
 if ($args -contains '-UpdateFixture') {
-    [System.IO.File]::WriteAllText($fixture, $actual, [System.Text.UTF8Encoding]::new($false))
+    [System.IO.File]::WriteAllText($fixture, $debugActual, [System.Text.UTF8Encoding]::new($false))
     Write-Host "Updated $fixture"
-    exit 0
 }
 $expected = [System.IO.File]::ReadAllText($fixture).Replace("`r`n", "`n")
-if ($actual -cne $expected) { throw "Pinned smoothing output differs from $fixture" }
-Write-Host 'Pinned smoothing and fit outputs match the fixture.'
+if ($debugActual -cne $expected) { throw "Pinned Debug smoothing output differs from $fixture" }
+$releaseLines = @(& cargo run --offline --locked --release --quiet --manifest-path $manifest --bin smooth-full-output)
+if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex Release smoothing and fit oracle failed' }
+$releaseActual = [string]::Join("`n", $releaseLines) + "`n"
+if ($releaseActual -cne $expected) { throw "Pinned Release smoothing output differs from $fixture" }
+Write-Host 'Pinned Debug/Release smoothing and fit outputs match the fixture.'
