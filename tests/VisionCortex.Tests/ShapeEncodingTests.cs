@@ -250,4 +250,30 @@ public sealed class ShapeEncodingTests
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "maximum-supported.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }
+
+    [Fact]
+    public void Encoder_grid_growth_above_maximum_decode_size_matches_pinned_full_hex_output()
+    {
+        static string Capture(Action operation)
+        {
+            try { operation(); return "return"; }
+            catch { return "panic"; }
+        }
+
+        var image = new BinaryImage(257, 1);
+        image.SetPixel(256, 0, true);
+        var (encoding, encoderSize) = ShapeEncoding.EncodeBinaryImageAsShapeEncoding(image);
+        var bits = encoding.Bits();
+        var hex = encoding.HexString().Unwrap();
+        var decode = Capture(() => ShapeEncoding.DecodeFrom(new ShapeEncodingString.Hex(hex)));
+        var actual = string.Join('\n', new[]
+        {
+            $"input=257x1 encoder-size={encoderSize} encoded-area={encoding.Area()} bit-length={bits.Count} hex-length={hex.Length}",
+            $"decode-over-maximum={decode}",
+            "[hex]",
+            hex
+        }) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "oversize-encoder.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
 }

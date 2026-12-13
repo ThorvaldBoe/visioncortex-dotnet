@@ -249,3 +249,8 @@ path = "floating-value-equality.rs"
 name = "color-image-iterator"
 path = "color-image-iterator.rs"
 
+
+[[bin]]
+name = "shape-encoding-oversize"
+path = "shape-encoding-oversize.rs"
+
