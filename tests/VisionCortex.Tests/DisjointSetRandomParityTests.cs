@@ -26,7 +26,7 @@ public sealed class DisjointSetRandomParityTests
 
             var roots = Enumerable.Range(0, 512).Select(item => forest.FindSet((uint)item)!.Value.ToString()).ToArray();
             var query = Enumerable.Range(0, 512).Select(item => (uint)item).Concat([9000u, 9001u, 9000u]).ToArray();
-            var groups = forest.GroupItems(query).Select(group => group.Order().ToArray()).OrderBy(group => group, Comparer<int[]>.Create(Compare)).Select(group => string.Join(',', group));
+            var groups = forest.GroupItems(query).Select(group => group.Order().ToArray()).OrderBy(group => group, Comparer<nuint[]>.Create(Compare)).Select(group => string.Join(',', group));
             output.Add($"[seed={seed:x8}] sets={forest.CountSets()}");
             output.Add($"roots={string.Join(',', roots)}");
             output.Add($"groups={string.Join(';', groups)}");
@@ -37,7 +37,7 @@ public sealed class DisjointSetRandomParityTests
         Assert.Equal(fixture, actual);
     }
 
-    private static int Compare(int[] left, int[] right)
+    private static int Compare(nuint[] left, nuint[] right)
     {
         var length = Math.Min(left.Length, right.Length);
         for (var index = 0; index < length; index++)

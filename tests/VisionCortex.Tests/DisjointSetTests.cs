@@ -19,7 +19,7 @@ public sealed class DisjointSetTests
         Assert.Equal(forest.FindSet(1), forest.FindSet(4));
         Assert.NotEqual(forest.FindSet(4), forest.FindSet(5));
         Assert.Null(forest.FindSet(99));
-        Assert.Equal(4, forest.CountSets());
+        Assert.Equal((nuint)4, forest.CountSets());
         var groups = forest.GroupItems(Enumerable.Range(1,10).ToArray()).Select(g => g.ToArray()).ToArray();
         AssertGroup(groups, 0,1,2,3); AssertGroup(groups, 4,5,6); AssertGroup(groups, 7,8); AssertGroup(groups, 9);
     }
@@ -53,9 +53,9 @@ public sealed class DisjointSetTests
     {
         var forest = new Forests<int>();
         forest.MakeSet(5); forest.MakeSet(5); forest.MakeSet(8); forest.Union(5, 99); forest.Union(99, 8);
-        Assert.Equal(2, forest.CountSets());
+        Assert.Equal((nuint)2, forest.CountSets());
         Assert.NotEqual(forest.FindSet(5), forest.FindSet(8));
-        Assert.Equal(new[] { new[] { 0 }, new[] { 1, 3 }, new[] { 2 } }, forest.GroupItems(new[] { 5, 99, 8, 99 }).Select(g => g.ToArray()).OrderBy(g => g[0]));
+        Assert.Equal(new nuint[][] { [0], [1, 3], [2] }, forest.GroupItems(new[] { 5, 99, 8, 99 }).Select(g => g.ToArray()).OrderBy(g => g[0]));
     }
 
     [Fact]
@@ -81,8 +81,8 @@ public sealed class DisjointSetTests
             .Select(group => group.Order().ToArray()).OrderBy(group => group[0]).ToArray();
         Assert.Equal(new[]
         {
-            new[] { 0, 5 }, new[] { 1, 12 }, new[] { 2, 15 }, new[] { 3, 6 },
-            new[] { 4, 9 }, new[] { 7, 10 }, new[] { 8, 13 }, new[] { 11, 14 },
+            new nuint[] { 0, 5 }, new nuint[] { 1, 12 }, new nuint[] { 2, 15 }, new nuint[] { 3, 6 },
+            new nuint[] { 4, 9 }, new nuint[] { 7, 10 }, new nuint[] { 8, 13 }, new nuint[] { 11, 14 },
         }, groups);
     }
 
@@ -95,4 +95,5 @@ public sealed class DisjointSetTests
     }
 
     private static void AssertGroup(int[][] groups, params int[] expected) => Assert.True(groups.Any(g => g.SequenceEqual(expected)), $"Missing group [{string.Join(',', expected)}]");
+    private static void AssertGroup(nuint[][] groups, params int[] expected) => Assert.True(groups.Any(g => g.SequenceEqual(expected.Select(static value => (nuint)value))), $"Missing group [{string.Join(',', expected)}]");
 }

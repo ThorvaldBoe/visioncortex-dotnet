@@ -17,11 +17,11 @@ public sealed class Forests<T> where T : notnull
     private readonly List<Label> _parents = [];
     private readonly List<ushort> _ranks = [];
     private readonly Dictionary<T, Label> _labels = [];
-    public int CountSets()
+    public nuint CountSets()
     {
         var roots = new HashSet<Label>();
         for (var i = 0; i < _parents.Count; i++) roots.Add(FindRoot(_parents[i]));
-        return roots.Count;
+        return (nuint)roots.Count;
     }
     public void MakeSet(T item)
     {
@@ -37,14 +37,14 @@ public sealed class Forests<T> where T : notnull
         else if (_ranks[x.Value.Index] < _ranks[y.Value.Index]) _parents[x.Value.Index] = y.Value;
         else { _parents[x.Value.Index] = y.Value; _ranks[y.Value.Index] = checked((ushort)(_ranks[y.Value.Index] + 1)); }
     }
-    public List<List<int>> GroupItems(IReadOnlyList<T> items)
+    public List<List<nuint>> GroupItems(IReadOnlyList<T> items)
     {
-        var groups = new Dictionary<Label, List<int>>(); var missing = new List<int>();
+        var groups = new Dictionary<Label, List<nuint>>(); var missing = new List<nuint>();
         for (var i = 0; i < items.Count; i++)
         {
             var root = FindSet(items[i]);
-            if (root is null) missing.Add(i);
-            else { if (!groups.TryGetValue(root.Value, out var group)) groups[root.Value] = group = []; group.Add(i); }
+            if (root is null) missing.Add((nuint)i);
+            else { if (!groups.TryGetValue(root.Value, out var group)) groups[root.Value] = group = []; group.Add((nuint)i); }
         }
         var result = groups.Values.ToList();
         if (missing.Count > 0) result.Add(missing);
