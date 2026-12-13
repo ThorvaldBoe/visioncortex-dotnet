@@ -101,7 +101,9 @@ public sealed class SamplerAndStatisticsTests
         static byte[] GrayscalePattern(int count) => Enumerable.Range(0, count)
             .Select(i => (byte)((i * 73 + i / 7 * 19) % 256)).ToArray();
 
-        var actual = string.Join('\n', new[]
+        static uint Next(ref uint state) => state = unchecked(state * 1_664_525 + 1_013_904_223);
+
+        var outputs = new List<string>
         {
             Binary("binary-upscale", "*-\n-*", 4, null),
             Binary("binary-nonsquare", "*-*\n--*", 5, null),
@@ -116,7 +118,43 @@ public sealed class SamplerAndStatisticsTests
             Binary("binary-extreme-tall", BinaryPattern(3, 257), 31, null),
             Gray("gray-extreme-wide", GrayscalePattern(257 * 3), 257, 3, 31),
             Gray("gray-extreme-tall", GrayscalePattern(257 * 3), 3, 257, 31),
-        }) + "\n";
+        };
+
+        uint binaryState = 0x71c3_9a5d;
+        for (var testCase = 0; testCase < 24; testCase++)
+        {
+            var width = 1 + (int)(Next(ref binaryState) % 17);
+            var height = 1 + (int)(Next(ref binaryState) % 17);
+            var size = 1 + (int)(Next(ref binaryState) % 11);
+            var rows = new string[height];
+            for (var y = 0; y < height; y++)
+            {
+                var row = new char[width];
+                for (var x = 0; x < width; x++) row[x] = Next(ref binaryState) % 5 < 2 ? '*' : '-';
+                rows[y] = new string(row);
+            }
+            BoundingRect? crop = null;
+            if (testCase % 3 == 0)
+            {
+                var side = 1 + (int)(Next(ref binaryState) % (uint)Math.Min(width, height));
+                var left = (int)(Next(ref binaryState) % (uint)(width - side + 1));
+                var top = (int)(Next(ref binaryState) % (uint)(height - side + 1));
+                crop = new BoundingRect(left, top, left + side, top + side);
+            }
+            outputs.Add(Binary($"binary-seeded-{testCase:00}", string.Join('\n', rows), size, crop));
+        }
+
+        uint grayState = 0x2f86_b1e7;
+        for (var testCase = 0; testCase < 24; testCase++)
+        {
+            var width = 1 + (int)(Next(ref grayState) % 17);
+            var height = 1 + (int)(Next(ref grayState) % 17);
+            var size = 1 + (int)(Next(ref grayState) % 11);
+            var values = Enumerable.Range(0, width * height).Select(_ => (byte)Next(ref grayState)).ToArray();
+            outputs.Add(Gray($"gray-seeded-{testCase:00}", values, width, height, size));
+        }
+
+        var actual = string.Join('\n', outputs) + "\n";
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Samplers", "full-output.snap"));
         Assert.Equal(fixture, actual);

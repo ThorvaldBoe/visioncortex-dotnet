@@ -39,6 +39,11 @@ fn grayscale_pattern(count: usize) -> Vec<u8> {
     (0..count).map(|i| ((i * 73 + i / 7 * 19) % 256) as u8).collect()
 }
 
+fn next(state: &mut u32) -> u32 {
+    *state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+    *state
+}
+
 fn main() {
     binary("binary-upscale", "*-\n-*", 4, None);
     binary("binary-nonsquare", "*-*\n--*", 5, None);
@@ -56,4 +61,28 @@ fn main() {
     let gray_values = grayscale_pattern(257 * 3);
     grayscale("gray-extreme-wide", &gray_values, 257, 3, 31);
     grayscale("gray-extreme-tall", &gray_values, 3, 257, 31);
+
+    let mut state = 0x71c3_9a5du32;
+    for case in 0..24 {
+        let width = 1 + (next(&mut state) % 17) as usize;
+        let height = 1 + (next(&mut state) % 17) as usize;
+        let size = 1 + (next(&mut state) % 11) as usize;
+        let source = (0..height).map(|_| (0..width).map(|_| if next(&mut state) % 5 < 2 { '*' } else { '-' }).collect::<String>()).collect::<Vec<_>>().join("\n");
+        let crop = if case % 3 == 0 {
+            let side = 1 + (next(&mut state) % width.min(height) as u32) as usize;
+            let left = (next(&mut state) % (width - side + 1) as u32) as i32;
+            let top = (next(&mut state) % (height - side + 1) as u32) as i32;
+            Some(BoundingRect::new_x_y_w_h(left, top, side as i32, side as i32))
+        } else { None };
+        binary(&format!("binary-seeded-{case:02}"), &source, size, crop);
+    }
+
+    let mut state = 0x2f86_b1e7u32;
+    for case in 0..24 {
+        let width = 1 + (next(&mut state) % 17) as usize;
+        let height = 1 + (next(&mut state) % 17) as usize;
+        let size = 1 + (next(&mut state) % 11) as usize;
+        let values = (0..width * height).map(|_| next(&mut state) as u8).collect::<Vec<_>>();
+        grayscale(&format!("gray-seeded-{case:02}"), &values, width, height, size);
+    }
 }
