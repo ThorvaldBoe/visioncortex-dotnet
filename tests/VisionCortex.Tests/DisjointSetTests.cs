@@ -35,5 +35,28 @@ public sealed class DisjointSetTests
         AssertGroup(keyed, 1,1,1); AssertGroup(keyed, 3,4); AssertGroup(keyed, 7,7,8,9); AssertGroup(keyed, 24);
     }
 
+    [Fact]
+    public void Grouping_preserves_pinned_reverse_order_and_cached_key_call_count()
+    {
+        var values = new[] { 0, 1, 2, 9, 10, 20, 20 };
+        var groups = DisjointSetGrouping.GroupBy(values, static (a, b) => Math.Abs(a - b) <= 1);
+        Assert.Equal(new[] { new[] { 20, 20 }, new[] { 10, 9 }, new[] { 2, 1, 0 } }, groups.Select(g => g.ToArray()));
+
+        var extracted = new List<int>();
+        var cached = DisjointSetGrouping.GroupByCachedKey(values, value => { extracted.Add(value); return value; }, static (a, b) => Math.Abs(a - b) <= 1);
+        Assert.Equal(values, extracted);
+        Assert.Equal(groups.Select(g => string.Join(',', g)), cached.Select(g => string.Join(',', g)));
+    }
+
+    [Fact]
+    public void Duplicate_sets_unknown_unions_and_missing_group_items_match_the_pinned_source()
+    {
+        var forest = new Forests<int>();
+        forest.MakeSet(5); forest.MakeSet(5); forest.MakeSet(8); forest.Union(5, 99); forest.Union(99, 8);
+        Assert.Equal(2, forest.CountSets());
+        Assert.NotEqual(forest.FindSet(5), forest.FindSet(8));
+        Assert.Equal(new[] { new[] { 0 }, new[] { 1, 3 }, new[] { 2 } }, forest.GroupItems(new[] { 5, 99, 8, 99 }).Select(g => g.ToArray()).OrderBy(g => g[0]));
+    }
+
     private static void AssertGroup(int[][] groups, params int[] expected) => Assert.True(groups.Any(g => g.SequenceEqual(expected)), $"Missing group [{string.Join(',', expected)}]");
 }
