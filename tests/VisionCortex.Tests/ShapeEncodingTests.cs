@@ -260,19 +260,23 @@ public sealed class ShapeEncodingTests
             catch { return "panic"; }
         }
 
-        var image = new BinaryImage(257, 1);
-        image.SetPixel(256, 0, true);
-        var (encoding, encoderSize) = ShapeEncoding.EncodeBinaryImageAsShapeEncoding(image);
-        var bits = encoding.Bits();
-        var hex = encoding.HexString().Unwrap();
-        var decode = Capture(() => ShapeEncoding.DecodeFrom(new ShapeEncodingString.Hex(hex)));
-        var actual = string.Join('\n', new[]
+        static string Encode(int width)
         {
-            $"input=257x1 encoder-size={encoderSize} encoded-area={encoding.Area()} bit-length={bits.Count} hex-length={hex.Length}",
-            $"decode-over-maximum={decode}",
-            "[hex]",
-            hex
-        }) + "\n";
+            var image = new BinaryImage(width, 1);
+            image.SetPixel(width - 1, 0, true);
+            var (encoding, encoderSize) = ShapeEncoding.EncodeBinaryImageAsShapeEncoding(image);
+            var bits = encoding.Bits();
+            var hex = encoding.HexString().Unwrap();
+            var decode = Capture(() => ShapeEncoding.DecodeFrom(new ShapeEncodingString.Hex(hex)));
+            return string.Join('\n', new[]
+            {
+                $"input={width}x1 encoder-size={encoderSize} encoded-area={encoding.Area()} bit-length={bits.Count} hex-length={hex.Length}",
+                $"decode-over-maximum={decode}",
+                "[hex]",
+                hex
+            }) + "\n";
+        }
+        var actual = Encode(257) + Encode(513);
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "oversize-encoder.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }
