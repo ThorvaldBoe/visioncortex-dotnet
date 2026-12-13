@@ -276,7 +276,7 @@ public sealed class ShapeEncodingTests
                 hex
             }) + "\n";
         }
-        var actual = Encode(257) + Encode(513);
+        var actual = Encode(257) + Encode(513) + Encode(1025);
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "oversize-encoder.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }

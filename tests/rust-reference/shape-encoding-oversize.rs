@@ -3,7 +3,7 @@ use visioncortex::{BinaryImage, ShapeEncoding, ShapeEncodingString};
 
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
-    for width in [257, 513] {
+    for width in [257, 513, 1025] {
         let mut image = BinaryImage::new_w_h(width, 1);
         image.set_pixel(width - 1, 0, true);
         let (encoding, encoder_size) = ShapeEncoding::encode_binary_image_as_shape_encoding(&image);
