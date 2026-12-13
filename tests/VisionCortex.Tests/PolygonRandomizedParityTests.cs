@@ -144,6 +144,9 @@ public sealed class PolygonRandomizedParityTests
         EmitPolygonSet("nested-holes", [new(0, 0), new(10, 0), new(10, 10), new(0, 10)], [
             [new(2, 2), new(8, 2), new(8, 8), new(2, 8)],
             [new(4, 4), new(6, 4), new(6, 6), new(4, 6)]], lines);
+        EmitPolygonSet("hole-crosses-outer-edge", [new(0, 0), new(10, 0), new(10, 10), new(0, 10)], [
+            [new(8, 4), new(12, 4), new(12, 7), new(8, 7)]], lines);
+        EmitPolygonSet("pentagram-outer", [new(5, 0), new(2, 10), new(10, 4), new(0, 4), new(8, 10)], [], lines);
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "outcomes.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
