@@ -57,6 +57,27 @@ public sealed class SkeletonTests
         }).ToArray();
         Emit("large-disconnected", largeRows, output);
 
+        var larger = new BinaryImage(257, 193);
+        uint largerState = 0x4C93_B1D7;
+        for (var y = 0; y < larger.Height; y++)
+        for (var x = 0; x < larger.Width; x++)
+        {
+            largerState ^= largerState << 13;
+            largerState ^= largerState >> 17;
+            largerState ^= largerState << 5;
+            larger.SetPixel(x, y, (largerState & 7) < 4);
+        }
+        for (var y = 32; y < 160; y++)
+        for (var x = 80; x < 177; x++) larger.SetPixel(x, y, true);
+        for (var x = 0; x < larger.Width; x++) larger.SetPixel(x, 12, true);
+        var largerRows = Enumerable.Range(0, larger.Height).Select(y =>
+        {
+            var row = new char[larger.Width];
+            for (var x = 0; x < larger.Width; x++) row[x] = larger.GetPixel(x, y) ? '*' : '-';
+            return new string(row);
+        }).ToArray();
+        Emit("larger-mixed-257x193", largerRows, output);
+
         var actual=string.Join("\n",output)+"\n";
         var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Skeleton","skeleton-significance.snap")).Replace("\r\n","\n");
         if(fixture!=actual)

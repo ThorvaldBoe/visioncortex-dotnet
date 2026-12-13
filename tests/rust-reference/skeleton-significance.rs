@@ -97,4 +97,22 @@ fn main() {
         .collect();
     let large_refs: Vec<&str> = large_rows.iter().map(String::as_str).collect();
     emit("large-disconnected", &large_refs);
+
+    let mut larger = BinaryImage::new_w_h(257, 193);
+    let mut state = 0x4C93_B1D7u32;
+    for y in 0..193 {
+        for x in 0..257 {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            larger.set_pixel(x, y, state & 7 < 4);
+        }
+    }
+    for y in 32..160 { for x in 80..177 { larger.set_pixel(x, y, true); } }
+    for x in 0..257 { larger.set_pixel(x, 12, true); }
+    let larger_rows: Vec<String> = (0..larger.height)
+        .map(|y| (0..larger.width).map(|x| if larger.get_pixel(x, y) { '*' } else { '-' }).collect())
+        .collect();
+    let larger_refs: Vec<&str> = larger_rows.iter().map(String::as_str).collect();
+    emit("larger-mixed-257x193", &larger_refs);
 }
