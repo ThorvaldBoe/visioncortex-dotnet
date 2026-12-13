@@ -195,6 +195,20 @@ public sealed partial class ColorClusterRunnerTests
     }
 
     [Fact]
+    public void Color_cluster_runner_preserves_empty_image_dimensions_and_empty_outputs()
+    {
+        foreach (var (width, height) in new[] { (0, 0), (0, 4), (4, 0) })
+        {
+            var view = new Runner(new RunnerConfig(), new ColorImage(width, height)).Run().View();
+            Assert.Equal((uint)width, view.Width);
+            Assert.Equal((uint)height, view.Height);
+            Assert.Empty(view.Output);
+            Assert.Empty(view.ClusterIndices);
+            Assert.Empty(view.Pixels);
+        }
+    }
+
+    [Fact]
     public void RunnerCallbacksAndColorPredicatesAreAppliedToComponentAndHierarchyStages()
     {
         var image = new ColorImage(3, 1);

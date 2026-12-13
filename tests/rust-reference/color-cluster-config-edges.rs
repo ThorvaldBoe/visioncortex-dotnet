@@ -22,6 +22,17 @@ fn main() {
     println!("indices={indices}");
     println!("rgba={pixels}");
 
+    for (name, width, height) in [("zero-zero", 0usize, 0usize), ("zero-wide", 0usize, 4usize), ("zero-tall", 4usize, 0usize)] {
+        let empty = Runner::new(RunnerConfig::default(), ColorImage::new_w_h(width, height)).run();
+        let view = empty.view();
+        assert_eq!(view.width, width as u32);
+        assert_eq!(view.height, height as u32);
+        assert!(view.cluster_indices.is_empty());
+        assert!(view.clusters_output.is_empty());
+        println!("empty-{name}|{}x{}|output={}|indices={}|rgba={}",
+            view.width, view.height, view.clusters_output.len(), view.cluster_indices.len(), view.pixels.len());
+    }
+
     let red = Color::new_rgba(255, 0, 0, 255);
     let cyan = Color::new_rgba(0, 255, 255, 255);
     for shift in [-1, 8, 32] {
