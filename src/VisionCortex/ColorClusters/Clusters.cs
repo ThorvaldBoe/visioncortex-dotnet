@@ -11,7 +11,7 @@ public sealed class Clusters
     internal ColorCluster[] ClusterData { get; }
     internal ClusterIndex[] ClusterIndices { get; }
     internal ClusterIndex[] Output { get; }
-    public int OutputLength => Output.Length;
+    public nuint OutputLength => (nuint)Output.Length;
     public ClustersView View() => new(Width, Height, Pixels, ClusterData, ClusterIndices, Output);
     public ColorImage TakeImage() => ColorImage.FromRgbaBytes((int)Width, (int)Height, Pixels);
 }

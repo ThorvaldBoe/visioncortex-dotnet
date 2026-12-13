@@ -30,14 +30,14 @@ public sealed partial class ColorClusterRunnerTests
         // VisionCortex 0062088c89645aac76c00e066deb7e8f53980dd7.
         var result = new Runner(new RunnerConfig(), Solid(40, 40, new(90, 140, 190))).Run();
         var view = result.View();
-        Assert.Equal(1, result.OutputLength);
+        Assert.Equal((nuint)1, result.OutputLength);
         Assert.True(view.Output.Count == 1, string.Join(",", view.Output.Select(static index => index.Value)));
         Assert.Equal(new ClusterIndex(2), view.Output[0]);
         Assert.Equal(1600, view.ClusterIndices.Count);
         Assert.All(view.ClusterIndices, index => Assert.Equal(new ClusterIndex(2), index));
 
         var cluster = Assert.Single(view);
-        Assert.Equal(1600, cluster.Area);
+        Assert.Equal((nuint)1600, cluster.Area);
         Assert.Equal(new Color(90, 140, 190), cluster.Color);
         Assert.Equal(new Color(90, 140, 190), cluster.ResidueColor);
         Assert.Equal(new BoundingRect(0, 0, 40, 40), cluster.Rect);
@@ -173,6 +173,40 @@ public sealed partial class ColorClusterRunnerTests
             $"rgba={string.Join(',', view.ToColorImage().Pixels)}"
         }) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ColorClusters", "negative-batch-size.snap"));
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
+    public void Native_usize_runner_configuration_and_cluster_area_match_pinned_output()
+    {
+        var image = new ColorImage(4, 2);
+        Color[] colors = [new(220, 30, 30, 255), new(30, 220, 30, 255), new(30, 30, 220, 255), new(220, 220, 30, 255)];
+        for (var y = 0; y < 2; y++)
+            for (var x = 0; x < 4; x++) image.SetPixel(x, y, colors[(x + y * 2) % colors.Length]);
+
+        var config = new RunnerConfig
+        {
+            GoodMinArea = nuint.MaxValue - (nuint.MaxValue >> 2),
+            GoodMaxArea = nuint.MaxValue,
+            HollowNeighbours = nuint.MaxValue
+        };
+        var view = new Runner(config, image).Run().View();
+        var actual = string.Join('\n', new[]
+        {
+            $"config|good-min={config.GoodMinArea}|good-max={config.GoodMaxArea}|hollow-neighbours={config.HollowNeighbours}",
+            $"dimensions={view.Width}x{view.Height}",
+            $"output-length={view.Output.Count}",
+            $"output={string.Join(',', view.Output.Select(static index => index.Value))}",
+            $"areas={string.Join(',', view.Select(static cluster => cluster.Area))}",
+            $"indices={string.Join(',', view.ClusterIndices.Select(static index => index.Value))}",
+            $"rgba={string.Join(',', view.ToColorImage().Pixels)}"
+        }) + "\n";
+#if DEBUG
+        const string profile = "debug";
+#else
+        const string profile = "release";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ColorClusters", $"usize-config-{profile}.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }
 

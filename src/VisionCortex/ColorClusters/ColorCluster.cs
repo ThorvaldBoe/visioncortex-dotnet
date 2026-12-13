@@ -25,7 +25,7 @@ public sealed class ColorCluster
     public BoundingRect Rect { get; internal set; }
     public ClusterIndex MergedInto { get; internal set; }
 
-    public int Area => Indices.Count;
+    public nuint Area => (nuint)Indices.Count;
     public IEnumerable<uint> Iterate() => Indices;
     public Color Color => Sum.Average();
     public Color ResidueColor => ResidueSum.Average();

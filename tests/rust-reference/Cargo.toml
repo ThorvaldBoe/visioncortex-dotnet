@@ -145,6 +145,10 @@ name = "color-cluster-config-edges"
 path = "color-cluster-config-edges.rs"
 
 [[bin]]
+name = "color-cluster-usize-config"
+path = "color-cluster-usize-config.rs"
+
+[[bin]]
 name = "bounds-overflow"
 path = "bounds-overflow.rs"
 

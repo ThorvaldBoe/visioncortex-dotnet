@@ -7,12 +7,12 @@ public sealed record RunnerConfig
     public bool Diagonal { get; init; }
     public uint Hierarchical { get; init; } = ColorClusterConstants.HierarchicalMax;
     public int BatchSize { get; init; } = 25600;
-    public int GoodMinArea { get; init; } = 16;
-    public int GoodMaxArea { get; init; } = 256 * 256;
+    public nuint GoodMinArea { get; init; } = 16;
+    public nuint GoodMaxArea { get; init; } = 256 * 256;
     public int IsSameColorA { get; init; } = 4;
     public int IsSameColorB { get; init; } = 1;
     public int DeepenDiff { get; init; } = 64;
-    public int HollowNeighbours { get; init; } = 1;
+    public nuint HollowNeighbours { get; init; } = 1;
     public Color KeyColor { get; init; }
     public KeyingAction KeyingAction { get; init; }
 }
@@ -45,7 +45,7 @@ public sealed class Runner(RunnerConfig config, ColorImage image)
             .Diff(ColorDiff)
             .Deepen((view, patch, neighbors) => PatchGood(view, patch, Config.GoodMinArea, Config.GoodMaxArea)
                 && neighbors[0].Diff > Config.DeepenDiff)
-            .Hollow((_, _, neighbors) => neighbors.Count <= Config.HollowNeighbours);
+            .Hollow((_, _, neighbors) => (nuint)neighbors.Count <= Config.HollowNeighbours);
     }
     public IncrementalBuilder Start() => Builder().Start();
     public Clusters Run() => Builder().Run();
@@ -69,7 +69,7 @@ public sealed class Runner(RunnerConfig config, ColorImage image)
         return Math.Abs(dr) <= threshold && Math.Abs(dg) <= threshold && Math.Abs(db) <= threshold;
     }
 
-    private static bool PatchGood(ClustersView view, ColorCluster patch, int min, int max)
+    private static bool PatchGood(ClustersView view, ColorCluster patch, nuint min, nuint max)
     {
         if (min < patch.Area && patch.Area < max
             && (min == 0 || patch.Perimeter(view) < patch.Area)) return true;
@@ -269,7 +269,7 @@ internal sealed class BuilderImplementation
 
     private void Stage1Output()
     {
-        var output = _clusters.Select((cluster, index) => (Index: (uint)index, Area: cluster.Area))
+        var output = _clusters.Select((cluster, index) => (Index: (uint)index, Area: (ulong)cluster.Area))
             .Where(static item => item.Area > 0)
             .OrderBy(static item => (ulong)item.Area * 65535 + item.Index);
         _clustersOutput.AddRange(output.Select(static item => new ClusterIndex(item.Index)));
