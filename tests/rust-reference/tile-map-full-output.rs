@@ -96,5 +96,26 @@ fn main() {
     }).collect::<Vec<_>>();
     boundary_buckets.sort();
     writeln!(out, "million-perimeter-count={} [{}]", boundary_buckets.len(), boundary_buckets.join("/" )).unwrap();
+
+    let mut two_million = TileMap::with_tile_size(2048, 1024, 1);
+    for (name, point, value) in [
+        ("top-left", PointI32::new(0, 0), 11),
+        ("center", PointI32::new(1024, 512), 12),
+        ("bottom-right", PointI32::new(2047, 1023), 13),
+        ("outside-clamped", PointI32::new(3000, 2000), 14),
+    ] {
+        two_million.add_point(point, value);
+        let values = two_million.query_point(&point).iter().map(ToString::to_string).collect::<Vec<_>>().join(",");
+        writeln!(out, "two-million-point={name} [{values}]").unwrap();
+    }
+    let medium_perimeter = BoundingRect::new_x_y_w_h(200, 100, 100, 80);
+    two_million.add_rect(&medium_perimeter, 15);
+    let mut medium_boundary = two_million.query_rect(&medium_perimeter).iter().map(|bucket| {
+        let mut values = bucket.to_vec(); values.sort();
+        values.iter().map(ToString::to_string).collect::<Vec<_>>().join(",")
+    }).collect::<Vec<_>>();
+    medium_boundary.sort();
+    writeln!(out, "two-million-grid={}x{} buckets={}", 2048, 1024, 2048 * 1024).unwrap();
+    writeln!(out, "two-million-perimeter-count={} [{}]", medium_boundary.len(), medium_boundary.join("/" )).unwrap();
     print!("{out}");
 }

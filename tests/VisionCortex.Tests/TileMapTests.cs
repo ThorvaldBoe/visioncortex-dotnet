@@ -238,6 +238,26 @@ public sealed class TileMapTests
         var materializedBoundaryBuckets = boundaryBuckets.ToArray();
         output.Add($"million-perimeter-count={materializedBoundaryBuckets.Length} [{string.Join('/', materializedBoundaryBuckets)}]");
 
+        var twoMillion = new TileMap<int>(2048, 1024, 1);
+        foreach (var (name, point, value) in new[]
+        {
+            ("top-left", new PointI32(0, 0), 11),
+            ("center", new PointI32(1024, 512), 12),
+            ("bottom-right", new PointI32(2047, 1023), 13),
+            ("outside-clamped", new PointI32(3000, 2000), 14),
+        })
+        {
+            twoMillion.AddPoint(point, value);
+            output.Add($"two-million-point={name} [{string.Join(',', twoMillion.QueryPoint(point))}]");
+        }
+        var mediumPerimeter = BoundingRect.NewXYWH(200, 100, 100, 80);
+        twoMillion.AddRect(mediumPerimeter, 15);
+        var mediumBoundary = twoMillion.QueryRect(mediumPerimeter)
+            .Select(bucket => string.Join(',', bucket.Order()))
+            .Order(StringComparer.Ordinal).ToArray();
+        output.Add($"two-million-grid={twoMillion.Columns}x{twoMillion.Rows} buckets={(long)twoMillion.Columns * twoMillion.Rows}");
+        output.Add($"two-million-perimeter-count={mediumBoundary.Length} [{string.Join('/', mediumBoundary)}]");
+
         var actual = string.Join("\n", output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "TileMap", "tile-map-full-output.snap")).Replace("\r\n", "\n");
         var expectedLines = fixture.Split('\n');
