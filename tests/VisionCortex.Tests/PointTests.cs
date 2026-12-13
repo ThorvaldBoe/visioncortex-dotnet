@@ -67,7 +67,7 @@ public sealed class PointTests
     }
 
     [Fact]
-    public void Point_i32_overflow_matches_pinned_rust_debug_and_release_profiles()
+    public void Integer_point_overflow_matches_pinned_rust_debug_and_release_profiles()
     {
         var lines = new[]
         {
@@ -80,6 +80,16 @@ public sealed class PointTests
             $"length-squared={Capture(() => new PointI32(50_000, 1).LengthSquared.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
             $"rotate-subtract={Capture(() => Format(new PointI32(int.MaxValue, 0).Rotate90(new(int.MinValue, 0), clockwise: true)))}",
             $"rotate-negate={Capture(() => Format(new PointI32(0, int.MinValue).Rotate90(default, clockwise: true)))}",
+            $"u8-add={Capture(() => (new PointU8(byte.MaxValue, 0) + new PointU8(1, 0)).X.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"u8-subtract={Capture(() => (new PointU8(0, 0) - new PointU8(1, 0)).X.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"u8-multiply={Capture(() => (new PointU8(20, 1) * (byte)20).ToSvgString())}",
+            $"u8-dot-product={Capture(() => new PointU8(20, 20).Dot(new(20, 20)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"u8-dot-sum={Capture(() => new PointU8(15, 15).Dot(new(15, 15)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"usize-add={Capture(() => FormatSize(new PointUSize(nuint.MaxValue, 0) + new PointUSize(1, 0)))}",
+            $"usize-subtract={Capture(() => FormatSize(new PointUSize(0, 0) - new PointUSize(1, 0)))}",
+            $"usize-multiply={Capture(() => FormatSize(new PointUSize((nuint)1 << 32, 1) * ((nuint)1 << 32)))}",
+            $"usize-dot-product={Capture(() => new PointUSize((nuint)1 << 32, 1).Dot(new((nuint)1 << 32, 1)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"usize-dot-sum={Capture(() => new PointUSize(3_037_000_500, 3_037_000_500).Dot(new(3_037_000_500, 3_037_000_500)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
         };
 #if DEBUG
         const string fixture = "overflow-debug.snap";
@@ -96,5 +106,6 @@ public sealed class PointTests
         }
 
         static string Format(PointI32 point) => $"{point.X},{point.Y}";
+        static string FormatSize(PointUSize point) => $"{point.X},{point.Y}";
     }
 }

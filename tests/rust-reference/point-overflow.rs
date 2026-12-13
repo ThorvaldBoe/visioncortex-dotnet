@@ -13,6 +13,13 @@ fn point(point: PointI32) -> String {
     format!("{},{}", point.x, point.y)
 }
 
+fn point_usize(point: visioncortex::PointUsize) -> String {
+    format!("{},{}", point.x, point.y)
+}
+
+fn add_u8(left: u8, right: u8) -> u8 { left + right }
+fn subtract_u8(left: u8, right: u8) -> u8 { left - right }
+fn multiply_u8(left: u8, right: u8) -> u8 { left * right }
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
     println!("add={}", capture(|| point(PointI32::new(i32::MAX, 0) + PointI32::new(1, 0))));
@@ -24,4 +31,25 @@ fn main() {
     println!("length-squared={}", capture(|| PointI32::new(50_000, 1).length_squared()));
     println!("rotate-subtract={}", capture(|| point(PointI32::new(i32::MAX, 0).rotate_90deg(PointI32::new(i32::MIN, 0), true))));
     println!("rotate-negate={}", capture(|| point(PointI32::new(0, i32::MIN).rotate_90deg(PointI32::default(), true))));
+    println!("u8-add={}", capture(|| format!("{}", add_u8(u8::MAX, 1))));
+    println!("u8-subtract={}", capture(|| format!("{}", subtract_u8(0, 1))));
+    println!("u8-multiply={}", capture(|| format!("{}", multiply_u8(20, 20))));
+    println!("u8-dot-product={}", capture(|| {
+        let p = visioncortex::PointU8::new(20, 20);
+        p.dot(visioncortex::PointU8::new(20, 20))
+    }));
+    println!("u8-dot-sum={}", capture(|| {
+        let p = visioncortex::PointU8::new(15, 15);
+        p.dot(p)
+    }));
+    println!("usize-add={}", capture(|| point_usize(visioncortex::PointUsize::new(usize::MAX, 0) + visioncortex::PointUsize::new(1, 0))));
+    println!("usize-subtract={}", capture(|| point_usize(visioncortex::PointUsize::new(0, 0) - visioncortex::PointUsize::new(1, 0))));
+    println!("usize-multiply={}", capture(|| point_usize(visioncortex::PointUsize::new(1usize << 32, 1) * (1usize << 32))));
+    println!("usize-dot-product={}", capture(|| {
+        visioncortex::PointUsize::new(1usize << 32, 1).dot(visioncortex::PointUsize::new(1usize << 32, 1))
+    }));
+    println!("usize-dot-sum={}", capture(|| {
+        let p = visioncortex::PointUsize::new(3_037_000_500, 3_037_000_500);
+        p.dot(p)
+    }));
 }

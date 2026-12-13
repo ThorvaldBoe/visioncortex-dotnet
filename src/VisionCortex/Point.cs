@@ -140,26 +140,26 @@ public readonly record struct PointF32(float X, float Y)
 
 public readonly record struct PointU8(byte X, byte Y)
 {
-    public byte Dot(PointU8 other) => unchecked((byte)(X * other.X + Y * other.Y));
+    public byte Dot(PointU8 other) => RustArithmetic.AddU8(RustArithmetic.MultiplyU8(X, other.X), RustArithmetic.MultiplyU8(Y, other.Y));
     public byte LengthSquared => Dot(this);
     public PointU8 Translate(PointU8 vector) => this + vector;
     public bool IsZero => X == 0 && Y == 0;
-    public static PointU8 operator +(PointU8 a, PointU8 b) => new(unchecked((byte)(a.X + b.X)), unchecked((byte)(a.Y + b.Y)));
-    public static PointU8 operator -(PointU8 a, PointU8 b) => new(unchecked((byte)(a.X - b.X)), unchecked((byte)(a.Y - b.Y)));
-    public static PointU8 operator *(PointU8 p, byte scale) => new(unchecked((byte)(p.X * scale)), unchecked((byte)(p.Y * scale)));
+    public static PointU8 operator +(PointU8 a, PointU8 b) => new(RustArithmetic.AddU8(a.X, b.X), RustArithmetic.AddU8(a.Y, b.Y));
+    public static PointU8 operator -(PointU8 a, PointU8 b) => new(RustArithmetic.SubtractU8(a.X, b.X), RustArithmetic.SubtractU8(a.Y, b.Y));
+    public static PointU8 operator *(PointU8 p, byte scale) => new(RustArithmetic.MultiplyU8(p.X, scale), RustArithmetic.MultiplyU8(p.Y, scale));
     public static PointU8 operator /(PointU8 p, byte scale) => new((byte)(p.X / scale), (byte)(p.Y / scale));
     public string ToSvgString() => $"{X},{Y}";
 }
 
 public readonly record struct PointUSize(nuint X, nuint Y)
 {
-    public nuint Dot(PointUSize other) => unchecked(X * other.X + Y * other.Y);
+    public nuint Dot(PointUSize other) => RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(X, other.X), RustArithmetic.MultiplyNUInt(Y, other.Y));
     public nuint LengthSquared => Dot(this);
     public PointUSize Translate(PointUSize vector) => this + vector;
     public bool IsZero => X == 0 && Y == 0;
-    public static PointUSize operator +(PointUSize a, PointUSize b) => new(unchecked(a.X + b.X), unchecked(a.Y + b.Y));
-    public static PointUSize operator -(PointUSize a, PointUSize b) => new(unchecked(a.X - b.X), unchecked(a.Y - b.Y));
-    public static PointUSize operator *(PointUSize p, nuint scale) => new(unchecked(p.X * scale), unchecked(p.Y * scale));
+    public static PointUSize operator +(PointUSize a, PointUSize b) => new(RustArithmetic.AddNUInt(a.X, b.X), RustArithmetic.AddNUInt(a.Y, b.Y));
+    public static PointUSize operator -(PointUSize a, PointUSize b) => new(RustArithmetic.SubtractNUInt(a.X, b.X), RustArithmetic.SubtractNUInt(a.Y, b.Y));
+    public static PointUSize operator *(PointUSize p, nuint scale) => new(RustArithmetic.MultiplyNUInt(p.X, scale), RustArithmetic.MultiplyNUInt(p.Y, scale));
     public static PointUSize operator /(PointUSize p, nuint scale) => new(p.X / scale, p.Y / scale);
     public string ToSvgString() => $"{X},{Y}";
 }

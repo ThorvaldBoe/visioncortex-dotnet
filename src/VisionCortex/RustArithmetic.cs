@@ -38,4 +38,58 @@ internal static class RustArithmetic
         return unchecked(-value);
 #endif
     }
+
+    public static byte AddU8(byte left, byte right)
+    {
+#if DEBUG
+        return checked((byte)(left + right));
+#else
+        return unchecked((byte)(left + right));
+#endif
+    }
+
+    public static byte SubtractU8(byte left, byte right)
+    {
+#if DEBUG
+        return checked((byte)(left - right));
+#else
+        return unchecked((byte)(left - right));
+#endif
+    }
+
+    public static byte MultiplyU8(byte left, byte right)
+    {
+#if DEBUG
+        return checked((byte)(left * right));
+#else
+        return unchecked((byte)(left * right));
+#endif
+    }
+
+    public static nuint AddNUInt(nuint left, nuint right)
+    {
+#if DEBUG
+        return checked(left + right);
+#else
+        return unchecked(left + right);
+#endif
+    }
+
+    public static nuint SubtractNUInt(nuint left, nuint right)
+    {
+#if DEBUG
+        return checked(left - right);
+#else
+        return unchecked(left - right);
+#endif
+    }
+
+    public static nuint MultiplyNUInt(nuint left, nuint right)
+    {
+#if DEBUG
+        return checked(left * right);
+#else
+        return unchecked(left * right);
+#endif
+    }
 }
