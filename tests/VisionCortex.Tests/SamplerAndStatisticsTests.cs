@@ -147,6 +147,11 @@ public sealed class SamplerAndStatisticsTests
         Assert.True(flatIndexed.GetPixel(2, 0));
         Assert.False(flatIndexed.GetPixelSafe(2, 0));
 
+        var resampleDestination = new BinaryImage(2, 2);
+        BinaryImageSampler.ResampleImageWithCropToImage(
+            BinaryImage.FromString("*"), default, resampleDestination, new BoundingRect(2, 0, 3, 1));
+        Assert.True(resampleDestination.GetPixel(0, 1));
+
         Assert.Equal(0, binary.Sample(1, 0, 0, 1));
         Assert.Equal(0, binary.Sample(0, 2, 0, 3));
         Assert.Equal(0, binary.Sample(0, 1, 2, 0));

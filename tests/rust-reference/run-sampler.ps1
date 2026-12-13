@@ -139,6 +139,11 @@ fn empty_dimensions_and_out_of_range_region_failures_match_edge_contract() {
     assert!(flat_index.get_pixel(0, 1));
     assert!(flat_index.get_pixel(2, 0));
     assert!(!flat_index.get_pixel_safe(2, 0));
+    let source = BinaryImage::from_string("*");
+    let mut destination = BinaryImage::new_w_h(2, 2);
+    sampler::BinaryImageSampler::resample_image_with_crop_to_image(
+        &source, BoundingRect::default(), &mut destination, BoundingRect::new_x_y_w_h(2, 0, 1, 1));
+    assert!(destination.get_pixel(0, 1));
     assert_eq!(binary.sample(1, 0, 0, 1), 0);
     assert_eq!(binary.sample(0, 2, 0, 3), 0);
     assert_eq!(binary.sample(0, 1, 2, 0), 0);
