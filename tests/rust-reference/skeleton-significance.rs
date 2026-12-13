@@ -28,6 +28,13 @@ fn emit(name: &str, rows: &[&str]) {
         .collect::<Vec<_>>()
         .join(",");
     println!("significance={scores}");
+    let full_score = image.significance(area, u32::MAX);
+    let transition_scores = [full_score.saturating_sub(1), full_score, full_score.saturating_add(1)]
+        .iter()
+        .map(|&threshold| format!("{threshold}:{}", image.significance(area, threshold)))
+        .collect::<Vec<_>>()
+        .join(",");
+    println!("significance-transition={full_score}|{transition_scores}");
 
     let mut shifted = image.clone();
     shifted.set_pixel(0, 0, !image.get_pixel(0, 0));

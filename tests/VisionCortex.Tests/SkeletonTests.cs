@@ -76,6 +76,9 @@ public sealed class SkeletonTests
         output.Add($"stat={stat.Count},{stat.Mode},{stat.Median},{stat.MedianFrequency},{stat.HistogramBins},{Bits(stat.Mean)},{Bits(stat.Deviation)}");
         var area=(ulong)image.Width*(ulong)image.Height;
         output.Add("significance="+string.Join(',',new uint[]{0,1,2,3,5,10,25,50,100,255,1000,uint.MaxValue}.Select(t=>$"{t}:{image.Significance(area,t)}")));
+        var fullScore=image.Significance(area,uint.MaxValue);
+        var transitionThresholds=new[]{fullScore==0?0:fullScore-1,fullScore,fullScore==uint.MaxValue?fullScore:fullScore+1};
+        output.Add($"significance-transition={fullScore}|"+string.Join(',',transitionThresholds.Select(t=>$"{t}:{image.Significance(area,t)}")));
         var shifted=image.Clone();shifted.SetPixel(0,0,!image.GetPixel(0,0));
         output.Add($"diff-count={image.DiffAndCount(shifted)}");
         output.Add($"clustered-diff={image.ClusteredDiff(shifted)}");
