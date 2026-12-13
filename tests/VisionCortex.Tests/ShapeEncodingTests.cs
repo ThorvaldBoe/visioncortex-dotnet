@@ -214,6 +214,7 @@ public sealed class ShapeEncodingTests
             $"bit-nine={ShapeEncoding.BitsToBitString(ShapeEncoding.BitStringToBits("000000001"))}",
             $"bit-invalid-digit={Capture(() => ShapeEncoding.BitStringToBits("102"))}",
             $"bit-whitespace={Capture(() => ShapeEncoding.BitStringToBits("1 0"))}",
+            $"decode-from-bit={Capture(() => ShapeEncoding.DecodeFrom(new ShapeEncodingString.Bit("10101")))}",
             $"encode-empty={Encode(new BinaryImage(0, 0))}",
             $"encode-zero-width={Encode(new BinaryImage(0, 3))}",
             $"encode-zero-height={Encode(new BinaryImage(3, 0))}",
