@@ -46,5 +46,32 @@ fn main() {
         buckets.sort();
         writeln!(out, "rect={i} [{}]", buckets.join("/" )).unwrap();
     }
+
+    let mut large = TileMap::with_tile_size(513, 385, 16);
+    let mut large_rects = Vec::new();
+    for i in 0..48 {
+        let rect = BoundingRect::new_x_y_w_h(rng.range(-24, 550), rng.range(-24, 420), rng.range(1, 70), rng.range(1, 55));
+        large.add_rect(&rect, 2000 + i);
+        large_rects.push(rect);
+    }
+    let mut large_points = Vec::new();
+    for i in 0..80 {
+        let point = PointI32::new(rng.range(-24, 550), rng.range(-24, 420));
+        large.add_point(point, 3000 + i);
+        large_points.push(point);
+    }
+    writeln!(out, "large-grid={}x{} size={}", (513 + 15) / 16, (385 + 15) / 16, 16).unwrap();
+    for (i, point) in large_points.iter().enumerate() {
+        let values = large.query_point(point).iter().map(ToString::to_string).collect::<Vec<_>>().join(",");
+        writeln!(out, "large-point={i} {},{} [{values}]", point.x, point.y).unwrap();
+    }
+    for (i, rect) in large_rects.iter().enumerate() {
+        let mut buckets = large.query_rect(rect).iter().map(|bucket| {
+            let mut values = bucket.to_vec(); values.sort();
+            values.iter().map(ToString::to_string).collect::<Vec<_>>().join(",")
+        }).collect::<Vec<_>>();
+        buckets.sort();
+        writeln!(out, "large-rect={i} [{}]", buckets.join("/" )).unwrap();
+    }
     print!("{out}");
 }

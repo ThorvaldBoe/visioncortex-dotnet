@@ -191,6 +191,32 @@ public sealed class TileMapTests
             output.Add($"rect={i} [{string.Join('/', buckets)}]");
         }
 
+        var large = new TileMap<int>(513, 385, 16);
+        var largeRectangles = new List<BoundingRect>();
+        for (var i = 0; i < 48; i++)
+        {
+            var rect = BoundingRect.NewXYWH(rng.Range(-24, 550), rng.Range(-24, 420), rng.Range(1, 70), rng.Range(1, 55));
+            large.AddRect(rect, 2000 + i);
+            largeRectangles.Add(rect);
+        }
+        var largePoints = new List<PointI32>();
+        for (var i = 0; i < 80; i++)
+        {
+            var point = new PointI32(rng.Range(-24, 550), rng.Range(-24, 420));
+            large.AddPoint(point, 3000 + i);
+            largePoints.Add(point);
+        }
+        output.Add($"large-grid={large.Columns}x{large.Rows} size={large.TileSize}");
+        for (var i = 0; i < largePoints.Count; i++)
+            output.Add($"large-point={i} {largePoints[i].X},{largePoints[i].Y} [{string.Join(',', large.QueryPoint(largePoints[i]))}]");
+        for (var i = 0; i < largeRectangles.Count; i++)
+        {
+            var buckets = large.QueryRect(largeRectangles[i])
+                .Select(bucket => string.Join(',', bucket.Order()))
+                .Order(StringComparer.Ordinal);
+            output.Add($"large-rect={i} [{string.Join('/', buckets)}]");
+        }
+
         var actual = string.Join("\n", output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "TileMap", "tile-map-full-output.snap")).Replace("\r\n", "\n");
         var expectedLines = fixture.Split('\n');
