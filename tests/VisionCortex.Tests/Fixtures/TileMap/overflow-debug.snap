@@ -2,6 +2,10 @@ default-max-zero|construct=panic
 default-zero-max|construct=panic
 explicit-max-zero|construct=panic
 explicit-zero-max|construct=panic
+explicit-min-width-zero-height|construct=ok|add=panic
+explicit-near-max-addition|construct=panic
+explicit-max-max-max-tile|construct=panic
+explicit-min-max-tile|construct=ok|add=panic
 negative-width-zero-height|construct=ok|add=panic
 negative-both|construct=ok|add=panic
 negative-width-positive-height|construct=panic
