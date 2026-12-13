@@ -179,6 +179,7 @@ public sealed class ImageFormatTests
             $"empty-width-origin={Capture(emptyWidth, new(0, 0))}",
             $"empty-height-negative={Capture(emptyHeight, new(0, -1))}",
             $"empty-height-origin={Capture(emptyHeight, new(0, 0))}",
+            $"empty-height-x-outside={Capture(emptyHeight, new(10, 0))}",
             $"empty-origin={Capture(empty, new(0, 0))}",
             $"empty-nan={Capture(empty, new(nan, 0))}",
             $"empty-negative-nan={Capture(empty, new(negativeNan, 0))}",

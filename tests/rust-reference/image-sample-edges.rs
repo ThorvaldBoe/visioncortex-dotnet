@@ -22,6 +22,7 @@ fn main() {
     println!("empty-width-origin={}", capture(&empty_width, PointF32::new(0.0, 0.0)));
     println!("empty-height-negative={}", capture(&empty_height, PointF32::new(0.0, -1.0)));
     println!("empty-height-origin={}", capture(&empty_height, PointF32::new(0.0, 0.0)));
+    println!("empty-height-x-outside={}", capture(&empty_height, PointF32::new(10.0, 0.0)));
     println!("empty-origin={}", capture(&empty, PointF32::new(0.0, 0.0)));
     println!("empty-nan={}", capture(&empty, PointF32::new(f32::NAN, 0.0)));
     println!("empty-negative-nan={}", capture(&empty, PointF32::new(-f32::NAN, 0.0)));

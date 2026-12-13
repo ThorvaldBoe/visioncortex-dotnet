@@ -34,8 +34,9 @@ public static class ImageSampling
         ArgumentNullException.ThrowIfNull(image);
         if (float.IsNegative(point.X) || float.IsNegative(point.Y)) return null;
         var maxX = RustArithmetic.SubtractNUInt((nuint)(uint)image.Width, 1);
+        if (point.X > (float)maxX) return null;
         var maxY = RustArithmetic.SubtractNUInt((nuint)(uint)image.Height, 1);
-        if (point.X > (float)maxX || point.Y > (float)maxY) return null;
+        if (point.Y > (float)maxY) return null;
         return BilinearInterpolate(image, point);
     }
 

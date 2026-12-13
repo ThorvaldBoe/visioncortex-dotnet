@@ -3,6 +3,7 @@ empty-width-negative-zero=none
 empty-width-origin=panic
 empty-height-negative=none
 empty-height-origin=panic
+empty-height-x-outside=none
 empty-origin=panic
 empty-nan=panic
 empty-negative-nan=none
