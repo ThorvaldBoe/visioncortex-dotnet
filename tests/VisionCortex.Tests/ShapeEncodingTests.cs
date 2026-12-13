@@ -5,6 +5,31 @@ namespace VisionCortex.Tests;
 public sealed class ShapeEncodingTests
 {
     [Fact]
+    public void Native_usize_encoding_metadata_matches_pinned_debug_and_release_shift_behavior()
+    {
+        static string Capture(Func<nuint> operation)
+        {
+            try { return operation().ToString(System.Globalization.CultureInfo.InvariantCulture); }
+            catch { return "panic"; }
+        }
+
+        var lines = new List<string>();
+        foreach (var layers in new[] { 0, 1, 2, 31, 32, 33, 34, 64, 65, 66 })
+        {
+            var encoding = new ShapeEncoding(Enumerable.Range(0, layers).Select(static _ => Enumerable.Empty<bool>()));
+            lines.Add($"layers={layers}|size={Capture(encoding.Size)}|area={Capture(encoding.Area)}|length={Capture(encoding.Length)}");
+        }
+        var actual = string.Join('\n', lines) + "\n";
+#if DEBUG
+        const string profile = "debug";
+#else
+        const string profile = "release";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", $"metadata-usize-{profile}.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Native_usize_shape_encoding_helpers_match_pinned_debug_and_release_outputs()
     {
         static string Capture(Func<nuint> operation)
@@ -57,7 +82,7 @@ public sealed class ShapeEncodingTests
     {
         var image=BinaryImage.FromString("*-\n-*\n");
         var encoding=ShapeEncoding.EncodeBinaryImageAsShapeEncoding(image).Encoding;
-        Assert.Equal(2,encoding.Size());Assert.Equal(5,encoding.Length());
+        Assert.Equal((nuint)2,encoding.Size());Assert.Equal((nuint)5,encoding.Length());
         Assert.Equal(new[]{true,false},encoding.Seq[0]);
         Assert.Equal(new[]{true,false,true,false},encoding.Seq[1]);
         Assert.Equal("11010",encoding.BitString().Unwrap());

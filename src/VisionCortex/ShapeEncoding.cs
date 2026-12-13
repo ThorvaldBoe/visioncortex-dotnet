@@ -69,7 +69,7 @@ public sealed class ShapeEncoding
 
     public List<bool> Bits()
     {
-        var area=Area();var bits=new List<bool>(LengthFromArea(area));if(Seq.Count==1)return [..Seq[0]];
+        var area=checked((int)Area());var bits=new List<bool>(checked((int)LengthFromArea((nuint)area)));if(Seq.Count==1)return [..Seq[0]];
         var level=2;
         while(level<=area)
         {
@@ -99,9 +99,9 @@ public sealed class ShapeEncoding
         var bits=Bits();var text=BitsToHexString(bits);if(bits.Count%8!=0)text=text[..Math.Max(1,text.Length-2)];
         return new ShapeEncodingString.Hex(text);
     }
-    public int Size()=>1<<(Seq.Count-1);
-    public int Area()=>1<<((Seq.Count-1)<<1);
-    public int Length()=>LengthFromArea(Area());
+    public nuint Size()=>RustArithmetic.OneShiftLeftNUInt(RustArithmetic.SubtractNUInt((nuint)Seq.Count,1));
+    public nuint Area()=>RustArithmetic.OneShiftLeftNUInt(RustArithmetic.MultiplyNUInt(RustArithmetic.SubtractNUInt((nuint)Seq.Count,1),2));
+    public nuint Length()=>LengthFromArea(Area());
 
     public static List<bool> HexStringToBits(string text)
     {

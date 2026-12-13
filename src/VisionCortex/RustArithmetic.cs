@@ -110,6 +110,15 @@ internal static class RustArithmetic
 #endif
     }
 
+    public static nuint OneShiftLeftNUInt(nuint shift)
+    {
+        var width = IntPtr.Size * 8;
+#if DEBUG
+        if (shift >= (nuint)width) throw new OverflowException("Shift count is outside the native integer width.");
+#endif
+        return (nuint)1 << ((int)shift & (width - 1));
+    }
+
     public static uint AddU32(uint left, uint right)
     {
 #if DEBUG
