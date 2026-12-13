@@ -16,7 +16,7 @@ Rechecked Rust source inventory at the pinned commit using raw physical line cou
 | `src/` | 57 | 12,933 |
 | `tests/` | 3 | 1,055 |
 
-The static test-attribute count is 199 (191 under `src/`, 8 under `tests/`), matching the supplied test count. Physical lines include blank lines, comments, documentation, and inline unit tests; this is a transparent file-line inventory, not normalized production/test SLOC. The archived exact source suite has since run offline: 191 unit tests, 8 integration tests, and 2 doctests pass.
+The static test-attribute count is 199 (191 under `src/`, 8 under `tests/`), matching the supplied test count. Physical lines include blank lines, comments, documentation, and inline unit tests; this is a transparent file-line inventory, not normalized production/test SLOC. The exact pinned source suite passes offline in both Debug and Release: 191 unit tests, 8 integration tests, and 2 doctests per profile.
 
 Use the matching Rust tests as behavioral QA. Translate representative fixtures and invariants for image labels, cluster membership and color sums, bounds, polygon partitioning, and geometry. Compare deterministic outputs and document numeric tolerances. Passing Rust tests alone does not establish C# parity.
 
