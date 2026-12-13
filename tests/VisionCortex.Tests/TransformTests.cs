@@ -471,9 +471,15 @@ public sealed class TransformTests
         var positive = transform.Transform(new(1, 1));
         Assert.Equal("40dd380257ffbf9e|40dd36fe8c33dc38",
             $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(positive.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(positive.Y)):x16}");
+        var positiveBack = transform.TransformInverse(positive);
+        Assert.Equal("3ff0002522ca5dfe|3fefff2dbdd9b7d8",
+            $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(positiveBack.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(positiveBack.Y)):x16}");
         var negative = transform.Transform(new(1.0001, 1.0001));
         Assert.Equal("c0cd5df1ca6aa0bc|c0cd5cec9d145cde",
             $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(negative.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(negative.Y)):x16}");
+        var negativeBack = transform.TransformInverse(negative);
+        Assert.Equal("3ff0008df45a2fe1|3fefffff46ce42cb",
+            $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(negativeBack.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(negativeBack.Y)):x16}");
     }
 
     [Fact]

@@ -130,6 +130,10 @@ mod numeric {
             if name=="near-zero-positive" { assert_eq!([result.x.to_bits(),result.y.to_bits()],[0x40dd380257ffbf9e,0x40dd36fe8c33dc38]); }
             if name=="near-zero-negative" { assert_eq!([result.x.to_bits(),result.y.to_bits()],[0xc0cd5df1ca6aa0bc,0xc0cd5cec9d145cde]); }
             println!("{name}|{}|{:016x}|{:016x}",transform.print_coeffs(),result.x.to_bits(),result.y.to_bits());
+            let inverse=transform.transform_inverse(result);
+            if name=="near-zero-positive" { assert_eq!([inverse.x.to_bits(),inverse.y.to_bits()],[0x3ff0002522ca5dfe,0x3fefff2dbdd9b7d8]); }
+            if name=="near-zero-negative" { assert_eq!([inverse.x.to_bits(),inverse.y.to_bits()],[0x3ff0008df45a2fe1,0x3fefffff46ce42cb]); }
+            println!("{name}-inverse|{:016x}|{:016x}",inverse.x.to_bits(),inverse.y.to_bits());
         }
     }
 }
