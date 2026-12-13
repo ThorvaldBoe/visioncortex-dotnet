@@ -37,7 +37,7 @@ impl ColorImage {
     pub fn get_pixel(&self, x: usize, y: usize) -> Pixel { self.pixels[y*self.width+x] }
 }
 #[path = "$sourceInclude"] mod sampler;
-use sampler::GrayscaleSampler;
+use sampler::{BinaryImageSampler, GrayscaleSampler};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
@@ -46,6 +46,14 @@ fn main() {
     let sampler=GrayscaleSampler::new_with_size(&image,size);
     let result=catch_unwind(AssertUnwindSafe(|| sampler.sample(0,0,size,size)));
     match result { Ok(value)=>println!("sample={value}"), Err(_)=>println!("sample=panic") }
+    let mut tiny=BinaryImage::new_w_h(1,1);
+    tiny.set_pixel(0,0,true);
+    let wide_crop=BoundingRect::new_x_y_w_h(0,0,i32::MAX,i32::MAX);
+    let result=catch_unwind(AssertUnwindSafe(|| BinaryImageSampler::resample_square_image(&tiny,wide_crop,3)));
+    match result { Ok(image)=>println!("wide-crop={}",image.pixels.iter().map(|p| if *p { '*' } else { '-' }).collect::<String>()), Err(_)=>println!("wide-crop=panic") }
+    let mut destination=BinaryImage::new_w_h(3,3);
+    let result=catch_unwind(AssertUnwindSafe(|| BinaryImageSampler::resample_image_with_crop_to_image(&tiny,wide_crop,&mut destination,BoundingRect::new_x_y_w_h(0,0,3,3))));
+    match result { Ok(())=>println!("wide-source={}",destination.pixels.iter().map(|p| if *p { '*' } else { '-' }).collect::<String>()), Err(_)=>println!("wide-source=panic") }
 }
 "@
 $wrapperPath = Join-Path $scratch 'main.rs'

@@ -33,7 +33,8 @@ public sealed class BinaryImageSampler : ISampler
         var imageSize=Math.Max(crop.Width,crop.Height);var ox=(imageSize-crop.Width)>>1;var oy=(imageSize-crop.Height)>>1;
         for(var y=0;y<newSize;y++)for(var x=0;x<newSize;x++)
         {
-            var xx=checked(x*imageSize/newSize-ox+crop.Left);var yy=checked(y*imageSize/newSize-oy+crop.Top);
+            var xx=RustArithmetic.AddI32(RustArithmetic.SubtractI32(RustArithmetic.DivideI32(RustArithmetic.MultiplyI32(x,imageSize),newSize),ox),crop.Left);
+            var yy=RustArithmetic.AddI32(RustArithmetic.SubtractI32(RustArithmetic.DivideI32(RustArithmetic.MultiplyI32(y,imageSize),newSize),oy),crop.Top);
             result.SetPixel(x,y,image.GetPixelSafe(xx,yy));
         }
         return result;
@@ -52,10 +53,10 @@ public sealed class BinaryImageSampler : ISampler
         if(sourceRect.IsEmpty)sourceRect=new(0,0,source.Width,source.Height);
         for(var y=0;y<destinationRect.Height;y++)for(var x=0;x<destinationRect.Width;x++)
         {
-            var xx=checked(x*sourceRect.Width/destinationRect.Width+sourceRect.Left);
-            var yy=checked(y*sourceRect.Height/destinationRect.Height+sourceRect.Top);
+            var xx=RustArithmetic.AddI32(RustArithmetic.DivideI32(RustArithmetic.MultiplyI32(x,sourceRect.Width),destinationRect.Width),sourceRect.Left);
+            var yy=RustArithmetic.AddI32(RustArithmetic.DivideI32(RustArithmetic.MultiplyI32(y,sourceRect.Height),destinationRect.Height),sourceRect.Top);
             var pixel=source.GetPixelSafe(xx,yy);
-            if(!overlay||pixel)destination.SetPixel(destinationRect.Left+x,destinationRect.Top+y,pixel);
+            if(!overlay||pixel)destination.SetPixel(RustArithmetic.AddI32(destinationRect.Left,x),RustArithmetic.AddI32(destinationRect.Top,y),pixel);
         }
     }
 }
