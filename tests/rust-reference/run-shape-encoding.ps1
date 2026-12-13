@@ -4,19 +4,20 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $manifest = Join-Path $PSScriptRoot 'Cargo.toml'
 $fixture = Join-Path $repoRoot 'tests\VisionCortex.Tests\Fixtures\ShapeEncoding\full-output.snap'
 $env:CARGO_TARGET_DIR = Join-Path $repoRoot 'target\rust-reference\build'
-$actual = cargo run --offline --locked --quiet --manifest-path $manifest --bin shape-encoding
-if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex shape-encoding oracle failed' }
-$actual = ($actual -join "`n") + "`n"
+$update = $args -contains '-UpdateFixture'
 
-if ($args -contains '-UpdateFixture') {
-    New-Item -ItemType Directory -Path (Split-Path $fixture) -Force | Out-Null
-    [System.IO.File]::WriteAllText($fixture, $actual, [System.Text.UTF8Encoding]::new($false))
-    Write-Host "Updated $fixture"
-    exit 0
+foreach ($profile in @('debug', 'release')) {
+    $arguments = @('run', '--offline', '--locked', '--quiet', '--manifest-path', $manifest, '--bin', 'shape-encoding')
+    if ($profile -eq 'release') { $arguments += '--release' }
+    $lines = @(& cargo @arguments)
+    if ($LASTEXITCODE -ne 0) { throw "Pinned VisionCortex shape-encoding $profile oracle failed" }
+    $actual = [string]::Join("`n", $lines) + "`n"
+    if ($update -and $profile -eq 'debug') {
+        [System.IO.File]::WriteAllText($fixture, $actual, [System.Text.UTF8Encoding]::new($false))
+        $expected = $actual
+    } else {
+        $expected = [System.IO.File]::ReadAllText($fixture).Replace("`r`n", "`n")
+    }
+    if ($actual -cne $expected) { throw "Pinned shape-encoding $profile output differs from $fixture" }
 }
-
-$expected = [System.IO.File]::ReadAllText($fixture)
-if ($actual -cne $expected) {
-    throw "Shape-encoding oracle differs from $fixture`nExpected:`n$expected`nActual:`n$actual"
-}
-Write-Host 'Pinned shape-encoding output matches the fixture.'
+Write-Host 'Pinned Debug and Release shape-encoding full outputs match their fixture.'

@@ -17,6 +17,17 @@ fn binary(name: &str, source: &str) -> (String, Vec<bool>) {
     serialize(name, encoding, size)
 }
 
+fn binary_pattern(name: &str, width: usize, height: usize) -> (String, Vec<bool>) {
+    let mut image = BinaryImage::new_w_h(width, height);
+    for y in 0..height {
+        for x in 0..width {
+            image.set_pixel(x, y, (x * 17 + y * 29 + x * y * 3) % 13 < 6);
+        }
+    }
+    let (encoding, size) = ShapeEncoding::encode_binary_image_as_shape_encoding(&image);
+    serialize(name, encoding, size)
+}
+
 fn main() {
     for (name, source) in [
         ("one", "*"),
@@ -28,6 +39,10 @@ fn main() {
         println!("{line}");
     }
 
+    for (name, width, height) in [("odd-3x5", 3, 5), ("odd-17x11", 17, 11), ("odd-29x31", 29, 31)] {
+        println!("{}", binary_pattern(name, width, height).0);
+    }
+
     let mut gray = ColorImage::new_w_h(4, 4);
     for y in 0..4 { for x in 0..4 {
         let value = match (x / 2, y / 2) { (0,0)=>127,(1,0)=>63,(0,1)=>191,_=>0 };
@@ -35,6 +50,16 @@ fn main() {
     }}
     let (gray_encoding, gray_size) = ShapeEncoding::encode_grayscale_image_as_shape_encoding_and_size(&gray);
     println!("{}", serialize("grayscale", gray_encoding, gray_size).0);
+
+    let mut irregular_gray = ColorImage::new_w_h(13, 9);
+    for y in 0..9 {
+        for x in 0..13 {
+            let value = ((x * 37 + y * 53 + x * y * 11) % 256) as u8;
+            irregular_gray.set_pixel(x, y, &Color::new(value, value, value));
+        }
+    }
+    let (irregular_encoding, irregular_size) = ShapeEncoding::encode_grayscale_image_as_shape_encoding_and_size(&irregular_gray);
+    println!("{}", serialize("grayscale-odd-13x9", irregular_encoding, irregular_size).0);
 
     let (upscaled, bits8) = binary("eight-upscaled", "**--****\n**--****\n--****--\n--****--\n**----**\n**----**\n----****\n----****");
     println!("{upscaled}");

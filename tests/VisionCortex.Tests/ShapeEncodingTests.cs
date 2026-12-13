@@ -119,6 +119,16 @@ public sealed class ShapeEncodingTests
             return Serialize(name, encoding, size);
         }
 
+        static (string Line, bool[] Bits) BinaryPattern(string name, int width, int height)
+        {
+            var image = new BinaryImage(width, height);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++)
+                image.SetPixel(x, y, (x * 17 + y * 29 + x * y * 3) % 13 < 6);
+            var (encoding, size) = ShapeEncoding.EncodeBinaryImageAsShapeEncoding(image);
+            return Serialize(name, encoding, size);
+        }
+
         var rows = new List<string>();
         foreach (var (name, source) in new[]
         {
@@ -127,6 +137,11 @@ public sealed class ShapeEncodingTests
             ("four-diagonal", "*---\n-*--\n--*-\n---*"),
             ("four-mixed", "*-**\n-**-\n*--*\n--**"),
         }) rows.Add(Binary(name, source).Line);
+
+        foreach (var (name, width, height) in new[]
+        {
+            ("odd-3x5", 3, 5), ("odd-17x11", 17, 11), ("odd-29x31", 29, 31),
+        }) rows.Add(BinaryPattern(name, width, height).Line);
 
         var gray = new ColorImage(4, 4);
         for (var y = 0; y < 4; y++)
@@ -137,6 +152,16 @@ public sealed class ShapeEncodingTests
         }
         var (grayEncoding, graySize) = ShapeEncoding.EncodeGrayscaleImageAsShapeEncodingAndSize(gray);
         rows.Add(Serialize("grayscale", grayEncoding, graySize).Line);
+
+        var irregularGray = new ColorImage(13, 9);
+        for (var y = 0; y < irregularGray.Height; y++)
+        for (var x = 0; x < irregularGray.Width; x++)
+        {
+            var value = (byte)((x * 37 + y * 53 + x * y * 11) % 256);
+            irregularGray.SetPixel(x, y, new Color(value, value, value));
+        }
+        var (irregularEncoding, irregularSize) = ShapeEncoding.EncodeGrayscaleImageAsShapeEncodingAndSize(irregularGray);
+        rows.Add(Serialize("grayscale-odd-13x9", irregularEncoding, irregularSize).Line);
 
         const string upscaledMask = "**--****\n**--****\n--****--\n--****--\n**----**\n**----**\n----****\n----****";
         var (upscaled, highBits) = Binary("eight-upscaled", upscaledMask);
