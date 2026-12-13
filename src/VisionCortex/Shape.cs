@@ -22,7 +22,9 @@ public sealed partial class Shape
         return new(image);
     }
 
-    public static Shape Circle(nuint width,nuint height) => Circle(checked((int)width),checked((int)height));
+    public static Shape Circle(nuint width,nuint height) => width == 0 || height == 0
+        ? new(new BinaryImage(width,height))
+        : Circle(checked((int)width),checked((int)height));
 
     public static Shape Ellipse(int width, int height)
     {
@@ -38,7 +40,9 @@ public sealed partial class Shape
         return new(image);
     }
 
-    public static Shape Ellipse(nuint width,nuint height) => Ellipse(checked((int)width),checked((int)height));
+    public static Shape Ellipse(nuint width,nuint height) => width == 0 || height == 0
+        ? new(new BinaryImage(width,height))
+        : Ellipse(checked((int)width),checked((int)height));
 
     public static Shape RoundedRect(BoundingRect rect, int radius)
     {

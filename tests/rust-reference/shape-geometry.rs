@@ -29,6 +29,15 @@ fn main() {
         ("rounded-rect", Shape::rounded_rect(BoundingRect::new_x_y_w_h(0, 0, 11, 9), 4)),
     ] { lines.push(format!("mask|{name}|{}", mask(&shape.image))); }
 
+    for (name, shape) in [
+        ("circle-i32-max-plus-one-x-zero", Shape::circle(i32::MAX as usize + 1, 0)),
+        ("circle-zero-x-i32-max-plus-one", Shape::circle(0, i32::MAX as usize + 1)),
+        ("ellipse-i32-max-plus-one-x-zero", Shape::ellipse(i32::MAX as usize + 1, 0)),
+        ("ellipse-zero-x-i32-max-plus-one", Shape::ellipse(0, i32::MAX as usize + 1)),
+    ] {
+        lines.push(format!("native-empty|{name}|{}x{}", shape.image.width, shape.image.height));
+    }
+
     for (name, image) in [
         ("empty", BinaryImage::new_w_h(0, 0)),
         ("solid", BinaryImage::from_string("***\n***\n***\n")),

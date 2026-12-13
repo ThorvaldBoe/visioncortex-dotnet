@@ -32,6 +32,15 @@ public sealed class ShapeGeometryParityTests
         AddMask(lines, "rounded-clamped", Shape.RoundedRect(BoundingRect.NewXYWH(0, 0, 10, 10), 99));
         AddMask(lines, "rounded-rect", Shape.RoundedRect(BoundingRect.NewXYWH(0, 0, 11, 9), 4));
 
+        foreach (var (name, shape) in new (string Name, Shape Shape)[]
+        {
+            ("circle-i32-max-plus-one-x-zero", Shape.Circle((nuint)int.MaxValue + 1, 0)),
+            ("circle-zero-x-i32-max-plus-one", Shape.Circle(0, (nuint)int.MaxValue + 1)),
+            ("ellipse-i32-max-plus-one-x-zero", Shape.Ellipse((nuint)int.MaxValue + 1, 0)),
+            ("ellipse-zero-x-i32-max-plus-one", Shape.Ellipse(0, (nuint)int.MaxValue + 1))
+        })
+            lines.Add($"native-empty|{name}|{shape.Image.WidthUSize}x{shape.Image.HeightUSize}");
+
         foreach (var (name, image) in new[]
         {
             ("empty", new BinaryImage(0, 0)),
