@@ -237,6 +237,12 @@ public sealed class SamplerAndStatisticsTests
         outputs.Add(Overlay("overlay-extra-tall-to-wide", tallToWideSource, tallToWideDestination, tallRect, wideTargetRect, true));
         outputs.Add(Overlay("overlay-extra-tall-to-wide-no-overlay", tallToWideSource, tallToWideDestination, tallRect, wideTargetRect, false));
 
+        var millionPixelSource = BinaryPattern(1025, 1025);
+        var millionPixelDestination = BinaryPattern(1025, 1025);
+        var fullDestinationRect = new BoundingRect(0, 0, 1025, 1025);
+        outputs.Add(Overlay("overlay-million-pixel-destination", millionPixelSource, millionPixelDestination, fullDestinationRect, fullDestinationRect, true));
+        outputs.Add(Overlay("overlay-million-pixel-destination-no-overlay", millionPixelSource, millionPixelDestination, fullDestinationRect, fullDestinationRect, false));
+
         var actual = string.Join('\n', outputs) + "\n";
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Samplers", "full-output.snap"));
