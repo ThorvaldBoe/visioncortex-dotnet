@@ -1,0 +1,7 @@
+default-max-zero|construct=panic
+default-zero-max|construct=panic
+explicit-max-zero|construct=panic
+explicit-zero-max|construct=panic
+negative-width-zero-height|construct=ok|add=panic
+zero-width-regular-height|construct=ok|add=panic
+regular-width-zero-height|construct=ok|add=panic

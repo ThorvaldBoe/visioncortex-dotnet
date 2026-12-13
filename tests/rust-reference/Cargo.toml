@@ -13,6 +13,10 @@ name = "disjoint-sets-random"
 path = "disjoint-sets-random.rs"
 
 [[bin]]
+name = "tile-map-overflow"
+path = "tile-map-overflow.rs"
+
+[[bin]]
 name = "flo031-controls"
 path = "flo031-controls.rs"
 

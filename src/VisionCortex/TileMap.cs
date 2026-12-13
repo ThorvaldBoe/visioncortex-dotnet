@@ -12,9 +12,9 @@ public sealed class TileMap<T>
     {
         if (tileSize <= 0) throw new ArgumentOutOfRangeException(nameof(tileSize), "tile_size must be positive");
         TileSize = tileSize;
-        Columns = checked((width + tileSize - 1) / tileSize);
-        Rows = checked((height + tileSize - 1) / tileSize);
-        _tiles = Enumerable.Range(0, checked(Columns * Rows)).Select(_ => new List<T>()).ToArray();
+        Columns = RustArithmetic.SubtractI32(RustArithmetic.AddI32(width, tileSize), 1) / tileSize;
+        Rows = RustArithmetic.SubtractI32(RustArithmetic.AddI32(height, tileSize), 1) / tileSize;
+        _tiles = Enumerable.Range(0, RustArithmetic.MultiplyI32(Columns, Rows)).Select(_ => new List<T>()).ToArray();
     }
     public void AddPoint(PointI32 point, T value) { var (x,y) = TileCoords(point); _tiles[Index(x,y)].Add(value); }
     public IReadOnlyList<T> QueryPoint(PointI32 point) { var (x,y) = TileCoords(point); return _tiles[Index(x,y)]; }

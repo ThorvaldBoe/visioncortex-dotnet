@@ -50,6 +50,44 @@ public sealed class TileMapTests
     }
 
     [Fact]
+    public void Tile_grid_dimension_overflow_matches_pinned_rust_profiles()
+    {
+        static string AfterConstruction(TileMap<int> map)
+        {
+            try { map.AddPoint(new(0, 0), 1); return "construct=ok|add=ok"; }
+            catch (Exception) { return "construct=ok|add=panic"; }
+        }
+        static string Explicit(string name, int width, int height, int tileSize)
+        {
+            try { return $"{name}|{AfterConstruction(new TileMap<int>(width, height, tileSize))}"; }
+            catch (Exception) { return $"{name}|construct=panic"; }
+        }
+        static string Default(string name, int width, int height)
+        {
+            try { return $"{name}|{AfterConstruction(new TileMap<int>(width, height))}"; }
+            catch (Exception) { return $"{name}|construct=panic"; }
+        }
+
+        var actual = string.Join('\n', new[]
+        {
+            Default("default-max-zero", int.MaxValue, 0),
+            Default("default-zero-max", 0, int.MaxValue),
+            Explicit("explicit-max-zero", int.MaxValue, 0, 2),
+            Explicit("explicit-zero-max", 0, int.MaxValue, 2),
+            Explicit("negative-width-zero-height", -10, 0, 2),
+            Explicit("zero-width-regular-height", 0, 100, 10),
+            Explicit("regular-width-zero-height", 100, 0, 10),
+        }) + "\n";
+#if DEBUG
+        const string fixtureName = "overflow-debug.snap";
+#else
+        const string fixtureName = "overflow-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "TileMap", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Point_queries_keep_same_tile_items_and_clamp_outside_points()
     {
         var map = new TileMap<int>(100, 100, 10);
