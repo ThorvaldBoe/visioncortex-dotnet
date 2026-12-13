@@ -16,6 +16,10 @@ public sealed class SkeletonTests
             "---*****---","--*******--","-*********-","***********","*****--****",
             "*****--****","***********","--*******--","---*****---"],output);
         Emit("thin-cross",["--*--","--*--","*****","--*--","--*--"],output);
+        Emit("disconnected-blocks",[
+            "---------------","-***-----*****-","-***-----*****-","---------*****-",
+            "---------------","---**----------","---**----------"],output);
+        Emit("diagonally-touching-blocks",["**----","**----","----**","----**"],output);
 
         var actual=string.Join("\n",output)+"\n";
         var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Skeleton","skeleton-significance.snap")).Replace("\r\n","\n");

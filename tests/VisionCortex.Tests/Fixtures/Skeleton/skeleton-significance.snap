@@ -58,3 +58,28 @@ significance=0:5308,1:5308,5:5308,25:5308,4294967295:5308
 diff-count=1
 clustered-diff=0
 boundary=8 2,0
+[disconnected-blocks]
+size=15x7
+---------------
+-*-*-----*---*-
+-*-*------***--
+---------*---*-
+---------------
+---**----------
+---**----------
+stat=15,1,1,12,2,3ff6666666666666,3fea7f9ed76bb33f
+significance=0:83,1:83,5:83,25:83,4294967295:832
+diff-count=1
+clustered-diff=0
+boundary=22 1,1
+[diagonally-touching-blocks]
+size=6x4
+**----
+**----
+----**
+----**
+stat=8,1,1,8,1,3ff0000000000000,0000000000000000
+significance=0:1365,1:1365,5:1365,25:1365,4294967295:2730
+diff-count=1
+clustered-diff=0
+boundary=8 0,0
