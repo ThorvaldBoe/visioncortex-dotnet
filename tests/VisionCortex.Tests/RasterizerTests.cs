@@ -37,6 +37,56 @@ public sealed class RasterizerTests
     }
 
     [Fact]
+    public void Complete_line_and_triangle_iterator_outputs_match_pinned_rust_profiles()
+    {
+        var actual = string.Join("\n", new[]
+        {
+            Line("horizontal", new(0,0), new(4,0)),
+            Line("vertical", new(2,-2), new(2,2)),
+            Line("diagonal", new(0,0), new(4,4)),
+            Line("shallow-reverse", new(4,1), new(0,0)),
+            Line("steep-reverse", new(1,4), new(0,0)),
+            Line("point", new(3,-2), new(3,-2)),
+            Triangle("right", new(0,0), new(4,4), new(4,0)),
+            Triangle("scalene", new(1,1), new(8,4), new(4,8)),
+            Triangle("flat", new(0,2), new(2,2), new(4,2)),
+            Triangle("repeated", new(1,1), new(1,1), new(3,3)),
+        }) + "\n";
+
+        foreach (var fixtureName in new[] { "full-output-debug.snap", "full-output-release.snap" })
+        {
+            var expected = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Rasterizer", fixtureName)).Replace("\r\n", "\n");
+            Assert.Equal(expected, actual);
+        }
+    }
+
+    private static string Line(string name, PointI32 from, PointI32 to)
+    {
+        try
+        {
+            var points = string.Join(';', Rasterizers.Bresenham(from, to).Select(p => $"{p.X},{p.Y}"));
+            return $"line:{name}=ok:{points}";
+        }
+        catch (Exception)
+        {
+            return $"line:{name}=panic";
+        }
+    }
+
+    private static string Triangle(string name, PointI32 a, PointI32 b, PointI32 c)
+    {
+        try
+        {
+            var points = string.Join(';', Rasterizers.WalkTriangle(a, b, c).Select(p => $"{p.X},{p.Y}"));
+            return $"triangle:{name}=ok:{points}";
+        }
+        catch (Exception)
+        {
+            return $"triangle:{name}=panic";
+        }
+    }
+
+    [Fact]
     public void Second_pinned_triangle_fixture_matches_every_scanned_pixel()
     {
         var expected = new[]
