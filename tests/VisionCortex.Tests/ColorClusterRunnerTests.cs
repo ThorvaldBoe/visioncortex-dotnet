@@ -240,6 +240,25 @@ public sealed partial class ColorClusterRunnerTests
             Assert.Empty(view.ClusterIndices);
             Assert.Empty(view.Pixels);
         }
+
+        var nativeCases = new (string Name,nuint Width,nuint Height)[]
+        {
+            ("max-width",nuint.MaxValue,0),
+            ("max-height",0,nuint.MaxValue),
+            ("cast-wrap-width",(nuint)1<<32,0),
+        };
+        var lines = new List<string>();
+        foreach (var (name,width,height) in nativeCases)
+        {
+            var result = new Runner(new RunnerConfig(),new ColorImage(width,height)).Run();
+            var view = result.View();
+            var rendered = view.ToColorImage();
+            var taken = result.TakeImage();
+            lines.Add($"empty-native|{name}|view={view.Width}x{view.Height};output={view.Output.Count};indices={view.ClusterIndices.Count};pixels={view.Pixels.Count};view-image={rendered.WidthUSize}x{rendered.HeightUSize};take-image={taken.WidthUSize}x{taken.HeightUSize}");
+        }
+        var actual = string.Join('\n',lines) + "\n" + string.Join('\n',lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","ColorClusters","native-empty-dimensions.snap")).Replace("\r\n","\n");
+        Assert.Equal(fixture,actual);
     }
 
     [Fact]

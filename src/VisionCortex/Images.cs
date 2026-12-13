@@ -211,6 +211,15 @@ public sealed class ColorImage
         Array.Copy(pixels, image._pixels, pixels.Length);
         return image;
     }
+    public static ColorImage FromRgbaBytes(nuint width,nuint height,byte[] pixels)
+    {
+        ArgumentNullException.ThrowIfNull(pixels);
+        var byteCount=RustArithmetic.MultiplyNUInt(RustArithmetic.MultiplyNUInt(width,height),4);
+        if(byteCount!=(nuint)pixels.Length)throw new ArgumentException("RGBA byte count does not match image dimensions.",nameof(pixels));
+        var image=new ColorImage(width,height);
+        Array.Copy(pixels,image._pixels,pixels.Length);
+        return image;
+    }
     public Color GetPixel(int x, int y) => GetPixelAt(checked(y * Width + x));
     public Color GetPixel(nuint x,nuint y) => GetPixelAt(RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,_width),x));
     public Color GetPixelAt(nuint index)

@@ -13,7 +13,7 @@ public sealed class Clusters
     internal ClusterIndex[] Output { get; }
     public nuint OutputLength => (nuint)Output.Length;
     public ClustersView View() => new(Width, Height, Pixels, ClusterData, ClusterIndices, Output);
-    public ColorImage TakeImage() => ColorImage.FromRgbaBytes((int)Width, (int)Height, Pixels);
+    public ColorImage TakeImage() => ColorImage.FromRgbaBytes((nuint)Width, (nuint)Height, Pixels);
 }
 
 public sealed class ClustersView : IReadOnlyCollection<ColorCluster>
@@ -48,7 +48,7 @@ public sealed class ClustersView : IReadOnlyCollection<ColorCluster>
 
     public ColorImage ToColorImage()
     {
-        var image = new ColorImage((int)Width, (int)Height);
+        var image = new ColorImage((nuint)Width, (nuint)Height);
         for (var i = Output.Count - 1; i >= 0; i--) GetCluster(Output[i]).RenderToColorImage(this, image);
         return image;
     }

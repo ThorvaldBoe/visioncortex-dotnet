@@ -169,7 +169,7 @@ internal sealed class BuilderImplementation
     {
         _diagonal = diagonal; _hierarchical = hierarchical; _batchSize = batchSize; _key = key; _keyingAction = keyingAction;
         _same = same; _diff = diff; _deepen = deepen; _hollow = hollow;
-        _width = checked((uint)image.Width); _height = checked((uint)image.Height);
+        _width = unchecked((uint)image.WidthUSize); _height = unchecked((uint)image.HeightUSize);
         _pixels = image.CopyPixels();
         _clusterIndices = new ClusterIndex[_pixels.Length / 4];
     }

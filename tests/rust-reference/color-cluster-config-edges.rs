@@ -33,6 +33,22 @@ fn main() {
             view.width, view.height, view.clusters_output.len(), view.cluster_indices.len(), view.pixels.len());
     }
 
+    for (name, width, height) in [
+        ("max-width", usize::MAX, 0usize),
+        ("max-height", 0usize, usize::MAX),
+        ("cast-wrap-width", 1usize << 32, 0usize),
+    ] {
+        let result = Runner::new(RunnerConfig::default(), ColorImage::new_w_h(width, height)).run();
+        let (view_width, view_height, output_len, indices_len, pixels_len, view_image_width, view_image_height) = {
+            let view = result.view();
+            let rendered = view.to_color_image();
+            (view.width, view.height, view.clusters_output.len(), view.cluster_indices.len(), view.pixels.len(), rendered.width, rendered.height)
+        };
+        let taken = result.take_image();
+        println!("empty-native|{name}|view={view_width}x{view_height};output={output_len};indices={indices_len};pixels={pixels_len};view-image={}x{};take-image={}x{}",
+            view_image_width, view_image_height, taken.width, taken.height);
+    }
+
     let red = Color::new_rgba(255, 0, 0, 255);
     let cyan = Color::new_rgba(0, 255, 255, 255);
     for shift in [-1, 8, 32] {
