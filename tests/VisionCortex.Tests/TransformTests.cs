@@ -188,6 +188,39 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Matrix_inverse_four_by_four_nonfinite_interactions_match_pinned_bits()
+    {
+        static string Bits(Matrix? matrix)
+        {
+            if (matrix is null) return "none";
+            return string.Join(',', matrix.M.Cast<double>().Select(static value =>
+                double.IsNaN(value) ? "nan" : unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16", System.Globalization.CultureInfo.InvariantCulture)));
+        }
+
+        var nan = BitConverter.Int64BitsToDouble(0x7ff8000000000000);
+        var negativePayloadNan = BitConverter.Int64BitsToDouble(unchecked((long)0xfff8000000000001));
+        var positivePayloadNan = BitConverter.Int64BitsToDouble(0x7ff8000000000021);
+        var subnormal = BitConverter.Int64BitsToDouble(1);
+        var output = new[]
+        {
+            $"nan-later-pivots={Bits(new Matrix(new[,] { { 2.0, 1.0, 0.0, 1.0 }, { 1.0, nan, 2.0, 0.0 }, { 0.0, 1.0, 3.0, 1.0 }, { 1.0, 0.0, 1.0, 4.0 } }).Inverse())}",
+            $"nan-all-candidate-row={Bits(new Matrix(new[,] { { 1.0, 0.0, 0.0, 0.0 }, { nan, 2.0, 1.0, 0.0 }, { negativePayloadNan, 1.0, 3.0, 1.0 }, { positivePayloadNan, 0.0, 1.0, 4.0 } }).Inverse())}",
+            $"mixed-infinity-pivots={Bits(new Matrix(new[,] { { double.PositiveInfinity, 1.0, 0.0, 0.0 }, { 1.0, double.NegativeInfinity, 1.0, 0.0 }, { 0.0, 1.0, 2.0, 1.0 }, { 0.0, 0.0, 1.0, 3.0 } }).Inverse())}",
+            $"infinity-after-nan-pivot={Bits(new Matrix(new[,] { { nan, 1.0, 0.0, 1.0 }, { negativePayloadNan, 2.0, 1.0, 0.0 }, { 1.0, 0.0, double.PositiveInfinity, 1.0 }, { 0.0, 1.0, 1.0, 4.0 } }).Inverse())}",
+            $"subnormal-leading-pivot={Bits(new Matrix(new[,] { { subnormal, 0.0, 0.0, 0.0 }, { 1.0, 1.0, 0.0, 0.0 }, { 0.0, 0.0, subnormal, 0.0 }, { 0.0, 0.0, 0.0, 1.0 } }).Inverse())}",
+            $"singular-after-nonfinite-candidate={Bits(new Matrix(new[,] { { 0.0, 1.0, 2.0, 3.0 }, { 0.0, 2.0, 4.0, 6.0 }, { nan, 1.0, 0.0, 1.0 }, { double.PositiveInfinity, 0.0, 1.0, 2.0 } }).Inverse())}"
+        };
+        var actual = string.Join('\n', output) + "\n";
+#if DEBUG
+        const string fixtureName = "nonfinite-4x4-debug.snap";
+#else
+        const string fixtureName = "nonfinite-4x4-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Matrix", fixtureName)).Replace("\r\n", "\n");
+        Assert.True(fixture == actual, $"Pinned matrix output mismatch.\nExpected:\n{fixture}\nActual:\n{actual}");
+    }
+
+    [Fact]
     public void Matrix_debug_float_format_uses_rust_away_from_zero_decimal_ties()
     {
         Assert.Equal("Matrix([\n    [100000000000000.13],\n])", new Matrix(new[,] { { 100000000000000.125 } }).ToString());

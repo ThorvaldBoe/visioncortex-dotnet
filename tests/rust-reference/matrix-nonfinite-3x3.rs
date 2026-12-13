@@ -46,4 +46,5 @@ fn main() {
     emit("nan-candidate-singular", Matrix::new([
         [0.0, 1.0, 1.0], [0.0, 2.0, 2.0], [nan, 0.0, 1.0],
     ]));
+
 }
