@@ -85,6 +85,10 @@ name = "color-overflow-release"
 path = "color-overflow-release.rs"
 
 [[bin]]
+name = "color-random"
+path = "color-random.rs"
+
+[[bin]]
 name = "color-cluster-config-edges"
 path = "color-cluster-config-edges.rs"
 
