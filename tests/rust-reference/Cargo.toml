@@ -234,3 +234,8 @@ flo_curves = { path = "../../target/rust-reference/flo_curves-7c051879b42c8ac2d7
 name = "color-sum-random"
 path = "color-sum-random.rs"
 
+
+[[bin]]
+name = "point-f64-equality"
+path = "point-f64-equality.rs"
+

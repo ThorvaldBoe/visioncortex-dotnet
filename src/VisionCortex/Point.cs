@@ -65,6 +65,11 @@ public readonly record struct PointI32(int X, int Y) : IPointType<PointI32>, ITo
 /// <summary>Double precision point corresponding to VisionCortex <c>PointF64</c>.</summary>
 public readonly record struct PointF64(double X, double Y) : IPointType<PointF64>, IToSvgString
 {
+    // Rust's derived PartialEq uses IEEE `==` for each f64 component, where
+    // NaN is unequal to itself. Record structs use Double.Equals by default,
+    // which treats NaN values as equal, so keep the source value contract here.
+    public bool Equals(PointF64 other) => X == other.X && Y == other.Y;
+    public override int GetHashCode() => HashCode.Combine(X, Y);
     public static PointF64 From(IPointType point) => point.ToPointF64();
     public PointF64 ToPointF64() => this;
     public static PointF64 New(double x, double y) => new(x, y);
