@@ -264,6 +264,19 @@ public sealed class ShapeOperationsTests
         foreach (var depth in new[] { 0, 1, 2, int.MaxValue })
             lines.Add($"large-area-frame depth={depth}\n{Shape.ErodeInterior(largerAreaFrame, depth)}");
 
+        var wideLine = new BinaryImage(65_536, 1);
+        var wideState = 0xA17E_5EEDu;
+        for (var x = 0; x < 65_536; x++)
+        {
+            wideState ^= wideState << 13;
+            wideState ^= wideState >> 17;
+            wideState ^= wideState << 5;
+            wideLine.SetPixel(x, 0, (wideState & 3) != 0);
+        }
+        lines.Add($"wide-line=65536x1\n{wideLine}");
+        foreach (var depth in new[] { 0, 1, 2, int.MaxValue })
+            lines.Add($"wide-line depth={depth}\n{Shape.ErodeInterior(wideLine, depth)}");
+
         foreach (var (width, height) in new[] { (nuint.MaxValue, (nuint)0), ((nuint)0, nuint.MaxValue) })
         {
             var empty = new BinaryImage(width, height);

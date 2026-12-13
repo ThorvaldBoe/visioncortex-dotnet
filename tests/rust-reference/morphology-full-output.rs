@@ -137,6 +137,19 @@ fn main() {
         println!("large-area-frame depth={depth}\n{}", Shape::erode_interior(&larger_area_frame, depth));
     }
 
+    let mut wide_line = BinaryImage::new_w_h(65_536, 1);
+    let mut wide_state = 0xA17E_5EEDu32;
+    for x in 0..65_536 {
+        wide_state ^= wide_state << 13;
+        wide_state ^= wide_state >> 17;
+        wide_state ^= wide_state << 5;
+        wide_line.set_pixel(x, 0, wide_state & 3 != 0);
+    }
+    println!("wide-line=65536x1\n{wide_line}");
+    for depth in [0usize, 1, 2, i32::MAX as usize] {
+        println!("wide-line depth={depth}\n{}", Shape::erode_interior(&wide_line, depth));
+    }
+
     for (width, height) in [(usize::MAX, 0), (0, usize::MAX)] {
         let empty = BinaryImage::new_w_h(width, height);
         println!("native-empty={width}x{height}");
