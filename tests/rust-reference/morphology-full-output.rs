@@ -47,6 +47,23 @@ fn main() {
         println!("large-filled depth={depth}\n{}", Shape::erode_interior(&large_filled, depth));
     }
 
+    let mut large_mixed = BinaryImage::new_w_h(257, 193);
+    let mut large_state = 0x7A11_C0DEu32;
+    for y in 0..193 {
+        for x in 0..257 {
+            large_state ^= large_state << 13;
+            large_state ^= large_state >> 17;
+            large_state ^= large_state << 5;
+            large_mixed.set_pixel(x, y, large_state & 7 < 4);
+        }
+    }
+    for y in 40..153 { for x in 80..177 { large_mixed.set_pixel(x, y, true); } }
+    for x in 0..257 { large_mixed.set_pixel(x, 10, true); }
+    println!("large-mixed=257x193\n{large_mixed}");
+    for depth in [0usize, 1, 2, 8, 32, 193, i32::MAX as usize] {
+        println!("large-mixed depth={depth}\n{}", Shape::erode_interior(&large_mixed, depth));
+    }
+
     for (width, height) in [(0, 0), (0, 5), (6, 0), (1, 1), (1, 9), (9, 1), (2, 13), (13, 2), (3, 3), (4, 7), (7, 4), (17, 11), (41, 5), (5, 41)] {
         let mut generated = BinaryImage::new_w_h(width, height);
         let mut state = 0xC0FF_EE11u32 ^ width as u32 ^ ((height as u32) << 16);
