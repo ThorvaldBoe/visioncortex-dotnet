@@ -25,6 +25,7 @@ mod statistic;
 
 use statistic::{SampleStatBuilder, SimpleStatBuilder};
 use std::collections::HashMap;
+use std::panic::{catch_unwind, AssertUnwindSafe};
 
 #[test]
 #[should_panic]
@@ -51,6 +52,21 @@ fn median_overflow_panics_in_debug() {
 fn median_frequency_overflow_panics_in_debug() {
     let histogram = HashMap::from([(1, i32::MAX), (2, 1)]);
     SampleStatBuilder::median_frequency(&[1, 2], &histogram);
+}
+
+#[test]
+fn percentile_uses_current_sequence_order_and_pins_out_of_range_failures() {
+    let mut builder = SampleStatBuilder::new();
+    builder.add(9); builder.add(1); builder.add(5);
+    assert_eq!(builder.percentile(0), 9);
+    assert_eq!(builder.percentile(50), 1);
+    builder.build();
+    assert_eq!(builder.percentile(0), 1);
+    assert_eq!(builder.percentile(50), 5);
+    assert_eq!(builder.percentile(99), 9);
+    assert!(catch_unwind(AssertUnwindSafe(|| builder.percentile(100))).is_err());
+    assert!(catch_unwind(AssertUnwindSafe(|| builder.percentile(u32::MAX))).is_err());
+    assert_eq!(SampleStatBuilder::new().percentile(u32::MAX), 0);
 }
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 

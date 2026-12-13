@@ -86,5 +86,13 @@ public sealed class DisjointSetTests
         }, groups);
     }
 
+    [Fact]
+    public void Label_conversion_preserves_rust_usize_to_u32_truncation()
+    {
+        if (IntPtr.Size == 4) return;
+        Assert.Equal("Label(7)", Label.From(((nuint)1 << 32) + 7).ToString());
+        Assert.Equal("Label(4294967295)", Label.From(unchecked((nuint)ulong.MaxValue)).ToString());
+    }
+
     private static void AssertGroup(int[][] groups, params int[] expected) => Assert.True(groups.Any(g => g.SequenceEqual(expected)), $"Missing group [{string.Join(',', expected)}]");
 }

@@ -30,6 +30,11 @@ mod label_tests {
         let label = Label::from(7usize);
         assert_eq!(format!("{:?}", label), "Label(7)");
         assert!(Label::from(2usize) < Label::from(3usize));
+        #[cfg(target_pointer_width = "64")]
+        {
+            assert_eq!(format!("{:?}", Label::from((1usize << 32) + 7)), "Label(7)");
+            assert_eq!(format!("{:?}", Label::from(usize::MAX)), "Label(4294967295)");
+        }
     }
 
     #[test]

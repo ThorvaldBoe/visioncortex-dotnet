@@ -145,6 +145,22 @@ public sealed class SamplerAndStatisticsTests
     }
 
     [Fact]
+    public void Percentile_uses_current_sequence_order_and_matches_pinned_failure_edges()
+    {
+        var sample = new SampleStatBuilder();
+        sample.Add(9); sample.Add(1); sample.Add(5);
+        Assert.Equal(9, sample.Percentile(0));
+        Assert.Equal(1, sample.Percentile(50));
+        sample.Build();
+        Assert.Equal(1, sample.Percentile(0));
+        Assert.Equal(5, sample.Percentile(50));
+        Assert.Equal(9, sample.Percentile(99));
+        Assert.Throws<ArgumentOutOfRangeException>(() => sample.Percentile(100));
+        Assert.Throws<ArgumentOutOfRangeException>(() => sample.Percentile(uint.MaxValue));
+        Assert.Equal(0, new SampleStatBuilder().Percentile(uint.MaxValue));
+    }
+
+    [Fact]
     public void Empty_stats_and_color_channel_stats_match_upstream_defaults()
     {
         Assert.Equal(new SimpleStat(0,0,0),new SimpleStatBuilder().Build());
