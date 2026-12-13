@@ -266,3 +266,8 @@ target-shared-endpoint|false|false|true|false|false|true|false|0000000000000000|
 target-collinear-overlap|false|false|true|false|false|false|false|0000000000000000|0000000000000000|4014000000000000
 target-repeated-segment|true|true|true|false|false|true|false|3fe6a09e667f3bcc|3fe6a09e667f3bcc|0000000000000000
 target-degenerate-triangle|true|true|true|false|false|true|false|3fe6a09e667f3bcc|3fe6a09e667f3bcc|0000000000000000
+scaled-near-collinear-cross|false|false|false|true|false|true|true|bff0000000000000|0000000000000000|413e848000000000
+scaled-near-collinear-parallel|false|false|true|false|false|false|false|bff0000000000000|0000000000000000|413e848000000000
+scaled-large-translated|false|false|true|false|false|false|true|3fe6a09e667f3bcd|3fe6a09e667f3bcd|4026a09e667f3bcd
+scaled-large-finite-products|false|false|true|false|false|false|true|3fe6a09e667f3bcd|3fe6a09e667f3bcd|5d07c052a488778e
+scaled-overflowing-products|false|false|true|false|false|false|true|0000000000000000|0000000000000000|inf

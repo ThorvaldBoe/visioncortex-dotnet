@@ -72,5 +72,28 @@ fn main() {
             encode(normalized.x), encode(normalized.y),
             encode(polypartition::distance(&a, &b))));
     }
+
+    let scaled = [
+        ("near-collinear-cross", (-1.0e6, 0.0), (1.0e6, 0.0), (0.0, -1.0e-7), (0.0, 1.0e-7)),
+        ("near-collinear-parallel", (-1.0e6, 0.0), (1.0e6, 0.0), (-1.0e6, 1.0e-7), (1.0e6, 2.0e-7)),
+        ("large-translated", (1.0e16, 1.0e16), (1.0e16 + 8.0, 1.0e16 + 8.0), (1.0e16, 1.0e16 + 8.0), (1.0e16 + 8.0, 1.0e16)),
+        ("large-finite-products", (1.0e150, 1.0e150), (1.0e150 + 1.0e140, 1.0e150 + 1.0e140), (1.0e150, 1.0e150 + 1.0e140), (1.0e150 + 1.0e140, 1.0e150)),
+        ("overflowing-products", (0.0, 0.0), (1.0e200, 1.0e200), (0.0, 1.0e200), (1.0e200, 0.0)),
+    ];
+    for (name, (ax, ay), (bx, by), (cx, cy), (qx, qy)) in scaled {
+        let a = PointF64::new(ax, ay); let b = PointF64::new(bx, by);
+        let c = PointF64::new(cx, cy); let q = PointF64::new(qx, qy);
+        let normalized = polypartition::normalize(&a);
+        lines.push(format!("scaled-{name}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}",
+            polypartition::f64_approximately(a.x, b.x),
+            polypartition::point_f64_approximately(a, b),
+            polypartition::is_convex(&a, &b, &c),
+            polypartition::is_reflex(&a, &b, &c),
+            polypartition::is_inside(&a, &b, &c, &q),
+            polypartition::is_in_cone(&a, &b, &c, &q),
+            polypartition::intersects(&a, &b, &c, &q),
+            encode(normalized.x), encode(normalized.y),
+            encode(polypartition::distance(&a, &b))));
+    }
     println!("{}", lines.join("\n"));
 }

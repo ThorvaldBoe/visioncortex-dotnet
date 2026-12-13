@@ -83,6 +83,29 @@ public sealed class PolygonPredicateParityTests
                 Encode(PolygonPredicates.Distance(a, b))));
         }
 
+        var scaled = new (string Name, PointF64 A, PointF64 B, PointF64 C, PointF64 Q)[]
+        {
+            ("near-collinear-cross", new(-1e6,0), new(1e6,0), new(0,-1e-7), new(0,1e-7)),
+            ("near-collinear-parallel", new(-1e6,0), new(1e6,0), new(-1e6,1e-7), new(1e6,2e-7)),
+            ("large-translated", new(1e16,1e16), new(1e16+8,1e16+8), new(1e16,1e16+8), new(1e16+8,1e16)),
+            ("large-finite-products", new(1e150,1e150), new(1e150+1e140,1e150+1e140), new(1e150,1e150+1e140), new(1e150+1e140,1e150)),
+            ("overflowing-products", new(0,0), new(1e200,1e200), new(0,1e200), new(1e200,0)),
+        };
+        foreach (var (name, a, b, c, q) in scaled)
+        {
+            var normalized = PolygonPredicates.Normalize(a);
+            lines.Add(string.Join('|', $"scaled-{name}",
+                Bool(PolygonPredicates.F64Approximately(a.X, b.X)),
+                Bool(PolygonPredicates.PointF64Approximately(a, b)),
+                Bool(PolygonPredicates.IsConvex(a, b, c)),
+                Bool(PolygonPredicates.IsReflex(a, b, c)),
+                Bool(PolygonPredicates.IsInside(a, b, c, q)),
+                Bool(PolygonPredicates.IsInCone(a, b, c, q)),
+                Bool(PolygonPredicates.Intersects(a, b, c, q)),
+                Encode(normalized.X), Encode(normalized.Y),
+                Encode(PolygonPredicates.Distance(a, b))));
+        }
+
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "predicates.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
