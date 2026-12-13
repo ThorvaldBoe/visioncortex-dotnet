@@ -720,8 +720,13 @@ public sealed class TransformTests
             (Name: "negative-source-dest-2p200", SourceX: -Math.ScaleB(1.0,200), SourceY: Math.ScaleB(1.0,200), SourceScale: Math.ScaleB(1.0,148), DestinationX: -Math.ScaleB(1.0,200), DestinationY: Math.ScaleB(1.0,200), DestinationScale: Math.ScaleB(1.0,148), Epsilon: 1.0),
             (Name: "source-2p100-dest-2p200", SourceX: Math.ScaleB(1.0,100), SourceY: -Math.ScaleB(1.0,100), SourceScale: Math.ScaleB(1.0,48), DestinationX: Math.ScaleB(1.0,200), DestinationY: -Math.ScaleB(1.0,200), DestinationScale: Math.ScaleB(1.0,148), Epsilon: 1.0),
             (Name: "source-2p200-dest-2p100", SourceX: Math.ScaleB(1.0,200), SourceY: -Math.ScaleB(1.0,200), SourceScale: Math.ScaleB(1.0,148), DestinationX: Math.ScaleB(1.0,100), DestinationY: -Math.ScaleB(1.0,100), DestinationScale: Math.ScaleB(1.0,48), Epsilon: 1.0),
+            (Name: "source-dest-2p500", SourceX: Math.ScaleB(1.0,500), SourceY: -Math.ScaleB(1.0,500), SourceScale: Math.ScaleB(1.0,448), DestinationX: Math.ScaleB(1.0,500), DestinationY: -Math.ScaleB(1.0,500), DestinationScale: Math.ScaleB(1.0,448), Epsilon: 1.0),
+            (Name: "negative-source-dest-2p500", SourceX: -Math.ScaleB(1.0,500), SourceY: Math.ScaleB(1.0,500), SourceScale: Math.ScaleB(1.0,448), DestinationX: -Math.ScaleB(1.0,500), DestinationY: Math.ScaleB(1.0,500), DestinationScale: Math.ScaleB(1.0,448), Epsilon: 1.0),
+            (Name: "source-dest-2p900", SourceX: Math.ScaleB(1.0,900), SourceY: -Math.ScaleB(1.0,900), SourceScale: Math.ScaleB(1.0,848), DestinationX: Math.ScaleB(1.0,900), DestinationY: -Math.ScaleB(1.0,900), DestinationScale: Math.ScaleB(1.0,848), Epsilon: 1.0),
+            (Name: "source-2p500-dest-2p900", SourceX: Math.ScaleB(1.0,500), SourceY: -Math.ScaleB(1.0,500), SourceScale: Math.ScaleB(1.0,448), DestinationX: Math.ScaleB(1.0,900), DestinationY: -Math.ScaleB(1.0,900), DestinationScale: Math.ScaleB(1.0,848), Epsilon: 1.0),
+            (Name: "source-2p900-dest-2p500", SourceX: Math.ScaleB(1.0,900), SourceY: -Math.ScaleB(1.0,900), SourceScale: Math.ScaleB(1.0,848), DestinationX: Math.ScaleB(1.0,500), DestinationY: -Math.ScaleB(1.0,500), DestinationScale: Math.ScaleB(1.0,448), Epsilon: 1.0),
         };
-        var horizonLines = new List<string>(69);
+        var horizonLines = new List<string>(84);
         foreach (var item in scenarios)
         {
             var source = new[]
