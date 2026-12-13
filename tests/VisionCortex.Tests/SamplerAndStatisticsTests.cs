@@ -249,6 +249,13 @@ public sealed class SamplerAndStatisticsTests
         outputs.Add(Overlay("overlay-four-million-pixel-destination", smallSource, fourMillionPixelDestination, new BoundingRect(0, 0, 17, 17), fullLargeRect, true));
         outputs.Add(Overlay("overlay-four-million-pixel-destination-no-overlay", smallSource, fourMillionPixelDestination, new BoundingRect(0, 0, 17, 17), fullLargeRect, false));
 
+        var aboveFourMillionPixelDestination = BinaryPattern(2049, 2049);
+        var fullAboveFourMillionRect = new BoundingRect(0, 0, 2049, 2049);
+        outputs.Add(Overlay("overlay-above-four-million-pixel-destination", smallSource, aboveFourMillionPixelDestination,
+            new BoundingRect(0, 0, 17, 17), fullAboveFourMillionRect, true));
+        outputs.Add(Overlay("overlay-above-four-million-pixel-destination-no-overlay", smallSource, aboveFourMillionPixelDestination,
+            new BoundingRect(0, 0, 17, 17), fullAboveFourMillionRect, false));
+
         var actual = string.Join('\n', outputs) + "\n";
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Samplers", "full-output.snap"));
