@@ -21,7 +21,7 @@ public sealed class SummedAreaTable
             var up = Get(sums, width, x, y - 1);
             var left = Get(sums, width, x - 1, y);
             var value = image.GetPixel(x, y).MeanRgb;
-            sums[y * width + x] = checked(up + left + value - upLeft);
+            sums[y * width + x] = RustArithmetic.SubtractU32(RustArithmetic.AddU32(RustArithmetic.AddU32(up, left), value), upLeft);
         }
         return new(width, height, sums);
     }
@@ -35,7 +35,7 @@ public sealed class SummedAreaTable
         var up = GetBottomRightSum(bottomRight.X, topLeft.Y - 1);
         var overlap = GetBottomRightSum(topLeft.X - 1, topLeft.Y - 1);
         var total = GetBottomRightSum(bottomRight.X, bottomRight.Y);
-        return checked(total + overlap - left - up);
+        return RustArithmetic.SubtractU32(RustArithmetic.SubtractU32(RustArithmetic.AddU32(total, overlap), left), up);
     }
     public uint GetRegionSum(int x, int y, int width, int height)
     {

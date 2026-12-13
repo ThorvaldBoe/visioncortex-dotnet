@@ -92,4 +92,22 @@ internal static class RustArithmetic
         return unchecked(left * right);
 #endif
     }
+
+    public static uint AddU32(uint left, uint right)
+    {
+#if DEBUG
+        return checked(left + right);
+#else
+        return unchecked(left + right);
+#endif
+    }
+
+    public static uint SubtractU32(uint left, uint right)
+    {
+#if DEBUG
+        return checked(left - right);
+#else
+        return unchecked(left - right);
+#endif
+    }
 }
