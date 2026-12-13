@@ -29,6 +29,16 @@ fn grayscale(name: &str, values: &[u8], width: usize, height: usize, size: usize
         regions(size, |l,t,r,b| sampler.sample(l,t,r,b)));
 }
 
+fn overlay(name: &str, source_text: &str, destination_text: &str, source_rect: BoundingRect,
+           destination_rect: BoundingRect, overlay: bool) {
+    let source = BinaryImage::from_string(source_text);
+    let mut destination = BinaryImage::from_string(destination_text);
+    BinaryImageSampler::resample_image_with_crop_to_image_overlay(
+        &source, source_rect, &mut destination, destination_rect, overlay);
+    let mask = destination.to_string().trim_end_matches('\n').replace('\n', "/");
+    println!("{name}|{}x{}|{mask}", destination.width, destination.height);
+}
+
 fn binary_pattern(width: usize, height: usize) -> String {
     (0..height).map(|y| {
         (0..width).map(|x| if (x * 7 + y * 11) % 13 < 5 { '*' } else { '-' }).collect::<String>()
@@ -84,5 +94,18 @@ fn main() {
         let size = 1 + (next(&mut state) % 11) as usize;
         let values = (0..width * height).map(|_| next(&mut state) as u8).collect::<Vec<_>>();
         grayscale(&format!("gray-seeded-{case:02}"), &values, width, height, size);
+    }
+
+    for case in 0..12 {
+        let width = 4 + case % 4;
+        let height = 3 + case % 3;
+        let source = (0..height).map(|y| (0..width).map(|x| if (x * 5 + y * 7 + case) % 4 < 2 { '*' } else { '-' }).collect::<String>()).collect::<Vec<_>>().join("\n");
+        let destination = (0..7).map(|y| (0..8).map(|x| if (x * 3 + y * 5 + case) % 7 < 3 { '*' } else { '-' }).collect::<String>()).collect::<Vec<_>>().join("\n");
+        let target_width = 3 + case % 4;
+        let target_height = 2 + case % 3;
+        overlay(&format!("overlay-{case:02}"), &source, &destination,
+                BoundingRect::new_x_y_w_h(1, 0, (width - 1) as i32, height as i32),
+                BoundingRect::new_x_y_w_h(1 + (case % 2) as i32, 1, target_width as i32, target_height as i32),
+                case % 2 == 0);
     }
 }

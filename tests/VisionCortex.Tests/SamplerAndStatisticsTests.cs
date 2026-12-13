@@ -96,6 +96,15 @@ public sealed class SamplerAndStatisticsTests
             return $"{name}|{sampler.Size}|{string.Join(',', values)}|{Regions(size, sampler.Sample)}";
         }
 
+        static string Overlay(string name, string sourceText, string destinationText, BoundingRect sourceRect, BoundingRect destinationRect, bool overlay)
+        {
+            var source = BinaryImage.FromString(sourceText);
+            var destination = BinaryImage.FromString(destinationText);
+            BinaryImageSampler.ResampleImageWithCropToImageOverlay(source, sourceRect, destination, destinationRect, overlay);
+            var mask = destination.ToString().Replace("\r", "").Replace("\n", "/").TrimEnd('/');
+            return $"{name}|{destination.Width}x{destination.Height}|{mask}";
+        }
+
         static string BinaryPattern(int width, int height) => string.Join('\n', Enumerable.Range(0, height)
             .Select(y => new string(Enumerable.Range(0, width).Select(x => (x * 7 + y * 11) % 13 < 5 ? '*' : '-').ToArray())));
         static byte[] GrayscalePattern(int count) => Enumerable.Range(0, count)
@@ -152,6 +161,23 @@ public sealed class SamplerAndStatisticsTests
             var size = 1 + (int)(Next(ref grayState) % 11);
             var values = Enumerable.Range(0, width * height).Select(_ => (byte)Next(ref grayState)).ToArray();
             outputs.Add(Gray($"gray-seeded-{testCase:00}", values, width, height, size));
+        }
+
+        for (var testCase = 0; testCase < 12; testCase++)
+        {
+            var width = 4 + testCase % 4;
+            var height = 3 + testCase % 3;
+            var sourceRows = Enumerable.Range(0, height).Select(y => new string(Enumerable.Range(0, width)
+                .Select(x => (x * 5 + y * 7 + testCase) % 4 < 2 ? '*' : '-').ToArray()));
+            var destinationRows = Enumerable.Range(0, 7).Select(y => new string(Enumerable.Range(0, 8)
+                .Select(x => (x * 3 + y * 5 + testCase) % 7 < 3 ? '*' : '-').ToArray()));
+            var sourceRect = new BoundingRect(1, 0, width, height);
+            var targetWidth = 3 + testCase % 4;
+            var targetHeight = 2 + testCase % 3;
+            var left = 1 + testCase % 2;
+            var destinationRect = new BoundingRect(left, 1, left + targetWidth, 1 + targetHeight);
+            outputs.Add(Overlay($"overlay-{testCase:00}", string.Join('\n', sourceRows), string.Join('\n', destinationRows),
+                sourceRect, destinationRect, testCase % 2 == 0));
         }
 
         var actual = string.Join('\n', outputs) + "\n";
