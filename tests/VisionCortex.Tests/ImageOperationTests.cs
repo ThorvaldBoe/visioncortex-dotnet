@@ -148,6 +148,11 @@ public sealed class ImageOperationTests
             var negative = left.Negative();
             var diff = left.Diff(right);
             lines.Add($"native-empty={width}x{height}|negative={negative.WidthUSize}x{negative.HeightUSize}:{Bytes(negative)}|diff={diff.WidthUSize}x{diff.HeightUSize}:{Bytes(diff)}|count={left.DiffAndCount(right)}");
+            if (height == 0)
+            {
+                var stroke = left.Stroke(0);
+                lines.Add($"native-empty-stroke={stroke.WidthUSize}x{stroke.HeightUSize}|pixels={(stroke.Pixels.Count + 7) / 8}");
+            }
         }
 
         var actual = string.Join('\n', lines) + "\n";

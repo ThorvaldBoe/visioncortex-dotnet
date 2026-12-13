@@ -133,8 +133,8 @@ public sealed partial class BinaryImage
     public BinaryImage Stroke(uint size)
     {
         var sizeInt = checked((int)size);
-        var newWidth = checked(Width + sizeInt);
-        var newHeight = checked(Height + sizeInt);
+        var newWidth = RustArithmetic.AddNUInt(WidthUSize, size);
+        var newHeight = RustArithmetic.AddNUInt(HeightUSize, size);
         var result = new BinaryImage(newWidth, newHeight);
         var ox = sizeInt >> 1;
         var radius = sizeInt >> 1;

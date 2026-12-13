@@ -37,5 +37,9 @@ fn main() {
         println!("native-empty={width}x{height}|negative={}x{}:{}|diff={}x{}:{}|count={}",
             negative.width, negative.height, hex(&negative.pixels.to_bytes()),
             diff.width, diff.height, hex(&diff.pixels.to_bytes()), left.diff_and_count(&right));
+        if height == 0 {
+            let stroke = left.stroke(0);
+            println!("native-empty-stroke={}x{}|pixels={}", stroke.width, stroke.height, stroke.pixels.to_bytes().len());
+        }
     }
 }
