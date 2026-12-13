@@ -258,8 +258,50 @@ public sealed class ImageFormatTests
 #else
         const string fixtureName = "sample-safe-edges-release.snap";
 #endif
-        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", fixtureName)).Replace("\r\n", "\n");
+        var fixtureLines = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", fixtureName));
+        var fixture = string.Join('\n', fixtureLines.Take(13)) + "\n";
         Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
+    public void Seeded_bilinear_samples_match_pinned_full_rgba_and_sample_outputs()
+    {
+        static string Hex(IEnumerable<byte> bytes) => Convert.ToHexString(bytes.ToArray()).ToLowerInvariant();
+        var lines = new List<string>();
+        for (var testCase = 0; testCase < 64; testCase++)
+        {
+            var width = 1 + testCase % 9;
+            var height = 1 + testCase * 5 % 8;
+            var image = new ColorImage(width, height);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++)
+                image.SetPixel(x, y, new Color(
+                    (byte)((x * 13 + y * 17 + testCase * 3) % 256),
+                    (byte)((x * 7 + y * 23 + testCase * 5) % 256),
+                    (byte)((x * 19 + y * 11 + testCase * 9) % 256),
+                    (byte)((x * 29 + y * 3 + testCase * 15) % 256)));
+            var samples = new List<string>();
+            for (var i = 0; i < 8; i++)
+            {
+                var x = (testCase * 7 + i * 3) % width;
+                var y = (testCase * 5 + i * 2) % height;
+                var fx = x + 1 == width ? 0f : (testCase + i) % 4 * 0.25f;
+                var fy = y + 1 == height ? 0f : (testCase * 3 + i) % 4 * 0.25f;
+                var point = new PointF32(x + fx, y + fy);
+                var direct = image.SamplePixelAt(point);
+                var safe = image.SamplePixelAtSafe(point)!.Value;
+                samples.Add($"{BitConverter.SingleToUInt32Bits(point.X):x8},{BitConverter.SingleToUInt32Bits(point.Y):x8}:{direct.R},{direct.G},{direct.B},{direct.A}:{safe.R},{safe.G},{safe.B},{safe.A}");
+            }
+            lines.Add($"sampled|{testCase}|{width}x{height}|rgba={Hex(image.Pixels)}|samples={string.Join(';', samples)}");
+        }
+
+#if DEBUG
+        const string profile = "debug";
+#else
+        const string profile = "release";
+#endif
+        var fixture = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", $"sample-safe-edges-{profile}.snap"));
+        Assert.Equal(fixture.Skip(13), lines);
     }
 
     [Fact]

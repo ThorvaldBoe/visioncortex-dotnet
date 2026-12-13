@@ -30,4 +30,33 @@ fn main() {
     println!("pixel-negative-nan={}", capture(&pixel, PointF32::new(-f32::NAN, 0.0)));
     println!("pixel-positive-infinity={}", capture(&pixel, PointF32::new(f32::INFINITY, 0.0)));
     println!("pixel-negative-infinity={}", capture(&pixel, PointF32::new(f32::NEG_INFINITY, 0.0)));
+
+    for case in 0..64usize {
+        let width = 1 + case % 9;
+        let height = 1 + case * 5 % 8;
+        let mut image = ColorImage::new_w_h(width, height);
+        for y in 0..height { for x in 0..width {
+            image.set_pixel(x, y, &Color::new_rgba(
+                ((x * 13 + y * 17 + case * 3) % 256) as u8,
+                ((x * 7 + y * 23 + case * 5) % 256) as u8,
+                ((x * 19 + y * 11 + case * 9) % 256) as u8,
+                ((x * 29 + y * 3 + case * 15) % 256) as u8));
+        }}
+        let mut outputs = Vec::new();
+        for i in 0..8usize {
+            let x = (case * 7 + i * 3) % width;
+            let y = (case * 5 + i * 2) % height;
+            let fx = if x + 1 == width { 0.0 } else { ((case + i) % 4) as f32 * 0.25 };
+            let fy = if y + 1 == height { 0.0 } else { ((case * 3 + i) % 4) as f32 * 0.25 };
+            let point = PointF32::new(x as f32 + fx, y as f32 + fy);
+            let direct = image.sample_pixel_at(point);
+            let safe = image.sample_pixel_at_safe(point).unwrap();
+            outputs.push(format!("{:08x},{:08x}:{},{},{},{}:{},{},{},{}",
+                point.x.to_bits(), point.y.to_bits(), direct.r, direct.g, direct.b, direct.a,
+                safe.r, safe.g, safe.b, safe.a));
+        }
+        println!("sampled|{case}|{width}x{height}|rgba={}|samples={}",
+            image.pixels.iter().map(|byte| format!("{byte:02x}")).collect::<String>(),
+            outputs.join(";"));
+    }
 }
