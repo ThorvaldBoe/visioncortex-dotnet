@@ -43,4 +43,18 @@ fn main() {
         large_sample.mean.to_bits(), large_sample.deviation.to_bits()
     );
     for p in rates { println!("large-count-after-{p}={}", percentile(&large_count, p)); }
+
+    let mut extended_count = SampleStatBuilder::new();
+    for i in 0..8_388_608 {
+        extended_count.add(if i & 1 == 0 { -1 } else { 1 });
+    }
+    for p in rates { println!("extended-count-before-{p}={}", percentile(&extended_count, p)); }
+    let extended_sample = extended_count.build();
+    println!(
+        "extended-count-sample={},{},{},{},{},{:016x},{:016x}",
+        extended_sample.count, extended_sample.mode, extended_sample.median,
+        extended_sample.median_frequency, extended_sample.histogram_bins,
+        extended_sample.mean.to_bits(), extended_sample.deviation.to_bits()
+    );
+    for p in rates { println!("extended-count-after-{p}={}", percentile(&extended_count, p)); }
 }
