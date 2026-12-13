@@ -261,3 +261,8 @@ edge-3|false|false|false|-nan|-nan|-nan
 edge-4|false|false|true|-nan|-nan|inf
 edge-5|false|false|false|nan|nan|nan
 edge-6|false|false|true|-nan|-nan|-nan
+target-crossing|false|false|true|false|false|false|true|0000000000000000|0000000000000000|4016a09e667f3bcd
+target-shared-endpoint|false|false|true|false|false|true|false|0000000000000000|0000000000000000|4010000000000000
+target-collinear-overlap|false|false|true|false|false|false|false|0000000000000000|0000000000000000|4014000000000000
+target-repeated-segment|true|true|true|false|false|true|false|3fe6a09e667f3bcc|3fe6a09e667f3bcc|0000000000000000
+target-degenerate-triangle|true|true|true|false|false|true|false|3fe6a09e667f3bcc|3fe6a09e667f3bcc|0000000000000000

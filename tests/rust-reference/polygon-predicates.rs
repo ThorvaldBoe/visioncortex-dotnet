@@ -50,5 +50,27 @@ fn main() {
             encode(normalized.x), encode(normalized.y),
             encode(polypartition::distance(&p, &q))));
     }
+
+    let targeted = [
+        ("crossing", (0, 0), (4, 4), (0, 4), (4, 0)),
+        ("shared-endpoint", (0, 0), (4, 0), (4, 0), (4, 4)),
+        ("collinear-overlap", (0, 0), (5, 0), (2, 0), (7, 0)),
+        ("repeated-segment", (2, 2), (2, 2), (1, 1), (3, 3)),
+        ("degenerate-triangle", (1, 1), (1, 1), (1, 1), (2, 2)),
+    ];
+    for (name, (ax, ay), (bx, by), (cx, cy), (qx, qy)) in targeted {
+        let a = point(ax, ay); let b = point(bx, by); let c = point(cx, cy); let q = point(qx, qy);
+        let normalized = polypartition::normalize(&a);
+        lines.push(format!("target-{name}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}",
+            polypartition::f64_approximately(a.x, b.x),
+            polypartition::point_f64_approximately(a, b),
+            polypartition::is_convex(&a, &b, &c),
+            polypartition::is_reflex(&a, &b, &c),
+            polypartition::is_inside(&a, &b, &c, &q),
+            polypartition::is_in_cone(&a, &b, &c, &q),
+            polypartition::intersects(&a, &b, &c, &q),
+            encode(normalized.x), encode(normalized.y),
+            encode(polypartition::distance(&a, &b))));
+    }
     println!("{}", lines.join("\n"));
 }

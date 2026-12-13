@@ -60,6 +60,29 @@ public sealed class PolygonPredicateParityTests
                 Encode(PolygonPredicates.Distance(p, q))));
         }
 
+        var targeted = new (string Name, PointF64 A, PointF64 B, PointF64 C, PointF64 Q)[]
+        {
+            ("crossing", new(0,0), new(4,4), new(0,4), new(4,0)),
+            ("shared-endpoint", new(0,0), new(4,0), new(4,0), new(4,4)),
+            ("collinear-overlap", new(0,0), new(5,0), new(2,0), new(7,0)),
+            ("repeated-segment", new(2,2), new(2,2), new(1,1), new(3,3)),
+            ("degenerate-triangle", new(1,1), new(1,1), new(1,1), new(2,2)),
+        };
+        foreach (var (name, a, b, c, q) in targeted)
+        {
+            var normalized = PolygonPredicates.Normalize(a);
+            lines.Add(string.Join('|', $"target-{name}",
+                Bool(PolygonPredicates.F64Approximately(a.X, b.X)),
+                Bool(PolygonPredicates.PointF64Approximately(a, b)),
+                Bool(PolygonPredicates.IsConvex(a, b, c)),
+                Bool(PolygonPredicates.IsReflex(a, b, c)),
+                Bool(PolygonPredicates.IsInside(a, b, c, q)),
+                Bool(PolygonPredicates.IsInCone(a, b, c, q)),
+                Bool(PolygonPredicates.Intersects(a, b, c, q)),
+                Encode(normalized.X), Encode(normalized.Y),
+                Encode(PolygonPredicates.Distance(a, b))));
+        }
+
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "predicates.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
