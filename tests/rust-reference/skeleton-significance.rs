@@ -78,6 +78,14 @@ fn main() {
     let row_refs: Vec<&str> = rows.iter().map(String::as_str).collect();
     emit("seeded-random", &row_refs);
 
+    for density in [2usize, 50, 98] {
+        let rows: Vec<String> = (0..47).map(|y| {
+            (0..83).map(|x| if (x * 17 + y * 29 + x * y * 3) % 100 < density { '*' } else { '-' }).collect()
+        }).collect();
+        let row_refs: Vec<&str> = rows.iter().map(String::as_str).collect();
+        emit(&format!("density-{density:02}"), &row_refs);
+    }
+
     let mut large = BinaryImage::new_w_h(64, 48);
     for y in 2..18 { for x in 2..18 { large.set_pixel(x, y, true); }}
     for y in 3..11 { for x in 25..45 { large.set_pixel(x, y, true); }}

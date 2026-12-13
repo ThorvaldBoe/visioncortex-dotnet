@@ -36,6 +36,13 @@ public sealed class SkeletonTests
         }
         Emit("seeded-random",randomRows,output);
 
+        foreach (var density in new[] { 2, 50, 98 })
+        {
+            var rows = Enumerable.Range(0, 47).Select(y => new string(Enumerable.Range(0, 83)
+                .Select(x => (x * 17 + y * 29 + x * y * 3) % 100 < density ? '*' : '-').ToArray())).ToArray();
+            Emit($"density-{density:00}", rows, output);
+        }
+
         var large = new BinaryImage(64, 48);
         for (var y = 2; y < 18; y++) for (var x = 2; x < 18; x++) large.SetPixel(x, y, true);
         for (var y = 3; y < 11; y++) for (var x = 25; x < 45; x++) large.SetPixel(x, y, true);
