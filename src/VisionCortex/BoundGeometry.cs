@@ -92,9 +92,14 @@ public static class BoundingRectHelpers
     public static List<List<T>> MergeExpand<T>(IReadOnlyList<T> items, int expandX, int expandY) where T : IBounded =>
         DisjointSetGrouping.GroupByCachedKey(items, item => Expand(item.Bound, expandX, expandY), static (a, b) => a.Hit(b));
 
-    public static BoundingRect Expand(BoundingRect rect, int expandX, int expandY) => new(
-        RustArithmetic.SubtractI32(rect.Left, expandX), RustArithmetic.SubtractI32(rect.Top, expandY),
-        RustArithmetic.AddI32(rect.Right, expandX), RustArithmetic.AddI32(rect.Bottom, expandY));
+    public static BoundingRect Expand(BoundingRect rect, int expandX, int expandY)
+    {
+        var left = RustArithmetic.SubtractI32(rect.Left, expandX);
+        var top = RustArithmetic.SubtractI32(rect.Top, expandY);
+        var width = RustArithmetic.AddI32(rect.Width, RustArithmetic.MultiplyI32(2, expandX));
+        var height = RustArithmetic.AddI32(rect.Height, RustArithmetic.MultiplyI32(2, expandY));
+        return BoundingRect.NewXYWH(left, top, width, height);
+    }
 
     private static int Average<T>(IReadOnlyList<T> items, Func<BoundingRect, int> selector) where T : IBounded
     {

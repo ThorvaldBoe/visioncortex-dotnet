@@ -7,6 +7,9 @@ fn bits(value: f64) -> String { format!("{:016x}", value.to_bits()) }
 fn capture_i32(f: impl FnOnce() -> i32) -> String {
     match catch_unwind(AssertUnwindSafe(f)) { Ok(value) => value.to_string(), Err(_) => "panic".to_owned() }
 }
+fn capture<T: std::fmt::Display>(f: impl FnOnce() -> T) -> String {
+    match catch_unwind(AssertUnwindSafe(f)) { Ok(value) => value.to_string(), Err(_) => "panic".to_owned() }
+}
 
 struct Lcg(u64);
 impl Lcg {
@@ -52,6 +55,25 @@ fn main() {
     for (i, a) in random_rects.iter().enumerate() {
         for (j, b) in random_rects.iter().enumerate() {
             println!("random-pair|{i}|{j}|{}/{}/{}", a.hit(*b), a.intersect(*b), a.contains(*b));
+        }
+    }
+    let mut wide_rng = Lcg(0xD1FF_E2E0_2026_1201);
+    let mut wide_rects = Vec::new();
+    for i in 0..48 {
+        let r = BoundingRect { left: wide_rng.next() as i32, top: wide_rng.next() as i32,
+            right: wide_rng.next() as i32, bottom: wide_rng.next() as i32 };
+        wide_rects.push(r);
+        println!("wide-rect|{i}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}",
+            rect(r), capture(|| r.width()), capture(|| r.height()), capture(|| r.area()),
+            capture(|| point(r.center())), capture(|| bits(r.aspect_ratio())),
+            capture(|| r.aspect_ratio_doubled()), capture(|| rect(bound::expand(r, 2, 3))),
+            capture(|| rect(r.squared())),
+            capture(|| point(r.get_closest_point_inside(PointI32::new(r.left, r.top)))),
+            capture(|| point(r.get_closest_point_outside(PointI32::new(r.right, r.bottom)))));
+    }
+    for (i, a) in wide_rects.iter().enumerate() {
+        for (j, b) in wide_rects.iter().enumerate() {
+            println!("wide-pair|{i}|{j}|{}/{}/{}", a.hit(*b), a.intersect(*b), a.contains(*b));
         }
     }
     let mut relationships = Vec::new();

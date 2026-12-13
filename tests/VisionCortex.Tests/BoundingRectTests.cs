@@ -199,6 +199,28 @@ public sealed class BoundingRectTests
             lines.Add($"random-pair|{i}|{j}|{a.Hit(b).ToString().ToLowerInvariant()}/{a.Intersect(b).ToString().ToLowerInvariant()}/{a.Contains(b).ToString().ToLowerInvariant()}");
         }
 
+        var wideRandomState = 0xD1FF_E2E0_2026_1201UL;
+        ulong NextWideRandom()
+        {
+            wideRandomState = unchecked(wideRandomState * 6364136223846793005UL + 1442695040888963407UL);
+            return wideRandomState;
+        }
+        var wideRects = new List<BoundingRect>();
+        for (var i = 0; i < 48; i++)
+        {
+            var rect = new BoundingRect(unchecked((int)NextWideRandom()), unchecked((int)NextWideRandom()),
+                unchecked((int)NextWideRandom()), unchecked((int)NextWideRandom()));
+            wideRects.Add(rect);
+            lines.Add($"wide-rect|{i}|{Rect(rect)}|{Capture(() => rect.Width)}|{Capture(() => rect.Height)}|{Capture(() => rect.Area)}|{Capture(() => Point(rect.Center))}|{Capture(() => Bits(rect.AspectRatio))}|{Capture(() => rect.AspectRatioDoubled)}|{Capture(() => Rect(BoundingRectHelpers.Expand(rect, 2, 3)))}|{Capture(() => Rect(rect.Squared()))}|{Capture(() => Point(rect.ClosestPointInside(new(rect.Left, rect.Top))))}|{Capture(() => Point(rect.ClosestPointOutside(new(rect.Right, rect.Bottom))))}");
+        }
+        for (var i = 0; i < wideRects.Count; i++)
+        for (var j = 0; j < wideRects.Count; j++)
+        {
+            var a = wideRects[i];
+            var b = wideRects[j];
+            lines.Add($"wide-pair|{i}|{j}|{a.Hit(b).ToString().ToLowerInvariant()}/{a.Intersect(b).ToString().ToLowerInvariant()}/{a.Contains(b).ToString().ToLowerInvariant()}");
+        }
+
         var relationships = new List<string>();
         foreach (var a in rects)
         foreach (var b in rects)
@@ -240,8 +262,16 @@ public sealed class BoundingRectTests
         lines.Add($"empty-average|{RecordFailure(() => BoundingRectHelpers.AverageWidth(Array.Empty<BoundingRect>()))}");
         lines.Add($"invalid-closest|{RecordFailure(() => r.ClosestPointInside(new(0, 0)))}");
         var actual = string.Join('\n', lines) + "\n";
-        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Bounds", "full-output.snap"));
-        Assert.Equal(fixture, actual);
+#if DEBUG
+        const string fixtureName = "full-output.snap";
+#else
+        const string fixtureName = "full-output-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Bounds", fixtureName)).Replace("\r\n", "\n");
+        var expectedLines = fixture.Split('\n');
+        var actualLines = actual.Split('\n');
+        Assert.Equal(expectedLines.Length, actualLines.Length);
+        for (var i = 0; i < expectedLines.Length; i++) Assert.True(expectedLines[i] == actualLines[i], $"Line {i}: expected '{expectedLines[i]}'; actual '{actualLines[i]}'");
 
         static string RecordFailure(Action action)
         {
@@ -255,6 +285,12 @@ public sealed class BoundingRectTests
             try { return action().ToString(System.Globalization.CultureInfo.InvariantCulture); }
             catch (DivideByZeroException) { return "panic"; }
             catch (OverflowException) { return "panic"; }
+        }
+
+        static string Capture<T>(Func<T> action)
+        {
+            try { var value = action(); return value is null ? "null" : value.ToString()!; }
+            catch { return "panic"; }
         }
 
         static string CaptureBoundary(BoundingRect rect)
