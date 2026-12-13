@@ -638,6 +638,31 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Perspective_denominator_overflow_cancellation_matches_pinned_rust()
+    {
+        static string Encode(double value) => double.IsNaN(value)
+            ? "nan"
+            : $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(value)):x16}";
+
+        static string PointBits(PointF64 point) =>
+            $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16},{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
+
+        PointF64[] source = [new(0, 0), new(1, 0), new(1, 1), new(0, 1)];
+        PointF64[] destination = [new(0, 0), new(1, 0), new(2, 1), new(0, 2)];
+        var transform = PerspectiveTransform.FromPointF64(source, destination);
+        var point = new PointF64(double.MaxValue, -double.MaxValue);
+        var result = transform.Transform(point);
+        var actual = $"overflow-cancel|coeffs={transform.PrintCoeffs()}|point={PointBits(point)}|forward={Encode(result.X)},{Encode(result.Y)}\n";
+#if DEBUG
+        const string fixtureName = "perspective-overflow-cancel-debug.snap";
+#else
+        const string fixtureName = "perspective-overflow-cancel-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Transforms", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Seeded_general_quadrilaterals_match_pinned_forward_inverse_and_coefficient_outputs()
     {
         static ulong Next(ref ulong state)

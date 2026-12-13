@@ -152,6 +152,15 @@ mod numeric {
             println!("inverse-horizon-{name}|{:016x}|{:016x}",result.x.to_bits(),result.y.to_bits());
         }
     }
+    #[test] fn overflow_boundary_denominator_cancellation_is_pinned() {
+        let source=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
+        let destination=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(2.0,1.0),PointF64::new(0.0,2.0)];
+        let transform=PerspectiveTransform::from_point_f64(&source,&destination);
+        let point=PointF64::new(f64::MAX,-f64::MAX);
+        let result=transform.transform(point);
+        let encode=|value:f64| if value.is_nan() { "nan".to_owned() } else { format!("{:016x}",value.to_bits()) };
+        println!("overflow-cancel|coeffs={}|point={}|forward={},{}",transform.print_coeffs(),point_bits(point),encode(result.x),encode(result.y));
+    }
     #[test] fn translated_projective_horizons_pin_full_bits() {
         let scenarios = [
             ("origin", 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2f64.powi(-32)),
@@ -286,6 +295,21 @@ foreach ($profile in @('debug','release')) {
     } else {
         $horizonExpected = [System.IO.File]::ReadAllText($horizonFixture).Replace("`r`n","`n")
         if ($horizonActual -cne $horizonExpected) { throw "Pinned $profile translated perspective horizon output differs from $horizonFixture" }
+    }
+    $overflowLines = @(
+        foreach ($line in $output) {
+            $index = ([string]$line).IndexOf('overflow-cancel|',[System.StringComparison]::Ordinal)
+            if ($index -ge 0) { ([string]$line).Substring($index) }
+        }
+    )
+    if ($overflowLines.Count -ne 1) { throw "Expected one $profile projective overflow-cancellation case, found $($overflowLines.Count)" }
+    $overflowActual = [string]::Join("`n",$overflowLines) + "`n"
+    $overflowFixture = Join-Path $fixtureDirectory "perspective-overflow-cancel-$profile.snap"
+    if ($args -contains '-UpdateFixture') {
+        [System.IO.File]::WriteAllText($overflowFixture,$overflowActual,[System.Text.UTF8Encoding]::new($false))
+    } else {
+        $overflowExpected = [System.IO.File]::ReadAllText($overflowFixture).Replace("`r`n","`n")
+        if ($overflowActual -cne $overflowExpected) { throw "Pinned $profile projective overflow cancellation differs from $overflowFixture" }
     }
 }
 if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded and 120 translated-horizon perspective cases from exact-baseline Rust Debug and Release.' }
