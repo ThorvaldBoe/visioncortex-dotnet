@@ -34,6 +34,7 @@ public sealed class ImageEmbeddingTests
     public void EmbeddingRequiresCanonicalDimensionsAndMalformedLoadFailsOnAccess()
     {
         Assert.Equal((128, 128), ImageEmbedding.IdealImageSize(3, 5));
+        Assert.Equal(((nuint)128, (nuint)128), ImageEmbedding.IdealImageSize(nuint.MaxValue, nuint.MaxValue));
         Assert.Throws<ArgumentException>(() => ImageEmbedding.Encode(new ColorImage(2, 2)));
         Assert.Throws<IndexOutOfRangeException>(() => ImageEmbedding.Load([1, 2]).Value0th());
         Assert.Throws<IndexOutOfRangeException>(() => ImageEmbedding.Load(new byte[10]).Decode());

@@ -59,6 +59,7 @@ public readonly record struct Color(byte R, byte G, byte B, byte A) : IColorType
         4 => new(79, 193, 233), 5 => new(93, 156, 236), 6 => new(128, 103, 183), 7 => new(172, 146, 236),
         _ => throw new InvalidOperationException(),
     };
+    public static Color PaletteColor(nuint index) => PaletteColor((int)(index % 8));
 }
 
 public enum ColorName { Black, White, Red }

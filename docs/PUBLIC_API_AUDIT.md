@@ -25,4 +25,6 @@ AverageShape parity also checks empty and identical inputs, mismatched-dimension
 
 `BoundingRect.HavePointOnBoundary` and `HavePointOnBoundaryOrInside` accept native-sized `nuint` tolerances like Rust `usize`. Exact Debug/Release fixtures cover values above `u32::MAX`, their truncating cast to `i32`, and subsequent arithmetic overflow behavior.
 
+`Color.PaletteColor(nuint)` preserves modulo-eight behavior for the complete Rust `usize` range, including `usize::MAX`; `ImageEmbedding.IdealImageSize(nuint, nuint)` returns native-sized dimensions for native-sized arguments, including maximum values.
+
 This is an API inventory, not a claim of complete behavioral parity. The remaining milestone is stronger full-output and failure-behavior comparison for less-used public paths, additional numeric and sampling edges, and the library-wide differential suite. See [the VTracer surface report](VTRACER_SURFACE.md) for the detailed downstream call paths and parity inventory, and [the porting plan](../PORTING_PLAN.md) for current milestones.

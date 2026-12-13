@@ -159,6 +159,7 @@ public sealed class ColorSumTests
             Assert.Equal(expected[index], Color.PaletteColor(index));
             Assert.Equal(expected[index], Color.PaletteColor(index + 8));
         }
+        Assert.Equal(expected[^1], Color.PaletteColor(nuint.MaxValue));
     }
 
     [Fact]

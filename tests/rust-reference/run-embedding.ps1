@@ -90,6 +90,11 @@ mod walker;
 pub use walker::SpiralWalker;
 #[path = "embedding.rs"]
 mod embedding;
+
+#[test]
+fn ideal_image_size_accepts_native_usize_bounds() {
+    assert_eq!(embedding::ImageEmbedding::ideal_image_size(usize::MAX, usize::MAX), (128, 128));
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable

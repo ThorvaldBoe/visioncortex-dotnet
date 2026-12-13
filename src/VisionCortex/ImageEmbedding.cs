@@ -10,6 +10,7 @@ public sealed class ImageEmbedding
     private ImageEmbedding(byte[] values) => _values = values;
 
     public static (int Width, int Height) IdealImageSize(int width, int height) => (SideLength, SideLength);
+    public static (nuint Width, nuint Height) IdealImageSize(nuint width, nuint height) => ((nuint)SideLength, (nuint)SideLength);
 
     public static ImageEmbedding Encode(ColorImage image)
     {

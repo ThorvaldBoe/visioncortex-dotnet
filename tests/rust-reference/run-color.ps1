@@ -72,6 +72,11 @@ fn all_palette_colors_and_eight_value_wraparound() {
 }
 
 #[test]
+fn palette_wraps_for_native_usize_maximum() {
+    assert_eq!(Color::get_palette_color(usize::MAX), Color::new(172, 146, 236));
+}
+
+#[test]
 fn color_sum_accumulates_merges_and_truncates_average() {
     let mut sum = ColorSum::new();
     sum.add(&Color::new_rgba(1, 4, 9, 0));
