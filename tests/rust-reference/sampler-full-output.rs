@@ -152,4 +152,12 @@ fn main() {
         full_destination_rect, full_destination_rect, true);
     overlay("overlay-million-pixel-destination-no-overlay", &million_pixel_source, &million_pixel_destination,
         BoundingRect::new_x_y_w_h(0, 0, 1025, 1025), BoundingRect::new_x_y_w_h(0, 0, 1025, 1025), false);
+
+    let small_source = binary_pattern(17, 17);
+    let four_million_pixel_destination = binary_pattern(2048, 2048);
+    let full_large_rect = BoundingRect::new_x_y_w_h(0, 0, 2048, 2048);
+    overlay("overlay-four-million-pixel-destination", &small_source, &four_million_pixel_destination,
+        BoundingRect::new_x_y_w_h(0, 0, 17, 17), full_large_rect, true);
+    overlay("overlay-four-million-pixel-destination-no-overlay", &small_source, &four_million_pixel_destination,
+        BoundingRect::new_x_y_w_h(0, 0, 17, 17), BoundingRect::new_x_y_w_h(0, 0, 2048, 2048), false);
 }
