@@ -204,6 +204,21 @@ public sealed class ShapeOperationsTests
         foreach (var depth in new[] { 0, 1, 2, 16, 64, 192, int.MaxValue })
             lines.Add($"larger-mixed depth={depth}\n{Shape.ErodeInterior(largerMixed, depth)}");
 
+        var megapixelFrame = new BinaryImage(1024, 1024);
+        for (var x = 0; x < 1024; x++)
+        {
+            megapixelFrame.SetPixel(x, 0, true);
+            megapixelFrame.SetPixel(x, 1023, true);
+        }
+        for (var y = 0; y < 1024; y++)
+        {
+            megapixelFrame.SetPixel(0, y, true);
+            megapixelFrame.SetPixel(1023, y, true);
+        }
+        lines.Add($"megapixel-frame=1024x1024\n{megapixelFrame}");
+        foreach (var depth in new[] { 0, 1, 2, int.MaxValue })
+            lines.Add($"megapixel-frame depth={depth}\n{Shape.ErodeInterior(megapixelFrame, depth)}");
+
         foreach (var (width, height) in new[] { (0, 0), (0, 5), (6, 0), (1, 1), (1, 9), (9, 1), (2, 13), (13, 2), (3, 3), (4, 7), (7, 4), (17, 11), (41, 5), (5, 41) })
         {
             var generated = new BinaryImage(width, height);

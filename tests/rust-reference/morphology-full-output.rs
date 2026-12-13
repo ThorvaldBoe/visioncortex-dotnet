@@ -81,6 +81,20 @@ fn main() {
         println!("larger-mixed depth={depth}\n{}", Shape::erode_interior(&larger_mixed, depth));
     }
 
+    let mut megapixel_frame = BinaryImage::new_w_h(1024, 1024);
+    for x in 0..1024 {
+        megapixel_frame.set_pixel(x, 0, true);
+        megapixel_frame.set_pixel(x, 1023, true);
+    }
+    for y in 0..1024 {
+        megapixel_frame.set_pixel(0, y, true);
+        megapixel_frame.set_pixel(1023, y, true);
+    }
+    println!("megapixel-frame=1024x1024\n{megapixel_frame}");
+    for depth in [0usize, 1, 2, i32::MAX as usize] {
+        println!("megapixel-frame depth={depth}\n{}", Shape::erode_interior(&megapixel_frame, depth));
+    }
+
     for (width, height) in [(0, 0), (0, 5), (6, 0), (1, 1), (1, 9), (9, 1), (2, 13), (13, 2), (3, 3), (4, 7), (7, 4), (17, 11), (41, 5), (5, 41)] {
         let mut generated = BinaryImage::new_w_h(width, height);
         let mut state = 0xC0FF_EE11u32 ^ width as u32 ^ ((height as u32) << 16);
