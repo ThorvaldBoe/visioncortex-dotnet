@@ -73,5 +73,28 @@ fn main() {
         buckets.sort();
         writeln!(out, "large-rect={i} [{}]", buckets.join("/" )).unwrap();
     }
+
+    let mut million = TileMap::with_tile_size(1000, 1000, 1);
+    million.add_point(PointI32::new(100, 100), 1);
+    million.add_point(PointI32::new(500, 500), 2);
+    million.add_point(PointI32::new(1001, 1001), 3);
+    let perimeter = BoundingRect::new_x_y_w_h(100, 100, 800, 800);
+    million.add_rect(&perimeter, 7);
+    writeln!(out, "million-grid={}x{} buckets={}", 1000, 1000, 1000 * 1000).unwrap();
+    for (name, point) in [
+        ("top-left", PointI32::new(100, 100)),
+        ("center", PointI32::new(500, 500)),
+        ("bottom-right-clamped", PointI32::new(999, 999)),
+        ("outside-clamped", PointI32::new(2000, 2000)),
+    ] {
+        let values = million.query_point(&point).iter().map(ToString::to_string).collect::<Vec<_>>().join(",");
+        writeln!(out, "million-point={name} [{values}]").unwrap();
+    }
+    let mut boundary_buckets = million.query_rect(&perimeter).iter().map(|bucket| {
+        let mut values = bucket.to_vec(); values.sort();
+        values.iter().map(ToString::to_string).collect::<Vec<_>>().join(",")
+    }).collect::<Vec<_>>();
+    boundary_buckets.sort();
+    writeln!(out, "million-perimeter-count={} [{}]", boundary_buckets.len(), boundary_buckets.join("/" )).unwrap();
     print!("{out}");
 }

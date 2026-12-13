@@ -217,6 +217,27 @@ public sealed class TileMapTests
             output.Add($"large-rect={i} [{string.Join('/', buckets)}]");
         }
 
+        var million = new TileMap<int>(1000, 1000, 1);
+        million.AddPoint(new(100, 100), 1);
+        million.AddPoint(new(500, 500), 2);
+        million.AddPoint(new(1001, 1001), 3);
+        var perimeter = BoundingRect.NewXYWH(100, 100, 800, 800);
+        million.AddRect(perimeter, 7);
+        output.Add($"million-grid={million.Columns}x{million.Rows} buckets={(long)million.Columns * million.Rows}");
+        foreach (var (name, point) in new[]
+        {
+            ("top-left", new PointI32(100, 100)),
+            ("center", new PointI32(500, 500)),
+            ("bottom-right-clamped", new PointI32(999, 999)),
+            ("outside-clamped", new PointI32(2000, 2000))
+        })
+            output.Add($"million-point={name} [{string.Join(',', million.QueryPoint(point))}]");
+        var boundaryBuckets = million.QueryRect(perimeter)
+            .Select(bucket => string.Join(',', bucket.Order()))
+            .Order(StringComparer.Ordinal);
+        var materializedBoundaryBuckets = boundaryBuckets.ToArray();
+        output.Add($"million-perimeter-count={materializedBoundaryBuckets.Length} [{string.Join('/', materializedBoundaryBuckets)}]");
+
         var actual = string.Join("\n", output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "TileMap", "tile-map-full-output.snap")).Replace("\r\n", "\n");
         var expectedLines = fixture.Split('\n');
