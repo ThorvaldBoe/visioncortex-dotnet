@@ -93,6 +93,18 @@ public sealed class ImageEmbeddingTests
         }
         Capture(rows, "seeded-noise", noisy);
 
+        var noisySecond = new ColorImage(128, 128);
+        uint secondState = 0x6D2B79F5;
+        for (var y = 0; y < 128; y++)
+        for (var x = 0; x < 128; x++)
+        {
+            secondState ^= secondState << 13;
+            secondState ^= secondState >> 17;
+            secondState ^= secondState << 5;
+            noisySecond.SetPixel(x, y, new Color((byte)secondState, (byte)(secondState >> 8), (byte)(secondState >> 16)));
+        }
+        Capture(rows, "seeded-noise-second", noisySecond);
+
         var actual = string.Join('\n', rows) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Embedding", "full-output.snap"));
         Assert.Equal(fixture, actual);

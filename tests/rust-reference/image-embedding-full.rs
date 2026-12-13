@@ -45,4 +45,14 @@ fn main() {
         noisy.set_pixel(x, y, &Color::new(state as u8, (state >> 8) as u8, (state >> 16) as u8));
     }}
     run("seeded-noise", noisy);
+
+    let mut noisy_second = ColorImage::new_w_h(128, 128);
+    let mut state = 0x6D2B79F5u32;
+    for y in 0..128 { for x in 0..128 {
+        state ^= state << 13;
+        state ^= state >> 17;
+        state ^= state << 5;
+        noisy_second.set_pixel(x, y, &Color::new(state as u8, (state >> 8) as u8, (state >> 16) as u8));
+    }}
+    run("seeded-noise-second", noisy_second);
 }
