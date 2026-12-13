@@ -40,7 +40,9 @@ public sealed class SummedAreaTable
     public uint GetRegionSum(int x, int y, int width, int height)
     {
         if (width <= 0 || height <= 0) throw new ArgumentOutOfRangeException(nameof(width), "Region dimensions must be positive.");
-        return GetRegionSum(new(x, y), new(checked(x + width - 1), checked(y + height - 1)));
+        var right = unchecked((int)((long)x + width - 1));
+        var bottom = unchecked((int)((long)y + height - 1));
+        return GetRegionSum(new(x, y), new(right, bottom));
     }
     public double GetRegionMean(PointI32 topLeft, PointI32 bottomRight)
     {

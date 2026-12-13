@@ -11,6 +11,8 @@ public sealed class SummedAreaTableOverflowTests
         var xMinimum = Capture(() => table.GetRegionSum(new(int.MinValue, 0), new(0, 0)));
         var yMinimum = Capture(() => table.GetRegionSum(new(0, int.MinValue), new(0, 0)));
         var meanXMinimum = Capture(() => table.GetRegionMean(new(int.MinValue, 0), new(0, 0)));
+        var xMaximum = Capture(() => table.GetRegionSum(int.MaxValue, 0, 1, 1));
+        Assert.Equal("0", xMaximum);
 #if DEBUG
         Assert.Equal("panic", xMinimum);
         Assert.Equal("panic", yMinimum);

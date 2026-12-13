@@ -26,4 +26,5 @@ fn main() {
         PointI32::new(0, i32::MIN), PointI32::new(0, 0))));
     println!("region-mean-x-min={}", capture(|| sat.get_region_mean_top_left_bot_right(
         PointI32::new(i32::MIN, 0), PointI32::new(0, 0))));
+    println!("region-x-max={}", capture(|| sat.get_region_sum_x_y_w_h(i32::MAX as usize, 0, 1, 1)));
 }
