@@ -3,9 +3,9 @@ namespace VisionCortex;
 /// <summary>Bezier approximations for circular corners from VisionCortex 0.9.3.</summary>
 public static class ShapeArcs
 {
-    private const double ArcA = 0.00005519;
-    private const double ArcB = 0.44657314;
-    private const double ArcC = 0.00126415;
+    private const double ArcA = 1.00005519 - 1.0;
+    private const double ArcB = 1.0 - 0.55342686;
+    private const double ArcC = 1.0 - 0.99873585;
 
     /// <summary>Builds one circular quarter-arc; the diagonal p0-to-p3 constraint follows upstream.</summary>
     public static Spline CircularArc(PointI32 p0, PointI32 corner, PointI32 p3)

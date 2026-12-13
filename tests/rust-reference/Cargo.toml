@@ -185,6 +185,10 @@ name = "morphology-full-output"
 path = "morphology-full-output.rs"
 
 [[bin]]
+name = "shape-arcs-full-output"
+path = "shape-arcs-full-output.rs"
+
+[[bin]]
 name = "skeleton-empty-dimensions"
 path = "skeleton-empty-dimensions.rs"
 
