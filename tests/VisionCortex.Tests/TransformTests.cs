@@ -298,6 +298,16 @@ public sealed class TransformTests
         for (var column = 0; column < 64; column++)
             dominant64[row, column] = row == column ? 64.0 + row : (((row * 19 + column * 29) % 61) - 30.0) / 2048.0;
 
+        var dominant96 = new double[96, 96];
+        for (var row = 0; row < 96; row++)
+        for (var column = 0; column < 96; column++)
+            dominant96[row, column] = row == column ? 96.0 + row : (((row * 23 + column * 31) % 89) - 44.0) / 4096.0;
+
+        var dominant128 = new double[128, 128];
+        for (var row = 0; row < 128; row++)
+        for (var column = 0; column < 128; column++)
+            dominant128[row, column] = row == column ? 128.0 + row : (((row * 29 + column * 37) % 127) - 63.0) / 8192.0;
+
         var output = new[]
         {
             $"diagonally-dominant={Bits(new Matrix(dominant).Inverse())}",
@@ -311,7 +321,9 @@ public sealed class TransformTests
             $"hilbert-24={Bits(new Matrix(hilbert24).Inverse())}",
             $"diagonally-dominant-32={Bits(new Matrix(dominant32).Inverse())}",
             $"diagonally-dominant-48={Bits(new Matrix(dominant48).Inverse())}",
-            $"diagonally-dominant-64={Bits(new Matrix(dominant64).Inverse())}"
+            $"diagonally-dominant-64={Bits(new Matrix(dominant64).Inverse())}",
+            $"diagonally-dominant-96={Bits(new Matrix(dominant96).Inverse())}",
+            $"diagonally-dominant-128={Bits(new Matrix(dominant128).Inverse())}"
         };
         var actual = string.Join('\n', output) + "\n";
 #if DEBUG

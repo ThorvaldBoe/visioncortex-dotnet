@@ -14,7 +14,7 @@ fn emit<const N: usize>(name: &str, matrix: Matrix<N, N>) {
     }
 }
 
-fn main() {
+fn run() {
     let mut dominant = [[0.0; 8]; 8];
     for row in 0..8 {
         for column in 0..8 {
@@ -130,4 +130,37 @@ fn main() {
         }
     }
     emit("diagonally-dominant-64", Matrix::new(dominant64));
+
+    let mut dominant96 = [[0.0; 96]; 96];
+    for row in 0..96 {
+        for column in 0..96 {
+            dominant96[row][column] = if row == column {
+                96.0 + row as f64
+            } else {
+                (((row * 23 + column * 31) % 89) as f64 - 44.0) / 4096.0
+            };
+        }
+    }
+    emit("diagonally-dominant-96", Matrix::new(dominant96));
+
+    let mut dominant128 = [[0.0; 128]; 128];
+    for row in 0..128 {
+        for column in 0..128 {
+            dominant128[row][column] = if row == column {
+                128.0 + row as f64
+            } else {
+                (((row * 29 + column * 37) % 127) as f64 - 63.0) / 8192.0
+            };
+        }
+    }
+    emit("diagonally-dominant-128", Matrix::new(dominant128));
+}
+
+fn main() {
+    std::thread::Builder::new()
+        .stack_size(16 * 1024 * 1024)
+        .spawn(run)
+        .expect("could not start large-matrix reference thread")
+        .join()
+        .expect("large-matrix reference thread panicked");
 }
