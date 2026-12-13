@@ -36,6 +36,20 @@ public sealed class SkeletonTests
         }
         Emit("seeded-random",randomRows,output);
 
+        var large = new BinaryImage(64, 48);
+        for (var y = 2; y < 18; y++) for (var x = 2; x < 18; x++) large.SetPixel(x, y, true);
+        for (var y = 3; y < 11; y++) for (var x = 25; x < 45; x++) large.SetPixel(x, y, true);
+        for (var y = 23; y < 44; y++) for (var x = 4; x < 8; x++) large.SetPixel(x, y, true);
+        for (var y = 27; y < 31; y++) for (var x = 20; x < 49; x++) large.SetPixel(x, y, true);
+        for (var y = 34; y < 43; y++) for (var x = 54; x < 61; x++) large.SetPixel(x, y, true);
+        var largeRows = Enumerable.Range(0, large.Height).Select(y =>
+        {
+            var row = new char[large.Width];
+            for (var x = 0; x < large.Width; x++) row[x] = large.GetPixel(x, y) ? '*' : '-';
+            return new string(row);
+        }).ToArray();
+        Emit("large-disconnected", largeRows, output);
+
         var actual=string.Join("\n",output)+"\n";
         var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Skeleton","skeleton-significance.snap")).Replace("\r\n","\n");
         if(fixture!=actual)
@@ -61,7 +75,7 @@ public sealed class SkeletonTests
         var stat=skeleton.Stat;
         output.Add($"stat={stat.Count},{stat.Mode},{stat.Median},{stat.MedianFrequency},{stat.HistogramBins},{Bits(stat.Mean)},{Bits(stat.Deviation)}");
         var area=(ulong)image.Width*(ulong)image.Height;
-        output.Add("significance="+string.Join(',',new uint[]{0,1,5,25,uint.MaxValue}.Select(t=>$"{t}:{image.Significance(area,t)}")));
+        output.Add("significance="+string.Join(',',new uint[]{0,1,2,3,5,10,25,50,100,255,1000,uint.MaxValue}.Select(t=>$"{t}:{image.Significance(area,t)}")));
         var shifted=image.Clone();shifted.SetPixel(0,0,!image.GetPixel(0,0));
         output.Add($"diff-count={image.DiffAndCount(shifted)}");
         output.Add($"clustered-diff={image.ClusteredDiff(shifted)}");

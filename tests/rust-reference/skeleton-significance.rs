@@ -22,7 +22,7 @@ fn emit(name: &str, rows: &[&str]) {
         skeleton.stat.deviation.to_bits(),
     );
     let area = (image.width * image.height) as u64;
-    let scores = [0, 1, 5, 25, u32::MAX]
+    let scores = [0, 1, 2, 3, 5, 10, 25, 50, 100, 255, 1000, u32::MAX]
         .iter()
         .map(|&threshold| format!("{threshold}:{}", image.significance(area, threshold)))
         .collect::<Vec<_>>()
@@ -70,4 +70,16 @@ fn main() {
         .collect();
     let row_refs: Vec<&str> = rows.iter().map(String::as_str).collect();
     emit("seeded-random", &row_refs);
+
+    let mut large = BinaryImage::new_w_h(64, 48);
+    for y in 2..18 { for x in 2..18 { large.set_pixel(x, y, true); }}
+    for y in 3..11 { for x in 25..45 { large.set_pixel(x, y, true); }}
+    for y in 23..44 { for x in 4..8 { large.set_pixel(x, y, true); }}
+    for y in 27..31 { for x in 20..49 { large.set_pixel(x, y, true); }}
+    for y in 34..43 { for x in 54..61 { large.set_pixel(x, y, true); }}
+    let large_rows: Vec<String> = (0..large.height)
+        .map(|y| (0..large.width).map(|x| if large.get_pixel(x, y) { '*' } else { '-' }).collect())
+        .collect();
+    let large_refs: Vec<&str> = large_rows.iter().map(String::as_str).collect();
+    emit("large-disconnected", &large_refs);
 }
