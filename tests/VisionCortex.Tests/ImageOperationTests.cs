@@ -77,4 +77,45 @@ public sealed class ImageOperationTests
         var onePixel = BinaryImage.FromString("*--\n---\n---\n");
         Assert.Equal(16, onePixel.DiffAndCount(onePixel.Negative()));
     }
+
+    [Fact]
+    public void Seeded_full_byte_operations_match_pinned_rust_outputs()
+    {
+        static string Bytes(BinaryImage image)
+        {
+            var bytes = new byte[(image.Pixels.Count + 7) / 8];
+            for (var i = 0; i < image.Pixels.Count; i++)
+                if (image.Pixels[i]) bytes[i >> 3] |= (byte)(1 << (7 - (i & 7)));
+            return Convert.ToHexString(bytes).ToLowerInvariant();
+        }
+
+        static string Mask(BinaryImage image) => image.ToString().Replace("\r", "").Replace('\n', '/').TrimEnd('/');
+        static BinaryImage Make(int width, int height, int testCase, int salt)
+        {
+            var image = new BinaryImage(width, height);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++)
+                if ((x * 17 + y * 31 + testCase * 13 + x * y + salt) % 11 < 5)
+                    image.SetPixel(x, y, true);
+            return image;
+        }
+
+        var lines = new List<string>();
+        for (var testCase = 0; testCase < 96; testCase++)
+        {
+            var width = testCase % 32;
+            var height = testCase * 7 % 19;
+            var left = Make(width, height, testCase, 0);
+            var right = Make(width, height, testCase, 4);
+            var negative = left.Negative();
+            var diff = left.Diff(right);
+            var union = left.Union(right);
+            var intersect = left.Intersect(right);
+            lines.Add($"{testCase}|{width}x{height}|left={Bytes(left)}|{Mask(left)}|right={Bytes(right)}|{Mask(right)}|negative={Bytes(negative)}|{Mask(negative)}|diff={Bytes(diff)}|{Mask(diff)}|union={Bytes(union)}|{Mask(union)}|intersect={Bytes(intersect)}|{Mask(intersect)}|count={left.DiffAndCount(right)}");
+        }
+
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", "operations-random.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
 }

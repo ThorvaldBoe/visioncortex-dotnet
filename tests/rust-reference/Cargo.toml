@@ -274,3 +274,7 @@ path = "color-image-iterator.rs"
 name = "shape-encoding-oversize"
 path = "shape-encoding-oversize.rs"
 
+[[bin]]
+name = "image-operations-random"
+path = "image-operations-random.rs"
+
