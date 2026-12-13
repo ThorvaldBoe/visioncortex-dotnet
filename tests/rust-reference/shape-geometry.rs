@@ -1,11 +1,19 @@
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use visioncortex::{BinaryImage, BoundingRect, PointI32, Shape};
 
 fn mask(image: &BinaryImage) -> String { image.to_string().replace('\n', "/").trim_end_matches('/').to_owned() }
 fn points(points: &[PointI32]) -> String {
     points.iter().map(|point| format!("{},{}", point.x, point.y)).collect::<Vec<_>>().join(";")
 }
+fn capture(operation: impl FnOnce() -> bool) -> String {
+    match catch_unwind(AssertUnwindSafe(operation)) {
+        Ok(value) => value.to_string(),
+        Err(_) => "panic".to_owned(),
+    }
+}
 
 fn main() {
+    std::panic::set_hook(Box::new(|_| {}));
     let mut lines = Vec::new();
     for (name, shape) in [
         ("circle-3", Shape::circle(3, 3)),
@@ -46,6 +54,17 @@ fn main() {
     lines.push(format!("classify|quad|{}|{}|{}|{}", quad.is_circle(), quad.is_ellipse(), quad.is_quadrilateral(), quad.is_isosceles_triangle()));
     let triangle = Shape::from(BinaryImage::from_string("--*--\n-***-\n-***-\n*****\n"));
     lines.push(format!("classify|triangle|{}|{}|{}|{}", triangle.is_circle(), triangle.is_ellipse(), triangle.is_quadrilateral(), triangle.is_isosceles_triangle()));
+
+    for (name, width, height) in [
+        ("empty-0x0", 0, 0), ("empty-0x5", 0, 5), ("empty-5x0", 5, 0),
+        ("thin-1x5", 1, 5), ("thin-5x1", 5, 1), ("small-4x5", 4, 5),
+        ("small-5x4", 5, 4), ("rect-5x9", 5, 9), ("rect-9x5", 9, 5),
+    ] {
+        let shape = Shape::from(BinaryImage::new_w_h(width, height));
+        lines.push(format!("classify-edge|{name}|{}|{}|{}|{}",
+            capture(|| shape.is_circle()), capture(|| shape.is_ellipse()),
+            capture(|| shape.is_quadrilateral()), capture(|| shape.is_isosceles_triangle())));
+    }
 
     println!("{}", lines.join("\n"));
 }

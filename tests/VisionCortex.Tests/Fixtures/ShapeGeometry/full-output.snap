@@ -17,3 +17,12 @@ classify|circle-7|true|true|false|false
 classify|solid-3|false|false|false|false
 classify|quad|true|true|true|false
 classify|triangle|false|false|true|true
+classify-edge|empty-0x0|false|false|panic|false
+classify-edge|empty-0x5|false|panic|panic|true
+classify-edge|empty-5x0|false|panic|panic|true
+classify-edge|thin-1x5|false|true|panic|false
+classify-edge|thin-5x1|false|true|panic|false
+classify-edge|small-4x5|false|false|panic|false
+classify-edge|small-5x4|false|false|panic|false
+classify-edge|rect-5x9|false|false|panic|false
+classify-edge|rect-9x5|false|false|panic|false

@@ -10,6 +10,11 @@ public sealed class ShapeGeometryParityTests
         static string Mask(BinaryImage image) => image.ToString().Replace("\r", "").Replace('\n', '/').TrimEnd('/');
         static string Point(PointI32? point) => point is { } p ? $"{p.X},{p.Y}" : "none";
         static string Points(IEnumerable<PointI32> points) => string.Join(';', points.Select(static p => $"{p.X},{p.Y}"));
+        static string Capture(Func<bool> action)
+        {
+            try { return action().ToString().ToLowerInvariant(); }
+            catch { return "panic"; }
+        }
         static void AddMask(List<string> lines, string name, Shape shape) => lines.Add($"mask|{name}|{Mask(shape.Image)}");
         static void AddClassification(List<string> lines, string name, Shape shape) => lines.Add(
             $"classify|{name}|{shape.IsCircle().ToString().ToLowerInvariant()}|{shape.IsEllipse().ToString().ToLowerInvariant()}|{shape.IsQuadrilateral().ToString().ToLowerInvariant()}|{shape.IsIsoscelesTriangle().ToString().ToLowerInvariant()}");
@@ -44,8 +49,24 @@ public sealed class ShapeGeometryParityTests
         AddClassification(lines, "quad", Shape.From(BinaryImage.FromString("----*----\n---***---\n--*****--\n-*******-\n*********\n*********\n*********\n-*******-\n--*****--\n---***---\n----*----\n")));
         AddClassification(lines, "triangle", Shape.From(BinaryImage.FromString("--*--\n-***-\n-***-\n*****\n")));
 
+        foreach (var (name, width, height) in new[]
+        {
+            ("empty-0x0", 0, 0), ("empty-0x5", 0, 5), ("empty-5x0", 5, 0),
+            ("thin-1x5", 1, 5), ("thin-5x1", 5, 1), ("small-4x5", 4, 5),
+            ("small-5x4", 5, 4), ("rect-5x9", 5, 9), ("rect-9x5", 9, 5),
+        })
+        {
+            var shape = Shape.From(new BinaryImage(width, height));
+            lines.Add($"classify-edge|{name}|{Capture(shape.IsCircle)}|{Capture(shape.IsEllipse)}|{Capture(shape.IsQuadrilateral)}|{Capture(shape.IsIsoscelesTriangle)}");
+        }
+
         var actual = string.Join('\n', lines) + "\n";
-        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeGeometry", "full-output.snap")).Replace("\r\n", "\n");
+#if DEBUG
+        const string fixtureName = "full-output.snap";
+#else
+        const string fixtureName = "full-output-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeGeometry", fixtureName)).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }
 }
