@@ -49,12 +49,12 @@ public static class ShapeArcs
     public static Spline ApproximateCircle(PointI32 leftTop, int diameter)
     {
         var radius = diameter / 2;
-        var a = new PointI32(leftTop.X + radius, leftTop.Y);
-        var b = new PointI32(leftTop.X + diameter, leftTop.Y);
-        var c = new PointI32(b.X, b.Y + radius);
+        var a = new PointI32(RustArithmetic.AddI32(leftTop.X, radius), leftTop.Y);
+        var b = new PointI32(RustArithmetic.AddI32(leftTop.X, diameter), leftTop.Y);
+        var c = new PointI32(b.X, RustArithmetic.AddI32(b.Y, radius));
         var spline = CircularArc(a, b, c);
-        b = new(b.X, b.Y + diameter);
-        a = new(a.X, a.Y + diameter);
+        b = new(b.X, RustArithmetic.AddI32(b.Y, diameter));
+        a = new(a.X, RustArithmetic.AddI32(a.Y, diameter));
         AppendWithoutStart(spline, CircularArc(c, b, a));
         b = new(leftTop.X, b.Y);
         c = new(leftTop.X, c.Y);

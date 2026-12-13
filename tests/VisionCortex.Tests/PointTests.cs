@@ -96,6 +96,7 @@ public sealed class PointTests
             $"walker-ahead={Capture(() => Format(PathWalker.AheadOf(new(int.MaxValue, 0), 2)))}",
             $"path-simplify-product={Capture(() => string.Join(';', PathSimplificationAlgorithms.SimplifyRadialDistance(new[] { new PointI32(0, 0), new PointI32(50_000, 0), new PointI32(50_000, 0) }, 1).Select(Format)))}",
             $"path-simplify-sum={Capture(() => string.Join(';', PathSimplificationAlgorithms.SimplifyRadialDistance(new[] { new PointI32(0, 0), new PointI32(32_768, 32_768), new PointI32(32_768, 32_768) }, 1).Select(Format)))}",
+            $"circle-coordinate-overflow={Capture(CircleOverflow)}",
         };
 #if DEBUG
         const string fixture = "overflow-debug.snap";
@@ -126,5 +127,6 @@ public sealed class PointTests
             cluster.Offset(new(1, 0));
             return $"{Format(cluster.Points[0])}|{cluster.Rect.Left},{cluster.Rect.Top},{cluster.Rect.Right},{cluster.Rect.Bottom}";
         }
+        static string CircleOverflow() => $"returned:{ShapeArcs.ApproximateCircle(new(int.MaxValue, 0), 2).Points.Count}";
     }
 }

@@ -1,6 +1,9 @@
 use std::fmt::Display;
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use visioncortex::{clusters::Cluster, reduce::simplify_radial_dist, PathI32, PathWalker, PointI32};
+use visioncortex::{
+    approximate_circle_with_spline, clusters::Cluster, reduce::simplify_radial_dist, PathI32,
+    PathWalker, PointI32,
+};
 
 fn capture<T: Display>(operation: impl FnOnce() -> T) -> String {
     match catch_unwind(AssertUnwindSafe(operation)) {
@@ -80,4 +83,5 @@ fn main() {
         let points = [PointI32::new(0, 0), PointI32::new(32_768, 32_768), PointI32::new(32_768, 32_768)];
         simplify_radial_dist(&points, 1.0).iter().map(|p| point(*p)).collect::<Vec<_>>().join(";")
     }));
+    println!("circle-coordinate-overflow={}", capture(|| format!("returned:{}", approximate_circle_with_spline(PointI32::new(i32::MAX, 0), 2).points.len())));
 }
