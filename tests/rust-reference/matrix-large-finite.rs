@@ -214,6 +214,18 @@ fn run() {
         }
     }
     emit("diagonally-dominant-600", Matrix::new(dominant600));
+
+    let mut dominant608 = [[0.0; 608]; 608];
+    for row in 0..608 {
+        for column in 0..608 {
+            dominant608[row][column] = if row == column {
+                608.0 + row as f64
+            } else {
+                (((row * 101 + column * 131) % 607) as f64 - 303.0) / 262144.0
+            };
+        }
+    }
+    emit("diagonally-dominant-608", Matrix::new(dominant608));
 }
 
 fn main() {
