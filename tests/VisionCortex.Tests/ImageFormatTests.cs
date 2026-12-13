@@ -56,6 +56,8 @@ public sealed class ImageFormatTests
             "color-to-binary rows=---/**- packed=[18] visited=1,2,3,4;10,20,30,40;11,0,0,255;12,1,2,0;200,150,100,7;0,0,0,255",
             "binary-to-color rgba=0,0,0,255;255,255,255,255;0,0,0,255;255,255,255,255;0,0,0,255;0,0,0,255",
         };
+        var nativeEmptyRoundTrip = new BinaryImage(nuint.MaxValue, 0).ToColorImage();
+        lines.Add($"native-empty-binary-to-color={nativeEmptyRoundTrip.WidthUSize}x{nativeEmptyRoundTrip.HeightUSize};rgba={Hex(nativeEmptyRoundTrip.Pixels)}");
         for (var testCase = 0; testCase < 64; testCase++)
         {
             var width = testCase % 17;

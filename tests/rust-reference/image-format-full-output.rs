@@ -30,6 +30,10 @@ fn main() {
     println!("color-to-binary rows=---/**- packed=[18] visited=1,2,3,4;10,20,30,40;11,0,0,255;12,1,2,0;200,150,100,7;0,0,0,255");
     println!("binary-to-color rgba=0,0,0,255;255,255,255,255;0,0,0,255;255,255,255,255;0,0,0,255;0,0,0,255");
 
+    let native_empty = BinaryImage::new_w_h(usize::MAX, 0).to_color_image();
+    println!("native-empty-binary-to-color={}x{};rgba={}", native_empty.width, native_empty.height,
+        native_empty.pixels.iter().map(u8::to_string).collect::<Vec<_>>().join(","));
+
     for case in 0..64 {
         let width = case % 17;
         let height = case * 5 % 13;

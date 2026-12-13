@@ -152,9 +152,9 @@ public sealed partial class BinaryImage
 
     public ColorImage ToColorImage()
     {
-        var image = new ColorImage(Width, Height);
-        for (var y = 0; y < Height; y++)
-            for (var x = 0; x < Width; x++)
+        var image = new ColorImage(WidthUSize, HeightUSize);
+        for (nuint y = 0; y < HeightUSize; y++)
+            for (nuint x = 0; x < WidthUSize; x++)
                 image.SetPixel(x, y, GetPixel(x, y) ? Color.Black : Color.White);
         return image;
     }
