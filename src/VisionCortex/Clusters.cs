@@ -18,7 +18,7 @@ public sealed class Cluster
     }
     public void Offset(PointI32 offset)
     {
-        for (var i = 0; i < Points.Count; i++) Points[i] = new(checked(Points[i].X + offset.X), checked(Points[i].Y + offset.Y));
+        for (var i = 0; i < Points.Count; i++) Points[i] += offset;
         var rect = Rect;
         rect.Translate(offset);
         Rect = rect;

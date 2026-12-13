@@ -1,6 +1,6 @@
 use std::fmt::Display;
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use visioncortex::PointI32;
+use visioncortex::{clusters::Cluster, PathI32, PathWalker, PointI32};
 
 fn capture<T: Display>(operation: impl FnOnce() -> T) -> String {
     match catch_unwind(AssertUnwindSafe(operation)) {
@@ -15,6 +15,10 @@ fn point(point: PointI32) -> String {
 
 fn point_usize(point: visioncortex::PointUsize) -> String {
     format!("{},{}", point.x, point.y)
+}
+
+fn rect(rect: visioncortex::BoundingRect) -> String {
+    format!("{},{},{},{}", rect.left, rect.top, rect.right, rect.bottom)
 }
 
 fn add_u8(left: u8, right: u8) -> u8 { left + right }
@@ -52,4 +56,20 @@ fn main() {
         let p = visioncortex::PointUsize::new(3_037_000_500, 3_037_000_500);
         p.dot(p)
     }));
+    println!("path-offset={}", capture(|| {
+        let mut path = PathI32::from_points(vec![PointI32::new(i32::MAX, 0)]);
+        path.offset(&PointI32::new(1, 0));
+        point(path.path[0])
+    }));
+    println!("path-svg-offset={}", capture(|| {
+        PathI32::from_points(vec![PointI32::new(i32::MAX, 0)])
+            .to_svg_string(false, &PointI32::new(1, 0), None)
+    }));
+    println!("cluster-offset={}", capture(|| {
+        let mut cluster = Cluster::default();
+        cluster.add(PointI32::new(i32::MAX, 0));
+        cluster.offset(PointI32::new(1, 0));
+        format!("{}|{}", point(cluster.points[0]), rect(cluster.rect))
+    }));
+    println!("walker-ahead={}", capture(|| point(PathWalker::ahead_of(PointI32::new(i32::MAX, 0), 2))));
 }

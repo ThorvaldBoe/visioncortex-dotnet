@@ -90,6 +90,10 @@ public sealed class PointTests
             $"usize-multiply={Capture(() => FormatSize(new PointUSize((nuint)1 << 32, 1) * ((nuint)1 << 32)))}",
             $"usize-dot-product={Capture(() => new PointUSize((nuint)1 << 32, 1).Dot(new((nuint)1 << 32, 1)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
             $"usize-dot-sum={Capture(() => new PointUSize(3_037_000_500, 3_037_000_500).Dot(new(3_037_000_500, 3_037_000_500)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"path-offset={Capture(PathOffset)}",
+            $"path-svg-offset={Capture(() => new PathI32([new(int.MaxValue, 0)]).ToSvgString(false, new(1, 0)))}",
+            $"cluster-offset={Capture(ClusterOffset)}",
+            $"walker-ahead={Capture(() => Format(PathWalker.AheadOf(new(int.MaxValue, 0), 2)))}",
         };
 #if DEBUG
         const string fixture = "overflow-debug.snap";
@@ -107,5 +111,18 @@ public sealed class PointTests
 
         static string Format(PointI32 point) => $"{point.X},{point.Y}";
         static string FormatSize(PointUSize point) => $"{point.X},{point.Y}";
+        static string PathOffset()
+        {
+            var path = new PathI32([new(int.MaxValue, 0)]);
+            path.Offset(new(1, 0));
+            return Format(path[0]);
+        }
+        static string ClusterOffset()
+        {
+            var cluster = new Cluster();
+            cluster.Add(new(int.MaxValue, 0));
+            cluster.Offset(new(1, 0));
+            return $"{Format(cluster.Points[0])}|{cluster.Rect.Left},{cluster.Rect.Top},{cluster.Rect.Right},{cluster.Rect.Bottom}";
+        }
     }
 }

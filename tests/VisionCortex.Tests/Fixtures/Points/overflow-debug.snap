@@ -17,3 +17,7 @@ usize-subtract=panic
 usize-multiply=panic
 usize-dot-product=panic
 usize-dot-sum=panic
+path-offset=panic
+path-svg-offset=panic
+cluster-offset=panic
+walker-ahead=panic

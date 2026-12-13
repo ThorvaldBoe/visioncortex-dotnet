@@ -18,7 +18,7 @@ public sealed partial class PathI32
     public PointI32? Pop() { if (Path.Count == 0) return null; var p = Path[^1]; Path.RemoveAt(Path.Count - 1); return p; }
     public PathI32 ToOpen() => Path.Count == 0 || Path[0] != Path[^1] ? new(Path) : new(Path.Take(Path.Count - 1));
     public PathI32 ToClosed() => Path.Count == 0 || Path[0] == Path[^1] ? new(Path) : new(Path.Append(Path[0]));
-    public void Offset(PointI32 offset) { for (var i = 0; i < Path.Count; i++) Path[i] = new(checked(Path[i].X + offset.X), checked(Path[i].Y + offset.Y)); }
+    public void Offset(PointI32 offset) { for (var i = 0; i < Path.Count; i++) Path[i] += offset; }
     public PathF64 ToPathF64() => new(Path.Select(static p => new PointF64(p.X, p.Y)));
     public PathF64 Smooth(double cornerThreshold,double outsetRatio,double segmentLength,int maxIterations)
     {
@@ -37,8 +37,8 @@ public sealed partial class PathI32
         if (Path.Count == 0) return string.Empty;
         static string Point(PointI32 p) => $"{p.X},{p.Y}";
         var count = Math.Max(0, Path.Count - (close ? 2 : 1));
-        var parts = new List<string> { $"M{Point(new(checked(Path[0].X + offset.X), checked(Path[0].Y + offset.Y)))} " };
-        for (var i = 1; i <= count; i++) parts.Add($"L{Point(new(checked(Path[i].X + offset.X), checked(Path[i].Y + offset.Y)))} ");
+        var parts = new List<string> { $"M{Point(Path[0] + offset)} " };
+        for (var i = 1; i <= count; i++) parts.Add($"L{Point(Path[i] + offset)} ");
         if (close) parts.Add("Z ");
         return string.Concat(parts);
     }
@@ -170,7 +170,7 @@ public sealed class PathWalker : IEnumerable<PointI32>
     private readonly BinaryImage _image; private readonly PointI32 _start; private readonly bool _clockwise;
     public PathWalker(BinaryImage image, PointI32 start, bool clockwise) { _image = image; _start = start; _clockwise = clockwise; }
     public static PointI32 DirVec(uint dir) => dir switch { 0 => new(0,-1), 1 => new(1,-1), 2 => new(1,0), 3 => new(1,1), 4 => new(0,1), 5 => new(-1,1), 6 => new(-1,0), 7 => new(-1,-1), _ => throw new ArgumentOutOfRangeException(nameof(dir)) };
-    public static PointI32 AheadOf(PointI32 p, uint dir) { var v = DirVec(dir); return new(checked(p.X+v.X), checked(p.Y+v.Y)); }
+    public static PointI32 AheadOf(PointI32 p, uint dir) { var v = DirVec(dir); return p + v; }
     public static (PointI32 A, PointI32 B) SideVecs(uint dir) => dir switch { 0 => (new(-1,-1),new(0,-1)), 2 => (new(0,0),new(0,-1)), 4 => (new(-1,0),new(0,0)), 6 => (new(-1,0),new(-1,-1)), _ => throw new ArgumentOutOfRangeException(nameof(dir)) };
     public uint CountNeighboursFor(PointI32 at) => (uint)Enumerable.Range(0, 4).Count(i => _image.GetPixelAtSafe(AheadOf(at, (uint)(i*2))));
     public IEnumerator<PointI32> GetEnumerator()
