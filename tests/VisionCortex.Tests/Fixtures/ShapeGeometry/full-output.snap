@@ -13,6 +13,8 @@ native-empty|circle-i32-max-plus-one-x-zero|2147483648x0
 native-empty|circle-zero-x-i32-max-plus-one|0x2147483648
 native-empty|ellipse-i32-max-plus-one-x-zero|2147483648x0
 native-empty|ellipse-zero-x-i32-max-plus-one|0x2147483648
+native-empty-outcome|ellipse-max-x-zero|panic
+native-empty-outcome|ellipse-zero-x-max|panic
 boundary|empty|none|0|||
 boundary|solid|0,0|8|***/*-*/***|0,0;1,0;2,0;0,1;2,1;0,2;1,2;2,2|0,0;0,1;0,2;1,0;1,2;2,0;2,1;2,2
 boundary|asymmetric|0,0|8|*--*/**-*/-***|0,0;3,0;0,1;1,1;3,1;1,2;2,2;3,2|0,0;0,1;1,1;1,2;2,2;3,0;3,1;3,2

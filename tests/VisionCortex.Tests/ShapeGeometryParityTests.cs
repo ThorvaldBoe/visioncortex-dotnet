@@ -15,6 +15,15 @@ public sealed class ShapeGeometryParityTests
             try { return action().ToString().ToLowerInvariant(); }
             catch { return "panic"; }
         }
+        static string CaptureDimensions(Func<Shape> action)
+        {
+            try
+            {
+                var shape = action();
+                return $"{shape.Image.WidthUSize}x{shape.Image.HeightUSize}";
+            }
+            catch { return "panic"; }
+        }
         static void AddMask(List<string> lines, string name, Shape shape) => lines.Add($"mask|{name}|{Mask(shape.Image)}");
         static void AddClassification(List<string> lines, string name, Shape shape) => lines.Add(
             $"classify|{name}|{shape.IsCircle().ToString().ToLowerInvariant()}|{shape.IsEllipse().ToString().ToLowerInvariant()}|{shape.IsQuadrilateral().ToString().ToLowerInvariant()}|{shape.IsIsoscelesTriangle().ToString().ToLowerInvariant()}");
@@ -40,6 +49,8 @@ public sealed class ShapeGeometryParityTests
             ("ellipse-zero-x-i32-max-plus-one", Shape.Ellipse(0, (nuint)int.MaxValue + 1))
         })
             lines.Add($"native-empty|{name}|{shape.Image.WidthUSize}x{shape.Image.HeightUSize}");
+        lines.Add($"native-empty-outcome|ellipse-max-x-zero|{CaptureDimensions(() => Shape.Ellipse(nuint.MaxValue, 0))}");
+        lines.Add($"native-empty-outcome|ellipse-zero-x-max|{CaptureDimensions(() => Shape.Ellipse(0, nuint.MaxValue))}");
 
         foreach (var (name, image) in new[]
         {

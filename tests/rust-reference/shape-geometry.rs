@@ -37,6 +37,11 @@ fn main() {
     ] {
         lines.push(format!("native-empty|{name}|{}x{}", shape.image.width, shape.image.height));
     }
+    for (name, width, height) in [("ellipse-max-x-zero", usize::MAX, 0), ("ellipse-zero-x-max", 0, usize::MAX)] {
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| Shape::ellipse(width, height)));
+        let outcome = result.map(|shape| format!("{}x{}", shape.image.width, shape.image.height)).unwrap_or_else(|_| "panic".to_owned());
+        lines.push(format!("native-empty-outcome|{name}|{outcome}"));
+    }
 
     for (name, image) in [
         ("empty", BinaryImage::new_w_h(0, 0)),

@@ -40,9 +40,16 @@ public sealed partial class Shape
         return new(image);
     }
 
-    public static Shape Ellipse(nuint width,nuint height) => width == 0 || height == 0
-        ? new(new BinaryImage(width,height))
-        : Ellipse(checked((int)width),checked((int)height));
+    public static Shape Ellipse(nuint width,nuint height)
+    {
+        if (width == 0 || height == 0)
+        {
+            _ = RustArithmetic.MultiplyNUInt(width,width) / 4;
+            _ = RustArithmetic.MultiplyNUInt(height,height) / 4;
+            return new(new BinaryImage(width,height));
+        }
+        return Ellipse(checked((int)width),checked((int)height));
+    }
 
     public static Shape RoundedRect(BoundingRect rect, int radius)
     {
