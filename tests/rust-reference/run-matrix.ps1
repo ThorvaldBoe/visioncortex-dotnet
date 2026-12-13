@@ -69,6 +69,16 @@ fn rust_debug_float_exponent_thresholds_are_pinned() {
     println!("float_debug={output}");
     assert_eq!(output, "[1e-6, 1e-5, 0.0001, 1000000000000000.0, 1e16, 1e17]");
 }
+
+#[test]
+fn zero_inner_dimension_failure_behavior_is_pinned() {
+    use std::panic::{catch_unwind, AssertUnwindSafe};
+    let matrix = Matrix::<2, 0>::default();
+    assert!(catch_unwind(AssertUnwindSafe(|| matrix.dot_mv(&[]))).is_err());
+    let right = Matrix::<0, 2>::default();
+    assert!(catch_unwind(AssertUnwindSafe(|| matrix.dot_mm_small(&right))).is_err());
+    assert!(catch_unwind(AssertUnwindSafe(|| Matrix::<1, 0>::dot_vv(&[], &[]))).is_err());
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable
