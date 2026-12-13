@@ -62,6 +62,21 @@ public sealed class FoundationalParityTests
     }
 
     [Fact]
+    public void Field_nuint_index_at_matches_rust_native_overflow_profiles()
+    {
+        if (IntPtr.Size != 8) return;
+
+        var field = Field<int>.WithInitial(3, 2, 7);
+#if DEBUG
+        Assert.Throws<OverflowException>(() => field.IndexAt((nuint)0, nuint.MaxValue));
+        Assert.Throws<OverflowException>(() => field.IndexAt((nuint)1, nuint.MaxValue / 3));
+#else
+        Assert.Equal(nuint.MaxValue - 2, field.IndexAt((nuint)0, nuint.MaxValue));
+        Assert.Equal((nuint)0, field.IndexAt((nuint)1, nuint.MaxValue / 3));
+#endif
+    }
+
+    [Fact]
     public void Field_vector_constructor_checks_large_native_sized_products_without_i32_overflow()
     {
         Assert.Null(Field<int>.WithVector(int.MaxValue, int.MaxValue, []));

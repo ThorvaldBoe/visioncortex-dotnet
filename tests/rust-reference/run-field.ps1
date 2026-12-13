@@ -39,11 +39,48 @@ mod parity_tests {
         field.set(index, &9);
         assert_eq!(field.peek(0), Some(&7));
     }
+
+    #[cfg(debug_assertions)]
+    #[test]
+    #[should_panic]
+    fn native_sized_index_multiplication_overflow_panics_in_debug() {
+        let field = Field::with_initial(3, 2, 7i32);
+        let _ = field.index_at(0, usize::MAX);
+    }
+
+    #[cfg(not(debug_assertions))]
+    #[test]
+    fn native_sized_index_multiplication_wraps_in_release() {
+        let field = Field::with_initial(3, 2, 7i32);
+        assert_eq!(field.index_at(0, usize::MAX), usize::MAX - 2);
+    }
+
+    #[cfg(debug_assertions)]
+    #[test]
+    #[should_panic]
+    fn native_sized_index_addition_overflow_panics_in_debug() {
+        let field = Field::with_initial(3, 2, 7i32);
+        let _ = field.index_at(1, usize::MAX / 3);
+    }
+
+    #[cfg(not(debug_assertions))]
+    #[test]
+    fn native_sized_index_addition_wraps_in_release() {
+        let field = Field::with_initial(3, 2, 7i32);
+        assert_eq!(field.index_at(1, usize::MAX / 3), 0);
+    }
 }
 '@
 Set-Content -LiteralPath $sourceFile -Value $source -Encoding utf8
 
-rustc --edition=2018 --test $sourceFile -o $testExecutable
-if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned field tests' }
-& $testExecutable
-if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex field tests failed' }
+$debugExecutable = Join-Path $targetRoot 'field-tests-debug.exe'
+$releaseExecutable = Join-Path $targetRoot 'field-tests-release.exe'
+rustc --edition=2018 --test $sourceFile -o $debugExecutable
+if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned Field Debug tests' }
+& $debugExecutable
+if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex Field Debug tests failed' }
+
+rustc --edition=2018 --test -C opt-level=3 -C debug-assertions=no $sourceFile -o $releaseExecutable
+if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned Field Release tests' }
+& $releaseExecutable
+if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex Field Release tests failed' }
