@@ -4,31 +4,38 @@ namespace VisionCortex;
 public sealed class SummedAreaTable
 {
     private readonly uint[] _sums;
-    public int Width { get; }
-    public int Height { get; }
-    public nuint WidthUSize => (nuint)Width;
-    public nuint HeightUSize => (nuint)Height;
+    private readonly nuint _width;
+    private readonly nuint _height;
+    private int WidthI32 => unchecked((int)_width);
+    private int HeightI32 => unchecked((int)_height);
+    public int Width => checked((int)_width);
+    public int Height => checked((int)_height);
+    public nuint WidthUSize => _width;
+    public nuint HeightUSize => _height;
     public IReadOnlyList<uint> Sums => _sums;
 
-    private SummedAreaTable(int width, int height, uint[] sums) { Width = width; Height = height; _sums = sums; }
+    private SummedAreaTable(nuint width, nuint height, uint[] sums) { _width = width; _height = height; _sums = sums; }
 
     public static SummedAreaTable FromColorImage(ColorImage image)
     {
-        var width = image.Width; var height = image.Height;
-        var sums = new uint[checked(width * height)];
-        for (var y = 0; y < height; y++)
-        for (var x = 0; x < width; x++)
+        var width = image.WidthUSize; var height = image.HeightUSize;
+        var area = RustArithmetic.MultiplyNUInt(width, height);
+        if (area == 0) return new(width, height, []);
+        var widthI32 = checked((int)width); var heightI32 = checked((int)height);
+        var sums = new uint[checked((int)area)];
+        for (var y = 0; y < heightI32; y++)
+        for (var x = 0; x < widthI32; x++)
         {
-            var upLeft = Get(sums, width, x - 1, y - 1);
-            var up = Get(sums, width, x, y - 1);
-            var left = Get(sums, width, x - 1, y);
+            var upLeft = Get(sums, widthI32, x - 1, y - 1);
+            var up = Get(sums, widthI32, x, y - 1);
+            var left = Get(sums, widthI32, x - 1, y);
             var value = image.GetPixel(x, y).MeanRgb;
-            sums[y * width + x] = RustArithmetic.SubtractU32(RustArithmetic.AddU32(RustArithmetic.AddU32(up, left), value), upLeft);
+            sums[y * widthI32 + x] = RustArithmetic.SubtractU32(RustArithmetic.AddU32(RustArithmetic.AddU32(up, left), value), upLeft);
         }
         return new(width, height, sums);
     }
 
-    public uint GetBottomRightSum(int x, int y) => Get(_sums, Width, x, y, Width, Height);
+    public uint GetBottomRightSum(int x, int y) => Get(_sums, WidthI32, x, y, WidthI32, HeightI32);
     public uint GetRegionSum(PointI32 topLeft, PointI32 bottomRight)
     {
         if (topLeft.X > bottomRight.X || topLeft.Y > bottomRight.Y)

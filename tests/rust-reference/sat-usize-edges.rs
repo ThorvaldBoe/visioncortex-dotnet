@@ -34,4 +34,10 @@ fn main() {
     println!("sum-add-wrap={}", capture(|| sat.get_region_sum_x_y_w_h(usize::MAX, 0, 2, 1)));
     println!("sum-zero-width={}", capture(|| sat.get_region_sum_x_y_w_h(0, 0, 0, 1)));
     println!("mean-area-overflow-bits={}", capture_f64_bits(|| sat.get_region_mean_x_y_w_h(0, 0, wrap + 1, wrap + 1)));
+
+    for (width, height) in [(usize::MAX, 0usize), (0, usize::MAX), (1usize << 32, 0), (0, 1usize << 32)] {
+        let empty = ColorImage::new_w_h(width, height);
+        let empty_sat = SummedAreaTable::from_color_image(&empty);
+        println!("empty-sat={width}x{height}|{}x{}|sums={}", empty_sat.width, empty_sat.height, empty_sat.sums.len());
+    }
 }

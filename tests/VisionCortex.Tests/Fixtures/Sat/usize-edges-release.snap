@@ -9,3 +9,7 @@ sum-max-cast=0
 sum-add-wrap=60
 sum-zero-width=panic
 mean-area-overflow-bits=3e3dfffffff10000
+empty-sat=18446744073709551615x0|18446744073709551615x0|sums=0
+empty-sat=0x18446744073709551615|0x18446744073709551615|sums=0
+empty-sat=4294967296x0|4294967296x0|sums=0
+empty-sat=0x4294967296|0x4294967296|sums=0

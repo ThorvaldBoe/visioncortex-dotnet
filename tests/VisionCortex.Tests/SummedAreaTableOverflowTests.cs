@@ -35,7 +35,7 @@ public sealed class SummedAreaTableOverflowTests
         image.SetPixel(0, 0, new(30, 60, 90));
         var table = SummedAreaTable.FromColorImage(image);
         var wrap = (nuint)1 << 32;
-        var actual = string.Join('\n', new[]
+        var output = new List<string>
         {
             $"sum-x-cast-wrap={Capture(() => table.GetRegionSum(wrap, 0, 1, 1))}",
             $"sum-x-i32-min-cast={Capture(() => table.GetRegionSum((nuint)1 << 31, 0, 1, 1))}",
@@ -48,7 +48,17 @@ public sealed class SummedAreaTableOverflowTests
             $"sum-add-wrap={Capture(() => table.GetRegionSum(nuint.MaxValue, 0, 2, 1))}",
             $"sum-zero-width={Capture(() => table.GetRegionSum(0, 0, 0, 1))}",
             $"mean-area-overflow-bits={CaptureF64Bits(() => table.GetRegionMean(0, 0, wrap + 1, wrap + 1))}"
-        }) + "\n";
+        };
+        foreach (var (width, height) in new (nuint Width, nuint Height)[]
+        {
+            (nuint.MaxValue, 0), (0, nuint.MaxValue), ((nuint)1 << 32, 0), (0, (nuint)1 << 32)
+        })
+        {
+            var empty = new ColorImage(width, height);
+            var emptyTable = SummedAreaTable.FromColorImage(empty);
+            output.Add($"empty-sat={width}x{height}|{emptyTable.WidthUSize}x{emptyTable.HeightUSize}|sums={emptyTable.Sums.Count}");
+        }
+        var actual = string.Join('\n', output) + "\n";
 #if DEBUG
         const string fixtureName = "usize-edges-debug.snap";
 #else
