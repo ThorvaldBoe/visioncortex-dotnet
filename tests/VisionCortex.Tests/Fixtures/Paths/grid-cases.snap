@@ -3032,3 +3032,40 @@ cluster=4 size=1 rect=5,3,6,4 paths=1 [5,3;6,3;6,4;5,4;5,3]
 [random=63 size=7x5 diagonal=8] clusters=2
 cluster=0 size=8 rect=2,0,6,4 paths=1 [4,0;6,0;6,2;5,2;5,1;4,1;4,0]
 cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[topology=adjacent-holes diagonal=4] clusters=4
+cluster=0 size=34 rect=0,0,11,8 paths=2 [0,0;11,0;11,8;0,8;0,0] [1,1;1,7;10,7;10,1;1,1]
+cluster=1 size=4 rect=2,2,4,4 paths=1 [2,2;4,2;4,4;2,4;2,2]
+cluster=2 size=4 rect=5,2,7,4 paths=1 [5,2;7,2;7,4;5,4;5,2]
+cluster=3 size=1 rect=2,5,3,6 paths=1 [2,5;3,5;3,6;2,6;2,5]
+[topology=adjacent-holes diagonal=8] clusters=4
+cluster=0 size=34 rect=0,0,11,8 paths=2 [0,0;11,0;11,8;0,8;0,0] [1,1;1,7;10,7;10,1;1,1]
+cluster=1 size=4 rect=2,2,4,4 paths=1 [2,2;4,2;4,4;2,4;2,2]
+cluster=2 size=4 rect=5,2,7,4 paths=1 [5,2;7,2;7,4;5,4;5,2]
+cluster=3 size=1 rect=2,5,3,6 paths=1 [2,5;3,5;3,6;2,6;2,5]
+[topology=diagonal-touch-holes diagonal=4] clusters=3
+cluster=0 size=32 rect=0,0,9,9 paths=2 [0,0;9,0;9,9;0,9;0,0] [1,1;1,8;8,8;8,1;1,1]
+cluster=1 size=4 rect=2,2,5,4 paths=1 [2,2;4,2;4,3;5,3;5,4;3,4;3,3;2,3;2,2]
+cluster=2 size=4 rect=4,5,7,7 paths=1 [4,5;6,5;6,6;7,6;7,7;5,7;5,6;4,6;4,5]
+[topology=diagonal-touch-holes diagonal=8] clusters=3
+cluster=0 size=32 rect=0,0,9,9 paths=2 [0,0;9,0;9,9;0,9;0,0] [1,1;1,8;8,8;8,1;1,1]
+cluster=1 size=4 rect=2,2,5,4 paths=1 [2,2;4,2;4,3;5,3;5,4;3,4;3,3;2,3;2,2]
+cluster=2 size=4 rect=4,5,7,7 paths=1 [4,5;6,5;6,6;7,6;7,7;5,7;5,6;4,6;4,5]
+[topology=one-pixel-bridges diagonal=4] clusters=1
+cluster=0 size=45 rect=0,0,11,7 paths=5 [0,0;11,0;11,7;0,7;0,0] [1,1;1,3;5,3;5,1;1,1] [6,1;6,3;10,3;10,1;6,1] [1,4;1,6;5,6;5,4;1,4] [6,4;6,6;10,6;10,4;6,4]
+[topology=one-pixel-bridges diagonal=8] clusters=1
+cluster=0 size=45 rect=0,0,11,7 paths=5 [0,0;11,0;11,7;0,7;0,0] [1,1;1,3;5,3;5,1;1,1] [6,1;6,3;10,3;10,1;6,1] [1,4;1,6;5,6;5,4;1,4] [6,4;6,6;10,6;10,4;6,4]
+[topology=edge-notches diagonal=4] clusters=1
+cluster=0 size=54 rect=0,0,10,6 paths=2 [0,0;3,0;3,1;2,1;2,2;4,2;4,0;10,0;10,6;0,6;0,0] [6,3;6,5;7,5;7,4;8,4;8,3;6,3]
+[topology=edge-notches diagonal=8] clusters=1
+cluster=0 size=54 rect=0,0,10,6 paths=2 [0,0;3,0;3,1;2,1;2,2;4,2;4,0;10,0;10,6;0,6;0,0] [6,3;6,5;7,5;7,4;8,4;8,3;6,3]
+[topology=thin-corridor-and-cavity diagonal=4] clusters=1
+cluster=0 size=56 rect=0,0,11,9 paths=3 [0,0;11,0;11,9;0,9;0,0] [1,1;1,8;5,8;5,6;2,6;2,2;9,2;9,6;6,6;6,8;10,8;10,1;1,1] [3,3;3,5;8,5;8,3;3,3]
+[topology=thin-corridor-and-cavity diagonal=8] clusters=1
+cluster=0 size=56 rect=0,0,11,9 paths=3 [0,0;11,0;11,9;0,9;0,0] [1,1;1,8;5,8;5,6;2,6;2,2;9,2;9,6;6,6;6,8;10,8;10,1;1,1] [3,3;3,5;8,5;8,3;3,3]
+[topology=diagonal-spurs diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=24 rect=1,1,11,7 paths=2 [1,1;3,1;3,2;4,2;4,3;11,3;11,7;3,7;3,3;2,3;2,2;1,2;1,1] [4,4;4,6;10,6;10,4;4,4]
+cluster=2 size=12 rect=0,8,5,11 paths=2 [0,8;5,8;5,11;0,11;0,8] [1,9;1,10;4,10;4,9;1,9]
+[topology=diagonal-spurs diagonal=8] clusters=2
+cluster=0 size=25 rect=0,0,11,7 paths=2 [0,0;1,0;1,1;3,1;3,2;4,2;4,3;11,3;11,7;3,7;3,3;2,3;2,2;1,2;1,0;0,0] [4,4;4,6;10,6;10,4;4,4]
+cluster=1 size=12 rect=0,8,5,11 paths=2 [0,8;5,8;5,11;0,11;0,8] [1,9;1,10;4,10;4,9;1,9]

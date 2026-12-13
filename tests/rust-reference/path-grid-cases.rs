@@ -25,6 +25,18 @@ fn emit_path(cluster: &Cluster, out: &mut String) {
     }
 }
 
+fn emit_topology(name: &str, image: &BinaryImage, out: &mut String) {
+    for diagonal in [false, true] {
+        let clusters = image.to_clusters(diagonal);
+        writeln!(out, "[topology={name} diagonal={}] clusters={}", if diagonal { 8 } else { 4 }, clusters.len()).unwrap();
+        for (index, cluster) in clusters.iter().enumerate() {
+            write!(out, "cluster={index} size={} rect={},{},{},{}", cluster.size(), cluster.rect.left, cluster.rect.top, cluster.rect.right, cluster.rect.bottom).unwrap();
+            emit_path(cluster, out);
+            writeln!(out).unwrap();
+        }
+    }
+}
+
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
     let mut out = String::new();
@@ -65,6 +77,18 @@ fn main() {
                 writeln!(out).unwrap();
             }
         }
+    }
+
+    let topologies = [
+        ("adjacent-holes", "***********\n*---------*\n*-**-**---*\n*-**-**---*\n*---------*\n*-*-------*\n*---------*\n***********\n"),
+        ("diagonal-touch-holes", "*********\n*-------*\n*-**----*\n*--**---*\n*-------*\n*---**--*\n*----**-*\n*-------*\n*********\n"),
+        ("one-pixel-bridges", "***********\n*----*----*\n*----*----*\n***********\n*----*----*\n*----*----*\n***********\n"),
+        ("edge-notches", "***-******\n**--******\n**********\n******--**\n******-***\n**********\n"),
+        ("thin-corridor-and-cavity", "***********\n*---------*\n*-*******-*\n*-*-----*-*\n*-*-----*-*\n*-*******-*\n*----*----*\n*----*----*\n***********\n"),
+        ("diagonal-spurs", "*----------\n-**--------\n--**-------\n---********\n---*------*\n---*------*\n---********\n-----------\n*****------\n*---*------\n*****------\n"),
+    ];
+    for (name, mask) in topologies {
+        emit_topology(name, &BinaryImage::from_string(mask), &mut out);
     }
     print!("{out}");
 }

@@ -88,6 +88,46 @@ public sealed class PathGridParityTests
             }
         }
 
+        var topologies = new (string Name, string Mask)[]
+        {
+            ("adjacent-holes", "***********\n*---------*\n*-**-**---*\n*-**-**---*\n*---------*\n*-*-------*\n*---------*\n***********\n"),
+            ("diagonal-touch-holes", "*********\n*-------*\n*-**----*\n*--**---*\n*-------*\n*---**--*\n*----**-*\n*-------*\n*********\n"),
+            ("one-pixel-bridges", "***********\n*----*----*\n*----*----*\n***********\n*----*----*\n*----*----*\n***********\n"),
+            ("edge-notches", "***-******\n**--******\n**********\n******--**\n******-***\n**********\n"),
+            ("thin-corridor-and-cavity", "***********\n*---------*\n*-*******-*\n*-*-----*-*\n*-*-----*-*\n*-*******-*\n*----*----*\n*----*----*\n***********\n"),
+            ("diagonal-spurs", "*----------\n-**--------\n--**-------\n---********\n---*------*\n---*------*\n---********\n-----------\n*****------\n*---*------\n*****------\n")
+        };
+        foreach (var (name, mask) in topologies)
+        {
+            var image = BinaryImage.FromString(mask);
+            foreach (var diagonal in new[] { false, true })
+            {
+                var clusters = image.ToClusters(diagonal);
+                lines.Add($"[topology={name} diagonal={(diagonal ? 8 : 4)}] clusters={clusters.Count}");
+                for (var index = 0; index < clusters.Count; index++)
+                {
+                    var cluster = clusters[index];
+                    var rect = cluster.Rect;
+                    var line = $"cluster={index} size={cluster.Size} rect={rect.Left},{rect.Top},{rect.Right},{rect.Bottom}";
+                    try
+                    {
+                        var compound = cluster.ToCompoundPath(PathSimplifyMode.None);
+                        line += $" paths={compound.Paths.Count}";
+                        foreach (var element in compound.Paths)
+                        {
+                            var path = Assert.IsType<CompoundPathElement.IntegerPath>(element).Value;
+                            line += " [" + string.Join(';', path.Path.Select(point => $"{point.X},{point.Y}")) + "]";
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        line += " panic";
+                    }
+                    lines.Add(line);
+                }
+            }
+        }
+
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", "grid-cases.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
