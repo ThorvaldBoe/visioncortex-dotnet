@@ -96,6 +96,11 @@ public sealed class SamplerAndStatisticsTests
             return $"{name}|{sampler.Size}|{string.Join(',', values)}|{Regions(size, sampler.Sample)}";
         }
 
+        static string BinaryPattern(int width, int height) => string.Join('\n', Enumerable.Range(0, height)
+            .Select(y => new string(Enumerable.Range(0, width).Select(x => (x * 7 + y * 11) % 13 < 5 ? '*' : '-').ToArray())));
+        static byte[] GrayscalePattern(int count) => Enumerable.Range(0, count)
+            .Select(i => (byte)((i * 73 + i / 7 * 19) % 256)).ToArray();
+
         var actual = string.Join('\n', new[]
         {
             Binary("binary-upscale", "*-\n-*", 4, null),
@@ -107,6 +112,10 @@ public sealed class SamplerAndStatisticsTests
             Gray("gray-tall", [255,128,0,64,192,32,220,11], 2, 4, 3),
             Gray("gray-wide", [0,40,80,120,160,200,240], 7, 1, 5),
             Gray("gray-tall-narrow", [255,210,170,130,90,50,10], 1, 7, 5),
+            Binary("binary-extreme-wide", BinaryPattern(257, 3), 31, null),
+            Binary("binary-extreme-tall", BinaryPattern(3, 257), 31, null),
+            Gray("gray-extreme-wide", GrayscalePattern(257 * 3), 257, 3, 31),
+            Gray("gray-extreme-tall", GrayscalePattern(257 * 3), 3, 257, 31),
         }) + "\n";
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Samplers", "full-output.snap"));

@@ -29,6 +29,16 @@ fn grayscale(name: &str, values: &[u8], width: usize, height: usize, size: usize
         regions(size, |l,t,r,b| sampler.sample(l,t,r,b)));
 }
 
+fn binary_pattern(width: usize, height: usize) -> String {
+    (0..height).map(|y| {
+        (0..width).map(|x| if (x * 7 + y * 11) % 13 < 5 { '*' } else { '-' }).collect::<String>()
+    }).collect::<Vec<_>>().join("\n")
+}
+
+fn grayscale_pattern(count: usize) -> Vec<u8> {
+    (0..count).map(|i| ((i * 73 + i / 7 * 19) % 256) as u8).collect()
+}
+
 fn main() {
     binary("binary-upscale", "*-\n-*", 4, None);
     binary("binary-nonsquare", "*-*\n--*", 5, None);
@@ -39,4 +49,11 @@ fn main() {
     grayscale("gray-tall", &[255,128,0,64,192,32,220,11], 2, 4, 3);
     grayscale("gray-wide", &[0,40,80,120,160,200,240], 7, 1, 5);
     grayscale("gray-tall-narrow", &[255,210,170,130,90,50,10], 1, 7, 5);
+    let wide_binary = binary_pattern(257, 3);
+    let tall_binary = binary_pattern(3, 257);
+    binary("binary-extreme-wide", &wide_binary, 31, None);
+    binary("binary-extreme-tall", &tall_binary, 31, None);
+    let gray_values = grayscale_pattern(257 * 3);
+    grayscale("gray-extreme-wide", &gray_values, 257, 3, 31);
+    grayscale("gray-extreme-tall", &gray_values, 3, 257, 31);
 }
