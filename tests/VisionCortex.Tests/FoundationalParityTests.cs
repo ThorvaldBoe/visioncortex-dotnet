@@ -270,6 +270,16 @@ public sealed class FoundationalParityTests
         var empty = SummedAreaTable.FromColorImage(new ColorImage(0, 0));
         lines.Add($"empty|{empty.Width}|{empty.Height}|{empty.Sums.Count}");
 
+        var mediumImage = new ColorImage(257, 263);
+        for (var y = 0; y < 263; y++)
+        for (var x = 0; x < 257; x++)
+        {
+            var value = (byte)((x * 17 + y * 29 + x * y * 3) % 256);
+            mediumImage.SetPixel(x, y, new Color(value, value, value));
+        }
+        var medium = SummedAreaTable.FromColorImage(mediumImage);
+        lines.Add($"medium-table|{medium.Width}|{medium.Height}|{string.Join(',', medium.Sums)}");
+
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Sat", "full-output.snap"));
         Assert.Equal(fixture, actual);

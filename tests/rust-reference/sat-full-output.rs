@@ -32,4 +32,13 @@ fn main() {
 
     let empty = SummedAreaTable::from_color_image(&ColorImage::new_w_h(0, 0));
     println!("empty|{}|{}|{}", empty.width, empty.height, empty.sums.len());
+
+    let mut medium_image = ColorImage::new_w_h(257, 263);
+    for y in 0..263 { for x in 0..257 {
+        let value = ((x * 17 + y * 29 + x * y * 3) % 256) as u8;
+        medium_image.set_pixel(x, y, &Color::new(value, value, value));
+    }}
+    let medium = SummedAreaTable::from_color_image(&medium_image);
+    let medium_sums = medium.sums.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
+    println!("medium-table|{}|{}|{medium_sums}", medium.width, medium.height);
 }
