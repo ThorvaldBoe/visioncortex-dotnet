@@ -6,10 +6,12 @@ namespace VisionCortex;
 public sealed partial class BinaryImage
 {
     private readonly bool[] _pixels;
-    public int Width { get; }
-    public int Height { get; }
-    public nuint WidthUSize => (nuint)Width;
-    public nuint HeightUSize => (nuint)Height;
+    private readonly nuint _width;
+    private readonly nuint _height;
+    public int Width => checked((int)_width);
+    public int Height => checked((int)_height);
+    public nuint WidthUSize => _width;
+    public nuint HeightUSize => _height;
     public IReadOnlyList<bool> Pixels => _pixels;
 
     public BinaryImage() : this(0, 0) { }
@@ -17,13 +19,13 @@ public sealed partial class BinaryImage
     public BinaryImage(int width, int height)
     {
         ValidateDimensions(width, height);
-        Width = width; Height = height; _pixels = new bool[checked(width * height)];
+        _width = (nuint)width; _height = (nuint)height; _pixels = new bool[checked(width * height)];
     }
 
     public BinaryImage(nuint width,nuint height)
     {
         var area=RustArithmetic.MultiplyNUInt(width,height);
-        Width=checked((int)width);Height=checked((int)height);_pixels=new bool[checked((int)area)];
+        _width=width;_height=height;_pixels=new bool[checked((int)area)];
     }
 
     private BinaryImage(int width, int height, bool[] pixels, bool allowPaddedBits)
@@ -31,14 +33,22 @@ public sealed partial class BinaryImage
         ValidateDimensions(width, height);
         if (pixels.Length < checked(width * height) || !allowPaddedBits && pixels.Length != checked(width * height))
             throw new ArgumentException("Pixel buffer does not match image dimensions.", nameof(pixels));
-        Width = width; Height = height; _pixels = pixels;
+        _width = (nuint)width; _height = (nuint)height; _pixels = pixels;
+    }
+
+    private BinaryImage(nuint width, nuint height, bool[] pixels, bool allowPaddedBits)
+    {
+        var area = RustArithmetic.MultiplyNUInt(width, height);
+        if ((nuint)pixels.Length < area || !allowPaddedBits && (nuint)pixels.Length != area)
+            throw new ArgumentException("Pixel buffer does not match image dimensions.", nameof(pixels));
+        _width = width; _height = height; _pixels = pixels;
     }
 
     public static BinaryImage NewWH(int width, int height) => new(width, height);
     public static BinaryImage NewWH(nuint width,nuint height) => new(width,height);
     public BinaryImage Clone()
     {
-        return new BinaryImage(Width, Height, (bool[])_pixels.Clone(), allowPaddedBits: true);
+        return new BinaryImage(_width, _height, (bool[])_pixels.Clone(), allowPaddedBits: true);
     }
     public bool GetPixel(int x, int y) => _pixels[Index(x, y)];
     public bool GetPixel(nuint x,nuint y) => _pixels[NativeIndex(x,y)];
@@ -134,11 +144,11 @@ public sealed partial class BinaryImage
     }
     private int NativeIndex(nuint x,nuint y)
     {
-        var index=RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,(nuint)Width),x);
+        var index=RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,_width),x);
         if(index>=(nuint)_pixels.Length)throw new IndexOutOfRangeException("Pixel index is outside the image buffer.");
         return (int)index;
     }
-    private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
+    private bool InBounds(int x, int y) => x >= 0 && y >= 0 && (nuint)x < _width && (nuint)y < _height;
     internal bool[] CopyPixels() => (bool[])_pixels.Clone();
 
     private static byte[] ToBitBytes(bool[] pixels)
@@ -168,10 +178,12 @@ public sealed partial class BinaryImage
 public sealed class ColorImage
 {
     private readonly byte[] _pixels;
-    public int Width { get; }
-    public int Height { get; }
-    public nuint WidthUSize => (nuint)Width;
-    public nuint HeightUSize => (nuint)Height;
+    private readonly nuint _width;
+    private readonly nuint _height;
+    public int Width => checked((int)_width);
+    public int Height => checked((int)_height);
+    public nuint WidthUSize => _width;
+    public nuint HeightUSize => _height;
     public IReadOnlyList<byte> Pixels => _pixels;
 
     public ColorImage() : this(0, 0) { }
@@ -180,13 +192,13 @@ public sealed class ColorImage
     {
         ArgumentOutOfRangeException.ThrowIfNegative(width);
         ArgumentOutOfRangeException.ThrowIfNegative(height);
-        Width = width; Height = height; _pixels = new byte[checked(width * height * 4)];
+        _width = (nuint)width; _height = (nuint)height; _pixels = new byte[checked(width * height * 4)];
     }
     public ColorImage(nuint width,nuint height)
     {
         var area=RustArithmetic.MultiplyNUInt(width,height);
         var byteCount=RustArithmetic.MultiplyNUInt(area,4);
-        Width=checked((int)width);Height=checked((int)height);_pixels=new byte[checked((int)byteCount)];
+        _width=width;_height=height;_pixels=new byte[checked((int)byteCount)];
     }
     public static ColorImage NewWH(int width, int height) => new(width, height);
     public static ColorImage NewWH(nuint width,nuint height) => new(width,height);
@@ -200,7 +212,7 @@ public sealed class ColorImage
         return image;
     }
     public Color GetPixel(int x, int y) => GetPixelAt(checked(y * Width + x));
-    public Color GetPixel(nuint x,nuint y) => GetPixelAt(RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,(nuint)Width),x));
+    public Color GetPixel(nuint x,nuint y) => GetPixelAt(RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,_width),x));
     public Color GetPixelAt(nuint index)
     {
         var i=NativeByteOffset(index);
@@ -214,7 +226,7 @@ public sealed class ColorImage
     public Color? GetPixelSafe(int x, int y) => InBounds(x, y) ? GetPixel(x, y) : null;
     public Color? GetPixelAtPointSafe(PointI32 point) => GetPixelSafe(point.X, point.Y);
     public void SetPixel(int x, int y, Color color) => SetPixelAt(checked(y * Width + x), color);
-    public void SetPixel(nuint x,nuint y,Color color) => SetPixelAt(RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,(nuint)Width),x),color);
+    public void SetPixel(nuint x,nuint y,Color color) => SetPixelAt(RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(y,_width),x),color);
     public void SetPixelAt(nuint index,Color color)
     {
         var i=NativeByteOffset(index);
@@ -241,7 +253,7 @@ public sealed class ColorImage
     public BinaryImage ToBinaryImage(Func<Color, bool> predicate)
     {
         ArgumentNullException.ThrowIfNull(predicate);
-        var image = new BinaryImage(Width, Height);
+        var image = new BinaryImage(_width, _height);
         for (var y = 0; y < Height; y++)
             for (var x = 0; x < Width; x++)
                 image.SetPixel(x, y, predicate(GetPixel(x, y)));
@@ -251,7 +263,7 @@ public sealed class ColorImage
     public Color SamplePixelAt(PointF32 point) => ImageSampling.BilinearInterpolate(this, point);
     public Color? SamplePixelAtSafe(PointF32 point) => ImageSampling.BilinearInterpolateSafe(this, point);
     internal byte[] CopyPixels() => (byte[])_pixels.Clone();
-    private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
+    private bool InBounds(int x, int y) => x >= 0 && y >= 0 && (nuint)x < _width && (nuint)y < _height;
 }
 
 /// <summary>Single-pass row-major pixel iterator returned by <see cref="ColorImage.Iter"/>.</summary>

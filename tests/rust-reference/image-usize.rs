@@ -20,4 +20,7 @@ fn main() {
     image.set_pixel(1,0,&Color::new_rgba(7,8,9,10));
     image.set_pixel_at(0,&Color::new_rgba(1,2,3,4));
     println!("color={}x{};pixels={},{};invalid={}",image.width,image.height,color(image.get_pixel(1,0)),color(image.get_pixel_at(0)),capture(||{image.get_pixel_at(usize::MAX);}));
+    let empty_binary=BinaryImage::new_w_h(usize::MAX,0);
+    let empty_color=ColorImage::new_w_h(0,usize::MAX);
+    println!("empty-binary={}x{};empty-color={}x{}",empty_binary.width,empty_binary.height,empty_color.width,empty_color.height);
 }
