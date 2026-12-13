@@ -19,6 +19,7 @@ bit-nine=000000001
 bit-invalid-digit=panic
 bit-whitespace=panic
 decode-from-bit=panic
+diff-mismatched-type=panic
 encode-empty=2|00000|00
 encode-zero-width=4|0000000000000000000000000|0000000
 encode-zero-height=4|0000000000000000000000000|0000000

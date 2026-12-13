@@ -55,6 +55,7 @@ fn main() {
     println!("bit-invalid-digit={}", capture(|| ShapeEncoding::bitstring_to_bits("102")));
     println!("bit-whitespace={}", capture(|| ShapeEncoding::bitstring_to_bits("1 0")));
     println!("decode-from-bit={}", capture(|| ShapeEncoding::decode_from(&ShapeEncodingString::Bit("10101".to_owned()))));
+    println!("diff-mismatched-type={}", capture(|| ShapeEncodingString::Bit("1".to_owned()).diff(&ShapeEncodingString::Hex("8".to_owned()))));
     println!("encode-empty={}", encode(&BinaryImage::new_w_h(0, 0)));
     println!("encode-zero-width={}", encode(&BinaryImage::new_w_h(0, 3)));
     println!("encode-zero-height={}", encode(&BinaryImage::new_w_h(3, 0)));
