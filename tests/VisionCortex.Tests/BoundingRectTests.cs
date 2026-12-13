@@ -17,9 +17,29 @@ public sealed class BoundingRectTests
         static string ClosestOutsideMax() { var p = new BoundingRect(0, 0, int.MaxValue, 1).ClosestPointOutside(new(int.MaxValue, 0)); return $"{p.X},{p.Y}"; }
         static string ClosestOutsideMin() { var p = new BoundingRect(int.MinValue, 0, int.MinValue + 1, 1).ClosestPointOutside(new(int.MinValue, 0)); return $"{p.X},{p.Y}"; }
         static string ClosestInsideAreaOverflow() { var p = BoundingRect.NewXYWH(0, 0, 50_000, 50_000).ClosestPointInside(new(0, 0)); return $"{p.X},{p.Y}"; }
+        var nearMin = new BoundingRect(int.MinValue, int.MinValue, int.MinValue + 4, int.MinValue + 6);
+        var nearMax = new BoundingRect(int.MaxValue - 4, int.MaxValue - 6, int.MaxValue, int.MaxValue);
+        var minTouching = new BoundingRect(int.MinValue + 4, int.MinValue, int.MinValue + 8, int.MinValue + 6);
+        var maxTouching = new BoundingRect(int.MaxValue - 8, int.MaxValue - 6, int.MaxValue - 4, int.MaxValue);
 
         var lines = new[]
         {
+            $"near-min-width={Capture(() => nearMin.Width.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"near-min-height={Capture(() => nearMin.Height.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"near-min-area={Capture(() => nearMin.Area.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"near-min-center={Capture(() => { var p = nearMin.Center; return $"{p.X},{p.Y}"; })}",
+            $"near-min-aspect={Capture(() => BitConverter.DoubleToInt64Bits(nearMin.AspectRatio).ToString("x16", System.Globalization.CultureInfo.InvariantCulture))}",
+            $"near-min-closest-inside={Capture(() => { var p = nearMin.ClosestPointInside(new(int.MinValue, int.MinValue)); return $"{p.X},{p.Y}"; })}",
+            $"near-min-closest-outside={Capture(() => { var p = nearMin.ClosestPointOutside(new(int.MinValue, int.MinValue)); return $"{p.X},{p.Y}"; })}",
+            $"near-min-touch-relations={nearMin.Hit(minTouching).ToString().ToLowerInvariant()},{nearMin.Intersect(minTouching).ToString().ToLowerInvariant()},{nearMin.Contains(minTouching).ToString().ToLowerInvariant()}",
+            $"near-max-width={Capture(() => nearMax.Width.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"near-max-height={Capture(() => nearMax.Height.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"near-max-area={Capture(() => nearMax.Area.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"near-max-center={Capture(() => { var p = nearMax.Center; return $"{p.X},{p.Y}"; })}",
+            $"near-max-aspect={Capture(() => BitConverter.DoubleToInt64Bits(nearMax.AspectRatio).ToString("x16", System.Globalization.CultureInfo.InvariantCulture))}",
+            $"near-max-closest-inside={Capture(() => { var p = nearMax.ClosestPointInside(new(int.MaxValue, int.MaxValue)); return $"{p.X},{p.Y}"; })}",
+            $"near-max-closest-outside={Capture(() => { var p = nearMax.ClosestPointOutside(new(int.MaxValue, int.MaxValue)); return $"{p.X},{p.Y}"; })}",
+            $"near-max-touch-relations={nearMax.Hit(maxTouching).ToString().ToLowerInvariant()},{nearMax.Intersect(maxTouching).ToString().ToLowerInvariant()},{nearMax.Contains(maxTouching).ToString().ToLowerInvariant()}",
             $"width={Capture(() => new BoundingRect(int.MinValue, 0, int.MaxValue, 1).Width.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
             $"area={Capture(() => BoundingRect.NewXYWH(0, 0, 50_000, 50_000).Area.ToString(System.Globalization.CultureInfo.InvariantCulture))}",
             $"center={Capture(() => { var p = new BoundingRect(int.MaxValue - 1, 0, int.MaxValue, 1).Center; return $"{p.X},{p.Y}"; })}",

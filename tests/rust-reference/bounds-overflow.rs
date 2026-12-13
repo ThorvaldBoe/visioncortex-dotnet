@@ -15,6 +15,26 @@ fn rect(value: BoundingRect) -> String {
 
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
+    let near_min = BoundingRect { left: i32::MIN, top: i32::MIN, right: i32::MIN + 4, bottom: i32::MIN + 6 };
+    let near_max = BoundingRect { left: i32::MAX - 4, top: i32::MAX - 6, right: i32::MAX, bottom: i32::MAX };
+    let min_touching = BoundingRect { left: i32::MIN + 4, top: i32::MIN, right: i32::MIN + 8, bottom: i32::MIN + 6 };
+    let max_touching = BoundingRect { left: i32::MAX - 8, top: i32::MAX - 6, right: i32::MAX - 4, bottom: i32::MAX };
+    println!("near-min-width={}", capture(|| near_min.width()));
+    println!("near-min-height={}", capture(|| near_min.height()));
+    println!("near-min-area={}", capture(|| near_min.area()));
+    println!("near-min-center={}", capture(|| { let p = near_min.center(); format!("{},{}", p.x, p.y) }));
+    println!("near-min-aspect={}", capture(|| format!("{:016x}", near_min.aspect_ratio().to_bits())));
+    println!("near-min-closest-inside={}", capture(|| { let p = near_min.get_closest_point_inside(PointI32::new(i32::MIN, i32::MIN)); format!("{},{}", p.x, p.y) }));
+    println!("near-min-closest-outside={}", capture(|| { let p = near_min.get_closest_point_outside(PointI32::new(i32::MIN, i32::MIN)); format!("{},{}", p.x, p.y) }));
+    println!("near-min-touch-relations={},{},{}", near_min.hit(min_touching), near_min.intersect(min_touching), near_min.contains(min_touching));
+    println!("near-max-width={}", capture(|| near_max.width()));
+    println!("near-max-height={}", capture(|| near_max.height()));
+    println!("near-max-area={}", capture(|| near_max.area()));
+    println!("near-max-center={}", capture(|| { let p = near_max.center(); format!("{},{}", p.x, p.y) }));
+    println!("near-max-aspect={}", capture(|| format!("{:016x}", near_max.aspect_ratio().to_bits())));
+    println!("near-max-closest-inside={}", capture(|| { let p = near_max.get_closest_point_inside(PointI32::new(i32::MAX, i32::MAX)); format!("{},{}", p.x, p.y) }));
+    println!("near-max-closest-outside={}", capture(|| { let p = near_max.get_closest_point_outside(PointI32::new(i32::MAX, i32::MAX)); format!("{},{}", p.x, p.y) }));
+    println!("near-max-touch-relations={},{},{}", near_max.hit(max_touching), near_max.intersect(max_touching), near_max.contains(max_touching));
     println!("width={}", capture(|| BoundingRect { left: i32::MIN, top: 0, right: i32::MAX, bottom: 1 }.width()));
     println!("area={}", capture(|| BoundingRect::new_x_y_w_h(0, 0, 50_000, 50_000).area()));
     println!("center={}", capture(|| {
