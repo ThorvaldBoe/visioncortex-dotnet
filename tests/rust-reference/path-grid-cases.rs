@@ -43,5 +43,28 @@ fn main() {
             }
         }
     }
+
+    let mut state = 0xC0FFEEu64 ^ 0x9E3779B97F4A7C15;
+    for case in 0..64 {
+        let width = 4 + case % 6;
+        let height = 4 + (case * 7) % 5;
+        let density = [5u64, 9, 13][case % 3];
+        let mut image = BinaryImage::new_w_h(width, height);
+        for y in 0..height {
+            for x in 0..width {
+                state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                image.set_pixel(x, y, (state >> 60) < density);
+            }
+        }
+        for diagonal in [false, true] {
+            let clusters = image.to_clusters(diagonal);
+            writeln!(out, "[random={case:02} size={width}x{height} diagonal={}] clusters={}", if diagonal { 8 } else { 4 }, clusters.len()).unwrap();
+            for (index, cluster) in clusters.iter().enumerate() {
+                write!(out, "cluster={index} size={} rect={},{},{},{}", cluster.size(), cluster.rect.left, cluster.rect.top, cluster.rect.right, cluster.rect.bottom).unwrap();
+                emit_path(cluster, &mut out);
+                writeln!(out).unwrap();
+            }
+        }
+    }
     print!("{out}");
 }

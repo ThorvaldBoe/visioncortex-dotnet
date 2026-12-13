@@ -14,4 +14,4 @@ if ($args -contains '-UpdateFixture') {
 }
 $expected = [System.IO.File]::ReadAllText($fixture).Replace("`r`n", "`n")
 if ($actual -cne $expected) { throw "Exhaustive 3x3 paths or contour failures differ from $fixture" }
-Write-Host 'All 3x3 masks match the pinned path and compound-contour outputs.'
+Write-Host 'All exhaustive 3x3 and seeded larger masks match the pinned path and compound-contour outputs.'

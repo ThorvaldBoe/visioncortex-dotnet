@@ -5,7 +5,7 @@ namespace VisionCortex.Tests;
 public sealed class PathGridParityTests
 {
     [Fact]
-    public void Every_three_by_three_binary_mask_matches_pinned_cluster_contours_and_failures()
+    public void Exhaustive_small_and_seeded_larger_binary_masks_match_pinned_contours_and_failures()
     {
         var lines = new List<string>();
         for (var mask = 0; mask < 512; mask++)
@@ -18,6 +18,52 @@ public sealed class PathGridParityTests
             {
                 var clusters = image.ToClusters(diagonal);
                 lines.Add($"[mask={mask:x3} diagonal={(diagonal ? 8 : 4)}] clusters={clusters.Count}");
+                for (var index = 0; index < clusters.Count; index++)
+                {
+                    var cluster = clusters[index];
+                    var rect = cluster.Rect;
+                    var line = $"cluster={index} size={cluster.Size} rect={rect.Left},{rect.Top},{rect.Right},{rect.Bottom}";
+                    CompoundPath compound;
+                    try
+                    {
+                        compound = cluster.ToCompoundPath(PathSimplifyMode.None);
+                    }
+                    catch (Exception)
+                    {
+                        line += " panic";
+                        lines.Add(line);
+                        continue;
+                    }
+
+                    line += $" paths={compound.Paths.Count}";
+                    foreach (var element in compound.Paths)
+                    {
+                        var path = Assert.IsType<CompoundPathElement.IntegerPath>(element).Value;
+                        line += " [" + string.Join(';', path.Path.Select(point => $"{point.X},{point.Y}")) + "]";
+                    }
+                    lines.Add(line);
+                }
+            }
+        }
+
+        var state = 0xC0FFEEUL ^ 0x9E3779B97F4A7C15UL;
+        for (var testCase = 0; testCase < 64; testCase++)
+        {
+            var width = 4 + testCase % 6;
+            var height = 4 + testCase * 7 % 5;
+            var density = new ulong[] { 5, 9, 13 }[testCase % 3];
+            var image = new BinaryImage(width, height);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++)
+            {
+                state = unchecked(state * 6364136223846793005UL + 1442695040888963407UL);
+                image.SetPixel(x, y, (state >> 60) < density);
+            }
+
+            foreach (var diagonal in new[] { false, true })
+            {
+                var clusters = image.ToClusters(diagonal);
+                lines.Add($"[random={testCase:00} size={width}x{height} diagonal={(diagonal ? 8 : 4)}] clusters={clusters.Count}");
                 for (var index = 0; index < clusters.Count; index++)
                 {
                     var cluster = clusters[index];
