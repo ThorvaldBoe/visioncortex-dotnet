@@ -60,6 +60,26 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Matrix_inverse_matches_exact_pivot_tie_and_nonfinite_bits()
+    {
+        var tied = new Matrix(new double[,] { { 1, 2 }, { 1, -1 } }).Inverse()!;
+        Assert.Equal(new long[]
+        {
+            0x3fd5555555555556, 0x3fe5555555555555,
+            0x3fd5555555555555, unchecked((long)0xbfd5555555555555),
+        }, new[]
+        {
+            BitConverter.DoubleToInt64Bits(tied.M[0,0]), BitConverter.DoubleToInt64Bits(tied.M[0,1]),
+            BitConverter.DoubleToInt64Bits(tied.M[1,0]), BitConverter.DoubleToInt64Bits(tied.M[1,1]),
+        });
+        var rustCanonicalNaN = BitConverter.Int64BitsToDouble(0x7ff8000000000000);
+        var payloadNaN = BitConverter.Int64BitsToDouble(unchecked((long)0xfff8000000000001));
+        Assert.Equal(0x7ff8000000000000L, BitConverter.DoubleToInt64Bits(new Matrix(new[,] { { rustCanonicalNaN } }).Inverse()!.M[0,0]));
+        Assert.Equal(unchecked((long)0xfff8000000000001), BitConverter.DoubleToInt64Bits(new Matrix(new[,] { { payloadNaN } }).Inverse()!.M[0,0]));
+        Assert.Equal(0L, BitConverter.DoubleToInt64Bits(new Matrix(new[,] { { double.PositiveInfinity } }).Inverse()!.M[0,0]));
+    }
+
+    [Fact]
     public void Perspective_transform_maps_all_four_corners_and_inverts_points()
     {
         var src = new[] { new PointF64(0,0),new(1,0),new(1,1),new(0,1) };

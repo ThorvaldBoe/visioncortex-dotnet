@@ -45,9 +45,25 @@ fn inverse_matches_pivot_and_degenerate_cases() {
     assert_eq!(Matrix::<1, 1>::new([[-4.0]]).inv().unwrap().m, [[-0.25]]);
     assert_eq!(Matrix::<0, 0>::identity().inv().unwrap().dim(), [0, 0]);
 }
+
+#[test]
+fn inverse_nonfinite_inputs_and_equal_pivot_ties_match_the_pinned_source() {
+    let tied = Matrix::<2, 2>::new([[1.0, 2.0], [1.0, -1.0]]).inv().unwrap();
+    println!("tie={:016x},{:016x},{:016x},{:016x}", tied.m[0][0].to_bits(), tied.m[0][1].to_bits(), tied.m[1][0].to_bits(), tied.m[1][1].to_bits());
+    assert_eq!([tied.m[0][0].to_bits(), tied.m[0][1].to_bits(), tied.m[1][0].to_bits(), tied.m[1][1].to_bits()], [0x3fd5555555555556, 0x3fe5555555555555, 0x3fd5555555555555, 0xbfd5555555555555]);
+    let nan = Matrix::<1, 1>::new([[f64::NAN]]).inv().unwrap();
+    println!("nan={:016x}", nan.m[0][0].to_bits());
+    assert_eq!(nan.m[0][0].to_bits(), 0x7ff8000000000000);
+    let payload_nan = Matrix::<1, 1>::new([[f64::from_bits(0xfff8000000000001)]]).inv().unwrap();
+    println!("payload_nan={:016x}", payload_nan.m[0][0].to_bits());
+    assert_eq!(payload_nan.m[0][0].to_bits(), 0xfff8000000000001);
+    let infinity = Matrix::<1, 1>::new([[f64::INFINITY]]).inv().unwrap();
+    println!("infinity={:016x}", infinity.m[0][0].to_bits());
+    assert_eq!(infinity.m[0][0].to_bits(), 0);
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable
 if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned matrix tests' }
-& $testExecutable
+& $testExecutable --nocapture
 if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex matrix tests failed' }
