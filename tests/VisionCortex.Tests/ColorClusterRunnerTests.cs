@@ -53,6 +53,52 @@ public sealed partial class ColorClusterRunnerTests
     }
 
     [Fact]
+    public void ColorClusterCompoundPathsMatchPinnedHoleModesAndSimplifiers()
+    {
+        static string Bits(double value) => unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16");
+        static void Emit(string name, CompoundPath path, List<string> lines)
+        {
+            lines.Add($"[{name}] paths={path.Paths.Count}");
+            for (var index = 0; index < path.Paths.Count; index++)
+            {
+                var element = path.Paths[index];
+                switch (element)
+                {
+                    case CompoundPathElement.IntegerPath integer:
+                        lines.Add($"path={index} i32" + string.Concat(integer.Value.Path.Select(static p => $" {p.X},{p.Y}")));
+                        break;
+                    case CompoundPathElement.FloatPath floating:
+                        lines.Add($"path={index} f64" + string.Concat(floating.Value.Path.Select(p => $" {Bits(p.X)},{Bits(p.Y)}")));
+                        break;
+                    case CompoundPathElement.SplinePath spline:
+                        lines.Add($"path={index} spline" + string.Concat(spline.Value.Points.Select(p => $" {Bits(p.X)},{Bits(p.Y)}")));
+                        break;
+                }
+            }
+        }
+
+        var color = new Color(50, 80, 120);
+        var parentImage = Solid(10, 10, color);
+        var view = new Runner(new RunnerConfig(), parentImage).Run().View();
+        var cluster = new ColorCluster();
+        for (var y = 1; y < 7; y++)
+        for (var x = 1; x < 8; x++) cluster.Add((uint)(y * 10 + x), color, x, y);
+        for (var y = 2; y < 6; y++)
+        for (var x = 2; x < 7; x++) cluster.Holes.Add((uint)(y * 10 + x));
+
+        var lines = new List<string>();
+        foreach (var (hole, holeName) in new[] { (true, "with-hole"), (false, "filled") })
+        {
+            Emit($"{holeName}-none", cluster.ToCompoundPath(view, hole, PathSimplifyMode.None, 0, 0, 0, 0), lines);
+            Emit($"{holeName}-polygon", cluster.ToCompoundPath(view, hole, PathSimplifyMode.Polygon, 0, 0, 0, 0), lines);
+            Emit($"{holeName}-spline", cluster.ToCompoundPath(view, hole, PathSimplifyMode.Spline, Math.PI / 4, 2, 10, Math.PI / 4), lines);
+        }
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ColorClusters", "compound-path.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void IncrementalAndBlockingRunnersReturnIdenticalCompleteSolidOutput()
     {
         var input = Solid(17, 9, new(17, 51, 204, 128));

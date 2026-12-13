@@ -65,6 +65,23 @@ public sealed class ColorCluster
     public uint Perimeter(ClustersView parent) => (uint)Shape.ImageBoundaryList(ToImage(parent)).Count;
     public Shape ToShape(ClustersView parent) => Shape.From(ToImage(parent));
 
+    /// <summary>Traces this cluster's component contours in absolute source coordinates.</summary>
+    public CompoundPath ToCompoundPath(ClustersView parent, bool hole, PathSimplifyMode mode,
+        double cornerThreshold, double lengthThreshold, int maxIterations, double spliceThreshold)
+    {
+        ArgumentNullException.ThrowIfNull(parent);
+        var result = new CompoundPath();
+        foreach (var cluster in ToImageWithHole(parent.Width, hole).ToClusters(diagonal: false).Items)
+        {
+            var offset = new PointI32(
+                RustArithmetic.AddI32(Rect.Left, cluster.Rect.Left),
+                RustArithmetic.AddI32(Rect.Top, cluster.Rect.Top));
+            result.Append(Cluster.ImageToCompoundPath(offset, cluster.ToBinaryImage(), mode,
+                cornerThreshold, lengthThreshold, maxIterations, spliceThreshold));
+        }
+        return result;
+    }
+
     public void RenderToBinaryImage(ClustersView parent, BinaryImage image)
     {
         foreach (var index in Indices) image.SetPixel((int)(index % parent.Width), (int)(index / parent.Width), true);
