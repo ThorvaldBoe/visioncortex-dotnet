@@ -104,6 +104,10 @@ path = "sat-overflow.rs"
 name = "statistics-overflow"
 path = "statistics-overflow.rs"
 
+[[bin]]
+name = "contour-offset-overflow"
+path = "contour-offset-overflow.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

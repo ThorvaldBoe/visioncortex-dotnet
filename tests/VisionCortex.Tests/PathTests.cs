@@ -166,6 +166,22 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Contour_offset_overflow_matches_rust_build_profile()
+    {
+        var image = BinaryImage.FromString("*");
+        var offset = new PointI32(int.MaxValue, 0);
+#if DEBUG
+        Assert.Throws<OverflowException>(() => Cluster.ImageToCompoundPath(offset, image, PathSimplifyMode.None));
+#else
+        var paths = Cluster.ImageToCompoundPath(offset, image, PathSimplifyMode.None);
+        Assert.Equal(new[]
+        {
+            new PointI32(int.MaxValue,0), new(int.MinValue,0), new(int.MinValue,1), new(int.MaxValue,1), new(int.MaxValue,0),
+        }, Assert.IsType<CompoundPathElement.IntegerPath>(paths.Paths[0]).Value.Path);
+#endif
+    }
+
+    [Fact]
     public void Shape_rasterizers_match_pinned_circle_ellipse_and_rounded_rect_fixtures()
     {
         Assert.Equal("***\n***\n***\n", Shape.Circle(3, 3).Image.ToString());
