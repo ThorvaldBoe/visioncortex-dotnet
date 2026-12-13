@@ -96,6 +96,19 @@ public sealed class PolygonRandomizedParityTests
         EmitGroup("monotone", MonotonePartitioning.TriangulateAll([higherVertexPolygon]).Value!, lines);
         EmitGroup("optimal", OptimalTriangulation.TriangulateAll([higherVertexPolygon]).Value!, lines);
 
+        const int largeHalf = 128;
+        const int largeHeight = largeHalf * largeHalf + 1;
+        var largeVertexPoints = new List<PointF64>();
+        for (var x = -largeHalf; x <= largeHalf; x++) largeVertexPoints.Add(new(x, largeHeight - x * x));
+        for (var x = largeHalf; x >= -largeHalf; x--) largeVertexPoints.Add(new(x, x * x - largeHeight));
+        var largeVertexPolygon = Polygon.FromPointsAndIsHole(largeVertexPoints, false);
+        largeVertexPolygon.Props.SetOrientation(Orientation.CounterClockwise);
+        lines.Add($"[large-vertex-count] n={largeVertexPolygon.NumPoints}");
+        EmitPolygon("input", largeVertexPolygon, lines);
+        EmitGroup("ear", EarClipping.TriangulateAll([largeVertexPolygon]).Value!, lines);
+        EmitGroup("monotone", MonotonePartitioning.TriangulateAll([largeVertexPolygon]).Value!, lines);
+        EmitGroup("optimal", OptimalTriangulation.TriangulateAll([largeVertexPolygon]).Value!, lines);
+
         var repeatedCases = new (string Name, PointF64[] Points)[]
         {
             ("closing-repeated", [new(0, 0), new(4, 0), new(4, 4), new(0, 4), new(4, 0)]),
