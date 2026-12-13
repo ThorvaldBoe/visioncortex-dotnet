@@ -30,4 +30,13 @@ fn main() {
     let svg_i32 = Point2::new(-3i32, 4i32).to_svg_string(None);
     let svg_f64 = Point2::new(1.21786434f64, 2.98252586f64).to_svg_string(Some(2));
     println!("svg|integer={}|float={}", svg_i32, svg_f64);
+
+    let point32 = Point2::new(3.0f32, 4.0f32);
+    let polar32 = point32.to_polar();
+    let normalized32 = point32.get_normalized();
+    let rotated32 = point32.rotate(Point2::new(0.0f32, 0.0f32), 0.5f32);
+    let polar_point32 = Polar2 { a: 0.0f32, r: 2.0f32 }.to_point();
+    println!("float32|dot={}|length_squared={}|norm={:.9}|distance={:.9}|normalized={:.9},{:.9}|polar={:.9},{:.9}|rotate={:.9},{:.9}|polar_zero={},{}",
+        point32.dot(point32), point32.length_squared(), point32.norm(), point32.distance_to(Point2::new(0.0, 0.0)),
+        normalized32.x, normalized32.y, polar32.a, polar32.r, rotated32.x, rotated32.y, polar_point32.x, polar_point32.y);
 }
