@@ -4,15 +4,22 @@ public static class Rasterizers
 {
     public static IEnumerable<PointI32> Bresenham(PointI32 start,PointI32 end)
     {
-        var dx=end.X-start.X;var dy=end.Y-start.Y;var adx=Math.Abs(dx);var ady=Math.Abs(dy);
-        var sx=dx>0?1:-1;var sy=dy>0?1:-1;var x=start.X;var y=start.Y;var eps=0;var horizontal=adx>ady;
+        var dx=RustArithmetic.SubtractI32(end.X,start.X);var dy=RustArithmetic.SubtractI32(end.Y,start.Y);
+        var adx=RustArithmetic.AbsI32(dx);var ady=RustArithmetic.AbsI32(dy);
+        var sx=dx>0?1:-1;var sy=dy>0?1:-1;var horizontal=adx>ady;
+        return Enumerate(start,end,sx,sy,adx,ady,horizontal);
+    }
+
+    private static IEnumerable<PointI32> Enumerate(PointI32 start,PointI32 end,int sx,int sy,int adx,int ady,bool horizontal)
+    {
+        var x=start.X;var y=start.Y;var eps=0;
         if(horizontal)
         {
-            while(sx<0?x>=end.X:x<=end.X){yield return new(x,y);eps+=ady;if((eps<<1)>=adx){y+=sy;eps-=adx;}x+=sx;}
+            while(sx<0?x>=end.X:x<=end.X){yield return new(x,y);eps=RustArithmetic.AddI32(eps,ady);if((eps<<1)>=adx){y=RustArithmetic.AddI32(y,sy);eps=RustArithmetic.SubtractI32(eps,adx);}x=RustArithmetic.AddI32(x,sx);}
         }
         else
         {
-            while(sy<0?y>=end.Y:y<=end.Y){yield return new(x,y);eps+=adx;if((eps<<1)>=ady){x+=sx;eps-=ady;}y+=sy;}
+            while(sy<0?y>=end.Y:y<=end.Y){yield return new(x,y);eps=RustArithmetic.AddI32(eps,adx);if((eps<<1)>=ady){x=RustArithmetic.AddI32(x,sx);eps=RustArithmetic.SubtractI32(eps,ady);}y=RustArithmetic.AddI32(y,sy);}
         }
     }
     public static IEnumerable<PointI32> WalkTriangle(PointI32 a,PointI32 b,PointI32 c)

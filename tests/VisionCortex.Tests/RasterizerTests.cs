@@ -43,6 +43,31 @@ public sealed class RasterizerTests
     }
 
     [Fact]
+    public void Bresenham_i32_minimum_delta_matches_pinned_debug_and_release_outputs()
+    {
+        string actual;
+        IEnumerable<PointI32> points;
+        try
+        {
+            points = Rasterizers.Bresenham(new(int.MinValue, 0), new(0, 0));
+            actual = "construct=ok\n";
+        }
+        catch (OverflowException) { actual = "construct=panic\nresult=panic\n"; points = []; }
+        if (!actual.StartsWith("construct=panic", StringComparison.Ordinal))
+        {
+            try { actual += "result=ok:" + string.Join(';', points.Select(point => $"{point.X},{point.Y}")) + "\n"; }
+            catch (OverflowException) { actual += "result=panic\n"; }
+        }
+#if DEBUG
+        const string fixtureName = "bresenham-overflow-debug.snap";
+#else
+        const string fixtureName = "bresenham-overflow-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Rasterizer", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Isosceles_triangle_classifier_matches_pinned_positive_and_negative_shapes()
     {
         Assert.False(Shape.From(BinaryImage.FromString("***\n***\n***\n")).IsIsoscelesTriangle());
