@@ -12,7 +12,9 @@ fn main() {
     let mut binary=BinaryImage::new_w_h(2,2);
     binary.set_pixel(1,1,true);
     binary.set_pixel_index(1,true);
-    println!("binary={}x{};pixels={},{},{};invalid={}",binary.width,binary.height,binary.get_pixel(1,1),binary.get_pixel(1,0),binary.get_pixel(0,0),capture(||{binary.get_pixel(usize::MAX,0);}));
+    let invalid = capture(||{binary.get_pixel(usize::MAX,0);});
+    let invalid_set = capture(||{binary.set_pixel_index(usize::MAX,true);});
+    println!("binary={}x{};pixels={},{},{};invalid={};invalid_set={}",binary.width,binary.height,binary.get_pixel(1,1),binary.get_pixel(1,0),binary.get_pixel(0,0),invalid,invalid_set);
 
     let mut image=ColorImage::new_w_h(2,1);
     image.set_pixel(1,0,&Color::new_rgba(7,8,9,10));

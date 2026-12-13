@@ -49,7 +49,11 @@ public sealed partial class BinaryImage
     public void SetPixel(nuint x,nuint y,bool value) => _pixels[NativeIndex(x,y)] = value;
     public void SetPixelAt(PointI32 point, bool value) => SetPixel(point.X, point.Y, value);
     public void SetPixelIndex(int index, bool value) => _pixels[index] = value;
-    public void SetPixelIndex(nuint index,bool value) => _pixels[checked((int)index)] = value;
+    public void SetPixelIndex(nuint index,bool value)
+    {
+        if (index >= (nuint)_pixels.Length) throw new IndexOutOfRangeException("Pixel index is outside the image buffer.");
+        _pixels[(int)index] = value;
+    }
     public bool SetPixelSafe(int x, int y, bool value)
     {
         if (!InBounds(x, y)) return false;

@@ -31,7 +31,7 @@ Path and spline APIs now expose native-sized length metadata through `LengthUSiz
 
 `ISampler`, `BinaryImageSampler`, and `GrayscaleSampler` expose native-sized sampler dimensions and region sampling. Constructors accept native-sized square resolutions; full output, empty `usize::MAX` ranges, and invalid-index failure behavior match the exact-source `run-sampler-usize.ps1` fixture in Rust Debug and Release.
 
-`BinaryImage` and `ColorImage` expose `WidthUSize`/`HeightUSize`, native-sized constructors, and `nuint` pixel-coordinate/index accessors. Their row-major bytes and invalid access behavior match the exact-source `run-image-usize.ps1` fixture in both Rust profiles.
+`BinaryImage` and `ColorImage` expose `WidthUSize`/`HeightUSize`, native-sized constructors, and `nuint` pixel-coordinate/index accessors. Their row-major bytes and invalid get/set access behavior, including `SetPixelIndex(usize::MAX)`, match the exact-source `run-image-usize.ps1` fixture in both Rust profiles.
 
 Native-sized image construction is also available through `NewWH(nuint, nuint)`. Binary image `Uncrop` and `Shape.Circle`/`Shape.Ellipse` accept `nuint` dimensions, preserving the source `usize` signatures for those public operations.
 
