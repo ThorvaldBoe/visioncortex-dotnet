@@ -71,6 +71,21 @@ mod numeric {
             let q=t.transform(point);
             println!("{name}|{}|{:016x}|{:016x}",t.print_coeffs(),q.x.to_bits(),q.y.to_bits());
         }
+
+        let destination_skinny=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1e-14),PointF64::new(0.0,1e-14)];
+        let source_skewed=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(2.0,1e-13),PointF64::new(0.0,1e-13)];
+        let translated_destination=[PointF64::new(1e150,1e150),PointF64::new(1e150+1e140,1e150),PointF64::new(1e150+1e140,1e150+1e140),PointF64::new(1e150,1e150+1e140)];
+        for (name, source, destination, point, coeffs, expected_bits) in [
+            ("destination-near-singular", unit, destination_skinny, PointF64::new(0.5,0.5), "[2199023255552.0, 0.0, -0.0, -0.0, 0.015625, -0.0078125, 2199023255552.0, 0.0]", [0x3fefffffffffe000, 0x0000000000000000]),
+            ("source-near-collinear", source_skewed, unit, PointF64::new(0.5,5e-14), "[1.0, -0.00390625, -0.0, 0.0, 19999999999999.99, -0.0, 0.0, 9999999999999.992]", [0x3fd5555555555554, 0x3fe5555555555554]),
+            ("translated-destination", unit, translated_destination, PointF64::new(0.5,0.5), "[-1.7800753145277586e151, 2.8000004233409053e151, 9.999999999999998e149, -3.380072987321497e151, 2.4000103029959602e151, 1.0000000007497943e150, -4.5451206419, 19.5515976431]", [0x5f0c0cc4b2f0a9f7, 0xdf01efa244ba63c5]),
+        ] {
+            let t=PerspectiveTransform::from_point_f64(&source,&destination);
+            let q=t.transform(point);
+            assert_eq!(t.print_coeffs(), coeffs);
+            assert_eq!([q.x.to_bits(),q.y.to_bits()], expected_bits);
+            println!("{name}|{}|{:016x}|{:016x}",t.print_coeffs(),q.x.to_bits(),q.y.to_bits());
+        }
     }
     #[test] fn degenerate_quadrilaterals_print_complete_pinned_outputs() {
         let unit=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];

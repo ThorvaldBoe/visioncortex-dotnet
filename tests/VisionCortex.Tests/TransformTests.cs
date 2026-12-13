@@ -413,6 +413,36 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Perspective_transform_near_singular_inputs_match_pinned_bits()
+    {
+        PointF64[] unit = [new(0, 0), new(1, 0), new(1, 1), new(0, 1)];
+        PointF64[] skinnyDestination = [new(0, 0), new(1, 0), new(1, 1e-14), new(0, 1e-14)];
+        PointF64[] nearlyCollinearSource = [new(0, 0), new(1, 0), new(2, 1e-13), new(0, 1e-13)];
+        PointF64[] translatedDestination = [
+            new(1e150, 1e150), new(1e150 + 1e140, 1e150),
+            new(1e150 + 1e140, 1e150 + 1e140), new(1e150, 1e150 + 1e140)];
+
+        var cases = new[]
+        {
+            (Name: "destination-near-singular", Source: unit, Destination: skinnyDestination, Point: new PointF64(0.5, 0.5),
+                Coefficients: "[2199023255552.0, 0.0, -0.0, -0.0, 0.015625, -0.0078125, 2199023255552.0, 0.0]", Bits: "3fefffffffffe000|0000000000000000"),
+            (Name: "source-near-collinear", Source: nearlyCollinearSource, Destination: unit, Point: new PointF64(0.5, 5e-14),
+                Coefficients: "[1.0, -0.00390625, -0.0, 0.0, 19999999999999.99, -0.0, 0.0, 9999999999999.992]", Bits: "3fd5555555555554|3fe5555555555554"),
+            (Name: "translated-destination", Source: unit, Destination: translatedDestination, Point: new PointF64(0.5, 0.5),
+                Coefficients: "[-1.7800753145277586e151, 2.8000004233409053e151, 9.999999999999998e149, -3.380072987321497e151, 2.4000103029959602e151, 1.0000000007497943e150, -4.5451206419, 19.5515976431]", Bits: "5f0c0cc4b2f0a9f7|df01efa244ba63c5")
+        };
+
+        foreach (var item in cases)
+        {
+            var transform = PerspectiveTransform.FromPointF64(item.Source, item.Destination);
+            Assert.Equal(item.Coefficients, transform.PrintCoeffs());
+            var point = transform.Transform(item.Point);
+            var bits = $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
+            Assert.Equal(item.Bits, bits);
+        }
+    }
+
+    [Fact]
     public void Polar_conversion_uses_radians_and_preserves_radius()
     {
         var p = new PointF64(3,4);
