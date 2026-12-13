@@ -356,6 +356,31 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Perspective_transform_extreme_finite_coordinates_match_pinned_bits()
+    {
+        PointF64[] unit = [new(0, 0), new(1, 0), new(1, 1), new(0, 1)];
+        PointF64[] large = [new(0, 0), new(1e150, 0), new(1e150, 1e150), new(0, 1e150)];
+        PointF64[] translated = [
+            new(1e150, 1e150), new(1e150 + 1e140, 1e150),
+            new(1e150 + 1e140, 1e150 + 1e140), new(1e150, 1e150 + 1e140)];
+        var cases = new[]
+        {
+            (Name: "large-source", Source: large, Destination: unit, Point: new PointF64(5e149, 5e149), Coefficients: "[0.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, 0.0]", Bits: "0000000000000000|0000000000000000"),
+            (Name: "translated-source", Source: translated, Destination: unit, Point: new PointF64(1e150 + 5e139, 1e150 + 5e139), Coefficients: "[0.0, -0.0, 2.1322231293, 0.0, -0.0, -2.7904605865, 0.0, -0.0]", Bits: "40010ecb0000f23c|c00652dcfffe5b18"),
+            (Name: "large-destination", Source: unit, Destination: large, Point: new PointF64(0.5, 0.5), Coefficients: "[9.999999999999973e149, -1.9984014443252815e135, -4.440892098500626e134, -3.3306690738754694e134, 9.999999999999973e149, 5.551115123125783e134, -0.0, -0.0]", Bits: "5f038d352e509690|5f038d352e5096a4")
+        };
+
+        foreach (var item in cases)
+        {
+            var transform = PerspectiveTransform.FromPointF64(item.Source, item.Destination);
+            Assert.Equal(item.Coefficients, transform.PrintCoeffs());
+            var point = transform.Transform(item.Point);
+            var bits = $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
+            Assert.Equal(item.Bits, bits);
+        }
+    }
+
+    [Fact]
     public void Polar_conversion_uses_radians_and_preserves_radius()
     {
         var p = new PointF64(3,4);

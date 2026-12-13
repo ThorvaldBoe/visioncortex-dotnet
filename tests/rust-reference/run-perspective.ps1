@@ -58,6 +58,20 @@ mod numeric {
         let q=t.transform(PointF64::new(0.5,0.5));
         assert!(q.x.is_nan() || q.y.is_nan());
     }
+    #[test] fn extreme_finite_coordinates_pin_coefficient_and_transform_bits() {
+        let unit=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
+        let large=[PointF64::new(0.0,0.0),PointF64::new(1e150,0.0),PointF64::new(1e150,1e150),PointF64::new(0.0,1e150)];
+        let translated=[PointF64::new(1e150,1e150),PointF64::new(1e150+1e140,1e150),PointF64::new(1e150+1e140,1e150+1e140),PointF64::new(1e150,1e150+1e140)];
+        for (name, source, destination, point) in [
+            ("large-source", large, unit, PointF64::new(5e149,5e149)),
+            ("translated-source", translated, unit, PointF64::new(1e150+5e139,1e150+5e139)),
+            ("large-destination", unit, large, PointF64::new(0.5,0.5)),
+        ] {
+            let t=PerspectiveTransform::from_point_f64(&source,&destination);
+            let q=t.transform(point);
+            println!("{name}|{}|{:016x}|{:016x}",t.print_coeffs(),q.x.to_bits(),q.y.to_bits());
+        }
+    }
     #[test] fn degenerate_quadrilaterals_print_complete_pinned_outputs() {
         let unit=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
         let collinear=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(2.0,0.0),PointF64::new(3.0,0.0)];
