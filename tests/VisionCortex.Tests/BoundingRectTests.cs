@@ -185,7 +185,7 @@ public sealed class BoundingRectTests
         }
         int RandomRange(int lower, int upper) => lower + (int)(NextRandom() % (uint)(upper - lower));
         var randomRects = new List<BoundingRect>();
-        for (var i = 0; i < 64; i++)
+        for (var i = 0; i < 128; i++)
         {
             var rect = BoundingRect.NewXYWH(RandomRange(-100, 100), RandomRange(-100, 100), RandomRange(-8, 24), RandomRange(-8, 24));
             randomRects.Add(rect);
@@ -206,7 +206,7 @@ public sealed class BoundingRectTests
             return wideRandomState;
         }
         var wideRects = new List<BoundingRect>();
-        for (var i = 0; i < 48; i++)
+        for (var i = 0; i < 96; i++)
         {
             var rect = new BoundingRect(unchecked((int)NextWideRandom()), unchecked((int)NextWideRandom()),
                 unchecked((int)NextWideRandom()), unchecked((int)NextWideRandom()));

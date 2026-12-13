@@ -43,7 +43,7 @@ fn main() {
 
     let mut rng = Lcg(0xB0A1D5 ^ 0x9E3779B97F4A7C15);
     let mut random_rects = Vec::new();
-    for i in 0..64 {
+    for i in 0..128 {
         let x = rng.range(-100, 100);
         let y = rng.range(-100, 100);
         let w = rng.range(-8, 24);
@@ -59,7 +59,7 @@ fn main() {
     }
     let mut wide_rng = Lcg(0xD1FF_E2E0_2026_1201);
     let mut wide_rects = Vec::new();
-    for i in 0..48 {
+    for i in 0..96 {
         let r = BoundingRect { left: wide_rng.next() as i32, top: wide_rng.next() as i32,
             right: wide_rng.next() as i32, bottom: wide_rng.next() as i32 };
         wide_rects.push(r);
