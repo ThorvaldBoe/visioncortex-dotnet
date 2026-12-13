@@ -31,9 +31,9 @@ public sealed class SummedAreaTable
     {
         if (topLeft.X > bottomRight.X || topLeft.Y > bottomRight.Y)
             throw new ArgumentException("Top left and bottom right points are invalid.");
-        var left = GetBottomRightSum(topLeft.X - 1, bottomRight.Y);
-        var up = GetBottomRightSum(bottomRight.X, topLeft.Y - 1);
-        var overlap = GetBottomRightSum(topLeft.X - 1, topLeft.Y - 1);
+        var left = GetBottomRightSum(RustArithmetic.SubtractI32(topLeft.X, 1), bottomRight.Y);
+        var up = GetBottomRightSum(bottomRight.X, RustArithmetic.SubtractI32(topLeft.Y, 1));
+        var overlap = GetBottomRightSum(RustArithmetic.SubtractI32(topLeft.X, 1), RustArithmetic.SubtractI32(topLeft.Y, 1));
         var total = GetBottomRightSum(bottomRight.X, bottomRight.Y);
         return RustArithmetic.SubtractU32(RustArithmetic.SubtractU32(RustArithmetic.AddU32(total, overlap), left), up);
     }
@@ -44,9 +44,16 @@ public sealed class SummedAreaTable
     }
     public double GetRegionMean(PointI32 topLeft, PointI32 bottomRight)
     {
-        var width = bottomRight.X - topLeft.X + 1;
-        var height = bottomRight.Y - topLeft.Y + 1;
-        return GetRegionMean(topLeft.X, topLeft.Y, width, height);
+        var width = RustArithmetic.AddI32(RustArithmetic.SubtractI32(bottomRight.X, topLeft.X), 1);
+        var height = RustArithmetic.AddI32(RustArithmetic.SubtractI32(bottomRight.Y, topLeft.Y), 1);
+        var x = unchecked((nuint)(nint)topLeft.X);
+        var y = unchecked((nuint)(nint)topLeft.Y);
+        var w = unchecked((nuint)(nint)width);
+        var h = unchecked((nuint)(nint)height);
+        var right = unchecked((int)(nint)RustArithmetic.SubtractNUInt(RustArithmetic.AddNUInt(x, w), 1));
+        var bottom = unchecked((int)(nint)RustArithmetic.SubtractNUInt(RustArithmetic.AddNUInt(y, h), 1));
+        var sum = GetRegionSum(topLeft, new(right, bottom));
+        return sum / (double)RustArithmetic.MultiplyNUInt(w, h);
     }
     public double GetRegionMean(int x, int y, int width, int height) => (double)GetRegionSum(x, y, width, height) / (width * (double)height);
 

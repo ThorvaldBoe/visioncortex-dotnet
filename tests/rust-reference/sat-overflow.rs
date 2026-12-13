@@ -1,6 +1,6 @@
 use std::fmt::Display;
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use visioncortex::{Color, ColorImage, SummedAreaTable};
+use visioncortex::{Color, ColorImage, PointI32, SummedAreaTable};
 
 fn capture<T: Display>(operation: impl FnOnce() -> T) -> String {
     match catch_unwind(AssertUnwindSafe(operation)) {
@@ -18,4 +18,12 @@ fn main() {
         let sat = SummedAreaTable::from_color_image(&image);
         sat.get_bot_right_sum(width as i32 - 1, 0)
     }));
+
+    let sat = SummedAreaTable::from_color_image(&ColorImage::new_w_h(1, 1));
+    println!("region-x-min={}", capture(|| sat.get_region_sum_top_left_bot_right(
+        PointI32::new(i32::MIN, 0), PointI32::new(0, 0))));
+    println!("region-y-min={}", capture(|| sat.get_region_sum_top_left_bot_right(
+        PointI32::new(0, i32::MIN), PointI32::new(0, 0))));
+    println!("region-mean-x-min={}", capture(|| sat.get_region_mean_top_left_bot_right(
+        PointI32::new(i32::MIN, 0), PointI32::new(0, 0))));
 }
