@@ -128,6 +128,31 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Matrix_inverse_nonfinite_pivot_interactions_match_pinned_bits()
+    {
+        static string Bits(Matrix? matrix)
+        {
+            if (matrix is null) return "none";
+            var values = new List<string>();
+            for (var row = 0; row < matrix.Rows; row++)
+            for (var column = 0; column < matrix.Columns; column++)
+                values.Add(unchecked((ulong)BitConverter.DoubleToInt64Bits(matrix.M[row, column])).ToString("x16", System.Globalization.CultureInfo.InvariantCulture));
+            return string.Join(',', values);
+        }
+
+        Assert.Equal("none", Bits(new Matrix(new[,] { { double.NaN, 1.0 }, { 0.0, 1.0 } }).Inverse()));
+        Assert.Equal("fff8000000000001,fff8000000000001,3fe0000000000000,0000000000000000",
+            Bits(new Matrix(new[,] { { 1.0, 2.0 }, { BitConverter.Int64BitsToDouble(unchecked((long)0xfff8000000000001)), 3.0 } }).Inverse()));
+        Assert.Equal("0000000000000000,0000000000000000,0000000000000000,3fe0000000000000",
+            Bits(new Matrix(new[,] { { double.PositiveInfinity, 1.0 }, { 1.0, 2.0 } }).Inverse()));
+        Assert.Equal("fff8000000000000,fff8000000000000,0000000000000000,0000000000000000",
+            Bits(new Matrix(new[,] { { 1.0, double.PositiveInfinity }, { 0.0, 1.0 } }).Inverse()));
+        Assert.Equal("none", Bits(new Matrix(new[,] { { -0.0, 0.0 }, { 0.0, 1.0 } }).Inverse()));
+        Assert.Equal("fff8000000000000,fff8000000000000,fff8000000000000,7ff0000000000000",
+            Bits(new Matrix(new[,] { { BitConverter.Int64BitsToDouble(1), 0.0 }, { 0.0, BitConverter.Int64BitsToDouble(1) } }).Inverse()));
+    }
+
+    [Fact]
     public void Matrix_debug_float_format_uses_rust_away_from_zero_decimal_ties()
     {
         Assert.Equal("Matrix([\n    [100000000000000.13],\n])", new Matrix(new[,] { { 100000000000000.125 } }).ToString());

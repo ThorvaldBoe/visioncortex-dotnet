@@ -75,7 +75,7 @@ public sealed class Matrix
         var n=Rows; var a=(double[,])M.Clone(); var inverse=Identity(n).M;
         for(var j=0;j<n;j++)
         {
-            var pivot=j; var best=-1.0;
+            var pivot=0; var best=-1.0;
             for(var i=j;i<n;i++) { var v=Math.Abs(a[i,j]); if(v>best){pivot=i;best=v;} }
             SwapRows(a,pivot,j); SwapRows(inverse,pivot,j);
             var divisor=a[j,j]; if(divisor==0.0)return null;

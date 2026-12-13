@@ -95,6 +95,25 @@ fn zero_output_dimensions_match_const_generic_matrix_behavior() {
     assert!(catch_unwind(AssertUnwindSafe(|| Matrix::<2, 0>::default()
         .dot_mm_small(&Matrix::<0, 2>::default()))).is_err());
 }
+
+#[test]
+fn inverse_nonfinite_pivot_interactions_match_exact_bits() {
+    fn emit(name: &str, matrix: Matrix<2, 2>) {
+        match matrix.inv() {
+            None => println!("{name}=none"),
+            Some(result) => println!("{name}={:016x},{:016x},{:016x},{:016x}",
+                result.m[0][0].to_bits(), result.m[0][1].to_bits(),
+                result.m[1][0].to_bits(), result.m[1][1].to_bits()),
+        }
+    }
+
+    emit("nan-first-pivot", Matrix::new([[f64::NAN, 1.0], [0.0, 1.0]]));
+    emit("nan-second-row", Matrix::new([[1.0, 2.0], [f64::from_bits(0xfff8000000000001), 3.0]]));
+    emit("infinite-diagonal", Matrix::new([[f64::INFINITY, 1.0], [1.0, 2.0]]));
+    emit("infinite-off-diagonal", Matrix::new([[1.0, f64::INFINITY], [0.0, 1.0]]));
+    emit("negative-zero-pivot", Matrix::new([[-0.0, 0.0], [0.0, 1.0]]));
+    emit("subnormal-diagonal", Matrix::new([[f64::from_bits(1), 0.0], [0.0, f64::from_bits(1)]]));
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable
