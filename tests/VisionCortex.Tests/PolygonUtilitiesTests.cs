@@ -1,5 +1,6 @@
 using VisionCortex;
 using VisionCortex.PolyPartition;
+using System.Globalization;
 using Xunit;
 
 namespace VisionCortex.Tests;
@@ -38,14 +39,20 @@ public sealed class PolygonUtilitiesTests
         Assert.Null(edges.GetEdgeCopy(nuint.MaxValue));
         Assert.Equal((nuint)1, edges.Len());
         var vertex = new MonotoneVertex { PreviousUSize = nuint.MaxValue, NextUSize = nuint.MaxValue };
+        var state = new DPState { Visible = true, Weight = 1.5, BestVertexUSize = nuint.MaxValue };
+        var diagonal = new Diagonal(nuint.MaxValue, (nuint)0);
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "utility-usize.snap")).Replace("\r\n", "\n");
         var actual = $"vertex={vertex.PreviousUSize}:{vertex.NextUSize}\nlen={edges.Len()};copy={copy.IndexUSize};same=Ok({same.FoundIndex});missing=Err({missing.InsertIndex});lower={edges.LowerBoundUSize(new(0, new(1, 0), new(1, 1)))}\n";
+        actual += $"dp={state.Visible.ToString().ToLowerInvariant()}:{state.Weight.ToString(CultureInfo.InvariantCulture)}:{state.BestVertexUSize};diagonal={diagonal.Index1USize}:{diagonal.Index2USize}\n";
         Assert.Equal(fixture, actual);
         Assert.Equal(nuint.MaxValue, vertex.PreviousUSize);
         Assert.Equal(nuint.MaxValue, vertex.NextUSize);
         Assert.Throws<OverflowException>(() => _ = vertex.Previous);
         Assert.Throws<OverflowException>(() => _ = vertex.Next);
+        Assert.Throws<OverflowException>(() => _ = state.BestVertex);
+        Assert.Equal(nuint.MaxValue, diagonal.Index1USize);
+        Assert.Throws<OverflowException>(() => _ = diagonal.Index1);
     }
 
     [Fact]

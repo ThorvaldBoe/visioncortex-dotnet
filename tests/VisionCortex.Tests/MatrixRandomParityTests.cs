@@ -48,7 +48,9 @@ public sealed class MatrixRandomParityTests
                 values[dimension - 1, dimension - 1] += Math.ScaleB(1.0, -40);
             }
 
-            var inverse = new Matrix(values).Inverse();
+            var matrix = new Matrix(values);
+            Assert.Equal(((nuint)dimension,(nuint)dimension),matrix.DimensionsUSize);
+            var inverse = matrix.Inverse();
             var inverseBits = inverse is null ? "none" : Bits(inverse.M.Cast<double>());
             lines.Add($"case={caseIndex:000}|n={dimension}|input={Bits(values.Cast<double>())}|inverse={inverseBits}");
         }

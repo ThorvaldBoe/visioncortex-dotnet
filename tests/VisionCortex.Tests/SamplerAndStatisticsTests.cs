@@ -48,7 +48,7 @@ public sealed class SamplerAndStatisticsTests
         Assert.Equal(1,sampler.Sample(1,1,2,2));
 
         var tiny=BinaryImage.FromString("*-\n-*\n");
-        Assert.Equal("**--\n--**\n",BinaryImageSampler.ResampleImage(tiny,4,2).ToString());
+        Assert.Equal("**--\n--**\n",BinaryImageSampler.ResampleImage(tiny,(nuint)4,(nuint)2).ToString());
         Assert.Equal("**-\n--*\n",BinaryImageSampler.ResampleImage(tiny,3,2).ToString());
     }
 

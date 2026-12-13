@@ -56,6 +56,7 @@ public sealed class Matrix
     public double[,] M { get; }
     public int Rows => M.GetLength(0);
     public int Columns => M.GetLength(1);
+    public (nuint Rows,nuint Columns) DimensionsUSize => ((nuint)Rows,(nuint)Columns);
     public Matrix(int rows, int columns)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(rows);

@@ -4,12 +4,26 @@ namespace VisionCortex.PolyPartition;
 
 public sealed class DPState
 {
+    private nuint? _bestVertex;
     public bool Visible { get; set; }
     public double Weight { get; set; }
-    public int? BestVertex { get; set; }
+    public int? BestVertex
+    {
+        get => _bestVertex is { } index ? checked((int)index) : null;
+        set => _bestVertex = value is { } index ? checked((nuint)index) : null;
+    }
+    public nuint? BestVertexUSize { get => _bestVertex; set => _bestVertex = value; }
 }
 
-public readonly record struct Diagonal(int Index1, int Index2);
+public readonly record struct Diagonal
+{
+    public nuint Index1USize { get; }
+    public nuint Index2USize { get; }
+    public int Index1 => checked((int)Index1USize);
+    public int Index2 => checked((int)Index2USize);
+    public Diagonal(int index1,int index2) : this(checked((nuint)index1),checked((nuint)index2)) { }
+    public Diagonal(nuint index1,nuint index2) => (Index1USize,Index2USize)=(index1,index2);
+}
 
 /// <summary>Minimum diagonal-length triangulation using VisionCortex's dynamic program.</summary>
 public static class OptimalTriangulation

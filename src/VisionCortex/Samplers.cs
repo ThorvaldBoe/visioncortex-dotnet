@@ -59,6 +59,12 @@ public sealed class BinaryImageSampler : ISampler
     public static BinaryImage ResampleSquareImage(BinaryImage image,BoundingRect crop,nuint newSize) =>
         ResampleSquareImage(image,crop,MaterializeSquareSize(newSize));
     public static BinaryImage ResampleImage(BinaryImage image,int width,int height)=>ResampleImageWithCrop(image,default,width,height);
+    public static BinaryImage ResampleImage(BinaryImage image,nuint width,nuint height)=>ResampleImageWithCrop(image,default,width,height);
+    public static BinaryImage ResampleImageWithCrop(BinaryImage image,BoundingRect crop,nuint width,nuint height)
+    {
+        var (materializedWidth,materializedHeight)=MaterializeDimensions(width,height);
+        return ResampleImageWithCrop(image,crop,materializedWidth,materializedHeight);
+    }
     public static BinaryImage ResampleImageWithCrop(BinaryImage image,BoundingRect crop,int width,int height)
     {
         var result=new BinaryImage(width,height);
@@ -82,6 +88,11 @@ public sealed class BinaryImageSampler : ISampler
     {
         _=RustArithmetic.MultiplyNUInt(size,size);
         return checked((int)size);
+    }
+    private static (int Width,int Height) MaterializeDimensions(nuint width,nuint height)
+    {
+        _=RustArithmetic.MultiplyNUInt(width,height);
+        return (checked((int)width),checked((int)height));
     }
 }
 

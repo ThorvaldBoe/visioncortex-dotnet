@@ -6,6 +6,8 @@ public sealed class SummedAreaTable
     private readonly uint[] _sums;
     public int Width { get; }
     public int Height { get; }
+    public nuint WidthUSize => (nuint)Width;
+    public nuint HeightUSize => (nuint)Height;
     public IReadOnlyList<uint> Sums => _sums;
 
     private SummedAreaTable(int width, int height, uint[] sums) { Width = width; Height = height; _sums = sums; }

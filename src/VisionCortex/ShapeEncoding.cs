@@ -66,6 +66,11 @@ public sealed class ShapeEncoding
         var i=0;foreach(var p in new SpiralWalker(size))image.SetPixel(p.X,p.Y,bits[i+++offset]);
         return image;
     }
+    public static BinaryImage BitsToBinaryImageWithLimit(IReadOnlyList<bool> bits,nuint limit)
+    {
+        if(limit>(nuint)bits.Count)throw new ArgumentOutOfRangeException(nameof(limit));
+        return BitsToBinaryImageWithLimit(bits,(int)limit);
+    }
 
     public List<bool> Bits()
     {
