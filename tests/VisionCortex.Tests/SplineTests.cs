@@ -5,6 +5,29 @@ namespace VisionCortex.Tests;
 public sealed class SplineTests
 {
     [Fact]
+    public void Open_and_closed_smoothing_and_fit_chains_match_pinned_rust_bits()
+    {
+        var cases = new (string Name, PointF64[] Points, bool Closed)[]
+        {
+            ("open-straight", [new(0, 0), new(2, 0), new(4, 0), new(6, 0)], false),
+            ("open-corners", [new(0, 0), new(3, 0), new(3, 3), new(8, 3), new(8, 8)], false),
+            ("open-duplicates", [new(0, 0), new(0, 0), new(3, 0), new(3, 3), new(6, 3)], false),
+            ("closed-square", [new(0, 0), new(6, 0), new(6, 6), new(0, 6), new(0, 0)], true),
+            ("closed-concave", [new(0, 0), new(8, 0), new(8, 3), new(4, 3), new(4, 8), new(0, 8), new(0, 0)], true),
+        };
+        var output = new List<string>();
+        foreach (var item in cases)
+        {
+            EmitSmooth($"{item.Name}-low", item.Points, item.Closed, .6, 8, 1, output);
+            EmitSmooth($"{item.Name}-high", item.Points, item.Closed, 1.5, 4, 2, output);
+        }
+
+        var actual = string.Join("\n", output) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Spline", "smooth-full-output.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Flo_curves_031_complete_fit_chains_match_pinned_rust_bits()
     {
         var output = new List<string>();
@@ -83,6 +106,26 @@ public sealed class SplineTests
         var curves=SubdivideSmooth.FitPointsWithBeziers(points,error);
         output.Add($"[{name}]");output.Add($"curves={curves.Length}");
         foreach(var curve in curves) output.AddRange(curve.Select(Format));
+    }
+
+    private static void EmitSmooth(string name, PointF64[] points, bool closed, double threshold, double outset, double segment, List<string> output)
+    {
+        var path = new PathF64(points);
+        var corners = SubdivideSmooth.FindCorners(path, threshold, closed);
+        var splices = SubdivideSmooth.FindSplicePoints(path, threshold, closed);
+        output.Add($"[{name}] corners={Flags(corners)} splices={Flags(splices)}");
+        var smooth = new bool[corners.Count];
+        foreach (var mode in new[] { "corners", "smooth" })
+        {
+            IReadOnlyList<bool> mask = mode == "corners" ? corners : smooth;
+            var result = SubdivideSmooth.SubdivideKeepCorners(path, mask, outset, segment, closed);
+            output.Add($"subdivide-{mode} done={result.Done.ToString().ToLowerInvariant()} corners={Flags(result.Corners)} points={result.Path.Path.Count}{string.Concat(result.Path.Path.Select(FormatPair))}");
+        }
+        var curves = SubdivideSmooth.FitPointsWithBeziers(points, 1.5);
+        output.Add($"fit curves={curves.Length}");
+        foreach (var curve in curves)
+        foreach (var point in curve)
+            output.Add($"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16} {unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}");
     }
 
     private static string Format(PointF64 point)=>

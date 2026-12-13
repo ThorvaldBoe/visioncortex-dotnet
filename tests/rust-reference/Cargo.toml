@@ -181,6 +181,10 @@ name = "polygon-outcomes"
 path = "polygon-outcomes.rs"
 
 [[bin]]
+name = "smooth-full-output"
+path = "smooth-full-output.rs"
+
+[[bin]]
 name = "path-grid-cases"
 path = "path-grid-cases.rs"
 
