@@ -95,6 +95,15 @@ fn main() {
         println!("megapixel-frame depth={depth}\n{}", Shape::erode_interior(&megapixel_frame, depth));
     }
 
+    for (width, height) in [(usize::MAX, 0), (0, usize::MAX)] {
+        let empty = BinaryImage::new_w_h(width, height);
+        println!("native-empty={width}x{height}");
+        for depth in [0usize, 1, usize::MAX] {
+            let eroded = Shape::erode_interior(&empty, depth);
+            println!("native-empty depth={depth} dims={}x{}", eroded.width, eroded.height);
+        }
+    }
+
     for (width, height) in [(0, 0), (0, 5), (6, 0), (1, 1), (1, 9), (9, 1), (2, 13), (13, 2), (3, 3), (4, 7), (7, 4), (17, 11), (41, 5), (5, 41)] {
         let mut generated = BinaryImage::new_w_h(width, height);
         let mut state = 0xC0FF_EE11u32 ^ width as u32 ^ ((height as u32) << 16);

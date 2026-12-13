@@ -66,7 +66,9 @@ public sealed partial class Shape
 
     public static BinaryImage ErodeInterior(BinaryImage image, nuint depth)
     {
-        var bin=image.CopyPixels();var keep=new bool[bin.Length];var width=image.Width;var height=image.Height;
+        var bin=image.CopyPixels();
+        if(bin.Length==0)return new BinaryImage(image.WidthUSize,image.HeightUSize);
+        var keep=new bool[bin.Length];var width=image.Width;var height=image.Height;
         for(nuint layer=0;layer<depth;layer++)
         {
             var boundary=new bool[bin.Length];var any=false;
