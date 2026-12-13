@@ -119,6 +119,53 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Diagonal_touching_pixels_pin_component_order_and_the_eight_connected_contour()
+    {
+        var image = BinaryImage.FromString("*-\n-*");
+        var fourConnected = image.ToClusters(diagonal: false);
+        Assert.Equal(2, fourConnected.Count);
+        Assert.Equal(new[] { new PointI32(0,0) }, fourConnected[0].Points);
+        Assert.Equal(new[] { new PointI32(1,1) }, fourConnected[1].Points);
+        Assert.Equal(new[] { new PointI32(0,0), new(1,0), new(1,1), new(0,1), new(0,0) },
+            Assert.IsType<CompoundPathElement.IntegerPath>(fourConnected[0].ToCompoundPath().Paths[0]).Value.Path);
+        Assert.Equal(new[] { new PointI32(1,1), new(2,1), new(2,2), new(1,2), new(1,1) },
+            Assert.IsType<CompoundPathElement.IntegerPath>(fourConnected[1].ToCompoundPath().Paths[0]).Value.Path);
+
+        var eightConnected = image.ToClusters(diagonal: true);
+        Assert.Single(eightConnected.Items);
+        Assert.Equal(new[] { new PointI32(0,0), new(1,1) }, eightConnected[0].Points);
+        Assert.Equal(new[]
+        {
+            new PointI32(0,0), new(1,0), new(1,1), new(2,1), new(2,2), new(1,2), new(1,0), new(0,0),
+        }, Assert.IsType<CompoundPathElement.IntegerPath>(eightConnected[0].ToCompoundPath().Paths[0]).Value.Path);
+    }
+
+    [Fact]
+    public void Corner_touching_enclosed_hole_keeps_both_pinned_contours()
+    {
+        var image = new BinaryImage(7, 7);
+        for (var y = 1; y < 6; y++)
+        for (var x = 1; x < 6; x++)
+            if (x < 2 || x >= 5 || y < 2 || y >= 5) image.SetPixel(x, y, true);
+        image.SetPixel(1, 1, false);
+
+        var cluster = Assert.Single(image.ToClusters(diagonal: false).Items);
+        var none = cluster.ToCompoundPath(PathSimplifyMode.None);
+        Assert.Equal(2, none.Paths.Count);
+        Assert.Equal(new[] { new PointI32(2,1), new(6,1), new(6,6), new(1,6), new(1,2), new(2,2), new(2,1) },
+            Assert.IsType<CompoundPathElement.IntegerPath>(none.Paths[0]).Value.Path);
+        Assert.Equal(new[] { new PointI32(2,2), new(2,5), new(5,5), new(5,2), new(2,2) },
+            Assert.IsType<CompoundPathElement.IntegerPath>(none.Paths[1]).Value.Path);
+
+        var polygon = cluster.ToCompoundPath(PathSimplifyMode.Polygon);
+        Assert.Equal(2, polygon.Paths.Count);
+        Assert.Equal(new[] { new PointI32(2,1), new(6,1), new(6,6), new(1,6), new(2,1) },
+            Assert.IsType<CompoundPathElement.IntegerPath>(polygon.Paths[0]).Value.Path);
+        Assert.Equal(new[] { new PointI32(2,2), new(2,5), new(5,5), new(5,2), new(2,2) },
+            Assert.IsType<CompoundPathElement.IntegerPath>(polygon.Paths[1]).Value.Path);
+    }
+
+    [Fact]
     public void Shape_rasterizers_match_pinned_circle_ellipse_and_rounded_rect_fixtures()
     {
         Assert.Equal("***\n***\n***\n", Shape.Circle(3, 3).Image.ToString());

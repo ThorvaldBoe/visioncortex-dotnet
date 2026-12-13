@@ -40,6 +40,15 @@ fn emit(name: &str, path: &visioncortex::CompoundPath, out: &mut String) {
     }
 }
 
+fn emit_diagonal_case(name: &str, image: &BinaryImage, diagonal: bool, out: &mut String) {
+    let clusters = image.to_clusters(diagonal);
+    writeln!(out, "[{name}] clusters={}", clusters.len()).unwrap();
+    for (index, cluster) in clusters.iter().enumerate() {
+        writeln!(out, "cluster={index} size={} rect={},{},{},{}", cluster.size(), cluster.rect.left, cluster.rect.top, cluster.rect.right, cluster.rect.bottom).unwrap();
+        emit(&format!("{name}-{index}"), &cluster.to_compound_path(PathSimplifyMode::None, 0.0, 0.0, 0, 0.0), out);
+    }
+}
+
 fn main() {
     let image = image();
     let cluster = image.to_clusters(false).clusters.remove(0);
@@ -58,5 +67,18 @@ fn main() {
     let offset = PointI32 { x: -3, y: 5 };
     emit("notch-none", &Cluster::image_to_compound_path(&offset, &notch, PathSimplifyMode::None, 0.0, 0.0, 0, 0.0), &mut out);
     emit("notch-polygon", &Cluster::image_to_compound_path(&offset, &notch, PathSimplifyMode::Polygon, 0.0, 0.0, 0, 0.0), &mut out);
+    let diagonal = BinaryImage::from_string("*-\n-*");
+    emit_diagonal_case("diagonal-four", &diagonal, false, &mut out);
+    emit_diagonal_case("diagonal-eight", &diagonal, true, &mut out);
+    let mut corner_touch = BinaryImage::new_w_h(7, 7);
+    for y in 1..6 {
+        for x in 1..6 {
+            if !(2..5).contains(&x) || !(2..5).contains(&y) { corner_touch.set_pixel(x, y, true); }
+        }
+    }
+    corner_touch.set_pixel(1, 1, false);
+    let corner_cluster = corner_touch.to_clusters(false).clusters.remove(0);
+    emit("corner-touch-none", &corner_cluster.to_compound_path(PathSimplifyMode::None, 0.0, 0.0, 0, 0.0), &mut out);
+    emit("corner-touch-polygon", &corner_cluster.to_compound_path(PathSimplifyMode::Polygon, 0.0, 0.0, 0, 0.0), &mut out);
     print!("{out}");
 }
