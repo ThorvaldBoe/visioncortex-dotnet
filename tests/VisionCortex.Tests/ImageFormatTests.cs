@@ -13,6 +13,11 @@ public sealed class ImageFormatTests
             try { call(); return "returned"; }
             catch (Exception) { return "panic"; }
         }
+        static string CaptureValue(Func<string> call)
+        {
+            try { return call(); }
+            catch (Exception) { return "panic"; }
+        }
         var binary = new BinaryImage((nuint)2,(nuint)2);
         Assert.Equal((nuint)2,BinaryImage.NewWH((nuint)2,(nuint)2).WidthUSize);
         Assert.Equal(BinaryImage.NewWH(4,4).ToString(),BinaryImage.NewWH((nuint)4,(nuint)4).ToString());
@@ -25,13 +30,39 @@ public sealed class ImageFormatTests
         color.SetPixelAt((nuint)0,new Color(1,2,3,4));
         var emptyBinary = new BinaryImage(nuint.MaxValue,0).Clone();
         var emptyColor = new ColorImage(0,nuint.MaxValue);
+        var scalar = new ScalarField<ushort>((nuint)3, (nuint)2);
+        scalar.SetPixel((nuint)1, (nuint)1, 514);
+        scalar.SetPixel((nuint)3, (nuint)0, 73);
+        scalar.SetPixel(nuint.MaxValue, (nuint)0, 99);
+        var emptyScalar = new ScalarField<byte>(nuint.MaxValue, 0);
+        var emptyMono = new MonoImage(nuint.MaxValue, 0);
+        Assert.Equal(nuint.MaxValue, emptyScalar.WidthUSize);
+        Assert.Equal((nuint)0, emptyScalar.HeightUSize);
+        Assert.Equal(nuint.MaxValue, emptyMono.WidthUSize);
+        Assert.Equal((nuint)0, emptyMono.HeightUSize);
+        var emptyScalarAccess = Capture(() => emptyScalar.GetPixel((nuint)0, (nuint)0));
+        var emptyMonoAccess = Capture(() => emptyMono.GetPixel((nuint)0, (nuint)0));
+        var overflowingScalar = new ScalarField<byte>((nuint)1, (nuint)1);
+        overflowingScalar.SetPixel((nuint)0, (nuint)0, 5);
+        var scalarOverflowGet = CaptureValue(() => overflowingScalar.GetPixel(nuint.MaxValue, (nuint)1).ToString());
+        var scalarOverflowSet = Capture(() => overflowingScalar.SetPixel(nuint.MaxValue, (nuint)1, 9));
         Assert.False(emptyBinary.GetPixelSafe(0,0));
         Assert.Null(emptyColor.GetPixelSafe(0,0));
         var actual = $"binary={binary.WidthUSize}x{binary.HeightUSize};pixels={Bool(binary.GetPixel((nuint)1,(nuint)1))},{Bool(binary.GetPixel((nuint)1,(nuint)0))},{Bool(binary.GetPixel((nuint)0,(nuint)0))};invalid={Capture(()=>binary.GetPixel(nuint.MaxValue,0))};invalid_set={Capture(()=>binary.SetPixelIndex(nuint.MaxValue,true))}\n" +
             $"color={color.WidthUSize}x{color.HeightUSize};pixels={Format(color.GetPixel((nuint)1,(nuint)0))},{Format(color.GetPixelAt((nuint)0))};invalid={Capture(()=>color.GetPixelAt(nuint.MaxValue))}\n" +
-            $"empty-binary={emptyBinary.WidthUSize}x{emptyBinary.HeightUSize};empty-color={emptyColor.WidthUSize}x{emptyColor.HeightUSize}\n";
+            $"empty-binary={emptyBinary.WidthUSize}x{emptyBinary.HeightUSize};empty-color={emptyColor.WidthUSize}x{emptyColor.HeightUSize}\n" +
+            $"scalar=alias:{scalar.GetPixel((nuint)3,(nuint)0)};row:{scalar.GetPixel((nuint)0,(nuint)1)};stored:{scalar.GetPixel((nuint)1,(nuint)1)};default:{scalar.GetPixel((nuint)0,(nuint)0)}\n" +
+            $"scalar-empty-access={emptyScalarAccess}\n" +
+            $"mono-empty-access={emptyMonoAccess}\n" +
+            $"scalar-overflow=get:{scalarOverflowGet};set:{scalarOverflowSet};value={overflowingScalar.GetPixel((nuint)0,(nuint)0)}\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Images","usize.snap")).Replace("\r\n","\n");
-        Assert.Equal(fixture,actual+actual);
+        var fixtureLines = fixture.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+#if DEBUG
+        var expected = string.Join('\n', fixtureLines.Take(7)) + "\n";
+#else
+        var expected = string.Join('\n', fixtureLines.Skip(7).Take(7)) + "\n";
+#endif
+        Assert.Equal(expected,actual);
         Assert.Equal(Shape.Circle(7,5).Image.ToString(),Shape.Circle((nuint)7,(nuint)5).Image.ToString());
         Assert.Equal(Shape.Ellipse(7,5).Image.ToString(),Shape.Ellipse((nuint)7,(nuint)5).Image.ToString());
         static string Format(Color value) => $"{value.R},{value.G},{value.B},{value.A}";

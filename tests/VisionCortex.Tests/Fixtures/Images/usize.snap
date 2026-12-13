@@ -1,6 +1,14 @@
 binary=2x2;pixels=true,true,false;invalid=panic;invalid_set=panic
 color=2x1;pixels=7,8,9,10,1,2,3,4;invalid=panic
 empty-binary=18446744073709551615x0;empty-color=0x18446744073709551615
+scalar=alias:73;row:73;stored:514;default:0
+scalar-empty-access=panic
+mono-empty-access=panic
+scalar-overflow=get:panic;set:panic;value=5
 binary=2x2;pixels=true,true,false;invalid=panic;invalid_set=panic
 color=2x1;pixels=7,8,9,10,1,2,3,4;invalid=panic
 empty-binary=18446744073709551615x0;empty-color=0x18446744073709551615
+scalar=alias:73;row:73;stored:514;default:0
+scalar-empty-access=panic
+mono-empty-access=panic
+scalar-overflow=get:5;set:returned;value=9

@@ -1,11 +1,14 @@
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use visioncortex::{BinaryImage, Color, ColorImage};
+use visioncortex::{BinaryImage, Color, ColorImage, MonoImage, ScalarField};
 
 fn capture(action: impl FnOnce()) -> String {
     catch_unwind(AssertUnwindSafe(action)).map(|_| "returned".to_owned()).unwrap_or_else(|_| "panic".to_owned())
 }
 
 fn color(value: Color) -> String { format!("{},{},{},{}",value.r,value.g,value.b,value.a) }
+fn capture_value(action: impl FnOnce() -> String) -> String {
+    catch_unwind(AssertUnwindSafe(action)).unwrap_or_else(|_| "panic".to_owned())
+}
 
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
@@ -23,4 +26,20 @@ fn main() {
     let empty_binary=BinaryImage::new_w_h(usize::MAX,0);
     let empty_color=ColorImage::new_w_h(0,usize::MAX);
     println!("empty-binary={}x{};empty-color={}x{}",empty_binary.width,empty_binary.height,empty_color.width,empty_color.height);
+
+    let mut scalar=ScalarField::<u16>::new_w_h(3,2);
+    scalar.set_pixel(1,1,514);
+    scalar.set_pixel(3,0,73); // x == width aliases the next row through linear indexing.
+    scalar.set_pixel(usize::MAX,0,99); // failed Field::replace is ignored by set_pixel.
+    println!("scalar=alias:{};row:{};stored:{};default:{}",scalar.get_pixel(3,0),scalar.get_pixel(0,1),scalar.get_pixel(1,1),scalar.get_pixel(0,0));
+    let empty=ScalarField::<u8>::new_w_h(usize::MAX,0);
+    println!("scalar-empty-access={}",capture(|| { empty.get_pixel(0,0); }));
+    let mono=MonoImage::new_w_h(usize::MAX,0);
+    println!("mono-empty-access={}",capture(|| { mono.get_pixel(0,0); }));
+
+    let mut overflowing=ScalarField::<u8>::new_w_h(1,1);
+    overflowing.set_pixel(0,0,5);
+    let get=capture_value(|| overflowing.get_pixel(usize::MAX,1).to_string());
+    let set=capture(|| overflowing.set_pixel(usize::MAX,1,9));
+    println!("scalar-overflow=get:{get};set:{set};value={}",overflowing.get_pixel(0,0));
 }

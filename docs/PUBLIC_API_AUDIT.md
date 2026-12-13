@@ -37,6 +37,8 @@ Path and spline APIs now expose native-sized length metadata through `LengthUSiz
 
 `BinaryImage` and `ColorImage` expose `WidthUSize`/`HeightUSize`, native-sized constructors backed by native-width metadata, and `nuint` pixel-coordinate/index accessors. Zero-area images preserve dimensions such as `usize::MAX × 0`; row-major bytes and invalid get/set access behavior, including `SetPixelIndex(usize::MAX)`, match the exact-source `run-image-usize.ps1` fixture in both Rust profiles.
 
+`ScalarField<T>` and `MonoImage` now expose native-sized constructors, dimension metadata, and `nuint` pixel accessors while using the shared `Field<T>` index/replacement behavior. The extended exact-source image-usize fixture checks row-major access, Rust's linear-index aliasing when `x == width`, ignored out-of-range `set_pixel`, empty maximum-width construction/access, and Debug overflow versus Release wrapping for native coordinate arithmetic.
+
 Native-sized image construction is also available through `NewWH(nuint, nuint)`. Binary image `Uncrop` and `Shape.Circle`/`Shape.Ellipse` accept `nuint` dimensions, preserving the source `usize` signatures for those public operations.
 
 `IColorType<T>.Channel(nuint)` preserves Rust's `usize` channel selector and returns no channel for indices outside RGBA, including `usize::MAX`.

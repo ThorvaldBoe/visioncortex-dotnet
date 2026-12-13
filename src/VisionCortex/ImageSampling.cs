@@ -3,29 +3,58 @@ namespace VisionCortex;
 /// <summary>Scalar row-major image from VisionCortex's generic ScalarField.</summary>
 public class ScalarField<T> where T : new()
 {
-    private readonly T[] _data;
-    public int Width { get; }
-    public int Height { get; }
+    private readonly Field<T> _field;
+    public int Width => checked((int)_field.WidthUSize);
+    public int Height => checked((int)_field.HeightUSize);
+    public nuint WidthUSize => _field.WidthUSize;
+    public nuint HeightUSize => _field.HeightUSize;
+
+    public ScalarField() : this((nuint)0, (nuint)0) { }
+
     public ScalarField(int width, int height)
+        : this(CheckedDimension(width, nameof(width)), CheckedDimension(height, nameof(height))) { }
+
+    public ScalarField(nuint width, nuint height)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(width);
-        ArgumentOutOfRangeException.ThrowIfNegative(height);
-        Width = width; Height = height;
-        _data = new T[checked(width * height)];
-        for (var i = 0; i < _data.Length; i++) _data[i] = new T();
+        _field = Field<T>.WithDefault<T>(width, height);
     }
+
     public static ScalarField<T> NewWH(int width, int height) => new(width, height);
-    public T GetPixel(int x, int y) => _data[Index(x, y)];
-    public void SetPixel(int x, int y, T value) => _data[Index(x, y)] = value;
-    private int Index(int x, int y)
+    public static ScalarField<T> NewWH(nuint width, nuint height) => new(width, height);
+
+    public T GetPixel(int x, int y) => GetPixel(CheckedCoordinate(x), CheckedCoordinate(y));
+    public T GetPixel(nuint x, nuint y)
     {
-        if ((uint)x >= (uint)Width || (uint)y >= (uint)Height) throw new IndexOutOfRangeException("Pixel coordinates are outside the image.");
-        return checked(y * Width + x);
+        if (!_field.TryPeek(_field.IndexAt(x, y), out var value))
+            throw new IndexOutOfRangeException("Pixel coordinates are outside the image.");
+        return value;
+    }
+
+    public void SetPixel(int x, int y, T value) => SetPixel(CheckedCoordinate(x), CheckedCoordinate(y), value);
+    public void SetPixel(nuint x, nuint y, T value) => _field.Replace(_field.IndexAt(x, y), value);
+
+    private static nuint CheckedDimension(int value, string parameterName)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(value, parameterName);
+        return (nuint)value;
+    }
+
+    private static nuint CheckedCoordinate(int value)
+    {
+        if (value < 0) throw new IndexOutOfRangeException("Pixel coordinates are outside the image.");
+        return (nuint)value;
     }
 }
 
 /// <summary>16-bit single-channel image used for run-width maps.</summary>
-public sealed class MonoImage(int width, int height) : ScalarField<ushort>(width, height);
+public sealed class MonoImage : ScalarField<ushort>
+{
+    public MonoImage() { }
+    public MonoImage(int width, int height) : base(width, height) { }
+    public MonoImage(nuint width, nuint height) : base(width, height) { }
+    public new static MonoImage NewWH(int width, int height) => new(width, height);
+    public new static MonoImage NewWH(nuint width, nuint height) => new(width, height);
+}
 
 public static class ImageSampling
 {
