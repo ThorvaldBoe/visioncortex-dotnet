@@ -455,6 +455,28 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Perspective_transform_near_zero_projective_denominators_match_pinned_bits()
+    {
+        PointF64[] source = [new(0, 0), new(1, 0), new(1, 1), new(0, 1)];
+        const double g = -0.4999995;
+        var firstDenominator = 1.0 + g;
+        var cornerDenominator = 1.0 + 2.0 * g;
+        PointF64[] destination = [
+            new(0, 0), new(1.0 / firstDenominator, 0),
+            new(1.0 / cornerDenominator, 1.0 / cornerDenominator),
+            new(0, 1.0 / firstDenominator)];
+        var transform = PerspectiveTransform.FromPointF64(source, destination);
+        Assert.Equal("[1.0009667585, -0.0002371039, -0.0001288299, 0.000296341, 0.9999676551, 0.000201075, -0.4996621955, -0.500304362]", transform.PrintCoeffs());
+
+        var positive = transform.Transform(new(1, 1));
+        Assert.Equal("40dd380257ffbf9e|40dd36fe8c33dc38",
+            $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(positive.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(positive.Y)):x16}");
+        var negative = transform.Transform(new(1.0001, 1.0001));
+        Assert.Equal("c0cd5df1ca6aa0bc|c0cd5cec9d145cde",
+            $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(negative.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(negative.Y)):x16}");
+    }
+
+    [Fact]
     public void Polar_conversion_uses_radians_and_preserves_radius()
     {
         var p = new PointF64(3,4);

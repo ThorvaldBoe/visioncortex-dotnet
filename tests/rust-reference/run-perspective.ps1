@@ -116,6 +116,22 @@ mod numeric {
         let point=transform.transform(PointF64::new(5e-151,5e-151));
         println!("tiny-source|{}|{:016x}|{:016x}",transform.print_coeffs(),point.x.to_bits(),point.y.to_bits());
     }
+    #[test] fn near_zero_projective_denominators_pin_exact_outputs() {
+        let source=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
+        let g=-0.4999995;
+        let d1=1.0+g;
+        let d2=1.0+2.0*g;
+        let destination=[PointF64::new(0.0,0.0),PointF64::new(1.0/d1,0.0),PointF64::new(1.0/d2,1.0/d2),PointF64::new(0.0,1.0/d1)];
+        let transform=PerspectiveTransform::from_point_f64(&source,&destination);
+        let expected="[1.0009667585, -0.0002371039, -0.0001288299, 0.000296341, 0.9999676551, 0.000201075, -0.4996621955, -0.500304362]";
+        assert_eq!(transform.print_coeffs(), expected);
+        for (name, point) in [("near-zero-positive",PointF64::new(1.0,1.0)),("near-zero-negative",PointF64::new(1.0001,1.0001))] {
+            let result=transform.transform(point);
+            if name=="near-zero-positive" { assert_eq!([result.x.to_bits(),result.y.to_bits()],[0x40dd380257ffbf9e,0x40dd36fe8c33dc38]); }
+            if name=="near-zero-negative" { assert_eq!([result.x.to_bits(),result.y.to_bits()],[0xc0cd5df1ca6aa0bc,0xc0cd5cec9d145cde]); }
+            println!("{name}|{}|{:016x}|{:016x}",transform.print_coeffs(),result.x.to_bits(),result.y.to_bits());
+        }
+    }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
