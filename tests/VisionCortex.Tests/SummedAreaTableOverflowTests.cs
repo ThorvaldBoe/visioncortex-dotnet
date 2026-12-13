@@ -38,6 +38,12 @@ public sealed class SummedAreaTableOverflowTests
         var actual = string.Join('\n', new[]
         {
             $"sum-x-cast-wrap={Capture(() => table.GetRegionSum(wrap, 0, 1, 1))}",
+            $"sum-x-i32-min-cast={Capture(() => table.GetRegionSum((nuint)1 << 31, 0, 1, 1))}",
+            $"sum-x-i32-max-add={Capture(() => table.GetRegionSum(((nuint)1 << 31) - 1, 0, 1, 1))}",
+            $"sum-y-i32-min-cast={Capture(() => table.GetRegionSum(0, (nuint)1 << 31, 1, 1))}",
+            $"sum-y-i32-max-add={Capture(() => table.GetRegionSum(0, ((nuint)1 << 31) - 1, 1, 1))}",
+            $"sum-width-cast-wrap={Capture(() => table.GetRegionSum(0, 0, wrap + 1, 1))}",
+            $"sum-height-cast-wrap={Capture(() => table.GetRegionSum(0, 0, 1, wrap + 1))}",
             $"sum-max-cast={Capture(() => table.GetRegionSum(nuint.MaxValue, 0, 1, 1))}",
             $"sum-add-wrap={Capture(() => table.GetRegionSum(nuint.MaxValue, 0, 2, 1))}",
             $"sum-zero-width={Capture(() => table.GetRegionSum(0, 0, 0, 1))}",

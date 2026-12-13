@@ -1,4 +1,10 @@
 sum-x-cast-wrap=60
+sum-x-i32-min-cast=panic
+sum-x-i32-max-add=0
+sum-y-i32-min-cast=panic
+sum-y-i32-max-add=0
+sum-width-cast-wrap=60
+sum-height-cast-wrap=60
 sum-max-cast=panic
 sum-add-wrap=panic
 sum-zero-width=panic

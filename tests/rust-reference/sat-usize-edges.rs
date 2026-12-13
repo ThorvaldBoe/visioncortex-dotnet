@@ -24,6 +24,12 @@ fn main() {
     let wrap = 1usize << 32;
 
     println!("sum-x-cast-wrap={}", capture(|| sat.get_region_sum_x_y_w_h(wrap, 0, 1, 1)));
+    println!("sum-x-i32-min-cast={}", capture(|| sat.get_region_sum_x_y_w_h(1usize << 31, 0, 1, 1)));
+    println!("sum-x-i32-max-add={}", capture(|| sat.get_region_sum_x_y_w_h((1usize << 31) - 1, 0, 1, 1)));
+    println!("sum-y-i32-min-cast={}", capture(|| sat.get_region_sum_x_y_w_h(0, 1usize << 31, 1, 1)));
+    println!("sum-y-i32-max-add={}", capture(|| sat.get_region_sum_x_y_w_h(0, (1usize << 31) - 1, 1, 1)));
+    println!("sum-width-cast-wrap={}", capture(|| sat.get_region_sum_x_y_w_h(0, 0, wrap + 1, 1)));
+    println!("sum-height-cast-wrap={}", capture(|| sat.get_region_sum_x_y_w_h(0, 0, 1, wrap + 1)));
     println!("sum-max-cast={}", capture(|| sat.get_region_sum_x_y_w_h(usize::MAX, 0, 1, 1)));
     println!("sum-add-wrap={}", capture(|| sat.get_region_sum_x_y_w_h(usize::MAX, 0, 2, 1)));
     println!("sum-zero-width={}", capture(|| sat.get_region_sum_x_y_w_h(0, 0, 0, 1)));
