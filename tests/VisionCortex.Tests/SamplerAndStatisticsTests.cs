@@ -160,6 +160,11 @@ public sealed class SamplerAndStatisticsTests
             Binary("binary-extreme-tall", BinaryPattern(3, 257), 31, null),
             Gray("gray-extreme-wide", GrayscalePattern(257 * 3), 257, 3, 31),
             Gray("gray-extreme-tall", GrayscalePattern(257 * 3), 3, 257, 31),
+            Binary("binary-large-wide", BinaryPattern(513, 257), 47, null),
+            Binary("binary-large-tall", BinaryPattern(257, 513), 47, null),
+            Binary("binary-large-wide-crop", BinaryPattern(513, 257), 47, new BoundingRect(17, 3, 254, 240)),
+            Gray("gray-large-wide", GrayscalePattern(513 * 257), 513, 257, 47),
+            Gray("gray-large-tall", GrayscalePattern(513 * 257), 257, 513, 47),
         };
 
         uint binaryState = 0x71c3_9a5d;

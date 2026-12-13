@@ -71,6 +71,15 @@ fn main() {
     let gray_values = grayscale_pattern(257 * 3);
     grayscale("gray-extreme-wide", &gray_values, 257, 3, 31);
     grayscale("gray-extreme-tall", &gray_values, 3, 257, 31);
+    let large_wide_binary = binary_pattern(513, 257);
+    let large_tall_binary = binary_pattern(257, 513);
+    binary("binary-large-wide", &large_wide_binary, 47, None);
+    binary("binary-large-tall", &large_tall_binary, 47, None);
+    binary("binary-large-wide-crop", &large_wide_binary, 47,
+        Some(BoundingRect::new_x_y_w_h(17, 3, 237, 237)));
+    let large_gray_values = grayscale_pattern(513 * 257);
+    grayscale("gray-large-wide", &large_gray_values, 513, 257, 47);
+    grayscale("gray-large-tall", &large_gray_values, 257, 513, 47);
 
     let mut state = 0x71c3_9a5du32;
     for case in 0..24 {
