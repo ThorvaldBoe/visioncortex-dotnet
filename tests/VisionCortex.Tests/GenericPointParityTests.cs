@@ -1,0 +1,38 @@
+using System.Globalization;
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class GenericPointParityTests
+{
+    [Fact]
+    public void Generic_point_and_polar_operations_match_pinned_rust_output()
+    {
+        var integer = new Point2<long>(3, 4);
+        var other = new Point2<long>(-1, 7);
+        var origin = default(Point2<long>);
+        var clockwise = integer.Rotate90Deg(origin, clockwise: true);
+        var counterclockwise = integer.Rotate90Deg(origin, clockwise: false);
+        var scaled = integer * 3;
+        var divided = integer / 2;
+        var integerLine = $"integer|dot={integer.Dot(other)}|length_squared={integer.LengthSquared}|translate={Format(integer.Translate(other))}|subtract={Format(integer - other)}|rotate_cw={Format(clockwise)}|rotate_ccw={Format(counterclockwise)}|scaled={Format(scaled)}|divided={Format(divided)}|zero={origin.IsZero.ToString().ToLowerInvariant()}";
+
+        var point = new Point2<double>(3, 4);
+        var floatOrigin = default(Point2<double>);
+        var polar = point.ToPolar();
+        var normalized = point.Normalized();
+        var zeroNormalized = floatOrigin.GetNormalized();
+        var rotated = point.Rotate(floatOrigin, 0);
+        var rotateAboutOrigin = point.RotateAboutOrigin(0);
+        var polarPoint = new Polar2<double>(0, 2).ToPoint();
+        var floatLine = $"float|dot={point.Dot(point)}|length_squared={point.LengthSquared}|norm={F12(point.Norm())}|distance={F12(point.DistanceTo(floatOrigin))}|normalized={F12(normalized.X)},{F12(normalized.Y)}|zero_normalized={FormatFloat(zeroNormalized.X)},{FormatFloat(zeroNormalized.Y)}|polar={F12(polar.A)},{F12(polar.R)}|rotate_zero={F12(rotated.X)},{F12(rotated.Y)}|rotate_origin_zero={F12(rotateAboutOrigin.X)},{F12(rotateAboutOrigin.Y)}|polar_zero={FormatFloat(polarPoint.X)},{FormatFloat(polarPoint.Y)}";
+        var svgLine = $"svg|integer={new Point2<int>(-3, 4).ToSvgString()}|float={new Point2<double>(1.21786434, 2.98252586).ToSvgString(2)}";
+
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Points", "generic-point.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, string.Join('\n', integerLine, floatLine, svgLine) + "\n");
+    }
+
+    private static string Format<T>(Point2<T> point) where T : System.Numerics.INumber<T> => $"{point.X},{point.Y}";
+    private static string F12(double value) => value.ToString("F12", CultureInfo.InvariantCulture);
+    private static string FormatFloat(double value) => value.ToString("G", CultureInfo.InvariantCulture);
+}
