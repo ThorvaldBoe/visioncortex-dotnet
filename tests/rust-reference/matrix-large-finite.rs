@@ -106,4 +106,16 @@ fn main() {
         }
     }
     emit("diagonally-dominant-32", Matrix::new(dominant32));
+
+    let mut dominant48 = [[0.0; 48]; 48];
+    for row in 0..48 {
+        for column in 0..48 {
+            dominant48[row][column] = if row == column {
+                48.0 + row as f64
+            } else {
+                (((row * 17 + column * 23) % 47) as f64 - 23.0) / 1024.0
+            };
+        }
+    }
+    emit("diagonally-dominant-48", Matrix::new(dominant48));
 }

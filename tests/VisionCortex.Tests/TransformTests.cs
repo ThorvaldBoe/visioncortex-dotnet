@@ -288,6 +288,11 @@ public sealed class TransformTests
         for (var column = 0; column < 32; column++)
             dominant32[row, column] = row == column ? 32.0 + row : (((row * 13 + column * 17) % 31) - 15.0) / 512.0;
 
+        var dominant48 = new double[48, 48];
+        for (var row = 0; row < 48; row++)
+        for (var column = 0; column < 48; column++)
+            dominant48[row, column] = row == column ? 48.0 + row : (((row * 17 + column * 23) % 47) - 23.0) / 1024.0;
+
         var output = new[]
         {
             $"diagonally-dominant={Bits(new Matrix(dominant).Inverse())}",
@@ -299,7 +304,8 @@ public sealed class TransformTests
             $"hilbert-16={Bits(new Matrix(hilbert16).Inverse())}",
             $"diagonally-dominant-16={Bits(new Matrix(dominant16).Inverse())}",
             $"hilbert-24={Bits(new Matrix(hilbert24).Inverse())}",
-            $"diagonally-dominant-32={Bits(new Matrix(dominant32).Inverse())}"
+            $"diagonally-dominant-32={Bits(new Matrix(dominant32).Inverse())}",
+            $"diagonally-dominant-48={Bits(new Matrix(dominant48).Inverse())}"
         };
         var actual = string.Join('\n', output) + "\n";
 #if DEBUG
