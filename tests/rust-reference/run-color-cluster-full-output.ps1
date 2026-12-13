@@ -44,6 +44,16 @@ pub fn emit_all() {
 }
 '@
 $sourceText = [System.IO.File]::ReadAllText($source)
+$sourceText = [regex]::Replace($sourceText, '(?m)^    v\r?\n}', @'
+    // Cross the u16 pixel-count boundary with one complete, nonempty image.
+    v.push(("solid_257_area_boundary".into(), img_solid(257, 257, Color::new(90, 140, 190)), base_config(), false));
+
+    v
+}
+
+// ---------------------------------------------------------------------------
+// Golden file plumbing
+'@)
 [System.IO.File]::WriteAllText($wrapperSource, $sourceText + $wrapper, [System.Text.UTF8Encoding]::new($false))
 
 foreach ($profile in @('debug', 'release')) {
@@ -85,7 +95,7 @@ foreach ($profile in @('debug', 'release')) {
 }
 
 if ($args -contains '-UpdateFixture') {
-    Write-Host 'Updated all 28 complete color-cluster snapshots from pinned Rust Debug/Release outputs.'
+    Write-Host 'Updated all 29 complete color-cluster snapshots from pinned Rust Debug/Release outputs.'
 } else {
-    Write-Host 'All 28 complete color-cluster snapshots match pinned Rust Debug and Release.'
+    Write-Host 'All 29 complete color-cluster snapshots match pinned Rust Debug and Release.'
 }

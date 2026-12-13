@@ -49,6 +49,20 @@ public sealed partial class ColorClusterRunnerTests
         Assert.Equal(expected, actual);
     }
 
+    [Fact]
+    public void SolidClusterAboveU16PixelCountMatchesEveryPinnedOutputValue()
+    {
+        var image = new ColorImage(257, 257);
+        var color = new Color(90, 140, 190);
+        for (var y = 0; y < 257; y++)
+            for (var x = 0; x < 257; x++) image.SetPixel(x, y, color);
+
+        var result = new Runner(new RunnerConfig(), image).Run();
+        var actual = Snapshot("solid_257_area_boundary", result.View());
+        var fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "ColorClusters", "solid_257_area_boundary.snap");
+        Assert.Equal(File.ReadAllText(fixture, Encoding.UTF8), actual);
+    }
+
     private static (ColorImage Image, RunnerConfig Config) ParityCase(string name)
     {
         var config = new RunnerConfig();
