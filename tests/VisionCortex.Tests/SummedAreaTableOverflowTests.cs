@@ -84,6 +84,23 @@ public sealed class SummedAreaTableOverflowTests
 #endif
     }
 
+    [Fact]
+    public void Summed_area_two_dimensional_prefix_overflow_matches_rust_profiles()
+    {
+        const int side = 4105;
+        var image = new ColorImage(side, side);
+        var white = new Color(255, 255, 255);
+        for (var y = 0; y < side; y++)
+        for (var x = 0; x < side; x++) image.SetPixel(x, y, white);
+
+#if DEBUG
+        Assert.Throws<OverflowException>(() => SummedAreaTable.FromColorImage(image));
+#else
+        var table = SummedAreaTable.FromColorImage(image);
+        Assert.Equal(2_044_079u, table.GetBottomRightSum(side - 1, side - 1));
+#endif
+    }
+
     private static string Capture(Func<uint> operation)
     {
         try { return operation().ToString(System.Globalization.CultureInfo.InvariantCulture); }

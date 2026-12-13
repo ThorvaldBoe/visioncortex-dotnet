@@ -19,6 +19,17 @@ fn main() {
         sat.get_bot_right_sum(width as i32 - 1, 0)
     }));
 
+    let side = 4105usize;
+    let mut image = ColorImage::new_w_h(side, side);
+    for y in 0..side { for x in 0..side { image.set_pixel(x, y, &Color::new(255, 255, 255)); }}
+    let two_dimensional = capture(|| {
+        let sat = SummedAreaTable::from_color_image(&image);
+        sat.get_bot_right_sum(side as i32 - 1, side as i32 - 1)
+    });
+    if cfg!(debug_assertions) { assert_eq!(two_dimensional, "panic"); }
+    else { assert_eq!(two_dimensional, "2044079"); }
+    println!("sat-overflow-2d={two_dimensional}");
+
     let sat = SummedAreaTable::from_color_image(&ColorImage::new_w_h(1, 1));
     println!("region-x-min={}", capture(|| sat.get_region_sum_top_left_bot_right(
         PointI32::new(i32::MIN, 0), PointI32::new(0, 0))));
