@@ -183,7 +183,7 @@ public static class MonotonePartitioning
             return c == 0 ? bi.CompareTo(ai) : -c;
         }
         var x = a.X.CompareTo(b.X);
-        return x == 0 ? ai.CompareTo(bi) : -x;
+        return x == 0 ? bi.CompareTo(ai) : -x;
     }
 
     private static void AddDiagonal(MonotoneVertex[] vertices, ref int count, int first, int second,

@@ -70,6 +70,44 @@ public sealed class PolygonRandomizedParityTests
     }
 
     [Fact]
+    public void Degenerate_and_valid_polygon_outcomes_match_each_pinned_entry_point()
+    {
+        static string Status(Func<PolygonResult<IReadOnlyList<Polygon>>> operation)
+        {
+            try
+            {
+                var result = operation();
+                return result.IsOk ? $"ok:{result.Value!.Count}" : $"err:{result.Error}";
+            }
+            catch (Exception) { return "panic"; }
+        }
+        static void Emit(string name, PointF64[] points, bool isHole, List<string> lines)
+        {
+            var polygon = Polygon.FromPointsAndIsHole(points, isHole);
+            lines.Add($"[{name}]|ear={Status(() => EarClipping.Triangulate(polygon))}" +
+                $"|monotone={Status(() => MonotoneTriangulation.Triangulate(polygon))}" +
+                $"|optimal={Status(() => OptimalTriangulation.Triangulate(polygon))}" +
+                $"|remove-holes={Status(() => HoleRemoval.RemoveHoles([polygon]))}" +
+                $"|ear-all={Status(() => EarClipping.TriangulateAll([polygon]))}" +
+                $"|monotone-all={Status(() => MonotonePartitioning.TriangulateAll([polygon]))}" +
+                $"|optimal-all={Status(() => OptimalTriangulation.TriangulateAll([polygon]))}");
+        }
+
+        var lines = new List<string>();
+        Emit("empty", [], false, lines);
+        Emit("single", [new(1, 1)], false, lines);
+        Emit("two", [new(0, 0), new(1, 1)], false, lines);
+        Emit("collinear", [new(0, 0), new(1, 0), new(2, 0)], false, lines);
+        Emit("duplicates", [new(0, 0), new(0, 0), new(1, 0), new(1, 1)], false, lines);
+        Emit("zero-area", [new(5, 5), new(5, 5), new(5, 5)], false, lines);
+        Emit("hole-only", [new(0, 0), new(1, 0), new(1, 1), new(0, 1)], true, lines);
+        Emit("square", [new(0, 0), new(4, 0), new(4, 3), new(0, 3)], false, lines);
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "outcomes.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Polygon_algorithms_handle_the_pinned_degenerate_cases_without_throwing()
     {
         PointF64[][] cases =

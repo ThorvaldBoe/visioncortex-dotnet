@@ -1,0 +1,8 @@
+[empty]|ear=err:Input polygon is invalid.|monotone=err:Input polygon is invalid.|optimal=err:Input polygon is invalid.|remove-holes=ok:1|ear-all=err:Input polygon is invalid.|monotone-all=err:Some input polygon is invalid!|optimal-all=err:Input polygon is invalid.
+[single]|ear=err:Input polygon is invalid.|monotone=err:Input polygon is invalid.|optimal=err:Input polygon is invalid.|remove-holes=ok:1|ear-all=err:Input polygon is invalid.|monotone-all=err:Some input polygon is invalid!|optimal-all=err:Input polygon is invalid.
+[two]|ear=err:Input polygon is invalid.|monotone=err:Input polygon is invalid.|optimal=err:Input polygon is invalid.|remove-holes=ok:1|ear-all=err:Input polygon is invalid.|monotone-all=err:Some input polygon is invalid!|optimal-all=err:Input polygon is invalid.
+[collinear]|ear=ok:1|monotone=ok:1|optimal=ok:1|remove-holes=ok:1|ear-all=ok:1|monotone-all=err:edge_iter is the first in EdgeTree.|optimal-all=ok:1
+[duplicates]|ear=ok:2|monotone=ok:2|optimal=ok:2|remove-holes=ok:1|ear-all=ok:2|monotone-all=ok:2|optimal-all=ok:2
+[zero-area]|ear=ok:1|monotone=ok:1|optimal=ok:1|remove-holes=ok:1|ear-all=ok:1|monotone-all=err:edge_iter is the first in EdgeTree.|optimal-all=ok:1
+[hole-only]|ear=ok:2|monotone=ok:2|optimal=ok:2|remove-holes=err:No visible polypoint found. Cannot merge hole polygon with a non-hole polygon.|ear-all=ok:2|monotone-all=ok:2|optimal-all=err:Input polygon cannot be a hole in optimal dp!
+[square]|ear=ok:2|monotone=ok:2|optimal=ok:2|remove-holes=ok:1|ear-all=ok:2|monotone-all=ok:2|optimal-all=ok:2
