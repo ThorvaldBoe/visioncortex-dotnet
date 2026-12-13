@@ -1,6 +1,7 @@
 color-to-binary rows=---/**- packed=[18] visited=1,2,3,4;10,20,30,40;11,0,0,255;12,1,2,0;200,150,100,7;0,0,0,255
 binary-to-color rgba=0,0,0,255;255,255,255,255;0,0,0,255;255,255,255,255;0,0,0,255;0,0,0,255
 native-empty-binary-to-color=18446744073709551615x0;rgba=
+native-empty-binary-rotate=18446744073709551615x0;pixels=0
 seeded|0|0x0|rgba=|mask-bytes=|mask=|round-trip=
 seeded|1|1x5|rgba=03050d090a181028112b1347183e16661f511985|mask-bytes=f8|mask=*/*/*/*/*|round-trip=000000ff000000ff000000ff000000ff000000ff
 seeded|2|2x10|rgba=060a1a121715312f0d1d1d311e28344e14302050253b376d1b43236f2c4e3a8c2256268e33613dab296929ad3a7440ca307c2ccc418743e9378f2feb489a46083ea2320a4fad492745b5352956c04c46|mask-bytes=924840|mask=*-/-*/--/*-/-*/--/*-/--/-*/--|round-trip=000000ffffffffffffffffff000000ffffffffffffffffff000000ffffffffffffffffff000000ffffffffffffffffff000000ffffffffffffffffffffffffffffffffff000000ffffffffffffffffff

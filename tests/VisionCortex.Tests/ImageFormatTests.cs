@@ -58,6 +58,8 @@ public sealed class ImageFormatTests
         };
         var nativeEmptyRoundTrip = new BinaryImage(nuint.MaxValue, 0).ToColorImage();
         lines.Add($"native-empty-binary-to-color={nativeEmptyRoundTrip.WidthUSize}x{nativeEmptyRoundTrip.HeightUSize};rgba={Hex(nativeEmptyRoundTrip.Pixels)}");
+        var nativeEmptyRotation = new BinaryImage(nuint.MaxValue, 0).Rotate(0.0);
+        lines.Add($"native-empty-binary-rotate={nativeEmptyRotation.WidthUSize}x{nativeEmptyRotation.HeightUSize};pixels={(nativeEmptyRotation.Pixels.Count + 7) / 8}");
         for (var testCase = 0; testCase < 64; testCase++)
         {
             var width = testCase % 17;

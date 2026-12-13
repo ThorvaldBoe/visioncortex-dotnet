@@ -33,6 +33,8 @@ fn main() {
     let native_empty = BinaryImage::new_w_h(usize::MAX, 0).to_color_image();
     println!("native-empty-binary-to-color={}x{};rgba={}", native_empty.width, native_empty.height,
         native_empty.pixels.iter().map(u8::to_string).collect::<Vec<_>>().join(","));
+    let native_rotated = BinaryImage::new_w_h(usize::MAX, 0).rotate(0.0);
+    println!("native-empty-binary-rotate={}x{};pixels={}", native_rotated.width, native_rotated.height, native_rotated.pixels.to_bytes().len());
 
     for case in 0..64 {
         let width = case % 17;

@@ -76,18 +76,26 @@ public sealed partial class BinaryImage
     /// <summary>Nearest-neighbor inverse-map rotation, with dimensions rounded like Rust f64::round.</summary>
     public BinaryImage Rotate(double angle)
     {
-        static int RoundedDimension(double value) => double.IsNaN(value) || value <= 0
-            ? 0 : value >= int.MaxValue ? int.MaxValue : (int)Math.Round(value, MidpointRounding.AwayFromZero);
-        var c = Math.Abs(Math.Cos(angle)); var s = Math.Abs(Math.Sin(angle));
-        var rotatedWidth = RoundedDimension(Width * c + Height * s);
-        var rotatedHeight = RoundedDimension(Width * s + Height * c);
-        var rotated = new BinaryImage(rotatedWidth, rotatedHeight);
-        var origin = new PointF64(rotatedWidth / 2.0, rotatedHeight / 2.0);
-        var offset = new PointF64(((long)rotatedWidth - Width) / 2.0, ((long)rotatedHeight - Height) / 2.0);
-        for (var y = 0; y < rotatedHeight; y++)
-        for (var x = 0; x < rotatedWidth; x++)
+        static nuint RoundedDimension(double value)
         {
-            var point = new PointF64(x, y).Rotate(origin, -angle) - offset;
+            if (double.IsNaN(value) || value <= 0) return 0;
+            var rounded = Math.Round(value, MidpointRounding.AwayFromZero);
+            if (rounded >= (double)nuint.MaxValue) return nuint.MaxValue;
+            return (nuint)rounded;
+        }
+
+        var c = Math.Abs(Math.Cos(angle)); var s = Math.Abs(Math.Sin(angle));
+        var rotatedWidth = RoundedDimension((double)_width * c + (double)_height * s);
+        var rotatedHeight = RoundedDimension((double)_width * s + (double)_height * c);
+        var rotated = new BinaryImage(rotatedWidth, rotatedHeight);
+        var origin = new PointF64((double)rotatedWidth / 2.0, (double)rotatedHeight / 2.0);
+        var offset = new PointF64(
+            RustArithmetic.SubtractI32(unchecked((int)rotatedWidth), unchecked((int)_width)) / 2.0,
+            RustArithmetic.SubtractI32(unchecked((int)rotatedHeight), unchecked((int)_height)) / 2.0);
+        for (nuint y = 0; y < rotatedHeight; y++)
+        for (nuint x = 0; x < rotatedWidth; x++)
+        {
+            var point = new PointF64((double)x, (double)y).Rotate(origin, -angle) - offset;
             var sourceX = (int)Math.Round(point.X, MidpointRounding.AwayFromZero);
             var sourceY = (int)Math.Round(point.Y, MidpointRounding.AwayFromZero);
             rotated.SetPixel(x, y, GetPixelSafe(sourceX, sourceY));
