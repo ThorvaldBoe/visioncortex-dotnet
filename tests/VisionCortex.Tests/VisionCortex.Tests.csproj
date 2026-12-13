@@ -31,6 +31,7 @@
     <None Update="Fixtures\Statistics\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Polygon\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\ShapeGeometry\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Shape\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\AverageShape\*.snap" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

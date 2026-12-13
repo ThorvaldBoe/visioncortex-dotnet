@@ -136,6 +136,10 @@ path = "generic-point-overflow.rs"
 name = "image-embedding-edges"
 path = "image-embedding-edges.rs"
 
+[[bin]]
+name = "morphology-full-output"
+path = "morphology-full-output.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

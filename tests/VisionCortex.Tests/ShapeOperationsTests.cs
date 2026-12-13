@@ -124,4 +124,31 @@ public sealed class ShapeOperationsTests
         var solid = BinaryImage.FromString("*****\n*****\n*****\n*****\n*****\n");
         Assert.Equal(solid.ToString(), Shape.ErodeInterior(solid, int.MaxValue).ToString());
     }
+
+    [Fact]
+    public void Erode_matches_complete_pinned_outputs_for_a_seeded_mixed_mask_at_every_depth()
+    {
+        var image = new BinaryImage(29, 23);
+        uint state = 0x51A7_2026;
+        for (var y = 0; y < 23; y++)
+        for (var x = 0; x < 29; x++)
+        {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            image.SetPixel(x, y, (state & 7) < 4);
+        }
+        for (var y = 3; y < 10; y++)
+        for (var x = 3; x < 12; x++) image.SetPixel(x, y, true);
+        for (var x = 17; x < 27; x++) image.SetPixel(x, 4, true);
+        for (var y = 14; y < 21; y++)
+        for (var x = 20; x < 27; x++) image.SetPixel(x, y, true);
+
+        var lines = new List<string> { $"input\n{image}" };
+        foreach (var depth in new[] { 0, 1, 2, 3, 6, 23, int.MaxValue })
+            lines.Add($"depth={depth}\n{Shape.ErodeInterior(image, depth)}");
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Shape", "morphology-full-output.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
 }
