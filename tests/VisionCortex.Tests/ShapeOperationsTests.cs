@@ -161,6 +161,24 @@ public sealed class ShapeOperationsTests
             foreach (var depth in new[] { 0, 1, 2, 4, int.MaxValue })
                 lines.Add($"structured={name} depth={depth}\n{Shape.ErodeInterior(structuredImage, depth)}");
         }
+
+        foreach (var (width, height) in new[] { (0, 0), (0, 5), (6, 0), (1, 1), (1, 9), (9, 1), (2, 13), (13, 2), (3, 3), (4, 7), (7, 4), (17, 11), (41, 5), (5, 41) })
+        {
+            var generated = new BinaryImage(width, height);
+            var generatedState = 0xC0FF_EE11u ^ (uint)width ^ ((uint)height << 16);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++)
+            {
+                generatedState ^= generatedState << 13;
+                generatedState ^= generatedState >> 17;
+                generatedState ^= generatedState << 5;
+                generated.SetPixel(x, y, (generatedState & 3) != 0);
+            }
+            lines.Add($"generated={width}x{height}\n{generated}");
+            foreach (var depth in new[] { 0, 1, 2, Math.Max(width, height), width + height + 1, int.MaxValue })
+                lines.Add($"generated={width}x{height} depth={depth}\n{Shape.ErodeInterior(generated, depth)}");
+        }
+
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Shape", "morphology-full-output.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
