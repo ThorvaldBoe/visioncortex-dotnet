@@ -54,6 +54,20 @@ fn main() {
     let mut destination=BinaryImage::new_w_h(3,3);
     let result=catch_unwind(AssertUnwindSafe(|| BinaryImageSampler::resample_image_with_crop_to_image(&tiny,wide_crop,&mut destination,BoundingRect::new_x_y_w_h(0,0,3,3))));
     match result { Ok(())=>println!("wide-source={}",destination.pixels.iter().map(|p| if *p { '*' } else { '-' }).collect::<String>()), Err(_)=>println!("wide-source=panic") }
+
+    let asymmetric_crops = [
+        ("wide-axis", BoundingRect::new_x_y_w_h(0,0,i32::MAX,1)),
+        ("tall-axis", BoundingRect::new_x_y_w_h(0,0,1,i32::MAX)),
+        ("wide-offset", BoundingRect::new_x_y_w_h(-100,50,i32::MAX,1)),
+        ("tall-offset", BoundingRect::new_x_y_w_h(50,-100,1,i32::MAX)),
+    ];
+    for (name,crop) in asymmetric_crops {
+        let result=catch_unwind(AssertUnwindSafe(|| BinaryImageSampler::resample_square_image(&tiny,crop,3)));
+        match result { Ok(image)=>println!("square-{name}={}",image.pixels.iter().map(|p| if *p { '*' } else { '-' }).collect::<String>()), Err(_)=>println!("square-{name}=panic") }
+        let mut destination=BinaryImage::new_w_h(3,3);
+        let result=catch_unwind(AssertUnwindSafe(|| BinaryImageSampler::resample_image_with_crop_to_image(&tiny,crop,&mut destination,BoundingRect::new_x_y_w_h(0,0,3,3))));
+        match result { Ok(())=>println!("source-{name}={}",destination.pixels.iter().map(|p| if *p { '*' } else { '-' }).collect::<String>()), Err(_)=>println!("source-{name}=panic") }
+    }
 }
 "@
 $wrapperPath = Join-Path $scratch 'main.rs'

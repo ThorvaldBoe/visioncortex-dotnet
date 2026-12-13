@@ -7,6 +7,8 @@ public sealed class GrayscaleSamplerOverflowTests
     [Fact]
     public void Large_black_region_sum_matches_pinned_u32_overflow_profiles()
     {
+        static string Mask(BinaryImage image) => string.Concat(Enumerable.Range(0, image.Height).SelectMany(y => Enumerable.Range(0, image.Width).Select(x => image.GetPixel(x, y) ? '*' : '-')));
+
         const int size = 4105;
         var sampler = new GrayscaleSampler(new ColorImage(size, size), size);
         string actual;
@@ -29,6 +31,27 @@ public sealed class GrayscaleSamplerOverflowTests
             actual += $"wide-source={mask}\n";
         }
         catch (OverflowException) { actual += "wide-source=panic\n"; }
+
+        foreach (var (name, crop) in new[]
+        {
+            ("wide-axis", new BoundingRect(0, 0, int.MaxValue, 1)),
+            ("tall-axis", new BoundingRect(0, 0, 1, int.MaxValue)),
+            ("wide-offset", new BoundingRect(-100, 50, int.MaxValue - 100, 51)),
+            ("tall-offset", new BoundingRect(50, -100, 51, int.MaxValue - 100)),
+        })
+        {
+            try { actual += $"square-{name}={Mask(BinaryImageSampler.ResampleSquareImage(tiny, crop, 3))}\n"; }
+            catch (OverflowException) { actual += $"square-{name}=panic\n"; }
+
+            var asymmetricDestination = new BinaryImage(3, 3);
+            try
+            {
+                BinaryImageSampler.ResampleImageWithCropToImage(tiny, crop, asymmetricDestination, new BoundingRect(0, 0, 3, 3));
+                actual += $"source-{name}={Mask(asymmetricDestination)}\n";
+            }
+            catch (OverflowException) { actual += $"source-{name}=panic\n"; }
+        }
+
 #if DEBUG
         const string fixtureName = "overflow-debug.snap";
 #else
