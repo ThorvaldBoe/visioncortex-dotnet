@@ -685,6 +685,55 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Perspective_overflow_cancellation_matches_additional_pinned_coefficient_sets()
+    {
+        static string Encode(double value) => double.IsNaN(value)
+            ? "nan"
+            : $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(value)):x16}";
+
+        static string PointBits(PointF64 point) =>
+            $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16},{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
+
+        PointF64[] source = [new(0, 0), new(1, 0), new(1, 1), new(0, 1)];
+        PointF64[][] destinations =
+        [
+            [new(0, 0), new(2, 0), new(2, 1), new(0, 2)],
+            [new(0, 0), new(1, 0), new(2, 2), new(0, 2)],
+            [new(0, 0), new(1, 0), new(1, 2), new(0, 1)],
+            [new(-3, 2), new(7, -4), new(5, 9), new(-2, 11)],
+            [new(0, 0), new(1, 0), new(1, 1), new(0, 0.0000001)],
+            [new(0, 0), new(4, 1), new(3, 5), new(-1, 3)]
+        ];
+        PointF64[] points =
+        [
+            new(double.MaxValue, -double.MaxValue),
+            new(double.MaxValue, double.MaxValue),
+            new(-double.MaxValue, double.MaxValue),
+            new(-double.MaxValue, -double.MaxValue)
+        ];
+        var lines = new List<string>();
+        for (var caseIndex = 0; caseIndex < destinations.Length; caseIndex++)
+        {
+            var transform = PerspectiveTransform.FromPointF64(source, destinations[caseIndex]);
+            for (var pointIndex = 0; pointIndex < points.Length; pointIndex++)
+            {
+                var point = points[pointIndex];
+                var forward = transform.Transform(point);
+                var inverse = transform.TransformInverse(point);
+                lines.Add($"overflow-coeff-cancel-{caseIndex:00}-{pointIndex:00}|coeffs={transform.PrintCoeffs()}|point={PointBits(point)}|forward={Encode(forward.X)},{Encode(forward.Y)}|inverse={Encode(inverse.X)},{Encode(inverse.Y)}");
+            }
+        }
+        var actual = string.Join('\n', lines) + "\n";
+#if DEBUG
+        const string fixtureName = "perspective-overflow-coefficients-debug.snap";
+#else
+        const string fixtureName = "perspective-overflow-coefficients-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Transforms", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Seeded_general_quadrilaterals_match_pinned_forward_inverse_and_coefficient_outputs()
     {
         static ulong Next(ref ulong state)

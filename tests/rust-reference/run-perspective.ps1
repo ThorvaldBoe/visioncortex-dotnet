@@ -163,6 +163,28 @@ mod numeric {
             println!("overflow-cancel-{index:02}|coeffs={}|point={}|forward={},{}",transform.print_coeffs(),point_bits(*point),encode(result.x),encode(result.y));
         }
     }
+    #[test] fn overflow_coefficient_variants_pin_maximum_coordinate_cancellation() {
+        let source=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
+        let destinations=[
+            [PointF64::new(0.0,0.0),PointF64::new(2.0,0.0),PointF64::new(2.0,1.0),PointF64::new(0.0,2.0)],
+            [PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(2.0,2.0),PointF64::new(0.0,2.0)],
+            [PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,2.0),PointF64::new(0.0,1.0)],
+            [PointF64::new(-3.0,2.0),PointF64::new(7.0,-4.0),PointF64::new(5.0,9.0),PointF64::new(-2.0,11.0)],
+            [PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,0.0000001)],
+            [PointF64::new(0.0,0.0),PointF64::new(4.0,1.0),PointF64::new(3.0,5.0),PointF64::new(-1.0,3.0)],
+        ];
+        let points=[PointF64::new(f64::MAX,-f64::MAX),PointF64::new(f64::MAX,f64::MAX),PointF64::new(-f64::MAX,f64::MAX),PointF64::new(-f64::MAX,-f64::MAX)];
+        let encode=|value:f64| if value.is_nan() { "nan".to_owned() } else { format!("{:016x}",value.to_bits()) };
+        for (case,destination) in destinations.iter().enumerate() {
+            let transform=PerspectiveTransform::from_point_f64(&source,destination);
+            for (index,point) in points.iter().enumerate() {
+                let forward=transform.transform(*point);
+                let inverse=transform.transform_inverse(*point);
+                println!("overflow-coeff-cancel-{case:02}-{index:02}|coeffs={}|point={}|forward={},{}|inverse={},{}",
+                    transform.print_coeffs(),point_bits(*point),encode(forward.x),encode(forward.y),encode(inverse.x),encode(inverse.y));
+            }
+        }
+    }
     #[test] fn translated_projective_horizons_pin_full_bits() {
         let scenarios = [
             ("origin", 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2f64.powi(-32)),
@@ -313,6 +335,21 @@ foreach ($profile in @('debug','release')) {
         $overflowExpected = [System.IO.File]::ReadAllText($overflowFixture).Replace("`r`n","`n")
         if ($overflowActual -cne $overflowExpected) { throw "Pinned $profile projective overflow cancellation differs from $overflowFixture" }
     }
+    $coefficientOverflowLines = @(
+        foreach ($line in $output) {
+            $index = ([string]$line).IndexOf('overflow-coeff-cancel-',[System.StringComparison]::Ordinal)
+            if ($index -ge 0) { ([string]$line).Substring($index) }
+        }
+    )
+    if ($coefficientOverflowLines.Count -ne 24) { throw "Expected 24 $profile projective coefficient overflow cases, found $($coefficientOverflowLines.Count)" }
+    $coefficientOverflowActual = [string]::Join("`n",$coefficientOverflowLines) + "`n"
+    $coefficientOverflowFixture = Join-Path $fixtureDirectory "perspective-overflow-coefficients-$profile.snap"
+    if ($args -contains '-UpdateFixture') {
+        [System.IO.File]::WriteAllText($coefficientOverflowFixture,$coefficientOverflowActual,[System.Text.UTF8Encoding]::new($false))
+    } else {
+        $coefficientOverflowExpected = [System.IO.File]::ReadAllText($coefficientOverflowFixture).Replace("`r`n","`n")
+        if ($coefficientOverflowActual -cne $coefficientOverflowExpected) { throw "Pinned $profile projective coefficient overflow cases differ from $coefficientOverflowFixture" }
+    }
 }
-if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded and 120 translated-horizon perspective cases from exact-baseline Rust Debug and Release.' }
-else { Write-Host 'Pinned Debug/Release perspective outputs match the 256-case and 120 translated-horizon fixtures.' }
+if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded, 120 translated-horizon, and 24 overflow-coefficient perspective cases from exact-baseline Rust Debug and Release.' }
+else { Write-Host 'Pinned Debug/Release perspective outputs match the seeded, translated-horizon, and overflow-coefficient fixtures.' }
