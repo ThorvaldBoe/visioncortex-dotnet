@@ -29,4 +29,18 @@ fn main() {
         sample.histogram_bins, sample.mean.to_bits(), sample.deviation.to_bits()
     );
     for p in rates { println!("after-{p}={}", percentile(&builder, p)); }
+
+    let mut large_count = SampleStatBuilder::new();
+    for i in 0..1_048_576 {
+        large_count.add(if i & 1 == 0 { -1 } else { 1 });
+    }
+    for p in rates { println!("large-count-before-{p}={}", percentile(&large_count, p)); }
+    let large_sample = large_count.build();
+    println!(
+        "large-count-sample={},{},{},{},{},{:016x},{:016x}",
+        large_sample.count, large_sample.mode, large_sample.median,
+        large_sample.median_frequency, large_sample.histogram_bins,
+        large_sample.mean.to_bits(), large_sample.deviation.to_bits()
+    );
+    for p in rates { println!("large-count-after-{p}={}", percentile(&large_count, p)); }
 }

@@ -31,6 +31,15 @@ public sealed class StatisticsLargeInputParityTests
         foreach (var percentile in percentiles)
             output.Add($"after-{percentile}={Capture(() => builder.Percentile(percentile).ToString(System.Globalization.CultureInfo.InvariantCulture))}");
 
+        var largeCount = new SampleStatBuilder();
+        for (var index = 0; index < 1_048_576; index++) largeCount.Add((index & 1) == 0 ? -1 : 1);
+        foreach (var percentile in percentiles)
+            output.Add($"large-count-before-{percentile}={Capture(() => largeCount.Percentile(percentile).ToString(System.Globalization.CultureInfo.InvariantCulture))}");
+        var largeSample = largeCount.Build();
+        output.Add($"large-count-sample={largeSample.Count},{largeSample.Mode},{largeSample.Median},{largeSample.MedianFrequency},{largeSample.HistogramBins},{BitConverter.DoubleToUInt64Bits(largeSample.Mean):x16},{BitConverter.DoubleToUInt64Bits(largeSample.Deviation):x16}");
+        foreach (var percentile in percentiles)
+            output.Add($"large-count-after-{percentile}={Capture(() => largeCount.Percentile(percentile).ToString(System.Globalization.CultureInfo.InvariantCulture))}");
+
         var actual = string.Join('\n', output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Statistics", "large-input.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
