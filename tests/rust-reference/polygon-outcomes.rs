@@ -1,7 +1,7 @@
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use visioncortex::polypartition::{
     remove_holes, triangulate_ec, triangulate_ec_vec, triangulate_mono, triangulate_mono_vec,
-    triangulate_opt, triangulate_opt_vec, Polygon,
+    triangulate_opt, triangulate_opt_vec, Polygon, PolygonInterface,
 };
 use visioncortex::PointF64;
 
@@ -29,6 +29,43 @@ fn run(name: &str, points: &[(f64, f64)], is_hole: bool) {
     println!();
 }
 
+fn polygons_output<T: PolygonInterface>(polygons: &[T]) -> String {
+    polygons.iter().map(|polygon| {
+        let props = polygon.props();
+        let points = props.points.iter().map(|point|
+            format!("{:016x},{:016x}", point.x.to_bits(), point.y.to_bits())
+        ).collect::<Vec<_>>().join(";");
+        format!("{}:[{points}]", if props.is_hole { "H" } else { "S" })
+    }).collect::<Vec<_>>().join("/")
+}
+
+fn detailed<T: PolygonInterface>(result: Result<Vec<T>, impl std::fmt::Display>) -> String {
+    match result {
+        Ok(polygons) => format!("ok:{}:{}", polygons.len(), polygons_output(&polygons)),
+        Err(error) => format!("err:{error}"),
+    }
+}
+
+fn run_touching_hole(name: &str, hole_points: &[(f64, f64)]) {
+    let outer = Polygon::from_points_and_is_hole(
+        [(0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0)]
+            .iter().map(|&(x, y)| PointF64::new(x, y)).collect(), false,
+    );
+    let hole = Polygon::from_points_and_is_hole(
+        hole_points.iter().map(|&(x, y)| PointF64::new(x, y)).collect(), true,
+    );
+    let input = vec![outer, hole];
+    print!("[{name}]|remove-holes={}", catch_unwind(AssertUnwindSafe(|| detailed(remove_holes(&input))))
+        .unwrap_or_else(|_| "panic".to_string()));
+    print!("|ear-all={}", catch_unwind(AssertUnwindSafe(|| detailed(triangulate_ec_vec(input.clone()))))
+        .unwrap_or_else(|_| "panic".to_string()));
+    print!("|monotone-all={}", catch_unwind(AssertUnwindSafe(|| detailed(triangulate_mono_vec(input.clone()))))
+        .unwrap_or_else(|_| "panic".to_string()));
+    print!("|optimal-all={}", catch_unwind(AssertUnwindSafe(|| detailed(triangulate_opt_vec(input))))
+        .unwrap_or_else(|_| "panic".to_string()));
+    println!();
+}
+
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
     run("empty", &[], false);
@@ -39,4 +76,6 @@ fn main() {
     run("zero-area", &[(5.0, 5.0), (5.0, 5.0), (5.0, 5.0)], false);
     run("hole-only", &[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], true);
     run("square", &[(0.0, 0.0), (4.0, 0.0), (4.0, 3.0), (0.0, 3.0)], false);
+    run_touching_hole("hole-shares-edge", &[(0.0, 3.0), (3.0, 3.0), (3.0, 7.0), (0.0, 7.0)]);
+    run_touching_hole("hole-touches-vertex", &[(0.0, 0.0), (3.0, 2.0), (3.0, 5.0), (0.0, 4.0)]);
 }

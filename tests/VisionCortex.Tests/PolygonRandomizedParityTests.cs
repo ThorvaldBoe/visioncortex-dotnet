@@ -93,6 +93,28 @@ public sealed class PolygonRandomizedParityTests
                 $"|optimal-all={Status(() => OptimalTriangulation.TriangulateAll([polygon]))}");
         }
 
+        static string PolygonBits(IEnumerable<Polygon> polygons) => string.Join('/', polygons.Select(polygon =>
+            $"{(polygon.IsHole ? "H" : "S")}:[{string.Join(';', polygon.Props.Points.Select(point => $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16},{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}"))}]"));
+        static string Detailed(Func<PolygonResult<IReadOnlyList<Polygon>>> operation)
+        {
+            try
+            {
+                var result = operation();
+                return result.IsOk ? $"ok:{result.Value!.Count}:{PolygonBits(result.Value)}" : $"err:{result.Error}";
+            }
+            catch (Exception) { return "panic"; }
+        }
+        static void EmitTouchingHole(string name, PointF64[] holePoints, List<string> lines)
+        {
+            var outer = Polygon.FromPointsAndIsHole([new(0, 0), new(10, 0), new(10, 10), new(0, 10)], false);
+            var hole = Polygon.FromPointsAndIsHole(holePoints, true);
+            var input = new[] { outer, hole };
+            lines.Add($"[{name}]|remove-holes={Detailed(() => HoleRemoval.RemoveHoles(input))}" +
+                $"|ear-all={Detailed(() => EarClipping.TriangulateAll(input))}" +
+                $"|monotone-all={Detailed(() => MonotonePartitioning.TriangulateAll(input))}" +
+                $"|optimal-all={Detailed(() => OptimalTriangulation.TriangulateAll(input))}");
+        }
+
         var lines = new List<string>();
         Emit("empty", [], false, lines);
         Emit("single", [new(1, 1)], false, lines);
@@ -102,6 +124,8 @@ public sealed class PolygonRandomizedParityTests
         Emit("zero-area", [new(5, 5), new(5, 5), new(5, 5)], false, lines);
         Emit("hole-only", [new(0, 0), new(1, 0), new(1, 1), new(0, 1)], true, lines);
         Emit("square", [new(0, 0), new(4, 0), new(4, 3), new(0, 3)], false, lines);
+        EmitTouchingHole("hole-shares-edge", [new(0, 3), new(3, 3), new(3, 7), new(0, 7)], lines);
+        EmitTouchingHole("hole-touches-vertex", [new(0, 0), new(3, 2), new(3, 5), new(0, 4)], lines);
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "outcomes.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
