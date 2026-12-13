@@ -6,6 +6,36 @@ namespace VisionCortex.Tests;
 public sealed class ClusterTests
 {
     [Fact]
+    public void Connected_cluster_usize_lengths_sizes_and_indices_match_pinned_outputs()
+    {
+        static string Capture(Func<nuint> operation)
+        {
+            try { return operation().ToString(System.Globalization.CultureInfo.InvariantCulture); }
+            catch { return "panic"; }
+        }
+
+        var empty = new BinaryImage().ToClusters(false);
+        var clusters = BinaryImage.FromString("*---\n----\n--**\n").ToClusters(false);
+        var lines = new List<string>
+        {
+            $"empty|len={empty.Len()}|is-empty={empty.IsEmpty.ToString().ToLowerInvariant()}|max-index={Capture(() => empty.GetCluster(nuint.MaxValue).Size)}",
+            $"clusters|len={clusters.Len()}|is-empty={clusters.IsEmpty.ToString().ToLowerInvariant()}"
+        };
+        for (nuint index = 0; index < clusters.Len(); index++)
+            lines.Add($"cluster={index}|size={clusters.GetCluster(index).Size}");
+        lines.Add($"max-index={Capture(() => clusters.GetCluster(nuint.MaxValue).Size)}");
+
+        var actual = string.Join('\n', lines) + "\n";
+#if DEBUG
+        const string profile = "debug";
+#else
+        const string profile = "release";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Clusters", $"usize-api-{profile}.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void FourConnectedComponentsRetainScanOrderAndLocalMasks()
     {
         var image = BinaryImage.FromString("*--\n-*-\n--*");
@@ -13,7 +43,7 @@ public sealed class ClusterTests
         Assert.Equal(3, clusters.Count);
         for (var i = 0; i < 3; i++)
         {
-            Assert.Equal(1, clusters[i].Size);
+            Assert.Equal((nuint)1, clusters[i].Size);
             Assert.Equal(new PointI32(i, i), Assert.Single(clusters[i].Points));
             Assert.Equal(new BoundingRect(i, i, i + 1, i + 1), clusters[i].Rect);
             Assert.Equal("*\n", clusters[i].ToBinaryImage().ToString());

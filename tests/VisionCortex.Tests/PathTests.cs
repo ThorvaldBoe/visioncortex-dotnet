@@ -187,7 +187,7 @@ public sealed class PathTests
             Assert.Equal(paths[i], Assert.IsType<CompoundPathElement.IntegerPath>(fourConnected[i].ToCompoundPath().Paths[0]).Value.Path);
 
         var eightConnected = Assert.Single(image.ToClusters(diagonal: true).Items);
-        Assert.Equal(5, eightConnected.Size);
+        Assert.Equal((nuint)5, eightConnected.Size);
         Assert.Equal(new BoundingRect(0,0,3,3), eightConnected.Rect);
         Assert.Throws<InvalidOperationException>(() => eightConnected.ToCompoundPath());
     }

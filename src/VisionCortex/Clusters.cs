@@ -5,7 +5,7 @@ public sealed class Cluster
 {
     public List<PointI32> Points { get; } = [];
     public BoundingRect Rect { get; internal set; }
-    public int Size => Points.Count;
+    public nuint Size => (nuint)Points.Count;
     public IEnumerable<PointI32> Iterate() => Points;
     public List<PointI32> Boundary() => Shape.ImageBoundaryList(ToBinaryImage());
 
@@ -67,7 +67,7 @@ public sealed class Cluster
         }
 
         var pieces = image.ToClusters(diagonal: false);
-        if (broke && pieces.Items.Min(static piece => piece.Size) < breakAtLeast) broke = false;
+        if (broke && pieces.Items.Min(static piece => piece.Size) < (nuint)breakAtLeast) broke = false;
         if (!broke)
         {
             output.AddCluster(cluster);
@@ -154,9 +154,11 @@ public sealed class Clusters
     public IReadOnlyList<Cluster> Items => _clusters;
     public BoundingRect Rect { get; internal set; }
     public int Count => _clusters.Count;
+    public nuint Len() => (nuint)_clusters.Count;
     public bool IsEmpty => _clusters.Count == 0;
     public Cluster this[int index] => _clusters[index];
     public Cluster GetCluster(int index) => _clusters[index];
+    public Cluster GetCluster(nuint index) => _clusters[checked((int)index)];
     public IEnumerable<Cluster> Iterate() => _clusters;
     public void AddCluster(Cluster cluster) { var rect = Rect; rect.Merge(cluster.Rect); Rect = rect; _clusters.Add(cluster); }
     internal void AddRange(IEnumerable<Cluster> clusters) { foreach (var cluster in clusters) AddCluster(cluster); }

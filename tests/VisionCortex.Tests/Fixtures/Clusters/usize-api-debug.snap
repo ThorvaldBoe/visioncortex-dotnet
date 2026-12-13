@@ -1,0 +1,5 @@
+empty|len=0|is-empty=true|max-index=panic
+clusters|len=2|is-empty=false
+cluster=0|size=1
+cluster=1|size=2
+max-index=panic

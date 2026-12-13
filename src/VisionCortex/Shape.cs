@@ -92,7 +92,7 @@ public sealed partial class Shape
         var corners=(Image.GetPixel(0,0)?1:0)+(Image.GetPixel(Image.Width-1,0)?1:0)+
             (Image.GetPixel(Image.Width-1,Image.Height-1)?1:0)+(Image.GetPixel(0,Image.Height-1)?1:0);
         if(corners>1)return false;
-        var threshold=checked(Image.Width*Image.Height)/2;
+        var threshold=(nuint)(checked(Image.Width*Image.Height)/2);
         var diff=Image.Diff(Ellipse(Image.Width,Image.Height).Image);
         return ClusteredDiff(diff,threshold);
     }
@@ -111,7 +111,7 @@ public sealed partial class Shape
         var reference=new BinaryImage(Image.Width,Image.Height);
         Rasterizers.RasterizeTriangle(p0,new(path[1].X-1,path[1].Y-1),p2,reference);
         Rasterizers.RasterizeTriangle(p0,p2,new(path[3].X,path[1].Y-1),reference);
-        return ClusteredDiff(Image.Diff(reference),checked(Image.Width*Image.Height)/6);
+        return ClusteredDiff(Image.Diff(reference),(nuint)(checked(Image.Width*Image.Height)/6));
     }
 
     public bool IsIsoscelesTriangle()
@@ -119,15 +119,18 @@ public sealed partial class Shape
         if(Image.Width<3&&Image.Height<3)return false;
         var reference=new BinaryImage(Image.Width,Image.Height);
         Rasterizers.RasterizeTriangle(new(0,Image.Height),new(Image.Width/2,0),new(Image.Width,Image.Height),reference);
-        return ClusteredDiff(Image.Diff(reference),checked(Image.Width*Image.Height)/3);
+        return ClusteredDiff(Image.Diff(reference),(nuint)(checked(Image.Width*Image.Height)/3));
     }
 
-    private static bool ClusteredDiff(BinaryImage diff,int threshold)
+    private static bool ClusteredDiff(BinaryImage diff,nuint threshold)
     {
-        var sum=0;
+        nuint sum=0;
         foreach(var cluster in diff.ToClusters(false).Items)
         {
-            sum=checked(sum+1+3*cluster.Size-2*cluster.Boundary().Count);
+            var weighted = RustArithmetic.SubtractNUInt(
+                RustArithmetic.AddNUInt(1, RustArithmetic.MultiplyNUInt(3, cluster.Size)),
+                RustArithmetic.MultiplyNUInt(2, (nuint)cluster.Boundary().Count));
+            sum=RustArithmetic.AddNUInt(sum,weighted);
             if(sum>threshold)return false;
         }
         return true;

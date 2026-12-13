@@ -149,6 +149,10 @@ name = "color-cluster-usize-config"
 path = "color-cluster-usize-config.rs"
 
 [[bin]]
+name = "cluster-usize-api"
+path = "cluster-usize-api.rs"
+
+[[bin]]
 name = "bounds-overflow"
 path = "bounds-overflow.rs"
 
