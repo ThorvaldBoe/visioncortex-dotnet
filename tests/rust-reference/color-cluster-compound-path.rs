@@ -74,5 +74,36 @@ fn main() {
             emit(&format!("{hole_name}-{mode_name}"), &path, &mut output);
         }
     }
+
+    // Exercise the path conversion after real segmentation and hierarchy
+    // processing. The red ring encloses a second background component, while
+    // the blue block and isolated yellow pixel produce separate output shapes.
+    let mut runner_image = ColorImage::new_w_h(16, 12);
+    let background = Color::new(20, 20, 20);
+    let red = Color::new(240, 40, 40);
+    let blue = Color::new(40, 80, 240);
+    let yellow = Color::new(240, 220, 40);
+    for y in 0..12 {
+        for x in 0..16 {
+            let color = if (x == 1 || x == 6) && (1..=6).contains(&y)
+                || (y == 1 || y == 6) && (1..=6).contains(&x) { red }
+                else if (8..=10).contains(&x) && (2..=4).contains(&y) { blue }
+                else if x == 13 && y == 9 { yellow }
+                else { background };
+            runner_image.set_pixel(x, y, &color);
+        }
+    }
+    let runner_result = Runner::new(RunnerConfig::default(), runner_image).run();
+    let runner_view = runner_result.view();
+    for (index, cluster) in runner_view.iter().enumerate() {
+        for (mode, mode_name, corner, length, iterations, splice) in [
+            (PathSimplifyMode::None, "none", 0.0, 0.0, 0, 0.0),
+            (PathSimplifyMode::Polygon, "polygon", 0.0, 0.0, 0, 0.0),
+            (PathSimplifyMode::Spline, "spline", std::f64::consts::FRAC_PI_4, 2.0, 10, std::f64::consts::FRAC_PI_4),
+        ] {
+            let path = cluster.to_compound_path(&runner_view, true, mode, corner, length, iterations, splice);
+            emit(&format!("runner-{index}-{mode_name}"), &path, &mut output);
+        }
+    }
     print!("{output}");
 }

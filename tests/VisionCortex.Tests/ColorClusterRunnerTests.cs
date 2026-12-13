@@ -110,6 +110,30 @@ public sealed partial class ColorClusterRunnerTests
             Emit($"{holeName}-polygon", multi.ToCompoundPath(multiView, hole, PathSimplifyMode.Polygon, 0, 0, 0, 0), lines);
             Emit($"{holeName}-spline", multi.ToCompoundPath(multiView, hole, PathSimplifyMode.Spline, Math.PI / 4, 2, 10, Math.PI / 4), lines);
         }
+
+        var runnerImage = new ColorImage(16, 12);
+        var background = new Color(20, 20, 20);
+        var red = new Color(240, 40, 40);
+        var blue = new Color(40, 80, 240);
+        var yellow = new Color(240, 220, 40);
+        for (var y = 0; y < 12; y++)
+        for (var x = 0; x < 16; x++)
+        {
+            var runnerPixelColor = ((x == 1 || x == 6) && y is >= 1 and <= 6)
+                || ((y == 1 || y == 6) && x is >= 1 and <= 6) ? red
+                : x is >= 8 and <= 10 && y is >= 2 and <= 4 ? blue
+                : x == 13 && y == 9 ? yellow
+                : background;
+            runnerImage.SetPixel(x, y, runnerPixelColor);
+        }
+        var runnerView = new Runner(new RunnerConfig(), runnerImage).Run().View();
+        for (var index = 0; index < runnerView.Count; index++)
+        {
+            var runnerCluster = runnerView.ElementAt(index);
+            Emit($"runner-{index}-none", runnerCluster.ToCompoundPath(runnerView, true, PathSimplifyMode.None, 0, 0, 0, 0), lines);
+            Emit($"runner-{index}-polygon", runnerCluster.ToCompoundPath(runnerView, true, PathSimplifyMode.Polygon, 0, 0, 0, 0), lines);
+            Emit($"runner-{index}-spline", runnerCluster.ToCompoundPath(runnerView, true, PathSimplifyMode.Spline, Math.PI / 4, 2, 10, Math.PI / 4), lines);
+        }
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ColorClusters", "compound-path.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
