@@ -136,10 +136,12 @@ public sealed class IncrementalBuilder
 
 internal sealed class BuilderImplementation
 {
-    private sealed class AreaBucket(uint area, uint count)
+    private sealed class AreaBucket(uint area)
     {
         public uint Area { get; } = area;
-        public uint Count { get; set; } = count;
+        public uint Count { get; set; }
+        public List<uint> ClusterIndices { get; } = [];
+        public bool IndicesAreSorted { get; set; } = true;
     }
 
     private readonly bool _diagonal;
@@ -155,6 +157,7 @@ internal sealed class BuilderImplementation
     private readonly uint _width;
     private readonly uint _height;
     private readonly ClusterIndex[] _clusterIndices;
+    private ColorCluster[]? _clusterViewData;
     private readonly List<ColorCluster> _clusters = [new ColorCluster()];
     private readonly List<AreaBucket> _clusterAreas = [];
     private readonly List<ClusterIndex> _clustersOutput = [];
@@ -205,6 +208,20 @@ internal sealed class BuilderImplementation
     };
 
     public ClustersView View() => new(_width, _height, _pixels, _clusters.ToArray(), _clusterIndices, _clustersOutput.ToArray());
+
+    private ClustersView ProcessingView() => new(_width, _height, _pixels, _clusterViewData ??= _clusters.ToArray(), _clusterIndices, new OutputSnapshot(_clustersOutput));
+
+    private sealed class OutputSnapshot(List<ClusterIndex> source) : IReadOnlyList<ClusterIndex>
+    {
+        private readonly int _count = source.Count;
+        public int Count => _count;
+        public ClusterIndex this[int index] => (uint)index < (uint)_count ? source[index] : throw new ArgumentOutOfRangeException(nameof(index));
+        public IEnumerator<ClusterIndex> GetEnumerator()
+        {
+            for (var index = 0; index < _count; index++) yield return source[index];
+        }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+    }
 
     public Clusters Result()
     {
@@ -279,8 +296,20 @@ internal sealed class BuilderImplementation
     {
         foreach (var cluster in _clusters) cluster.ResidueSum = cluster.Sum;
         _clusterAreas.Clear();
-        foreach (var group in _clusters.Where(static c => c.Area > 0).GroupBy(static c => c.Area).OrderBy(static g => g.Key))
-            _clusterAreas.Add(new((uint)group.Key, (uint)group.Count()));
+        var buckets = new SortedDictionary<uint, AreaBucket>();
+        for (var index = 0; index < _clusters.Count; index++)
+        {
+            var area = (uint)_clusters[index].Area;
+            if (area == 0) continue;
+            if (!buckets.TryGetValue(area, out var bucket))
+            {
+                bucket = new(area);
+                buckets.Add(area, bucket);
+            }
+            bucket.ClusterIndices.Add((uint)index);
+            bucket.Count++;
+        }
+        _clusterAreas.AddRange(buckets.Values);
     }
 
     private bool Stage2()
@@ -295,15 +324,20 @@ internal sealed class BuilderImplementation
 
         var currentArea = bucket.Area;
         var canDiscardPixels = _keyingAction == KeyingAction.Discard && _key != default;
-        for (var i = 0; i < _clusters.Count; i++)
+        if (!bucket.IndicesAreSorted)
         {
-            var index = new ClusterIndex((uint)i);
+            bucket.ClusterIndices.Sort();
+            bucket.IndicesAreSorted = true;
+        }
+        foreach (var clusterIndex in bucket.ClusterIndices)
+        {
+            var index = new ClusterIndex(clusterIndex);
             var cluster = GetCluster(index);
             if ((uint)cluster.Area != currentArea) continue;
             if (currentArea > _hierarchical) { _clustersOutput.Add(index); continue; }
 
             var ownColor = cluster.Color;
-            var view = View();
+            var view = ProcessingView();
             var infos = cluster.Neighbours(view)
                 .Where(other => GetCluster(other).Sum.Counter > 0)
                 .Select(other => new NeighbourInfo(other, _diff(ownColor, GetCluster(other).Color)))
@@ -317,19 +351,30 @@ internal sealed class BuilderImplementation
             }
 
             var target = infos[0].Index;
-            var deepen = _hierarchical == ColorClusterConstants.HierarchicalMax && _deepen(View(), GetCluster(index), infos);
-            var hollow = _hollow(View(), GetCluster(index), infos);
+            var deepen = _hierarchical == ColorClusterConstants.HierarchicalMax && _deepen(view, GetCluster(index), infos);
+            var hollow = _hollow(view, GetCluster(index), infos);
             if (deepen) _clustersOutput.Add(index);
 
             var targetArea = (uint)GetCluster(target).Area;
-            var targetBucket = _clusterAreas.FindIndex(area => area.Area == targetArea);
+            var targetBucket = _clusterAreas.BinarySearchBy(targetArea, static area => area.Area);
             if (targetBucket < 0) throw new InvalidOperationException("Target cluster area is absent from the hierarchy.");
             _clusterAreas[targetBucket].Count--;
             MergeClusterInto(index, target, deepen, hollow);
             var updatedArea = (uint)GetCluster(target).Area;
-            var updatedBucket = _clusterAreas.FindIndex(area => area.Area == updatedArea);
-            if (updatedBucket >= 0) _clusterAreas[updatedBucket].Count++;
-            else _clusterAreas.Insert(~_clusterAreas.BinarySearchBy(updatedArea, static area => area.Area), new(updatedArea, 1));
+            var updatedBucket = _clusterAreas.BinarySearchBy(updatedArea, static area => area.Area);
+            if (updatedBucket >= 0)
+            {
+                var updatedAreaBucket = _clusterAreas[updatedBucket];
+                updatedAreaBucket.Count++;
+                updatedAreaBucket.ClusterIndices.Add(target.Value);
+                updatedAreaBucket.IndicesAreSorted = false;
+            }
+            else
+            {
+                var updatedAreaBucket = new AreaBucket(updatedArea) { Count = 1, IndicesAreSorted = false };
+                updatedAreaBucket.ClusterIndices.Add(target.Value);
+                _clusterAreas.Insert(~updatedBucket, updatedAreaBucket);
+            }
         }
 
         _iteration++;
@@ -402,3 +447,4 @@ internal static class SortedListExtensions
         return ~lo;
     }
 }
+

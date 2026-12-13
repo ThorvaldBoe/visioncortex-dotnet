@@ -18,7 +18,7 @@ public sealed class Clusters
 
 public sealed class ClustersView : IReadOnlyCollection<ColorCluster>
 {
-    internal ClustersView(uint width, uint height, byte[] pixels, ColorCluster[] clusters, ClusterIndex[] clusterIndices, ClusterIndex[] output)
+    internal ClustersView(uint width, uint height, byte[] pixels, ColorCluster[] clusters, ClusterIndex[] clusterIndices, IReadOnlyList<ClusterIndex> output)
     { Width = width; Height = height; Pixels = pixels; ClusterData = clusters; ClusterIndices = clusterIndices; Output = output; }
 
     public uint Width { get; }
@@ -58,3 +58,4 @@ public sealed class ClustersView : IReadOnlyCollection<ColorCluster>
     }
     System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 }
+

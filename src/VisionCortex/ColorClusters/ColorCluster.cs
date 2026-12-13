@@ -95,7 +95,8 @@ public sealed class ColorCluster
 
     public List<ClusterIndex> Neighbours(ClustersView parent)
     {
-        var neighbors = new SortedSet<ClusterIndex>();
+        var neighbors = new HashSet<ClusterIndex>();
+        var own = parent.GetClusterAt(Indices[0]);
         foreach (var i in Indices)
         {
             var x = i % parent.Width; var y = i / parent.Width;
@@ -106,9 +107,12 @@ public sealed class ColorCluster
 
             void Add(ClusterIndex index)
             {
-                if (index.Value != 0 && index != parent.GetClusterAt(Indices[0])) neighbors.Add(index);
+                if (index.Value != 0 && index != own) neighbors.Add(index);
             }
         }
-        return [.. neighbors];
+        var ordered = neighbors.ToList();
+        ordered.Sort();
+        return ordered;
     }
 }
+
