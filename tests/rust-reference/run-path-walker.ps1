@@ -7,7 +7,6 @@ $targetRoot = Join-Path $repoRoot 'target\rust-reference\path-walker'
 $sourceFile = Join-Path $targetRoot 'walker.rs'
 $simplifyFile = Join-Path $targetRoot 'simplify.rs'
 $wrapperFile = Join-Path $targetRoot 'path_walker_reference.rs'
-$testExecutable = Join-Path $targetRoot 'path-walker-tests.exe'
 
 if (-not (Test-Path (Join-Path $sourceRepo '.git'))) { throw "VisionCortex full clone not found at $sourceRepo" }
 New-Item -ItemType Directory -Path $targetRoot -Force | Out-Null
@@ -72,6 +71,15 @@ mod path {
         assert_eq!(walk(mask,(0,0),true),points(&[(0,0),(5,0),(5,5),(0,5),(0,0)]));
         assert_eq!(walk(mask,(1,1),true),points(&[(1,1),(4,1),(4,4),(1,4),(1,1)]));
     }
+    #[test] fn degenerate_singleton_and_one_pixel_wide_components(){
+        assert_eq!(walk("*\n",(0,0),true),points(&[(0,0),(1,0),(1,1),(0,1),(0,0)]));
+        assert_eq!(walk("***\n",(0,0),true),points(&[(0,0),(3,0),(3,1),(0,1),(0,0)]));
+        assert_eq!(walk("*\n*\n*\n",(0,0),false),points(&[(0,0),(0,3),(1,3),(1,0),(0,0)]));
+    }
+    #[test] fn missing_boundary_panics_instead_of_returning_a_partial_walk(){
+        let image=BinaryImage::from_string("**\n**\n");
+        assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| PathWalker::new(&image,PointI32{x:8,y:8},true).collect::<Vec<_>>())).is_err());
+    }
     #[test] fn polygon_mode_full_output_examples(){
         assert_eq!(polygon("**\n*-\n",(0,0),true),points(&[(0,0),(2,1),(0,2),(0,0)]));
         assert_eq!(polygon("**\n*-\n",(0,0),false),points(&[(0,0),(1,2),(2,0),(0,0)]));
@@ -80,7 +88,13 @@ mod path {
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
-rustc --edition=2018 --test $wrapperFile -o $testExecutable
-if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned path-walker tests' }
-& $testExecutable --nocapture
-if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex path-walker tests failed' }
+foreach ($profile in @('debug','release')) {
+    $testExecutable = Join-Path $targetRoot "path-walker-tests-$profile.exe"
+    $rustcArgs = @('--edition=2018','--test',$wrapperFile)
+    if ($profile -eq 'release') { $rustcArgs += @('-C','opt-level=3') }
+    $rustcArgs += @('-o',$testExecutable)
+    & rustc @rustcArgs
+    if ($LASTEXITCODE -ne 0) { throw "Could not compile the pinned path-walker $profile tests" }
+    & $testExecutable --nocapture
+    if ($LASTEXITCODE -ne 0) { throw "Pinned VisionCortex path-walker $profile tests failed" }
+}

@@ -49,6 +49,18 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Path_walker_matches_pinned_singleton_and_one_pixel_wide_contours_and_failure()
+    {
+        static PointI32[] Walk(string mask,PointI32 start,bool clockwise) =>
+            new PathWalker(BinaryImage.FromString(mask),start,clockwise).ToArray();
+
+        Assert.Equal([new(0,0),new(1,0),new(1,1),new(0,1),new(0,0)],Walk("*\n",new(0,0),true));
+        Assert.Equal([new(0,0),new(3,0),new(3,1),new(0,1),new(0,0)],Walk("***\n",new(0,0),true));
+        Assert.Equal([new(0,0),new(0,3),new(1,3),new(1,0),new(0,0)],Walk("*\n*\n*\n",new(0,0),false));
+        Assert.Throws<InvalidOperationException>(() => Walk("**\n**\n",new(8,8),true));
+    }
+
+    [Fact]
     public void Polygon_mode_image_paths_match_pinned_walker_and_simplifier_outputs()
     {
         Assert.Equal([new(0,0),new(2,1),new(0,2),new(0,0)],
