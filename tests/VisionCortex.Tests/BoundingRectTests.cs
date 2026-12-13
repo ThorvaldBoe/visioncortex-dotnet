@@ -33,7 +33,9 @@ public sealed class BoundingRectTests
             $"squared-distance-product={Capture(() => new BoundingRect(0, 0, 1, 1).SquaredDistance(new(50_000, 0, 50_001, 1)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
             $"squared-distance-sum={Capture(() => default(BoundingRect).SquaredDistance(new(32_768, 32_768, 32_768, 32_768)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
             $"closest-outside-max={Capture(ClosestOutsideMax)}",
-            $"closest-outside-min={Capture(ClosestOutsideMin)}"
+            $"closest-outside-min={Capture(ClosestOutsideMin)}",
+            $"boundary-tolerance-cast={Capture(() => new BoundingRect(0, 0, 10, 10).HavePointOnBoundary(new(0, 0), uint.MaxValue).ToString().ToLowerInvariant())}",
+            $"boundary-tolerance-overflow={Capture(() => new BoundingRect(0, int.MinValue, 10, int.MinValue + 10).HavePointOnBoundary(new(0, int.MinValue), 1).ToString().ToLowerInvariant())}"
         };
         var actual = string.Join('\n', lines) + "\n";
 #if DEBUG

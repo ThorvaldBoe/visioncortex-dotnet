@@ -71,9 +71,13 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
     public bool HavePointInside(PointI32 p) => Left < p.X && p.X < Right && Top < p.Y && p.Y < Bottom;
     public bool HavePointOnBoundary(PointI32 p, uint tolerance = 0)
     {
-        var t = (long)tolerance;
-        return (p.X == Left || p.X == Right) && Top - t <= p.Y && p.Y <= Bottom + t
-            || (p.Y == Top || p.Y == Bottom) && Left - t <= p.X && p.X <= Right + t;
+        var t = unchecked((int)tolerance);
+        return (p.X == Left || p.X == Right)
+                && RustArithmetic.SubtractI32(Top, t) <= p.Y
+                && p.Y <= RustArithmetic.AddI32(Bottom, t)
+            || (p.Y == Top || p.Y == Bottom)
+                && RustArithmetic.SubtractI32(Left, t) <= p.X
+                && p.X <= RustArithmetic.AddI32(Right, t);
     }
     public bool HavePointOnBoundaryOrInside(PointI32 p, uint tolerance = 0) => HavePointOnBoundary(p, tolerance) || HavePointInside(p);
 

@@ -13,3 +13,5 @@ squared-distance-product=panic
 squared-distance-sum=panic
 closest-outside-max=panic
 closest-outside-min=panic
+boundary-tolerance-cast=false
+boundary-tolerance-overflow=panic

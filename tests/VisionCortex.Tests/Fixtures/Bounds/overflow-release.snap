@@ -13,3 +13,5 @@ squared-distance-product=-1794967296
 squared-distance-sum=-2147483648
 closest-outside-max=-2147483648,-1
 closest-outside-min=2147483647,-1
+boundary-tolerance-cast=false
+boundary-tolerance-overflow=true

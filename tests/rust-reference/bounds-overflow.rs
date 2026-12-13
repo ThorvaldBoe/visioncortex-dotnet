@@ -61,4 +61,8 @@ fn main() {
             .get_closest_point_outside(PointI32::new(i32::MIN, 0));
         format!("{},{}", p.x, p.y)
     }));
+    println!("boundary-tolerance-cast={}", capture(|| BoundingRect::new_x_y_w_h(0, 0, 10, 10)
+        .have_point_on_boundary(PointI32::new(0, 0), usize::MAX)));
+    println!("boundary-tolerance-overflow={}", capture(|| BoundingRect { left: 0, top: i32::MIN, right: 10, bottom: i32::MIN + 10 }
+        .have_point_on_boundary(PointI32::new(0, i32::MIN), 1)));
 }
