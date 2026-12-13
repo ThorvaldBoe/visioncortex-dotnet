@@ -39,7 +39,7 @@ public sealed class PolygonRandomizedParityTests
     }
 
     [Fact]
-    public void All_two_hundred_pinned_random_polygons_match_every_triangulation_coordinate_bit()
+    public void Random_and_high_vertex_polygons_match_every_triangulation_coordinate_bit()
     {
         static string Bits(double value) => unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16");
         static void EmitPolygon(string name, Polygon polygon, List<string> lines)
@@ -64,6 +64,20 @@ public sealed class PolygonRandomizedParityTests
             EmitGroup("monotone", MonotonePartitioning.TriangulateAll([polygon]).Value!, lines);
             EmitGroup("optimal", OptimalTriangulation.TriangulateAll([polygon]).Value!, lines);
         }
+
+        const int half = 32;
+        const int height = half * half + 1;
+        var highVertexPoints = new List<PointF64>();
+        for (var x = -half; x <= half; x++) highVertexPoints.Add(new(x, height - x * x));
+        for (var x = half; x >= -half; x--) highVertexPoints.Add(new(x, x * x - height));
+        var highVertexPolygon = Polygon.FromPointsAndIsHole(highVertexPoints, false);
+        highVertexPolygon.Props.SetOrientation(Orientation.CounterClockwise);
+        lines.Add($"[high-vertex-count] n={highVertexPolygon.NumPoints}");
+        EmitPolygon("input", highVertexPolygon, lines);
+        EmitGroup("ear", EarClipping.TriangulateAll([highVertexPolygon]).Value!, lines);
+        EmitGroup("monotone", MonotonePartitioning.TriangulateAll([highVertexPolygon]).Value!, lines);
+        EmitGroup("optimal", OptimalTriangulation.TriangulateAll([highVertexPolygon]).Value!, lines);
+
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "random-triangulations.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
