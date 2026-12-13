@@ -162,6 +162,13 @@ public sealed class ShapeOperationsTests
                 lines.Add($"structured={name} depth={depth}\n{Shape.ErodeInterior(structuredImage, depth)}");
         }
 
+        var largeFilled = new BinaryImage(129, 97);
+        for (var y = 0; y < largeFilled.Height; y++)
+        for (var x = 0; x < largeFilled.Width; x++) largeFilled.SetPixel(x, y, true);
+        lines.Add($"large-filled=129x97\n{largeFilled}");
+        foreach (var depth in new[] { 1, 8, 40, int.MaxValue })
+            lines.Add($"large-filled depth={depth}\n{Shape.ErodeInterior(largeFilled, depth)}");
+
         foreach (var (width, height) in new[] { (0, 0), (0, 5), (6, 0), (1, 1), (1, 9), (9, 1), (2, 13), (13, 2), (3, 3), (4, 7), (7, 4), (17, 11), (41, 5), (5, 41) })
         {
             var generated = new BinaryImage(width, height);

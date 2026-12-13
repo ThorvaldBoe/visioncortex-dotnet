@@ -40,6 +40,13 @@ fn main() {
         }
     }
 
+    let mut large_filled = BinaryImage::new_w_h(129, 97);
+    for y in 0..97 { for x in 0..129 { large_filled.set_pixel(x, y, true); } }
+    println!("large-filled=129x97\n{large_filled}");
+    for depth in [1usize, 8, 40, i32::MAX as usize] {
+        println!("large-filled depth={depth}\n{}", Shape::erode_interior(&large_filled, depth));
+    }
+
     for (width, height) in [(0, 0), (0, 5), (6, 0), (1, 1), (1, 9), (9, 1), (2, 13), (13, 2), (3, 3), (4, 7), (7, 4), (17, 11), (41, 5), (5, 41)] {
         let mut generated = BinaryImage::new_w_h(width, height);
         let mut state = 0xC0FF_EE11u32 ^ width as u32 ^ ((height as u32) << 16);
