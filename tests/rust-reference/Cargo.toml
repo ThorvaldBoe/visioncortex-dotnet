@@ -9,6 +9,10 @@ name = "statistics-large-input"
 path = "statistics-large-input.rs"
 
 [[bin]]
+name = "disjoint-sets-random"
+path = "disjoint-sets-random.rs"
+
+[[bin]]
 name = "flo031-controls"
 path = "flo031-controls.rs"
 

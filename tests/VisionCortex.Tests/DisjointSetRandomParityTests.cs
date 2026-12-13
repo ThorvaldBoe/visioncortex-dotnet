@@ -1,0 +1,50 @@
+using Xunit;
+
+namespace VisionCortex.Tests;
+
+public sealed class DisjointSetRandomParityTests
+{
+    [Fact]
+    public void Seeded_large_union_sequences_match_all_pinned_roots_and_group_memberships()
+    {
+        var output = new List<string>();
+        foreach (var seed in new uint[] { 0x00c0ffee, 0x12345678, 0xdeadbeef, 0x0badf00d })
+        {
+            var forest = new Forests<uint>();
+            for (uint item = 0; item < 512; item++) forest.MakeSet(item);
+            var state = seed;
+            for (uint operation = 0; operation < 4096; operation++)
+            {
+                state = unchecked(state * 1_664_525 + 1_013_904_223);
+                var a = state % 512;
+                state = unchecked(state * 1_664_525 + 1_013_904_223);
+                var b = state % 512;
+                if (operation % 31 == 0) a += 512;
+                if (operation % 47 == 0) b += 512;
+                forest.Union(a, b);
+            }
+
+            var roots = Enumerable.Range(0, 512).Select(item => forest.FindSet((uint)item)!.Value.ToString()).ToArray();
+            var query = Enumerable.Range(0, 512).Select(item => (uint)item).Concat([9000u, 9001u, 9000u]).ToArray();
+            var groups = forest.GroupItems(query).Select(group => group.Order().ToArray()).OrderBy(group => group, Comparer<int[]>.Create(Compare)).Select(group => string.Join(',', group));
+            output.Add($"[seed={seed:x8}] sets={forest.CountSets()}");
+            output.Add($"roots={string.Join(',', roots)}");
+            output.Add($"groups={string.Join(';', groups)}");
+        }
+
+        var actual = string.Join('\n', output) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "DisjointSets", "random-sequences.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    private static int Compare(int[] left, int[] right)
+    {
+        var length = Math.Min(left.Length, right.Length);
+        for (var index = 0; index < length; index++)
+        {
+            var compare = left[index].CompareTo(right[index]);
+            if (compare != 0) return compare;
+        }
+        return left.Length.CompareTo(right.Length);
+    }
+}
