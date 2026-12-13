@@ -223,6 +223,20 @@ public sealed class SamplerAndStatisticsTests
                 sourceRect, destinationRect, testCase % 2 == 0));
         }
 
+        var wideToTallSource = BinaryPattern(1025, 17);
+        var wideToTallDestination = BinaryPattern(263, 517);
+        var wideRect = new BoundingRect(0, 0, 1025, 17);
+        var tallTargetRect = new BoundingRect(3, 2, 260, 515);
+        outputs.Add(Overlay("overlay-extra-wide-to-tall", wideToTallSource, wideToTallDestination, wideRect, tallTargetRect, true));
+        outputs.Add(Overlay("overlay-extra-wide-to-tall-no-overlay", wideToTallSource, wideToTallDestination, wideRect, tallTargetRect, false));
+
+        var tallToWideSource = BinaryPattern(17, 1025);
+        var tallToWideDestination = BinaryPattern(517, 263);
+        var tallRect = new BoundingRect(0, 0, 17, 1025);
+        var wideTargetRect = new BoundingRect(2, 3, 515, 260);
+        outputs.Add(Overlay("overlay-extra-tall-to-wide", tallToWideSource, tallToWideDestination, tallRect, wideTargetRect, true));
+        outputs.Add(Overlay("overlay-extra-tall-to-wide-no-overlay", tallToWideSource, tallToWideDestination, tallRect, wideTargetRect, false));
+
         var actual = string.Join('\n', outputs) + "\n";
 
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Samplers", "full-output.snap"));

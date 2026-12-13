@@ -126,4 +126,22 @@ fn main() {
                 BoundingRect::new_x_y_w_h(1 + (case % 2) as i32, 1, target_width as i32, target_height as i32),
                 case % 2 == 0);
     }
+
+    let wide_to_tall_source = binary_pattern(1025, 17);
+    let wide_to_tall_destination = binary_pattern(263, 517);
+    overlay("overlay-extra-wide-to-tall", &wide_to_tall_source, &wide_to_tall_destination,
+        BoundingRect::new_x_y_w_h(0, 0, 1025, 17),
+        BoundingRect::new_x_y_w_h(3, 2, 257, 513), true);
+    overlay("overlay-extra-wide-to-tall-no-overlay", &wide_to_tall_source, &wide_to_tall_destination,
+        BoundingRect::new_x_y_w_h(0, 0, 1025, 17),
+        BoundingRect::new_x_y_w_h(3, 2, 257, 513), false);
+
+    let tall_to_wide_source = binary_pattern(17, 1025);
+    let tall_to_wide_destination = binary_pattern(517, 263);
+    overlay("overlay-extra-tall-to-wide", &tall_to_wide_source, &tall_to_wide_destination,
+        BoundingRect::new_x_y_w_h(0, 0, 17, 1025),
+        BoundingRect::new_x_y_w_h(2, 3, 513, 257), true);
+    overlay("overlay-extra-tall-to-wide-no-overlay", &tall_to_wide_source, &tall_to_wide_destination,
+        BoundingRect::new_x_y_w_h(0, 0, 17, 1025),
+        BoundingRect::new_x_y_w_h(2, 3, 513, 257), false);
 }
