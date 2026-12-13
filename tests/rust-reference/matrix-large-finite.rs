@@ -1,13 +1,13 @@
 use visioncortex::Matrix;
 
-fn bits(matrix: Matrix<8, 8>) -> String {
+fn bits<const N: usize>(matrix: Matrix<N, N>) -> String {
     matrix.m.iter().flatten()
         .map(|value| format!("{:016x}", value.to_bits()))
         .collect::<Vec<_>>()
         .join(",")
 }
 
-fn emit(name: &str, matrix: Matrix<8, 8>) {
+fn emit<const N: usize>(name: &str, matrix: Matrix<N, N>) {
     match matrix.inv() {
         Some(inverse) => println!("{name}={}", bits(inverse)),
         None => println!("{name}=none"),
@@ -66,4 +66,24 @@ fn main() {
     nearly_dependent[7][6] = 1.0;
     nearly_dependent[7][7] = 1e-12;
     emit("nearly-dependent-rows", Matrix::new(nearly_dependent));
+
+    let mut hilbert16 = [[0.0; 16]; 16];
+    for row in 0..16 {
+        for column in 0..16 {
+            hilbert16[row][column] = 1.0 / (row + column + 1) as f64;
+        }
+    }
+    emit("hilbert-16", Matrix::new(hilbert16));
+
+    let mut dominant16 = [[0.0; 16]; 16];
+    for row in 0..16 {
+        for column in 0..16 {
+            dominant16[row][column] = if row == column {
+                16.0 + row as f64
+            } else {
+                (((row * 11 + column * 7) % 17) as f64 - 8.0) / 256.0
+            };
+        }
+    }
+    emit("diagonally-dominant-16", Matrix::new(dominant16));
 }
