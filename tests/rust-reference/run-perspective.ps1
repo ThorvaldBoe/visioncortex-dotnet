@@ -154,17 +154,19 @@ mod numeric {
     }
     #[test] fn translated_projective_horizons_pin_full_bits() {
         let scenarios = [
-            ("origin", 0.0, 0.0, 1.0, 0.0, 0.0, 1.0),
-            ("source-2p20", 2f64.powi(20), -2f64.powi(20), 16.0, 0.0, 0.0, 1.0),
-            ("source-2p32", 2f64.powi(32), -2f64.powi(32), 2f64.powi(16), 0.0, 0.0, 1.0),
-            ("source-dest-2p40", 2f64.powi(40), -2f64.powi(40), 2f64.powi(24), 2f64.powi(20), -2f64.powi(20), 2f64.powi(8)),
-            ("negative-source-large-dest", -2f64.powi(40), 2f64.powi(40), 2f64.powi(24), 2f64.powi(40), -2f64.powi(40), 2f64.powi(24)),
+            ("origin", 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2f64.powi(-32)),
+            ("source-2p20", 2f64.powi(20), -2f64.powi(20), 16.0, 0.0, 0.0, 1.0, 2f64.powi(-32)),
+            ("source-2p32", 2f64.powi(32), -2f64.powi(32), 2f64.powi(16), 0.0, 0.0, 1.0, 2f64.powi(-32)),
+            ("source-dest-2p40", 2f64.powi(40), -2f64.powi(40), 2f64.powi(24), 2f64.powi(20), -2f64.powi(20), 2f64.powi(8), 2f64.powi(-32)),
+            ("negative-source-large-dest", -2f64.powi(40), 2f64.powi(40), 2f64.powi(24), 2f64.powi(40), -2f64.powi(40), 2f64.powi(24), 2f64.powi(-32)),
+            ("source-dest-2p52", 2f64.powi(52), -2f64.powi(52), 16.0, 2f64.powi(52), -2f64.powi(52), 16.0, 1.0/16.0),
+            ("negative-source-dest-2p52", -2f64.powi(52), 2f64.powi(52), 16.0, -2f64.powi(52), 2f64.powi(52), 16.0, 1.0/16.0),
         ];
-        for (name, sx, sy, ss, dx, dy, ds) in scenarios {
+        for (name, sx, sy, ss, dx, dy, ds, epsilon) in scenarios {
             let source=[PointF64::new(sx,sy),PointF64::new(sx+ss,sy),PointF64::new(sx+ss,sy+ss),PointF64::new(sx,sy+ss)];
             let destination=[PointF64::new(dx,dy),PointF64::new(dx+ds*4.0/3.0,dy),PointF64::new(dx+ds*4.0/3.0,dy+ds*4.0/3.0),PointF64::new(dx,dy+ds)];
             let transform=PerspectiveTransform::from_point_f64(&source,&destination);
-            for (edge,delta) in [("before",-2f64.powi(-32)),("at",0.0),("after",2f64.powi(-32))] {
+            for (edge,delta) in [("before",-epsilon),("at",0.0),("after",epsilon)] {
                 let point=PointF64::new(sx+(4.0+delta)*ss,sy+0.25*ss);
                 let forward=transform.transform(point);
                 let inverse=transform.transform_inverse(forward);
@@ -243,7 +245,7 @@ foreach ($profile in @('debug','release')) {
             if ($index -ge 0) { ([string]$line).Substring($index) }
         }
     )
-    if ($horizonLines.Count -ne 15) { throw "Expected 15 $profile translated perspective horizon cases, found $($horizonLines.Count)" }
+    if ($horizonLines.Count -ne 21) { throw "Expected 21 $profile translated perspective horizon cases, found $($horizonLines.Count)" }
     $horizonActual = [string]::Join("`n",$horizonLines) + "`n"
     $horizonFixture = Join-Path $fixtureDirectory "perspective-translated-horizons-$profile.snap"
     if ($args -contains '-UpdateFixture') {
@@ -253,5 +255,5 @@ foreach ($profile in @('debug','release')) {
         if ($horizonActual -cne $horizonExpected) { throw "Pinned $profile translated perspective horizon output differs from $horizonFixture" }
     }
 }
-if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded and 15 translated-horizon perspective cases from exact-baseline Rust Debug and Release.' }
+if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded and 21 translated-horizon perspective cases from exact-baseline Rust Debug and Release.' }
 else { Write-Host 'Pinned Debug/Release perspective outputs match the 256-case and translated-horizon fixtures.' }

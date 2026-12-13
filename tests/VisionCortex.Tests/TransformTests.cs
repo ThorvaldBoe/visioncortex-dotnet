@@ -685,13 +685,15 @@ public sealed class TransformTests
 
         var scenarios = new[]
         {
-            (Name: "origin", SourceX: 0.0, SourceY: 0.0, SourceScale: 1.0, DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0),
-            (Name: "source-2p20", SourceX: Math.ScaleB(1.0,20), SourceY: -Math.ScaleB(1.0,20), SourceScale: 16.0, DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0),
-            (Name: "source-2p32", SourceX: Math.ScaleB(1.0,32), SourceY: -Math.ScaleB(1.0,32), SourceScale: Math.ScaleB(1.0,16), DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0),
-            (Name: "source-dest-2p40", SourceX: Math.ScaleB(1.0,40), SourceY: -Math.ScaleB(1.0,40), SourceScale: Math.ScaleB(1.0,24), DestinationX: Math.ScaleB(1.0,20), DestinationY: -Math.ScaleB(1.0,20), DestinationScale: Math.ScaleB(1.0,8)),
-            (Name: "negative-source-large-dest", SourceX: -Math.ScaleB(1.0,40), SourceY: Math.ScaleB(1.0,40), SourceScale: Math.ScaleB(1.0,24), DestinationX: Math.ScaleB(1.0,40), DestinationY: -Math.ScaleB(1.0,40), DestinationScale: Math.ScaleB(1.0,24)),
+            (Name: "origin", SourceX: 0.0, SourceY: 0.0, SourceScale: 1.0, DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0, Epsilon: Math.ScaleB(1.0,-32)),
+            (Name: "source-2p20", SourceX: Math.ScaleB(1.0,20), SourceY: -Math.ScaleB(1.0,20), SourceScale: 16.0, DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0, Epsilon: Math.ScaleB(1.0,-32)),
+            (Name: "source-2p32", SourceX: Math.ScaleB(1.0,32), SourceY: -Math.ScaleB(1.0,32), SourceScale: Math.ScaleB(1.0,16), DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0, Epsilon: Math.ScaleB(1.0,-32)),
+            (Name: "source-dest-2p40", SourceX: Math.ScaleB(1.0,40), SourceY: -Math.ScaleB(1.0,40), SourceScale: Math.ScaleB(1.0,24), DestinationX: Math.ScaleB(1.0,20), DestinationY: -Math.ScaleB(1.0,20), DestinationScale: Math.ScaleB(1.0,8), Epsilon: Math.ScaleB(1.0,-32)),
+            (Name: "negative-source-large-dest", SourceX: -Math.ScaleB(1.0,40), SourceY: Math.ScaleB(1.0,40), SourceScale: Math.ScaleB(1.0,24), DestinationX: Math.ScaleB(1.0,40), DestinationY: -Math.ScaleB(1.0,40), DestinationScale: Math.ScaleB(1.0,24), Epsilon: Math.ScaleB(1.0,-32)),
+            (Name: "source-dest-2p52", SourceX: Math.ScaleB(1.0,52), SourceY: -Math.ScaleB(1.0,52), SourceScale: 16.0, DestinationX: Math.ScaleB(1.0,52), DestinationY: -Math.ScaleB(1.0,52), DestinationScale: 16.0, Epsilon: 1.0/16.0),
+            (Name: "negative-source-dest-2p52", SourceX: -Math.ScaleB(1.0,52), SourceY: Math.ScaleB(1.0,52), SourceScale: 16.0, DestinationX: -Math.ScaleB(1.0,52), DestinationY: Math.ScaleB(1.0,52), DestinationScale: 16.0, Epsilon: 1.0/16.0),
         };
-        var horizonLines = new List<string>(15);
+        var horizonLines = new List<string>(21);
         foreach (var item in scenarios)
         {
             var source = new[]
@@ -709,7 +711,7 @@ public sealed class TransformTests
                 new PointF64(item.DestinationX,item.DestinationY+item.DestinationScale),
             };
             var transform=PerspectiveTransform.FromPointF64(source,destination);
-            foreach (var (edge,delta) in new[] { ("before",-Math.ScaleB(1.0,-32)),("at",0.0),("after",Math.ScaleB(1.0,-32)) })
+            foreach (var (edge,delta) in new[] { ("before",-item.Epsilon),("at",0.0),("after",item.Epsilon) })
             {
                 var point=new PointF64(item.SourceX+(4.0+delta)*item.SourceScale,item.SourceY+0.25*item.SourceScale);
                 var forward=transform.Transform(point);
