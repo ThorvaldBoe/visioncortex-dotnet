@@ -729,8 +729,14 @@ public sealed class TransformTests
             (Name: "negative-source-dest-2p1000", SourceX: -Math.ScaleB(1.0,1000), SourceY: Math.ScaleB(1.0,1000), SourceScale: Math.ScaleB(1.0,948), DestinationX: -Math.ScaleB(1.0,1000), DestinationY: Math.ScaleB(1.0,1000), DestinationScale: Math.ScaleB(1.0,948), Epsilon: 1.0),
             (Name: "source-unit-dest-subnormal", SourceX: 0.0, SourceY: 0.0, SourceScale: 1.0, DestinationX: 0.0, DestinationY: 0.0, DestinationScale: Math.ScaleB(1.0,-1070), Epsilon: 1.0/16.0),
             (Name: "source-subnormal-dest-unit", SourceX: 0.0, SourceY: 0.0, SourceScale: Math.ScaleB(1.0,-1070), DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0, Epsilon: 1.0/16.0),
+            (Name: "source-dest-2p1020", SourceX: Math.ScaleB(1.0,1020), SourceY: -Math.ScaleB(1.0,1020), SourceScale: Math.ScaleB(1.0,968), DestinationX: Math.ScaleB(1.0,1020), DestinationY: -Math.ScaleB(1.0,1020), DestinationScale: Math.ScaleB(1.0,968), Epsilon: 1.0),
+            (Name: "negative-source-dest-2p1020", SourceX: -Math.ScaleB(1.0,1020), SourceY: Math.ScaleB(1.0,1020), SourceScale: Math.ScaleB(1.0,968), DestinationX: -Math.ScaleB(1.0,1020), DestinationY: Math.ScaleB(1.0,1020), DestinationScale: Math.ScaleB(1.0,968), Epsilon: 1.0),
+            (Name: "source-2p900-dest-2p1020", SourceX: Math.ScaleB(1.0,900), SourceY: -Math.ScaleB(1.0,900), SourceScale: Math.ScaleB(1.0,848), DestinationX: Math.ScaleB(1.0,1020), DestinationY: -Math.ScaleB(1.0,1020), DestinationScale: Math.ScaleB(1.0,968), Epsilon: 1.0),
+            (Name: "source-2p1020-dest-2p900", SourceX: Math.ScaleB(1.0,1020), SourceY: -Math.ScaleB(1.0,1020), SourceScale: Math.ScaleB(1.0,968), DestinationX: Math.ScaleB(1.0,900), DestinationY: -Math.ScaleB(1.0,900), DestinationScale: Math.ScaleB(1.0,848), Epsilon: 1.0),
+            (Name: "source-dest-near-f64-max", SourceX: double.MaxValue * 0.75, SourceY: -double.MaxValue * 0.75, SourceScale: Math.ScaleB(1.0,970), DestinationX: double.MaxValue * 0.75, DestinationY: -double.MaxValue * 0.75, DestinationScale: Math.ScaleB(1.0,970), Epsilon: 1.0),
+            (Name: "negative-source-dest-near-f64-max", SourceX: -double.MaxValue * 0.75, SourceY: double.MaxValue * 0.75, SourceScale: Math.ScaleB(1.0,970), DestinationX: -double.MaxValue * 0.75, DestinationY: double.MaxValue * 0.75, DestinationScale: Math.ScaleB(1.0,970), Epsilon: 1.0),
         };
-        var horizonLines = new List<string>(96);
+        var horizonLines = new List<string>(114);
         foreach (var item in scenarios)
         {
             var source = new[]
