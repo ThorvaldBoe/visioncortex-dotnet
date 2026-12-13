@@ -4177,6 +4177,10 @@ random-pair|63|62|false/false/false
 random-pair|63|63|false/false/true
 pairwise|true/false/true,false/false/false,false/false/false,false/false/false,false/false/false,false/false/false,true/false/true,false/false/false,false/false/false,false/false/false,false/false/false,false/false/false,true/false/true,false/false/false,false/false/false,false/false/false,false/false/false,false/false/false,true/false/true,false/false/false,false/false/false,false/false/false,false/false/false,false/false/false,true/false/true
 boundary|-2,1;-1,1;0,1;1,1;2,1;3,1;3,2;3,3;3,4;3,5;2,5;1,5;0,5;-1,5;-2,5;-2,4;-2,3;-2,2
+boundary-degenerate|point|panic
+boundary-degenerate|vertical|panic
+boundary-degenerate|horizontal|panic
+boundary-degenerate|unit|0,0;1,0;1,1;0,1
 closest|-1,2|-3,0
 stats|7,2,2,1,1
 averages|2,2

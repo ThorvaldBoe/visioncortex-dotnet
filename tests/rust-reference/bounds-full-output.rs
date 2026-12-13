@@ -64,6 +64,17 @@ fn main() {
     let boundary = r.get_boundary_points_from(PointI32::new(r.left, r.top), true)
         .iter().map(|p| point(*p)).collect::<Vec<_>>().join(";");
     println!("boundary|{boundary}");
+    for (name, rect) in [
+        ("point", BoundingRect::new_x_y_w_h(0, 0, 0, 0)),
+        ("vertical", BoundingRect::new_x_y_w_h(0, 0, 0, 2)),
+        ("horizontal", BoundingRect::new_x_y_w_h(0, 0, 2, 0)),
+        ("unit", BoundingRect::new_x_y_w_h(0, 0, 1, 1)),
+    ] {
+        let result = catch_unwind(AssertUnwindSafe(|| rect.get_boundary_points_from(
+            PointI32::new(rect.left, rect.top), true
+        ).iter().map(|p| point(*p)).collect::<Vec<_>>().join(";")));
+        println!("boundary-degenerate|{name}|{}", result.unwrap_or_else(|_| "panic".to_owned()));
+    }
     println!("closest|{}|{}", point(r.get_closest_point_inside(PointI32::new(r.left, r.top))), point(r.get_closest_point_outside(PointI32::new(r.left, r.top))));
 
     let stat = BoundStat::calculate(&rects[..4]);

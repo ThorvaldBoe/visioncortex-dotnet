@@ -188,6 +188,16 @@ public sealed class BoundingRectTests
         var r = rects[0];
         var boundary = r.BoundaryPointsFrom(new(r.Left, r.Top), true);
         lines.Add($"boundary|{string.Join(';', boundary.Select(Point))}");
+        foreach (var (name, rect) in new[]
+        {
+            ("point", BoundingRect.NewXYWH(0, 0, 0, 0)),
+            ("vertical", BoundingRect.NewXYWH(0, 0, 0, 2)),
+            ("horizontal", BoundingRect.NewXYWH(0, 0, 2, 0)),
+            ("unit", BoundingRect.NewXYWH(0, 0, 1, 1)),
+        })
+        {
+            lines.Add($"boundary-degenerate|{name}|{CaptureBoundary(rect)}");
+        }
         lines.Add($"closest|{Point(r.ClosestPointInside(new(r.Left, r.Top)))}|{Point(r.ClosestPointOutside(new(r.Left, r.Top)))}");
 
         var stat = BoundStat.Calculate(rects[..4]);
@@ -224,6 +234,13 @@ public sealed class BoundingRectTests
         {
             try { return action().ToString(System.Globalization.CultureInfo.InvariantCulture); }
             catch (DivideByZeroException) { return "panic"; }
+            catch (OverflowException) { return "panic"; }
+        }
+
+        static string CaptureBoundary(BoundingRect rect)
+        {
+            try { return string.Join(';', rect.BoundaryPointsFrom(new(rect.Left, rect.Top), true).Select(Point)); }
+            catch (ArgumentException) { return "panic"; }
             catch (OverflowException) { return "panic"; }
         }
     }

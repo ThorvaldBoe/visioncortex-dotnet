@@ -96,6 +96,7 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
     public IReadOnlyList<PointI32> BoundaryPointsFrom(PointI32 p, bool clockwise)
     {
         if (!HavePointOnBoundary(p)) throw new ArgumentException("Point must be on the rectangle boundary.", nameof(p));
+        if (Width == 0 || Height == 0) throw new ArgumentException("Boundary traversal requires a rectangle with nonzero width and height.", nameof(p));
         var points = new List<PointI32>();
         for (var x = Left; x <= Right; x++) points.Add(new(x, Top));
         for (var y = Top + 1; y <= Bottom; y++) points.Add(new(Right, y));
