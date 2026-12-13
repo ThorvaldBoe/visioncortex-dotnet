@@ -7,6 +7,7 @@ $targetRoot = Join-Path $repoRoot 'target\rust-reference\matrix'
 $sourceFile = Join-Path $targetRoot 'matrix.rs'
 $wrapperFile = Join-Path $targetRoot 'matrix_reference.rs'
 $testExecutable = Join-Path $targetRoot 'matrix-tests.exe'
+$releaseTestExecutable = Join-Path $targetRoot 'matrix-tests-release.exe'
 
 if (-not (Test-Path (Join-Path $sourceRepo '.git'))) {
     throw "VisionCortex full clone not found at $sourceRepo"
@@ -79,9 +80,29 @@ fn zero_inner_dimension_failure_behavior_is_pinned() {
     assert!(catch_unwind(AssertUnwindSafe(|| matrix.dot_mm_small(&right))).is_err());
     assert!(catch_unwind(AssertUnwindSafe(|| Matrix::<1, 0>::dot_vv(&[], &[]))).is_err());
 }
+
+#[test]
+fn zero_output_dimensions_match_const_generic_matrix_behavior() {
+    use std::panic::{catch_unwind, AssertUnwindSafe};
+    let no_rows = Matrix::<0, 3>::default();
+    assert_eq!(no_rows.dot_mv(&[1.0, 2.0, 3.0]), []);
+    assert_eq!(no_rows.dot_mm_small(&Matrix::<3, 2>::default()).dim(), [0, 2]);
+
+    let no_columns = Matrix::<2, 3>::default().dot_mm_small(&Matrix::<3, 0>::default());
+    assert_eq!(no_columns.dim(), [2, 0]);
+    assert_eq!(no_columns.m, [[], []]);
+
+    assert!(catch_unwind(AssertUnwindSafe(|| Matrix::<2, 0>::default()
+        .dot_mm_small(&Matrix::<0, 2>::default()))).is_err());
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable
 if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned matrix tests' }
 & $testExecutable --nocapture
 if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex matrix tests failed' }
+
+rustc --edition=2018 --test -C opt-level=3 -C overflow-checks=off $wrapperFile -o $releaseTestExecutable
+if ($LASTEXITCODE -ne 0) { throw 'Could not compile the optimized pinned matrix tests' }
+& $releaseTestExecutable --nocapture
+if ($LASTEXITCODE -ne 0) { throw 'Optimized pinned VisionCortex matrix tests failed' }

@@ -79,6 +79,22 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Matrix_zero_output_dimensions_match_pinned_const_generic_behavior()
+    {
+        var noRows = new Matrix(0, 3);
+        Assert.Empty(noRows.Multiply(new[] { 1.0, 2.0, 3.0 }));
+        var noRowsProduct = Matrix.Multiply(noRows, new Matrix(3, 2));
+        Assert.Equal(0, noRowsProduct.Rows);
+        Assert.Equal(2, noRowsProduct.Columns);
+
+        var noColumns = Matrix.Multiply(new Matrix(2, 3), new Matrix(3, 0));
+        Assert.Equal(2, noColumns.Rows);
+        Assert.Equal(0, noColumns.Columns);
+
+        Assert.Throws<IndexOutOfRangeException>(() => Matrix.Multiply(new Matrix(2, 0), new Matrix(0, 2)));
+    }
+
+    [Fact]
     public void Matrix_inverse_matches_pinned_pivot_and_degenerate_cases()
     {
         var pivot = new Matrix(new double[,] { { 0, 2 }, { 1, 3 } }).Inverse()!;
