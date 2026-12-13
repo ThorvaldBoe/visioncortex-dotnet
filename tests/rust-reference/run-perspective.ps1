@@ -156,10 +156,12 @@ mod numeric {
         let source=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
         let destination=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(2.0,1.0),PointF64::new(0.0,2.0)];
         let transform=PerspectiveTransform::from_point_f64(&source,&destination);
-        let point=PointF64::new(f64::MAX,-f64::MAX);
-        let result=transform.transform(point);
         let encode=|value:f64| if value.is_nan() { "nan".to_owned() } else { format!("{:016x}",value.to_bits()) };
-        println!("overflow-cancel|coeffs={}|point={}|forward={},{}",transform.print_coeffs(),point_bits(point),encode(result.x),encode(result.y));
+        let points=[PointF64::new(f64::MAX,-f64::MAX),PointF64::new(f64::MAX,f64::MAX),PointF64::new(-f64::MAX,f64::MAX),PointF64::new(-f64::MAX,-f64::MAX)];
+        for (index,point) in points.iter().enumerate() {
+            let result=transform.transform(*point);
+            println!("overflow-cancel-{index:02}|coeffs={}|point={}|forward={},{}",transform.print_coeffs(),point_bits(*point),encode(result.x),encode(result.y));
+        }
     }
     #[test] fn translated_projective_horizons_pin_full_bits() {
         let scenarios = [
@@ -298,11 +300,11 @@ foreach ($profile in @('debug','release')) {
     }
     $overflowLines = @(
         foreach ($line in $output) {
-            $index = ([string]$line).IndexOf('overflow-cancel|',[System.StringComparison]::Ordinal)
+            $index = ([string]$line).IndexOf('overflow-cancel-',[System.StringComparison]::Ordinal)
             if ($index -ge 0) { ([string]$line).Substring($index) }
         }
     )
-    if ($overflowLines.Count -ne 1) { throw "Expected one $profile projective overflow-cancellation case, found $($overflowLines.Count)" }
+    if ($overflowLines.Count -ne 4) { throw "Expected four $profile projective overflow-cancellation sign cases, found $($overflowLines.Count)" }
     $overflowActual = [string]::Join("`n",$overflowLines) + "`n"
     $overflowFixture = Join-Path $fixtureDirectory "perspective-overflow-cancel-$profile.snap"
     if ($args -contains '-UpdateFixture') {

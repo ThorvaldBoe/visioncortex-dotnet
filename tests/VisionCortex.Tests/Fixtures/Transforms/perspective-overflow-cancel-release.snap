@@ -1,1 +1,4 @@
-overflow-cancel|coeffs=[1.3333333333, 0.0, -0.0, 0.0, 0.6666666667, -0.0, 0.3333333333, -0.6666666667]|point=7fefffffffffffff,ffefffffffffffff|forward=7ff0000000000000,bfe555555559ea25
+overflow-cancel-00|coeffs=[1.3333333333, 0.0, -0.0, 0.0, 0.6666666667, -0.0, 0.3333333333, -0.6666666667]|point=7fefffffffffffff,ffefffffffffffff|forward=7ff0000000000000,bfe555555559ea25
+overflow-cancel-01|coeffs=[1.3333333333, 0.0, -0.0, 0.0, 0.6666666667, -0.0, 0.3333333333, -0.6666666667]|point=7fefffffffffffff,7fefffffffffffff|forward=fff0000000000000,bfffffffffeb6258
+overflow-cancel-02|coeffs=[1.3333333333, 0.0, -0.0, 0.0, 0.6666666667, -0.0, 0.3333333333, -0.6666666667]|point=ffefffffffffffff,7fefffffffffffff|forward=7ff0000000000000,bfe555555559ea25
+overflow-cancel-03|coeffs=[1.3333333333, 0.0, -0.0, 0.0, 0.6666666667, -0.0, 0.3333333333, -0.6666666667]|point=ffefffffffffffff,ffefffffffffffff|forward=fff0000000000000,bfffffffffeb6258

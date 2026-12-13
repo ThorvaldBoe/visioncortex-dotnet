@@ -656,9 +656,19 @@ public sealed class TransformTests
         PointF64[] source = [new(0, 0), new(1, 0), new(1, 1), new(0, 1)];
         PointF64[] destination = [new(0, 0), new(1, 0), new(2, 1), new(0, 2)];
         var transform = PerspectiveTransform.FromPointF64(source, destination);
-        var point = new PointF64(double.MaxValue, -double.MaxValue);
-        var result = transform.Transform(point);
-        var actual = $"overflow-cancel|coeffs={transform.PrintCoeffs()}|point={PointBits(point)}|forward={Encode(result.X)},{Encode(result.Y)}\n";
+        var lines = new List<string>();
+        foreach (var (index, point) in new[]
+        {
+            new PointF64(double.MaxValue, -double.MaxValue),
+            new PointF64(double.MaxValue, double.MaxValue),
+            new PointF64(-double.MaxValue, double.MaxValue),
+            new PointF64(-double.MaxValue, -double.MaxValue)
+        }.Select((point, index) => (index, point)))
+        {
+            var result = transform.Transform(point);
+            lines.Add($"overflow-cancel-{index:00}|coeffs={transform.PrintCoeffs()}|point={PointBits(point)}|forward={Encode(result.X)},{Encode(result.Y)}");
+        }
+        var actual = string.Join('\n', lines) + "\n";
 #if DEBUG
         const string fixtureName = "perspective-overflow-cancel-debug.snap";
 #else
