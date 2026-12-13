@@ -46,15 +46,17 @@ fn detailed<T: PolygonInterface>(result: Result<Vec<T>, impl std::fmt::Display>)
     }
 }
 
-fn run_touching_hole(name: &str, hole_points: &[(f64, f64)]) {
+fn run_touching_holes(name: &str, hole_sets: &[&[(f64, f64)]]) {
     let outer = Polygon::from_points_and_is_hole(
         [(0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0)]
             .iter().map(|&(x, y)| PointF64::new(x, y)).collect(), false,
     );
-    let hole = Polygon::from_points_and_is_hole(
-        hole_points.iter().map(|&(x, y)| PointF64::new(x, y)).collect(), true,
-    );
-    let input = vec![outer, hole];
+    let mut input = vec![outer];
+    for hole_points in hole_sets {
+        input.push(Polygon::from_points_and_is_hole(
+            hole_points.iter().map(|&(x, y)| PointF64::new(x, y)).collect(), true,
+        ));
+    }
     print!("[{name}]|remove-holes={}", catch_unwind(AssertUnwindSafe(|| detailed(remove_holes(&input))))
         .unwrap_or_else(|_| "panic".to_string()));
     print!("|ear-all={}", catch_unwind(AssertUnwindSafe(|| detailed(triangulate_ec_vec(input.clone()))))
@@ -64,6 +66,10 @@ fn run_touching_hole(name: &str, hole_points: &[(f64, f64)]) {
     print!("|optimal-all={}", catch_unwind(AssertUnwindSafe(|| detailed(triangulate_opt_vec(input))))
         .unwrap_or_else(|_| "panic".to_string()));
     println!();
+}
+
+fn run_touching_hole(name: &str, hole_points: &[(f64, f64)]) {
+    run_touching_holes(name, &[hole_points]);
 }
 
 fn main() {
@@ -78,4 +84,8 @@ fn main() {
     run("square", &[(0.0, 0.0), (4.0, 0.0), (4.0, 3.0), (0.0, 3.0)], false);
     run_touching_hole("hole-shares-edge", &[(0.0, 3.0), (3.0, 3.0), (3.0, 7.0), (0.0, 7.0)]);
     run_touching_hole("hole-touches-vertex", &[(0.0, 0.0), (3.0, 2.0), (3.0, 5.0), (0.0, 4.0)]);
+    run_touching_holes("two-holes-share-opposite-edges", &[
+        &[(0.0, 3.0), (3.0, 3.0), (3.0, 7.0), (0.0, 7.0)],
+        &[(7.0, 3.0), (10.0, 3.0), (10.0, 7.0), (7.0, 7.0)],
+    ]);
 }
