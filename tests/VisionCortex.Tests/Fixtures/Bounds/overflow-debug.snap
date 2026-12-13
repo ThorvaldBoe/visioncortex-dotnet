@@ -11,3 +11,5 @@ stat-area-overflow=panic
 expand=panic
 squared-distance-product=panic
 squared-distance-sum=panic
+closest-outside-max=panic
+closest-outside-min=panic

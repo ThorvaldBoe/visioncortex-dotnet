@@ -11,3 +11,5 @@ stat-area-overflow=-1794967296,50000,50000
 expand=-2147483647,0,-2147483648,1
 squared-distance-product=-1794967296
 squared-distance-sum=-2147483648
+closest-outside-max=-2147483648,-1
+closest-outside-min=2147483647,-1

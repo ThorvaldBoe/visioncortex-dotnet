@@ -14,6 +14,8 @@ public sealed class BoundingRectTests
             catch { return "panic"; }
         }
         static string Rect(BoundingRect value) => $"{value.Left},{value.Top},{value.Right},{value.Bottom}";
+        static string ClosestOutsideMax() { var p = new BoundingRect(0, 0, int.MaxValue, 1).ClosestPointOutside(new(int.MaxValue, 0)); return $"{p.X},{p.Y}"; }
+        static string ClosestOutsideMin() { var p = new BoundingRect(int.MinValue, 0, int.MinValue + 1, 1).ClosestPointOutside(new(int.MinValue, 0)); return $"{p.X},{p.Y}"; }
 
         var lines = new[]
         {
@@ -29,7 +31,9 @@ public sealed class BoundingRectTests
             $"stat-area-overflow={Capture(() => { var stat = BoundStat.Calculate(new[] { BoundingRect.NewXYWH(0, 0, 50_000, 50_000) }); return $"{stat.AverageArea},{stat.AverageWidth},{stat.AverageHeight}"; })}",
             $"expand={Capture(() => Rect(BoundingRectHelpers.Expand(BoundingRect.NewXYWH(0, 0, 1, 1), int.MaxValue, 0)))}",
             $"squared-distance-product={Capture(() => new BoundingRect(0, 0, 1, 1).SquaredDistance(new(50_000, 0, 50_001, 1)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
-            $"squared-distance-sum={Capture(() => default(BoundingRect).SquaredDistance(new(32_768, 32_768, 32_768, 32_768)).ToString(System.Globalization.CultureInfo.InvariantCulture))}"
+            $"squared-distance-sum={Capture(() => default(BoundingRect).SquaredDistance(new(32_768, 32_768, 32_768, 32_768)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"closest-outside-max={Capture(ClosestOutsideMax)}",
+            $"closest-outside-min={Capture(ClosestOutsideMin)}"
         };
         var actual = string.Join('\n', lines) + "\n";
 #if DEBUG

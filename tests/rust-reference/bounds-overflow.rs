@@ -51,4 +51,14 @@ fn main() {
         .sq_dist(BoundingRect::new_x_y_w_h(50_000, 0, 1, 1))));
     println!("squared-distance-sum={}", capture(|| BoundingRect::default()
         .sq_dist(BoundingRect::new_x_y_w_h(32_768, 32_768, 0, 0))));
+    println!("closest-outside-max={}", capture(|| {
+        let p = BoundingRect { left: 0, top: 0, right: i32::MAX, bottom: 1 }
+            .get_closest_point_outside(PointI32::new(i32::MAX, 0));
+        format!("{},{}", p.x, p.y)
+    }));
+    println!("closest-outside-min={}", capture(|| {
+        let p = BoundingRect { left: i32::MIN, top: 0, right: i32::MIN + 1, bottom: 1 }
+            .get_closest_point_outside(PointI32::new(i32::MIN, 0));
+        format!("{},{}", p.x, p.y)
+    }));
 }

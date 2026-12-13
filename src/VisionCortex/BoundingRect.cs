@@ -80,13 +80,13 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
     public PointI32 ClosestPointInside(PointI32 p)
     {
         if (!HavePointOnBoundary(p) || (long)Width * Height <= 1) throw new ArgumentException("Point must be on the boundary of a rectangle with area greater than one.", nameof(p));
-        return new(p.X + (p.X == Left ? 1 : p.X == Right ? -1 : 0), p.Y + (p.Y == Top ? 1 : p.Y == Bottom ? -1 : 0));
+        return p + new PointI32(p.X == Left ? 1 : p.X == Right ? -1 : 0, p.Y == Top ? 1 : p.Y == Bottom ? -1 : 0);
     }
 
     public PointI32 ClosestPointOutside(PointI32 p)
     {
         if (!HavePointOnBoundary(p)) throw new ArgumentException("Point must be on the rectangle boundary.", nameof(p));
-        return new(p.X + (p.X == Left ? -1 : p.X == Right ? 1 : 0), p.Y + (p.Y == Top ? -1 : p.Y == Bottom ? 1 : 0));
+        return p + new PointI32(p.X == Left ? -1 : p.X == Right ? 1 : 0, p.Y == Top ? -1 : p.Y == Bottom ? 1 : 0);
     }
 
     public IReadOnlyList<PointI32> BoundaryPointsFrom(PointI32 p, bool clockwise)
