@@ -165,6 +165,12 @@ mod numeric {
             ("negative-source-dest-2p53", -2f64.powi(53), 2f64.powi(53), 64.0, -2f64.powi(53), 2f64.powi(53), 64.0, 1.0/32.0),
             ("source-dest-2p54", 2f64.powi(54), -2f64.powi(54), 128.0, 2f64.powi(54), -2f64.powi(54), 128.0, 1.0/64.0),
             ("negative-source-dest-2p54", -2f64.powi(54), 2f64.powi(54), 128.0, -2f64.powi(54), 2f64.powi(54), 128.0, 1.0/64.0),
+            ("source-dest-2p60", 2f64.powi(60), -2f64.powi(60), 2f64.powi(12), 2f64.powi(60), -2f64.powi(60), 2f64.powi(12), 1.0/16.0),
+            ("negative-source-dest-2p60", -2f64.powi(60), 2f64.powi(60), 2f64.powi(12), -2f64.powi(60), 2f64.powi(60), 2f64.powi(12), 1.0/16.0),
+            ("source-dest-2p62", 2f64.powi(62), -2f64.powi(62), 2f64.powi(14), 2f64.powi(62), -2f64.powi(62), 2f64.powi(14), 1.0/16.0),
+            ("negative-source-dest-2p62", -2f64.powi(62), 2f64.powi(62), 2f64.powi(14), -2f64.powi(62), 2f64.powi(62), 2f64.powi(14), 1.0/16.0),
+            ("source-dest-2p63", 2f64.powi(63), -2f64.powi(63), 2f64.powi(15), 2f64.powi(63), -2f64.powi(63), 2f64.powi(15), 1.0/16.0),
+            ("negative-source-dest-2p63", -2f64.powi(63), 2f64.powi(63), 2f64.powi(15), -2f64.powi(63), 2f64.powi(63), 2f64.powi(15), 1.0/16.0),
         ];
         for (name, sx, sy, ss, dx, dy, ds, epsilon) in scenarios {
             let source=[PointF64::new(sx,sy),PointF64::new(sx+ss,sy),PointF64::new(sx+ss,sy+ss),PointF64::new(sx,sy+ss)];
@@ -249,7 +255,7 @@ foreach ($profile in @('debug','release')) {
             if ($index -ge 0) { ([string]$line).Substring($index) }
         }
     )
-    if ($horizonLines.Count -ne 33) { throw "Expected 33 $profile translated perspective horizon cases, found $($horizonLines.Count)" }
+    if ($horizonLines.Count -ne 51) { throw "Expected 51 $profile translated perspective horizon cases, found $($horizonLines.Count)" }
     $horizonActual = [string]::Join("`n",$horizonLines) + "`n"
     $horizonFixture = Join-Path $fixtureDirectory "perspective-translated-horizons-$profile.snap"
     if ($args -contains '-UpdateFixture') {
@@ -259,5 +265,5 @@ foreach ($profile in @('debug','release')) {
         if ($horizonActual -cne $horizonExpected) { throw "Pinned $profile translated perspective horizon output differs from $horizonFixture" }
     }
 }
-if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded and 33 translated-horizon perspective cases from exact-baseline Rust Debug and Release.' }
+if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded and 51 translated-horizon perspective cases from exact-baseline Rust Debug and Release.' }
 else { Write-Host 'Pinned Debug/Release perspective outputs match the 256-case and translated-horizon fixtures.' }
