@@ -120,6 +120,9 @@ public sealed class PolygonRandomizedParityTests
         EmitPolygon("input", above643Polygon, lines);
         EmitOutcome("ear", EarClipping.TriangulateAll([above643Polygon]), lines);
         EmitOutcome("monotone", MonotonePartitioning.TriangulateAll([above643Polygon]), lines);
+#if !DEBUG
+        EmitOutcome("optimal", OptimalTriangulation.TriangulateAll([above643Polygon]), lines);
+#endif
 
         const int largestHalf = 160;
         const int largestHeight = largestHalf * largestHalf + 1;
@@ -166,7 +169,13 @@ public sealed class PolygonRandomizedParityTests
         }
 
         var actual = string.Join('\n', lines) + "\n";
-        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "random-triangulations.snap")).Replace("\r\n", "\n");
+        var fixtureName =
+#if DEBUG
+            "random-triangulations.snap";
+#else
+            "random-triangulations-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", fixtureName)).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }
 

@@ -114,6 +114,9 @@ fn main() {
     emit_polygon("input", &polygon, &mut output);
     emit_outcome("ear", triangulate_ec_vec(vec![polygon.clone()]), &mut output);
     emit_outcome("monotone", triangulate_mono_vec(vec![polygon.clone()]), &mut output);
+    if !cfg!(debug_assertions) {
+        emit_outcome("optimal", triangulate_opt_vec(vec![polygon]), &mut output);
+    }
 
     let half = 160i32;
     let height = half * half + 1;
