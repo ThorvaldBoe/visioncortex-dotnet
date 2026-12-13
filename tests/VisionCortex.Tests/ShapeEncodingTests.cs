@@ -1,3 +1,4 @@
+using System.Globalization;
 using Xunit;
 
 namespace VisionCortex.Tests;
@@ -12,7 +13,6 @@ public sealed class ShapeEncodingTests
             try { return operation().ToString(System.Globalization.CultureInfo.InvariantCulture); }
             catch { return "panic"; }
         }
-
         var lines = new List<string>();
         foreach (var layers in new[] { 0, 1, 2, 31, 32, 33, 34, 64, 65, 66 })
         {
@@ -37,10 +37,15 @@ public sealed class ShapeEncodingTests
             try { return operation().ToString(System.Globalization.CultureInfo.InvariantCulture); }
             catch { return "panic"; }
         }
+        static string CaptureDiff(Func<ulong> operation)
+        {
+            try { return operation().ToString(CultureInfo.InvariantCulture); }
+            catch { return "panic"; }
+        }
 
         var max = nuint.MaxValue;
         var aboveI32 = unchecked((nuint)(1UL << 32));
-        var lines = new[]
+        var lines = new List<string>
         {
             $"pow2-max={ShapeEncoding.PowOfTwo(max)}",
             $"pow4-max={ShapeEncoding.PowOfFour(max)}",
@@ -57,6 +62,10 @@ public sealed class ShapeEncodingTests
             $"hex-bit-length-max={Capture(() => ShapeEncoding.HexStringToBitsLength(max))}",
             $"layer-shift-max={Capture(() => ShapeEncoding.LayerShift(max))}"
         };
+        var empty = Array.Empty<bool>();
+        for (nuint layer = 0; layer <= 8; layer++)
+            lines.Add($"diff-layer-{layer}={CaptureDiff(() => ShapeEncoding.ShapeEncodingDiffLayer(empty, empty, layer))}");
+        lines.Add($"diff-layer-9={CaptureDiff(() => ShapeEncoding.ShapeEncodingDiffLayer(empty, empty, (nuint)9))}");
         var actual = string.Join('\n', lines) + "\n";
 #if DEBUG
         const string profile = "debug";
@@ -370,4 +379,5 @@ public sealed class ShapeEncodingTests
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", "oversize-encoder.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }
+
 }

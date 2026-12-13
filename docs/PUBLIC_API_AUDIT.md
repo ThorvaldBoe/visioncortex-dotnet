@@ -37,6 +37,8 @@ Native-sized image construction is also available through `NewWH(nuint, nuint)`.
 
 `IColorType<T>.Channel(nuint)` preserves Rust's `usize` channel selector and returns no channel for indices outside RGBA, including `usize::MAX`.
 
+`ShapeEncoding.ShapeEncodingDiffLayer` accepts a native-sized layer index. The exact Rust fixtures compare every supported layer and the first unsupported layer in Debug and Release.
+
 The remaining image-related `usize` signatures now have native-sized projections: summed-area tables expose `WidthUSize`/`HeightUSize`, matrices expose `DimensionsUSize`, sampler image-resize functions accept native width/height values, and `BitsToBinaryImageWithLimit` accepts a native-sized limit. Existing pinned matrix, sampler, and shape-encoding fixtures exercise these overloads against their source outputs.
 
 The exported optimal-triangulation helpers preserve their `usize` indices too: `DPState.BestVertexUSize` and `Diagonal.Index1USize`/`Index2USize` retain full native values. The polygon utility reference fixture checks these fields at `usize::MAX`.

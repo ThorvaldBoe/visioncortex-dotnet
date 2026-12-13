@@ -193,6 +193,11 @@ public sealed class ShapeEncoding
         for(var i=0;i<l;i++){var ii=ll-l+i;var aa=ii<a.Count?a[ii]:ii%4==0;var bb=ii<b.Count?b[ii]:ii%4==1;if(aa!=bb)count++;}
         count=Math.Min(count,(ulong)Math.Max(l-1,1));return count<<LayerShift(l);
     }
+    public static ulong ShapeEncodingDiffLayer(IReadOnlyList<bool> a,IReadOnlyList<bool> b,nuint layer)
+    {
+        if(layer>8)throw new ArgumentOutOfRangeException(nameof(layer));
+        return ShapeEncodingDiffLayer(a,b,(int)layer);
+    }
 
     private static int GetLengthFromArea(int area){if(area<=4)return checked(area+area/4);return checked(area+area/4+GetLengthFromArea(area/4));}
     private static nuint GetLengthFromArea(nuint area)

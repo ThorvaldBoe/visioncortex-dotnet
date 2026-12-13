@@ -28,5 +28,11 @@ fn main() {
         format!("hex-bit-length-max={}", capture(|| ShapeEncoding::hexstring_to_bits_length(max))),
         format!("layer-shift-max={}", capture(|| ShapeEncoding::layer_shift(max))),
     ];
+    let empty = ShapeEncoding::bitstring_to_bits("");
+    let mut rows = rows.to_vec();
+    for layer in 0..=8 {
+        rows.push(format!("diff-layer-{layer}={}", ShapeEncoding::shape_encoding_diff_layer(&empty, &empty, layer)));
+    }
+    rows.push(format!("diff-layer-9={}", capture(|| ShapeEncoding::shape_encoding_diff_layer(&empty, &empty, 9))));
     println!("{}", rows.join("\n"));
 }
