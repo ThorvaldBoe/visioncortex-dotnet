@@ -81,6 +81,10 @@ name = "matrix-random-full-output"
 path = "matrix-random-full-output.rs"
 
 [[bin]]
+name = "color-cluster-full-output"
+path = "color-cluster-full-output.rs"
+
+[[bin]]
 name = "sat-usize-edges"
 path = "sat-usize-edges.rs"
 

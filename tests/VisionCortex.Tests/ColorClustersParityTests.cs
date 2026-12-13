@@ -234,8 +234,8 @@ public sealed partial class ColorClusterRunnerTests
         output.Append("case ").Append(name).Append('\n');
         output.Append("size ").Append(view.Width).Append('x').Append(view.Height).Append('\n');
         output.Append("output_len ").Append(view.Output.Count).Append('\n');
-        output.Append("cluster_indices_fnv ").Append(HashIndices(view.ClusterIndices)).Append('\n');
-        output.Append("raster_fnv ").Append(HashBytes(view.ToColorImage().Pixels)).Append('\n');
+        output.Append("cluster_indices ").Append(string.Join(',', view.ClusterIndices.Select(static index => index.Value))).Append('\n');
+        output.Append("raster_rgba ").Append(Convert.ToHexString(view.ToColorImage().Pixels.ToArray()).ToLowerInvariant()).Append('\n');
         output.Append("clusters:\n");
         var ordinal = 0;
         foreach (var cluster in view)
