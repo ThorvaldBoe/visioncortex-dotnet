@@ -133,6 +133,9 @@ public sealed class SkeletonTests
         over512[512][512] = '*';
         Emit("single-pixel-513x513", over512.Select(static row => new string(row)).ToArray(), output);
 
+        var solidRows = Enumerable.Repeat(new string('*', 513), 513).ToArray();
+        Emit("solid-foreground-513x513", solidRows, output);
+
         var actual=string.Join("\n",output)+"\n";
         var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Skeleton","skeleton-significance.snap")).Replace("\r\n","\n");
         if(fixture!=actual)

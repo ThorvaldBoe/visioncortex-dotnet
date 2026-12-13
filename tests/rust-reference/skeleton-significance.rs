@@ -139,4 +139,8 @@ fn main() {
     let over_512_rows: Vec<String> = over_512.into_iter().map(|row| row.into_iter().collect()).collect();
     let over_512_refs: Vec<&str> = over_512_rows.iter().map(String::as_str).collect();
     emit("single-pixel-513x513", &over_512_refs);
+
+    let dense_rows: Vec<String> = (0..513).map(|_| "*".repeat(513)).collect();
+    let dense_row_refs: Vec<&str> = dense_rows.iter().map(String::as_str).collect();
+    emit("solid-foreground-513x513", &dense_row_refs);
 }
