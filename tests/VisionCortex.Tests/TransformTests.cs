@@ -363,11 +363,13 @@ public sealed class TransformTests
         PointF64[] translated = [
             new(1e150, 1e150), new(1e150 + 1e140, 1e150),
             new(1e150 + 1e140, 1e150 + 1e140), new(1e150, 1e150 + 1e140)];
+        PointF64[] tiny = [new(0, 0), new(1e-150, 0), new(1e-150, 1e-150), new(0, 1e-150)];
         var cases = new[]
         {
             (Name: "large-source", Source: large, Destination: unit, Point: new PointF64(5e149, 5e149), Coefficients: "[0.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, 0.0]", Bits: "0000000000000000|0000000000000000"),
             (Name: "translated-source", Source: translated, Destination: unit, Point: new PointF64(1e150 + 5e139, 1e150 + 5e139), Coefficients: "[0.0, -0.0, 2.1322231293, 0.0, -0.0, -2.7904605865, 0.0, -0.0]", Bits: "40010ecb0000f23c|c00652dcfffe5b18"),
-            (Name: "large-destination", Source: unit, Destination: large, Point: new PointF64(0.5, 0.5), Coefficients: "[9.999999999999973e149, -1.9984014443252815e135, -4.440892098500626e134, -3.3306690738754694e134, 9.999999999999973e149, 5.551115123125783e134, -0.0, -0.0]", Bits: "5f038d352e509690|5f038d352e5096a4")
+            (Name: "large-destination", Source: unit, Destination: large, Point: new PointF64(0.5, 0.5), Coefficients: "[9.999999999999973e149, -1.9984014443252815e135, -4.440892098500626e134, -3.3306690738754694e134, 9.999999999999973e149, 5.551115123125783e134, -0.0, -0.0]", Bits: "5f038d352e509690|5f038d352e5096a4"),
+            (Name: "tiny-source", Source: tiny, Destination: unit, Point: new PointF64(5e-151, 5e-151), Coefficients: "[9.999999999999973e149, -1.0902580864434103e135, 0.0, -3.6341936214780345e134, 9.999999999999973e149, 0.0, 1.8170968107390172e134, -2.3622258539607224e135]", Bits: "3fdfffffffffffe7|3fdfffffffffffee")
         };
 
         foreach (var item in cases)

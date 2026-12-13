@@ -96,6 +96,10 @@ mod numeric {
             let point=transform.transform(PointF64::new(0.5,0.5));
             assert_eq!([point.x.to_bits(), point.y.to_bits()], [x_bits, y_bits]);
         }
+        let tiny_source=[PointF64::new(0.0,0.0),PointF64::new(1e-150,0.0),PointF64::new(1e-150,1e-150),PointF64::new(0.0,1e-150)];
+        let transform=PerspectiveTransform::from_point_f64(&tiny_source,&unit);
+        let point=transform.transform(PointF64::new(5e-151,5e-151));
+        println!("tiny-source|{}|{:016x}|{:016x}",transform.print_coeffs(),point.x.to_bits(),point.y.to_bits());
     }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
