@@ -17,6 +17,10 @@ name = "tile-map-overflow"
 path = "tile-map-overflow.rs"
 
 [[bin]]
+name = "image-uncrop-underflow"
+path = "image-uncrop-underflow.rs"
+
+[[bin]]
 name = "flo031-controls"
 path = "flo031-controls.rs"
 

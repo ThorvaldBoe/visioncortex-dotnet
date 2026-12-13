@@ -89,12 +89,19 @@ public sealed partial class BinaryImage
 
     public BinaryImage Uncrop(int width, int height)
     {
-        var offsetX = (width - Width) >> 1;
-        var offsetY = (height - Height) >> 1;
+        var offsetX = RustArithmetic.SubtractNUInt((nuint)width, (nuint)Width) >> 1;
+        var offsetY = RustArithmetic.SubtractNUInt((nuint)height, (nuint)Height) >> 1;
         var result = new BinaryImage(width, height);
         for (var y = 0; y < Height; y++)
             for (var x = 0; x < Width; x++)
-                if (GetPixel(x, y)) result.SetPixel(x + offsetX, y + offsetY, true);
+                if (GetPixel(x, y))
+                {
+                    var destinationX = RustArithmetic.AddNUInt((nuint)x, offsetX);
+                    var destinationY = RustArithmetic.AddNUInt((nuint)y, offsetY);
+                    if (destinationX >= (nuint)width || destinationY >= (nuint)height)
+                        throw new IndexOutOfRangeException("Pixel coordinates are outside the image.");
+                    result.SetPixel((int)destinationX, (int)destinationY, true);
+                }
         return result;
     }
 

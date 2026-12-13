@@ -17,6 +17,27 @@ public sealed class ImageFormatTests
     }
 
     [Fact]
+    public void Binary_uncrop_underflow_matches_pinned_debug_and_release_outputs()
+    {
+        var empty = new BinaryImage(2, 1);
+        var set = BinaryImage.FromString("-*");
+        var actual = $"empty={Capture(empty)}\nset={Capture(set)}\n";
+#if DEBUG
+        const string fixtureName = "uncrop-underflow-debug.snap";
+#else
+        const string fixtureName = "uncrop-underflow-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+
+        static string Capture(BinaryImage image)
+        {
+            try { return image.Uncrop(1, 1).ToString().Replace('\n', '/').TrimEnd('/'); }
+            catch (Exception) { return "panic"; }
+        }
+    }
+
+    [Fact]
     public void Binary_rotation_matches_the_complete_pinned_0_9_3_golden_mask()
     {
         var input = """
