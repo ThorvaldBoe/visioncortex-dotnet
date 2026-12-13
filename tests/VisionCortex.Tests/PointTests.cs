@@ -94,6 +94,8 @@ public sealed class PointTests
             $"path-svg-offset={Capture(() => new PathI32([new(int.MaxValue, 0)]).ToSvgString(false, new(1, 0)))}",
             $"cluster-offset={Capture(ClusterOffset)}",
             $"walker-ahead={Capture(() => Format(PathWalker.AheadOf(new(int.MaxValue, 0), 2)))}",
+            $"path-simplify-product={Capture(() => string.Join(';', PathSimplificationAlgorithms.SimplifyRadialDistance(new[] { new PointI32(0, 0), new PointI32(50_000, 0), new PointI32(50_000, 0) }, 1).Select(Format)))}",
+            $"path-simplify-sum={Capture(() => string.Join(';', PathSimplificationAlgorithms.SimplifyRadialDistance(new[] { new PointI32(0, 0), new PointI32(32_768, 32_768), new PointI32(32_768, 32_768) }, 1).Select(Format)))}",
         };
 #if DEBUG
         const string fixture = "overflow-debug.snap";

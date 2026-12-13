@@ -21,3 +21,5 @@ path-offset=panic
 path-svg-offset=panic
 cluster-offset=panic
 walker-ahead=panic
+path-simplify-product=panic
+path-simplify-sum=panic

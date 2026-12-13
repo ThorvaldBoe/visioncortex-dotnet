@@ -6,8 +6,8 @@ public static class PathSimplificationAlgorithms
     public static List<PointI32> SimplifyRadialDistance(IReadOnlyList<PointI32> points, double squaredTolerance) =>
         SimplifyRadialDistanceCore(points, squaredTolerance, static (a, b) =>
         {
-            var dx = unchecked(a.X - b.X); var dy = unchecked(a.Y - b.Y);
-            return unchecked(dx * dx + dy * dy);
+            var dx = RustArithmetic.SubtractI32(a.X, b.X); var dy = RustArithmetic.SubtractI32(a.Y, b.Y);
+            return RustArithmetic.AddI32(RustArithmetic.MultiplyI32(dx, dx), RustArithmetic.MultiplyI32(dy, dy));
         });
 
     public static List<PointF64> SimplifyRadialDistance(IReadOnlyList<PointF64> points, double squaredTolerance) =>

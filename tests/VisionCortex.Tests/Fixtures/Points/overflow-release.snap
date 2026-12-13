@@ -21,3 +21,5 @@ path-offset=-2147483648,0
 path-svg-offset=M-2147483648,0 
 cluster-offset=-2147483648,0|-2147483648,0,-2147483647,1
 walker-ahead=-2147483648,0
+path-simplify-product=0,0;50000,0
+path-simplify-sum=0,0;32768,32768
