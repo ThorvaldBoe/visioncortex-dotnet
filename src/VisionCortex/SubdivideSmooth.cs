@@ -3,7 +3,19 @@ namespace VisionCortex;
 /// <summary>VisionCortex 0.9.3 corner detection, path subdivision and curve-fit preparation.</summary>
 public static class SubdivideSmooth
 {
-    public static List<bool> FindCorners(PathI32 path,double threshold,bool closed)=>FindCorners(path.Path.Select(p=>new PointF64(p.X,p.Y)).ToList(),threshold,closed);
+    public static List<bool> FindCorners(PathI32 path,double threshold,bool closed)
+    {
+        if(closed&&path.Path.Count==0)throw new InvalidOperationException("Closed path must include a repeated endpoint.");
+        List<PointI32> points=closed?path.Path.Take(path.Path.Count-1).ToList():[..path.Path];var result=Enumerable.Repeat(false,points.Count).ToList();
+        for(var i=0;i<points.Count;i++)
+        {
+            if(!closed&&(i==0||i==points.Count-1)){result[i]=true;continue;}
+            var prev=i==0?points.Count-1:i-1;var next=(i+1)%points.Count;
+            var a=Angle(Normalize(points[i]-points[prev]));var b=Angle(Normalize(points[next]-points[i]));
+            if(Math.Abs(SignedAngleDifference(a,b))>=threshold)result[i]=true;
+        }
+        return result;
+    }
     public static List<bool> FindCorners(PathF64 path,double threshold,bool closed)=>FindCorners(path.Path,threshold,closed);
     private static List<bool> FindCorners(IReadOnlyList<PointF64> original,double threshold,bool closed)
     {
@@ -104,6 +116,12 @@ public static class SubdivideSmooth
     }
     private static double Angle(PointF64 p)=>double.IsNegative(p.Y)?-Math.Acos(p.X):Math.Acos(p.X);
     private static PointF64 Normalize(PointF64 p)=>p/p.Length;
+    private static PointF64 Normalize(PointI32 p)
+    {
+        var lengthSquared=RustArithmetic.AddI32(RustArithmetic.MultiplyI32(p.X,p.X),RustArithmetic.MultiplyI32(p.Y,p.Y));
+        var length=Math.Sqrt(lengthSquared);
+        return new((double)p.X/length,(double)p.Y/length);
+    }
     private static double Norm(PointF64 p)=>p.Length;
     private static PointF64 Midpoint(PointF64 a,PointF64 b)=>(a+b)*.5;
     private static double SignedAngleDifference(double from,double to){if(from>to)to+=2*Math.PI;var d=to-from;return d>Math.PI?d-2*Math.PI:d;}

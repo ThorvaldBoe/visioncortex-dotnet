@@ -1,0 +1,2 @@
+difference-overflow=panic
+length-overflow=panic

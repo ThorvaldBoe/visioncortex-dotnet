@@ -185,6 +185,10 @@ name = "smooth-full-output"
 path = "smooth-full-output.rs"
 
 [[bin]]
+name = "smooth-i32-overflow"
+path = "smooth-i32-overflow.rs"
+
+[[bin]]
 name = "path-grid-cases"
 path = "path-grid-cases.rs"
 

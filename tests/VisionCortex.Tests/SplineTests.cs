@@ -5,6 +5,27 @@ namespace VisionCortex.Tests;
 public sealed class SplineTests
 {
     [Fact]
+    public void Integer_smoothing_preserves_Rust_i32_subtraction_and_norm_overflow_order()
+    {
+        static string Capture(PathI32 path)
+        {
+            try { return string.Concat(SubdivideSmooth.FindCorners(path, 1, false).Select(static value => value ? '1' : '0')); }
+            catch (OverflowException) { return "panic"; }
+        }
+
+        var difference = new PathI32([new(int.MinValue, 0), new(int.MaxValue, 0), new(int.MaxValue, 1)]);
+        var length = new PathI32([new(0, 0), new(50_000, 0), new(50_000, 1)]);
+        var actual = $"difference-overflow={Capture(difference)}\nlength-overflow={Capture(length)}\n";
+#if DEBUG
+        const string fixtureName = "smooth-i32-overflow-debug.snap";
+#else
+        const string fixtureName = "smooth-i32-overflow-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Spline", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Open_and_closed_smoothing_and_fit_chains_match_pinned_rust_bits()
     {
         var cases = new (string Name, PointF64[] Points, bool Closed)[]
