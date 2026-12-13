@@ -81,7 +81,12 @@ public sealed class GrayscaleSampler : ISampler
     public int Sample(int left,int top,int right,int bottom)
     {
         uint sum=0;
-        for(var y=top;y<bottom;y++)for(var x=left;x<right;x++)sum=RustArithmetic.AddU32(sum,(uint)(255-_red[checked(y*Size+x)]));
+        for(var y=top;y<bottom;y++)for(var x=left;x<right;x++)
+        {
+            var index=(long)y*Size+x;
+            if(index<0||index>=_red.Length)throw new IndexOutOfRangeException();
+            sum=RustArithmetic.AddU32(sum,(uint)(255-_red[(int)index]));
+        }
         return (int)(sum/255);
     }
 }

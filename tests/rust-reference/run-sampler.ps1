@@ -159,6 +159,8 @@ fn empty_dimensions_and_out_of_range_region_failures_match_edge_contract() {
     assert_eq!(gray.sample(0, 1, 2, 0), 0);
     assert_eq!(gray.sample(2, 0, 3, 1), 0);
     assert!(std::panic::catch_unwind(|| gray.sample(0, 2, 1, 3)).is_err());
+    let gray_large_index = sampler::GrayscaleSampler::new_with_size(&ColorImage::new_w_h(2, 2), 2);
+    assert!(std::panic::catch_unwind(|| gray_large_index.sample(0, 1_500_000_000, 1, 1_500_000_001)).is_err());
 }
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 

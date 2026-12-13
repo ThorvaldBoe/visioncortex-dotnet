@@ -131,6 +131,8 @@ public sealed class SamplerAndStatisticsTests
         grayImage.SetPixel(0, 0, new Color(0, 0, 0));
         var gray = new GrayscaleSampler(grayImage, 1);
         Assert.Throws<IndexOutOfRangeException>(() => gray.Sample(0, 0, 2, 2));
+        var grayLargeIndex = new GrayscaleSampler(new ColorImage(2, 2), 2);
+        Assert.Throws<IndexOutOfRangeException>(() => grayLargeIndex.Sample(0, 1_500_000_000, 1, 1_500_000_001));
     }
 
     [Fact]
