@@ -1,5 +1,5 @@
 use std::fmt::Write;
-use visioncortex::{BinaryImage, CompoundPathElement, PathSimplifyMode};
+use visioncortex::{clusters::Cluster, BinaryImage, CompoundPathElement, PathSimplifyMode, PointI32};
 
 fn image() -> BinaryImage {
     let mut image = BinaryImage::new_w_h(15, 12);
@@ -49,5 +49,14 @@ fn main() {
     emit("none", &cluster.to_compound_path(PathSimplifyMode::None, 0.0, 0.0, 0, 0.0), &mut out);
     emit("polygon", &cluster.to_compound_path(PathSimplifyMode::Polygon, 0.0, 0.0, 0, 0.0), &mut out);
     emit("spline", &cluster.to_compound_path(PathSimplifyMode::Spline, std::f64::consts::FRAC_PI_4, 2.0, 10, std::f64::consts::FRAC_PI_4), &mut out);
+
+    // A one-pixel opening connects the nominal interior to the exterior. It must not
+    // be emitted as a hole, and the remaining contour is intentionally pinched.
+    let mut notch = BinaryImage::new_w_h(9, 9);
+    for x in 1..8 { notch.set_pixel(x, 1, x != 4); notch.set_pixel(x, 7, true); }
+    for y in 1..8 { notch.set_pixel(1, y, true); notch.set_pixel(7, y, true); }
+    let offset = PointI32 { x: -3, y: 5 };
+    emit("notch-none", &Cluster::image_to_compound_path(&offset, &notch, PathSimplifyMode::None, 0.0, 0.0, 0, 0.0), &mut out);
+    emit("notch-polygon", &Cluster::image_to_compound_path(&offset, &notch, PathSimplifyMode::Polygon, 0.0, 0.0, 0, 0.0), &mut out);
     print!("{out}");
 }

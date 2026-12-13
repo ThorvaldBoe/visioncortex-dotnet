@@ -94,6 +94,31 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void One_pixel_opening_does_not_create_a_hole_and_pins_the_pinched_contour()
+    {
+        var image = new BinaryImage(9, 9);
+        for (var x = 1; x < 8; x++) { image.SetPixel(x, 1, x != 4); image.SetPixel(x, 7, true); }
+        for (var y = 1; y < 8; y++) { image.SetPixel(1, y, true); image.SetPixel(7, y, true); }
+        var offset = new PointI32(-3, 5);
+
+        var none = Cluster.ImageToCompoundPath(offset, image, PathSimplifyMode.None);
+        Assert.Single(none.Paths);
+        Assert.Equal(new[]
+        {
+            new PointI32(-2,6), new(1,6), new(1,7), new(-1,7), new(-1,12), new(4,12),
+            new(4,7), new(2,7), new(2,6), new(5,6), new(5,13), new(-2,13), new(-2,6),
+        }, Assert.IsType<CompoundPathElement.IntegerPath>(none.Paths[0]).Value.Path);
+
+        var polygon = Cluster.ImageToCompoundPath(offset, image, PathSimplifyMode.Polygon);
+        Assert.Single(polygon.Paths);
+        Assert.Equal(new[]
+        {
+            new PointI32(-2,6), new(1,7), new(-1,7), new(-1,12), new(4,12), new(4,7),
+            new(2,6), new(5,6), new(5,13), new(-2,13), new(-2,6),
+        }, Assert.IsType<CompoundPathElement.IntegerPath>(polygon.Paths[0]).Value.Path);
+    }
+
+    [Fact]
     public void Shape_rasterizers_match_pinned_circle_ellipse_and_rounded_rect_fixtures()
     {
         Assert.Equal("***\n***\n***\n", Shape.Circle(3, 3).Image.ToString());
