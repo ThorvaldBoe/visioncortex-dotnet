@@ -6,7 +6,7 @@ fn next(s:&mut u64)->u64 { *s=s.wrapping_mul(6364136223846793005).wrapping_add(1
 fn u(s:&mut u64,n:usize)->u32 { let r=next(s); match n%5 {0=>r as u32,1=>u32::MAX-(r as u32%4096),2=>[0,1,2,u32::MAX-1,u32::MAX][r as usize%5],3=>(r%65536) as u32,_=>(r%512) as u32} }
 fn byte(s:&mut u64)->u8 {next(s) as u8}
 fn main(){ std::panic::set_hook(Box::new(|_|{})); let mut state=0xC010_5A11_5EED_2026u64;
-for i in 0..256usize {
+for i in 0..1024usize {
  let a=ColorSum{r:u(&mut state,i),g:u(&mut state,i+1),b:u(&mut state,i+2),a:u(&mut state,i+3),counter:u(&mut state,i+4)};
  let c=Color::new_rgba(byte(&mut state),byte(&mut state),byte(&mut state),byte(&mut state));
  let b=ColorSum{r:u(&mut state,i+5),g:u(&mut state,i+6),b:u(&mut state,i+7),a:u(&mut state,i+8),counter:u(&mut state,i+9)};

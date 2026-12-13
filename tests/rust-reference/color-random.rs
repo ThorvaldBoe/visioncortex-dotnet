@@ -29,7 +29,7 @@ fn value(state: &mut u64, case: usize) -> i32 {
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
     let mut state = 0x51A7_15E5_D15C_A11Eu64;
-    for case in 0..256 {
+    for case in 0..1024 {
         let a = ColorI32 { r: value(&mut state, case), g: value(&mut state, case + 1), b: value(&mut state, case + 2) };
         let b = ColorI32 { r: value(&mut state, case + 3), g: value(&mut state, case + 4), b: value(&mut state, case + 5) };
         println!(

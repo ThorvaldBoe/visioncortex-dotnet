@@ -28,8 +28,8 @@ public sealed class ColorI32RandomParityTests
         }
 
         var state = 0x51A7_15E5_D15C_A11EUL;
-        var lines = new List<string>(256);
-        for (var testCase = 0; testCase < 256; testCase++)
+        var lines = new List<string>(1024);
+        for (var testCase = 0; testCase < 1024; testCase++)
         {
             var a = new ColorI32(Value(ref state, testCase), Value(ref state, testCase + 1), Value(ref state, testCase + 2));
             var b = new ColorI32(Value(ref state, testCase + 3), Value(ref state, testCase + 4), Value(ref state, testCase + 5));

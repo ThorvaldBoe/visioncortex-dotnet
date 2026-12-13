@@ -33,8 +33,8 @@ public sealed class ColorSumRandomParityTests
         static byte Byte(ref ulong state) => (byte)Next(ref state);
 
         var state = 0xC010_5A11_5EED_2026UL;
-        var lines = new List<string>(256);
-        for (var index = 0; index < 256; index++)
+        var lines = new List<string>(1024);
+        for (var index = 0; index < 1024; index++)
         {
             var sum = new ColorSum
             {
