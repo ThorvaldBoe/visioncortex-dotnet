@@ -16,7 +16,7 @@ fn emit_decoded(name: &str, image: ColorImage) {
 
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
-    for length in [0usize, 1, 2, 3, 14, 15, 62, 63, 49151, 49152, 49153, 65535, 65536, 1_048_577] {
+    for length in [0usize, 1, 2, 3, 14, 15, 62, 63, 49151, 49152, 49153, 65535, 65536, 1_048_577, 1_048_578, 2_097_154] {
         let name = format!("n{length}");
         let values = (0..length).map(|index| index as u8).collect::<Vec<_>>();
         let embedding = ImageEmbedding::load(values);
