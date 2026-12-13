@@ -6,37 +6,59 @@ namespace VisionCortex;
 public sealed class Field<T>
 {
     private readonly List<T> _data;
+    private readonly nuint _width;
+    private readonly nuint _height;
 
-    private Field(int width, int height, List<T> data)
+    private Field(nuint width, nuint height, List<T> data)
     {
-        Width = width;
-        Height = height;
+        _width = width;
+        _height = height;
         _data = data;
     }
 
-    public int Width { get; }
-    public int Height { get; }
+    public int Width => checked((int)_width);
+    public int Height => checked((int)_height);
+    public nuint WidthUSize => _width;
+    public nuint HeightUSize => _height;
     public IReadOnlyList<T> Data => _data;
 
     public static Field<T>? WithVector(int width, int height, IEnumerable<T> data)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(width);
         ArgumentOutOfRangeException.ThrowIfNegative(height);
+        return WithVector((nuint)width, (nuint)height, data);
+    }
+
+    /// <summary>Constructs a field with Rust-native pointer-sized dimensions.</summary>
+    public static Field<T>? WithVector(nuint width, nuint height, IEnumerable<T> data)
+    {
         var values = data.ToList();
-        var expectedCount = (long)width * height;
-        return values.Count == expectedCount ? new(width, height, values) : null;
+        var expectedCount = RustArithmetic.MultiplyNUInt(width, height);
+        return (nuint)values.Count == expectedCount ? new(width, height, values) : null;
     }
 
     public static Field<TValue> WithDefault<TValue>(int width, int height) where TValue : new()
     {
         ValidateDimensions(width, height);
-        return new(width, height, Enumerable.Range(0, checked(width * height)).Select(_ => new TValue()).ToList());
+        return new((nuint)width, (nuint)height, Enumerable.Range(0, checked(width * height)).Select(_ => new TValue()).ToList());
+    }
+
+    public static Field<TValue> WithDefault<TValue>(nuint width, nuint height) where TValue : new()
+    {
+        var count = NativeElementCount(width, height);
+        return new(width, height, Enumerable.Range(0, count).Select(_ => new TValue()).ToList());
     }
 
     public static Field<T> WithInitial(int width, int height, T value)
     {
         ValidateDimensions(width, height);
-        return new(width, height, Enumerable.Repeat(value, checked(width * height)).ToList());
+        return new((nuint)width, (nuint)height, Enumerable.Repeat(value, checked(width * height)).ToList());
+    }
+
+    public static Field<T> WithInitial(nuint width, nuint height, T value)
+    {
+        var count = NativeElementCount(width, height);
+        return new(width, height, Enumerable.Repeat(value, count).ToList());
     }
 
     public T? Peek(int index) => (uint)index < (uint)_data.Count ? _data[index] : default;
@@ -68,9 +90,9 @@ public sealed class Field<T>
     public void Set(int index, T value) { if ((uint)index < (uint)_data.Count) _data[index] = value; }
     public void Set(nuint index, T value) { if (index < (nuint)_data.Count) _data[(int)index] = value; }
     public (int X, int Y) Locate(int index) => (index % Width, index / Width);
-    public (nuint X, nuint Y) Locate(nuint index) => (index % (nuint)Width, index / (nuint)Width);
+    public (nuint X, nuint Y) Locate(nuint index) => (index % _width, index / _width);
     public int IndexAt(int x, int y) => checked(Width * y + x);
-    public nuint IndexAt(nuint x, nuint y) => RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt((nuint)Width, y), x);
+    public nuint IndexAt(nuint x, nuint y) => RustArithmetic.AddNUInt(RustArithmetic.MultiplyNUInt(_width, y), x);
     public IEnumerator<T> GetEnumerator() => _data.GetEnumerator();
 
     /// <summary>Returns a mutable row-major view, corresponding to Rust's <c>iter_mut</c>.</summary>
@@ -101,5 +123,11 @@ public sealed class Field<T>
         ArgumentOutOfRangeException.ThrowIfNegative(width);
         ArgumentOutOfRangeException.ThrowIfNegative(height);
         _ = checked(width * height);
+    }
+
+    private static int NativeElementCount(nuint width, nuint height)
+    {
+        var count = RustArithmetic.MultiplyNUInt(width, height);
+        return count > int.MaxValue ? throw new OverflowException("Field data exceeds the maximum .NET list length.") : (int)count;
     }
 }

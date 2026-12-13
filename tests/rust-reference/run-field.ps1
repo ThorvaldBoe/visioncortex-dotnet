@@ -40,6 +40,41 @@ mod parity_tests {
         assert_eq!(field.peek(0), Some(&7));
     }
 
+    #[test]
+    fn native_dimensions_are_preserved_for_empty_fields() {
+        let width = i32::MAX as usize + 1;
+        let field = Field::<i32>::with_vec(width, 0, Vec::new()).unwrap();
+        assert_eq!(field.width(), width);
+        assert_eq!(field.height(), 0);
+        assert_eq!(field.index_at(0, 1), width);
+        assert_eq!(field.locate(width), (0, 1));
+        assert!(Field::<i32>::with_vec(width, 1, Vec::new()).is_none());
+
+        let initialized = Field::with_initial(width, 0, 7i32);
+        let defaults = Field::<i32>::with_default(width, 0);
+        assert_eq!(initialized.width(), width);
+        assert_eq!(defaults.width(), width);
+        assert_eq!(initialized.iter().count(), 0);
+        assert_eq!(defaults.iter().count(), 0);
+
+        let maximum_width = Field::<i32>::with_vec(usize::MAX, 0, Vec::new()).unwrap();
+        assert_eq!(maximum_width.width(), usize::MAX);
+        assert_eq!(maximum_width.index_at(0, 1), usize::MAX);
+    }
+
+    #[cfg(debug_assertions)]
+    #[test]
+    #[should_panic]
+    fn native_dimension_product_overflow_panics_in_debug() {
+        let _ = Field::<i32>::with_vec(usize::MAX, 2, Vec::new());
+    }
+
+    #[cfg(not(debug_assertions))]
+    #[test]
+    fn native_dimension_product_wraps_in_release() {
+        assert!(Field::<i32>::with_vec(usize::MAX, 2, Vec::new()).is_none());
+    }
+
     #[cfg(debug_assertions)]
     #[test]
     #[should_panic]

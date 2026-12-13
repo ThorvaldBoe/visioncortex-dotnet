@@ -77,6 +77,39 @@ public sealed class FoundationalParityTests
     }
 
     [Fact]
+    public void Field_preserves_native_dimensions_when_empty_data_is_valid()
+    {
+        if (IntPtr.Size != 8) return;
+
+        var width = (nuint)int.MaxValue + 1;
+        var field = Field<int>.WithVector(width, 0, [])!;
+        Assert.Equal(width, field.WidthUSize);
+        Assert.Equal((nuint)0, field.HeightUSize);
+        Assert.Equal(width, field.IndexAt((nuint)0, (nuint)1));
+        Assert.Equal(((nuint)0, (nuint)1), field.Locate(width));
+        Assert.Throws<OverflowException>(() => _ = field.Width);
+        Assert.Null(Field<int>.WithVector(width, (nuint)1, []));
+
+        var initialized = Field<int>.WithInitial(width, (nuint)0, 7);
+        var defaults = Field<int>.WithDefault<int>(width, (nuint)0);
+        Assert.Equal(width, initialized.WidthUSize);
+        Assert.Equal(width, defaults.WidthUSize);
+        Assert.Empty(initialized.Data);
+        Assert.Empty(defaults.Data);
+
+        var maximumWidth = Field<int>.WithVector(nuint.MaxValue, (nuint)0, [])!;
+        Assert.Equal(nuint.MaxValue, maximumWidth.WidthUSize);
+        Assert.Equal(nuint.MaxValue, maximumWidth.IndexAt((nuint)0, (nuint)1));
+#if DEBUG
+        Assert.Throws<OverflowException>(() => maximumWidth.IndexAt((nuint)1, (nuint)1));
+        Assert.Throws<OverflowException>(() => Field<int>.WithVector(nuint.MaxValue, (nuint)2, []));
+#else
+        Assert.Equal((nuint)0, maximumWidth.IndexAt((nuint)1, (nuint)1));
+        Assert.Null(Field<int>.WithVector(nuint.MaxValue, (nuint)2, []));
+#endif
+    }
+
+    [Fact]
     public void Field_vector_constructor_checks_large_native_sized_products_without_i32_overflow()
     {
         Assert.Null(Field<int>.WithVector(int.MaxValue, int.MaxValue, []));
