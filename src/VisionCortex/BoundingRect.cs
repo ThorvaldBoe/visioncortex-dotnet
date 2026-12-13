@@ -16,9 +16,7 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
     public PointI32 Center => new(RustArithmetic.AddI32(Left, Right) >> 1, RustArithmetic.AddI32(Top, Bottom) >> 1);
     public int SquaredDistance(BoundingRect other)
     {
-        var dx = (long)Center.X - other.Center.X;
-        var dy = (long)Center.Y - other.Center.Y;
-        return unchecked((int)(dx * dx + dy * dy));
+        return (Center - other.Center).LengthSquared;
     }
     public double AspectRatio => (double)Math.Max(Width, Height) / Math.Min(Width, Height);
     public int AspectRatioDoubled => RustArithmetic.MultiplyI32(2, Math.Max(Width, Height)) / Math.Min(Width, Height);

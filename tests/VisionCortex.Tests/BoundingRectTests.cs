@@ -27,7 +27,9 @@ public sealed class BoundingRectTests
             $"average-width-wide={Capture(() => BoundingRectHelpers.AverageWidth([BoundingRect.NewXYWH(0, 0, 1_500_000_000, 1), BoundingRect.NewXYWH(0, 0, 1_500_000_000, 1)]).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
             $"stat-wide={Capture(() => { var stat = BoundStat.Calculate(new[] { BoundingRect.NewXYWH(0, 0, 1_500_000_000, 1), BoundingRect.NewXYWH(0, 0, 1_500_000_000, 1) }); return $"{stat.AverageArea},{stat.AverageWidth},{stat.AverageHeight},{stat.MinWidth},{stat.MinHeight}"; })}",
             $"stat-area-overflow={Capture(() => { var stat = BoundStat.Calculate(new[] { BoundingRect.NewXYWH(0, 0, 50_000, 50_000) }); return $"{stat.AverageArea},{stat.AverageWidth},{stat.AverageHeight}"; })}",
-            $"expand={Capture(() => Rect(BoundingRectHelpers.Expand(BoundingRect.NewXYWH(0, 0, 1, 1), int.MaxValue, 0)))}"
+            $"expand={Capture(() => Rect(BoundingRectHelpers.Expand(BoundingRect.NewXYWH(0, 0, 1, 1), int.MaxValue, 0)))}",
+            $"squared-distance-product={Capture(() => new BoundingRect(0, 0, 1, 1).SquaredDistance(new(50_000, 0, 50_001, 1)).ToString(System.Globalization.CultureInfo.InvariantCulture))}",
+            $"squared-distance-sum={Capture(() => default(BoundingRect).SquaredDistance(new(32_768, 32_768, 32_768, 32_768)).ToString(System.Globalization.CultureInfo.InvariantCulture))}"
         };
         var actual = string.Join('\n', lines) + "\n";
 #if DEBUG

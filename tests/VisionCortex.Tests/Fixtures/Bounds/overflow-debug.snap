@@ -9,3 +9,5 @@ average-width-wide=panic
 stat-wide=panic
 stat-area-overflow=panic
 expand=panic
+squared-distance-product=panic
+squared-distance-sum=panic

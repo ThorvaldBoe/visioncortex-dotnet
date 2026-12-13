@@ -47,4 +47,8 @@ fn main() {
     }));
     println!("expand={}", capture(|| rect(bound::expand(
         BoundingRect::new_x_y_w_h(0, 0, 1, 1), i32::MAX, 0))));
+    println!("squared-distance-product={}", capture(|| BoundingRect::new_x_y_w_h(0, 0, 1, 1)
+        .sq_dist(BoundingRect::new_x_y_w_h(50_000, 0, 1, 1))));
+    println!("squared-distance-sum={}", capture(|| BoundingRect::default()
+        .sq_dist(BoundingRect::new_x_y_w_h(32_768, 32_768, 0, 0))));
 }
