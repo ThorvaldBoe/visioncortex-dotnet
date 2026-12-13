@@ -5,6 +5,28 @@ namespace VisionCortex.Tests;
 public sealed class RasterizerTests
 {
     [Fact]
+    public void Public_rasterizer_iterator_types_expose_single_pass_next_and_exhaustion()
+    {
+        var line=Rasterizers.Bresenham(new(0,0),new(2,1));
+        Assert.IsType<BresenhamIterator>(line);
+        Assert.Equal(new PointI32(0,0),line.Next());
+        Assert.Equal(new PointI32(1,1),line.Next());
+        Assert.Equal(new PointI32(2,1),line.Next());
+        Assert.Null(line.Next());
+        Assert.Null(line.Next());
+
+        var triangle=Rasterizers.WalkTriangle(new(0,0),new(2,2),new(2,0));
+        Assert.IsType<TriangleRasterizer>(triangle);
+        Assert.Equal(new PointI32(0,0),triangle.Next());
+        Assert.Equal(new PointI32(1,0),triangle.Next());
+        Assert.Equal(new PointI32(2,0),triangle.Next());
+        Assert.Equal(new PointI32(1,1),triangle.Next());
+        Assert.Equal(new PointI32(2,1),triangle.Next());
+        Assert.Equal(new PointI32(2,2),triangle.Next());
+        Assert.Null(triangle.Next());
+    }
+
+    [Fact]
     public void Triangle_scan_conversion_matches_pinned_ordered_point_list()
     {
         var actual=Rasterizers.WalkTriangle(new(0,0),new(4,4),new(4,0)).ToArray();
