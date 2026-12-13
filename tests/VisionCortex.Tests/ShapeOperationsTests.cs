@@ -249,6 +249,21 @@ public sealed class ShapeOperationsTests
         foreach (var depth in new[] { 0, 1, 2, int.MaxValue })
             lines.Add($"large-area-frame depth={depth}\n{Shape.ErodeInterior(aboveLargeAreaFrame, depth)}");
 
+        var largerAreaFrame = new BinaryImage(2304, 2304);
+        for (var x = 0; x < 2304; x++)
+        {
+            largerAreaFrame.SetPixel(x, 0, true);
+            largerAreaFrame.SetPixel(x, 2303, true);
+        }
+        for (var y = 0; y < 2304; y++)
+        {
+            largerAreaFrame.SetPixel(0, y, true);
+            largerAreaFrame.SetPixel(2303, y, true);
+        }
+        lines.Add($"large-area-frame=2304x2304\n{largerAreaFrame}");
+        foreach (var depth in new[] { 0, 1, 2, int.MaxValue })
+            lines.Add($"large-area-frame depth={depth}\n{Shape.ErodeInterior(largerAreaFrame, depth)}");
+
         foreach (var (width, height) in new[] { (nuint.MaxValue, (nuint)0), ((nuint)0, nuint.MaxValue) })
         {
             var empty = new BinaryImage(width, height);

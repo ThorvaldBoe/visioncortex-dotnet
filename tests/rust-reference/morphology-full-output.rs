@@ -123,6 +123,20 @@ fn main() {
         println!("large-area-frame depth={depth}\n{}", Shape::erode_interior(&above_large_area_frame, depth));
     }
 
+    let mut larger_area_frame = BinaryImage::new_w_h(2304, 2304);
+    for x in 0..2304 {
+        larger_area_frame.set_pixel(x, 0, true);
+        larger_area_frame.set_pixel(x, 2303, true);
+    }
+    for y in 0..2304 {
+        larger_area_frame.set_pixel(0, y, true);
+        larger_area_frame.set_pixel(2303, y, true);
+    }
+    println!("large-area-frame=2304x2304\n{larger_area_frame}");
+    for depth in [0usize, 1, 2, i32::MAX as usize] {
+        println!("large-area-frame depth={depth}\n{}", Shape::erode_interior(&larger_area_frame, depth));
+    }
+
     for (width, height) in [(usize::MAX, 0), (0, usize::MAX)] {
         let empty = BinaryImage::new_w_h(width, height);
         println!("native-empty={width}x{height}");
