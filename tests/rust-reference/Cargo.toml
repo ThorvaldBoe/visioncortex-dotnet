@@ -108,6 +108,10 @@ path = "statistics-overflow.rs"
 name = "contour-offset-overflow"
 path = "contour-offset-overflow.rs"
 
+[[bin]]
+name = "polygon-predicates"
+path = "polygon-predicates.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.

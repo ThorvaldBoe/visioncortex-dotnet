@@ -1,0 +1,54 @@
+use visioncortex::{PointF64, polypartition};
+
+fn encode(value: f64) -> String {
+    if value.is_nan() {
+        if value.is_sign_negative() { "-nan".to_owned() } else { "nan".to_owned() }
+    } else if value == f64::INFINITY {
+        "inf".to_owned()
+    } else if value == f64::NEG_INFINITY {
+        "-inf".to_owned()
+    } else {
+        format!("{:016x}", value.to_bits())
+    }
+}
+
+fn point(x: i32, y: i32) -> PointF64 { PointF64::new(x as f64, y as f64) }
+
+fn main() {
+    let mut lines = Vec::new();
+    for i in 0..256i32 {
+        let p = |n: i32| point((n * 37 % 23) - 11, (n * 19 % 29) - 14);
+        let a = p(i); let b = p(i + 7); let c = p(i + 13); let q = p(i + 21);
+        let normalized = polypartition::normalize(&a);
+        let d = polypartition::distance(&a, &b);
+        let same = polypartition::point_f64_approximately(a, b);
+        let line = format!("{i}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}",
+            polypartition::f64_approximately(a.x, b.x), same,
+            polypartition::is_convex(&a, &b, &c), polypartition::is_reflex(&a, &b, &c),
+            polypartition::is_inside(&a, &b, &c, &q), polypartition::is_in_cone(&a, &b, &c, &q),
+            polypartition::intersects(&a, &b, &c, &q),
+            encode(normalized.x), encode(normalized.y), encode(d));
+        lines.push(line);
+    }
+
+    let eps = f64::from_bits(0x3e7ad7f29abcaf48); // nearest representable value to 1e-7
+    let nan = f64::NAN;
+    let negative_nan = f64::from_bits(0xfff8000000000001);
+    let edges = [
+        (0.0, eps), (0.0, f64::from_bits(eps.to_bits() + 1)),
+        (-0.0, 0.0), (f64::INFINITY, f64::INFINITY),
+        (f64::NEG_INFINITY, f64::INFINITY), (nan, 0.0), (negative_nan, 0.0),
+    ];
+    for (index, (a, b)) in edges.into_iter().enumerate() {
+        let p = PointF64::new(a, b);
+        let q = PointF64::new(b, a);
+        let normalized = polypartition::normalize(&p);
+        lines.push(format!("edge-{index}|{}|{}|{}|{}|{}|{}",
+            polypartition::f64_approximately(a, b),
+            polypartition::point_f64_approximately(p, q),
+            polypartition::intersects(&p, &q, &PointF64::new(1.0, 0.0), &PointF64::new(0.0, 1.0)),
+            encode(normalized.x), encode(normalized.y),
+            encode(polypartition::distance(&p, &q))));
+    }
+    println!("{}", lines.join("\n"));
+}

@@ -30,12 +30,13 @@ public static class PolygonPredicates
     public static double Distance(PointF64 a, PointF64 b) => (a - b).Length;
     public static bool Intersects(PointF64 a, PointF64 b, PointF64 c, PointF64 d)
     {
-        // Rust's f64::NAN constant has a positive sign bit. .NET's double.NaN
-        // uses a negative quiet-NaN bit pattern, which would invert Rust's
-        // sign-sensitive `is_sign_positive` result after arithmetic.
-        static double RustNaN(double value) => double.IsNaN(value)
-            ? BitConverter.Int64BitsToDouble(0x7ff8000000000000)
-            : value;
+        // Rust's f64::NAN constant is positive, while .NET's double.NaN
+        // constant is the negative canonical quiet NaN. Map only that exact
+        // runtime constant representation; preserve payload/sign variants.
+        static double RustNaN(double value) =>
+            BitConverter.DoubleToInt64Bits(value) == unchecked((long)0xfff8000000000000)
+                ? BitConverter.Int64BitsToDouble(0x7ff8000000000000)
+                : value;
         a = new(RustNaN(a.X), RustNaN(a.Y));
         b = new(RustNaN(b.X), RustNaN(b.Y));
         c = new(RustNaN(c.X), RustNaN(c.Y));

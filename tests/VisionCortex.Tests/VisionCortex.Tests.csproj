@@ -29,5 +29,6 @@
     <None Update="Fixtures\Color\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\ColorClusters\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Statistics\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Polygon\*.snap" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
