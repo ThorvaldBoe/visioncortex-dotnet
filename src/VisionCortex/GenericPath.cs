@@ -14,6 +14,7 @@ public sealed class Path<T> : IReadOnlyList<T>
     public static Path<T> New() => new();
     public static Path<T> FromPoints(IEnumerable<T> points) => new(points);
     public int Count => Points.Count;
+    public nuint LengthUSize => (nuint)Points.Count;
     public bool IsEmpty => Points.Count == 0;
     public T this[int index] { get => Points[index]; set => Points[index] = value; }
     public IReadOnlyList<T> this[Range range]

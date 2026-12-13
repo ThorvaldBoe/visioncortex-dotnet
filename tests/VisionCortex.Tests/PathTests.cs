@@ -228,6 +228,33 @@ public sealed class PathTests
     }
 
     [Fact]
+    public void Spiral_walker_preserves_native_size_and_area_overflow_profile()
+    {
+#if DEBUG
+        Assert.Throws<OverflowException>(() => new SpiralWalker(nuint.MaxValue));
+        const string actual = "debug=panic\n";
+#else
+        var walker = new SpiralWalker(nuint.MaxValue);
+        Assert.Equal(nuint.MaxValue, walker.Size);
+        Assert.Equal((nuint)1, walker.Area);
+        using var iterator = walker.GetEnumerator();
+        Assert.True(iterator.MoveNext());
+        var first = iterator.Current;
+        Assert.False(iterator.MoveNext());
+        var actual = $"release=area={walker.Area};first=Some(({first.X}, {first.Y}));second=None\n";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", "spiral-usize.snap")).Replace("\r\n", "\n");
+        var fixtureLines = fixture.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+#if DEBUG
+        const string expected = "debug=panic";
+#else
+        const string expected = "release=area=1;first=Some((0, 0));second=None";
+#endif
+        Assert.Contains(expected, fixtureLines);
+        Assert.Equal(expected + "\n", actual);
+    }
+
+    [Fact]
     public void Circle_and_ellipse_classification_matches_pinned_shape_cases()
     {
         Assert.True(Shape.Circle(5,5).IsCircle());

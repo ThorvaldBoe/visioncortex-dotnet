@@ -12,6 +12,7 @@ public sealed partial class PathI32
     public PathI32() : this([]) { }
     public PathI32(IEnumerable<PointI32> points) => Path = [.. points];
     public int Count => Path.Count;
+    public nuint LengthUSize => (nuint)Path.Count;
     public bool IsEmpty => Path.Count == 0;
     public PointI32 this[int index] { get => Path[index]; set => Path[index] = value; }
     public void Add(PointI32 point) => Path.Add(point);
@@ -23,8 +24,13 @@ public sealed partial class PathI32
     public PathF64 Smooth(double cornerThreshold,double outsetRatio,double segmentLength,int maxIterations)
     {
         if(maxIterations<=0)throw new ArgumentOutOfRangeException(nameof(maxIterations),"At least one smoothing iteration is required.");
+        return Smooth(cornerThreshold,outsetRatio,segmentLength,(nuint)maxIterations);
+    }
+    public PathF64 Smooth(double cornerThreshold,double outsetRatio,double segmentLength,nuint maxIterations)
+    {
+        if(maxIterations==0)throw new ArgumentOutOfRangeException(nameof(maxIterations),"At least one smoothing iteration is required.");
         var corners=SubdivideSmooth.FindCorners(this,cornerThreshold,true);var path=ToPathF64();
-        for(var i=0;i<maxIterations;i++)
+        for(nuint i=0;i<maxIterations;i++)
         {
             var result=SubdivideSmooth.SubdivideKeepCorners(path,corners,outsetRatio,segmentLength,true);
             path=result.Path;corners=result.Corners;if(result.Done)break;
@@ -63,6 +69,7 @@ public sealed partial class PathF64
     public PathF64() : this([]) { }
     public PathF64(IEnumerable<PointF64> points) => Path = [.. points];
     public int Count => Path.Count;
+    public nuint LengthUSize => (nuint)Path.Count;
     public PointF64 this[int index] => Path[index];
     public void Add(PointF64 point) => Path.Add(point);
     public PathF64 ToOpen() => Path.Count == 0 || Path[0] != Path[^1] ? new(Path) : new(Path.Take(Path.Count - 1));
@@ -71,8 +78,13 @@ public sealed partial class PathF64
     public PathF64 Smooth(double cornerThreshold,double outsetRatio,double segmentLength,int maxIterations)
     {
         if(maxIterations<=0)throw new ArgumentOutOfRangeException(nameof(maxIterations),"At least one smoothing iteration is required.");
+        return Smooth(cornerThreshold,outsetRatio,segmentLength,(nuint)maxIterations);
+    }
+    public PathF64 Smooth(double cornerThreshold,double outsetRatio,double segmentLength,nuint maxIterations)
+    {
+        if(maxIterations==0)throw new ArgumentOutOfRangeException(nameof(maxIterations),"At least one smoothing iteration is required.");
         var corners=SubdivideSmooth.FindCorners(this,cornerThreshold,true);var path=new PathF64();
-        for(var i=0;i<maxIterations;i++)
+        for(nuint i=0;i<maxIterations;i++)
         {
             // Keep the source 0.9.3 receiver behavior: subdivision reads `self` each pass.
             var result=SubdivideSmooth.SubdivideKeepCorners(this,corners,outsetRatio,segmentLength,true);
@@ -208,16 +220,28 @@ public sealed class PathWalker : IEnumerable<PointI32>
 /// <summary>Clockwise square spiral beginning at the center of an N by N region.</summary>
 public sealed class SpiralWalker : IEnumerable<PointI32>
 {
-    private readonly int _size;
-    public SpiralWalker(int size) { ArgumentOutOfRangeException.ThrowIfNegative(size); _size = size; }
+    private readonly nuint _size;
+    private readonly nuint _area;
+    private readonly int _startX;
+    private readonly int _startY;
+    public nuint Size => _size;
+    public nuint Area => _area;
+    public SpiralWalker(int size) : this(ValidateSize(size)) { }
+    public SpiralWalker(nuint size)
+    {
+        _size = size;
+        _area = RustArithmetic.MultiplyNUInt(_size, _size);
+        var center = unchecked((int)(_size >> 1));
+        _startX = RustArithmetic.SubtractI32(center, 1);
+        _startY = RustArithmetic.SubtractI32(center, 1);
+    }
     public IEnumerator<PointI32> GetEnumerator()
     {
-        var area = checked(_size * _size);
-        var x = (_size >> 1) - 1; var y = (_size >> 1) - 1;
-        var gx = 1; var gy = 0; var square = 1; var count = 0; var dir = 0; var step = 0;
-        while (step < area)
+        var x = _startX; var y = _startY;
+        var gx = 1; var gy = 0; var square = 1; var count = 0; var dir = 0; nuint step = 0;
+        while (step < _area)
         {
-            if (area == 1) { step++; yield return new(0, 0); continue; }
+            if (_area == 1) { step = RustArithmetic.AddNUInt(step, 1); yield return new(0, 0); continue; }
             var point = new PointI32(x, y);
             x += gx; y += gy; count++;
             if (count >= square)
@@ -226,9 +250,10 @@ public sealed class SpiralWalker : IEnumerable<PointI32>
                 if ((dir & 1) == 0) square++;
                 (gx, gy) = dir switch { 0 => (1,0), 1 => (0,1), 2 => (-1,0), _ => (0,-1) };
             }
-            step++;
+            step = RustArithmetic.AddNUInt(step, 1);
             yield return point;
         }
     }
+    private static nuint ValidateSize(int size) { ArgumentOutOfRangeException.ThrowIfNegative(size); return (nuint)size; }
     System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 }

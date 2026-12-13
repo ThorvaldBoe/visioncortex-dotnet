@@ -8,7 +8,9 @@ public sealed class Spline
     public Spline(IEnumerable<PointF64> points)=>Points=[..points];
     public Spline(PointF64 start)=>Points=[start];
     public int Length=>Points.Count;
+    public nuint LengthUSize=>(nuint)Points.Count;
     public int NumCurves=>Points.Count==0?0:(Points.Count-1)/3;
+    public nuint NumCurvesUSize=>(nuint)NumCurves;
     public bool IsEmpty=>Points.Count<=3;
     public void Add(PointF64 control1,PointF64 control2,PointF64 end){Points.Add(control1);Points.Add(control2);Points.Add(end);}
     public void Offset(PointF64 offset){for(var i=0;i<Points.Count;i++)Points[i]+=offset;}
@@ -46,6 +48,11 @@ public sealed class Spline
         return result??new Spline(new PointF64(0,0));
     }
     public static Spline FromImage(BinaryImage image,bool clockwise,double cornerThreshold,double outsetRatio,double segmentLength,int maxIterations,double spliceThreshold)
+    {
+        var path=PathI32.ImageToPath(image,clockwise,PathSimplifyMode.Polygon).Smooth(cornerThreshold,outsetRatio,segmentLength,maxIterations);
+        return FromPathF64(path,spliceThreshold);
+    }
+    public static Spline FromImage(BinaryImage image,bool clockwise,double cornerThreshold,double outsetRatio,double segmentLength,nuint maxIterations,double spliceThreshold)
     {
         var path=PathI32.ImageToPath(image,clockwise,PathSimplifyMode.Polygon).Smooth(cornerThreshold,outsetRatio,segmentLength,maxIterations);
         return FromPathF64(path,spliceThreshold);

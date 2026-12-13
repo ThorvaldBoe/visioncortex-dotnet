@@ -181,6 +181,10 @@ name = "polygon-utility-usize"
 path = "polygon-utility-usize.rs"
 
 [[bin]]
+name = "spiral-usize"
+path = "spiral-usize.rs"
+
+[[bin]]
 name = "shape-geometry"
 path = "shape-geometry.rs"
 

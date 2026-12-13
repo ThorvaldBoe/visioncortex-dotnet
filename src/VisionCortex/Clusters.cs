@@ -91,6 +91,9 @@ public sealed class Cluster
     public CompoundPath ToCompoundPath(PathSimplifyMode mode = PathSimplifyMode.None,double cornerThreshold=0,double segmentLength=0,int maxIterations=0,double spliceThreshold=0) =>
         ImageToCompoundPath(new PointI32(Rect.Left, Rect.Top), ToBinaryImage(), mode,cornerThreshold,segmentLength,maxIterations,spliceThreshold);
 
+    public CompoundPath ToCompoundPath(PathSimplifyMode mode,double cornerThreshold,double segmentLength,nuint maxIterations,double spliceThreshold) =>
+        ImageToCompoundPath(new PointI32(Rect.Left, Rect.Top), ToBinaryImage(), mode,cornerThreshold,segmentLength,maxIterations,spliceThreshold);
+
     public static CompoundPath ImageToCompoundPath(PointI32 offset, BinaryImage image, PathSimplifyMode mode = PathSimplifyMode.None,double cornerThreshold=0,double segmentLength=0,int maxIterations=0,double spliceThreshold=0)
     {
         var result = new CompoundPath();
@@ -105,6 +108,23 @@ public sealed class Cluster
         foreach (var path in ImageToPaths(image, mode)) result.AddPathI32(path);
         foreach (var element in result.Paths)
             if (element is CompoundPathElement.IntegerPath path) path.Value.Offset(offset);
+        return result;
+    }
+
+    public static CompoundPath ImageToCompoundPath(PointI32 offset,BinaryImage image,PathSimplifyMode mode,double cornerThreshold,double segmentLength,nuint maxIterations,double spliceThreshold)
+    {
+        var result=new CompoundPath();
+        if(mode==PathSimplifyMode.Spline)
+        {
+            foreach(var spline in ImageToSplines(image,cornerThreshold,segmentLength,maxIterations,spliceThreshold))
+            {
+                spline.Offset(new(offset.X,offset.Y));result.AddSpline(spline);
+            }
+            return result;
+        }
+        foreach(var path in ImageToPaths(image,mode))result.AddPathI32(path);
+        foreach(var element in result.Paths)
+            if(element is CompoundPathElement.IntegerPath path)path.Value.Offset(offset);
         return result;
     }
 
@@ -129,6 +149,25 @@ public sealed class Cluster
     }
 
     public static List<Spline> ImageToSplines(BinaryImage image,double cornerThreshold,double segmentLength,int maxIterations,double spliceThreshold)
+    {
+        const double outsetRatio=8.0;
+        var boundaries=new List<(BinaryImage Image,PointI32 Offset)>{(image.Clone(),new(0,0))};
+        foreach(var hole in image.Negative().ToClusters(false).Items)
+        {
+            if(hole.Rect.Left==0||hole.Rect.Top==0||hole.Rect.Right==image.Width||hole.Rect.Bottom==image.Height)continue;
+            foreach(var p in hole.Points)boundaries[0].Image.SetPixel(p.X,p.Y,true);
+            boundaries.Add((hole.ToBinaryImage(),new(hole.Rect.Left,hole.Rect.Top)));
+        }
+        var result=new List<Spline>();
+        for(var i=0;i<boundaries.Count;i++)
+        {
+            var spline=Spline.FromImage(boundaries[i].Image,i==0,cornerThreshold,outsetRatio,segmentLength,maxIterations,spliceThreshold);
+            spline.Offset(new(boundaries[i].Offset.X,boundaries[i].Offset.Y));if(!spline.IsEmpty)result.Add(spline);
+        }
+        return result;
+    }
+
+    public static List<Spline> ImageToSplines(BinaryImage image,double cornerThreshold,double segmentLength,nuint maxIterations,double spliceThreshold)
     {
         const double outsetRatio=8.0;
         var boundaries=new List<(BinaryImage Image,PointI32 Offset)>{(image.Clone(),new(0,0))};

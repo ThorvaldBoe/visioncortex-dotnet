@@ -5,6 +5,30 @@ namespace VisionCortex.Tests;
 public sealed class SplineTests
 {
     [Fact]
+    public void NativeSizedSmoothingIterationCountsMatchTheIntConvenienceOverload()
+    {
+        var points = new[] { new PointI32(0, 0), new PointI32(5, 0), new PointI32(5, 5), new PointI32(0, 5), new PointI32(0, 0) };
+        var path = new PathI32(points);
+        Assert.Equal((nuint)points.Length, path.LengthUSize);
+        Assert.Equal((nuint)points.Length, new Path<int>([1, 2, 3, 4, 5]).LengthUSize);
+        Assert.Equal(path.Smooth(0.7, 8, 2, 2).Path, path.Smooth(0.7, 8, 2, (nuint)2).Path);
+        var floating = new PathF64(points.Select(point => new PointF64(point.X, point.Y)));
+        Assert.Equal((nuint)points.Length, floating.LengthUSize);
+        Assert.Equal(floating.Smooth(0.7, 8, 2, 2).Path, floating.Smooth(0.7, 8, 2, (nuint)2).Path);
+        var spline = new Spline(new PointF64(0, 0));
+        spline.Add(new(1, 0), new(2, 0), new(3, 0));
+        Assert.Equal((nuint)4, spline.LengthUSize);
+        Assert.Equal((nuint)1, spline.NumCurvesUSize);
+
+        var image = new BinaryImage(5, 5);
+        for (var y = 1; y < 4; y++)
+            for (var x = 1; x < 4; x++) image.SetPixel(x, y, true);
+        var intSplines = Cluster.ImageToSplines(image, Math.PI / 4, 2, 2, Math.PI / 4);
+        var nativeSplines = Cluster.ImageToSplines(image, Math.PI / 4, 2, (nuint)2, Math.PI / 4);
+        Assert.Equal(intSplines.SelectMany(spline => spline.Points), nativeSplines.SelectMany(spline => spline.Points));
+    }
+
+    [Fact]
     public void Integer_smoothing_preserves_Rust_i32_subtraction_and_norm_overflow_order()
     {
         static string Capture(PathI32 path)
@@ -113,7 +137,7 @@ public sealed class SplineTests
     private static void EmitImage(string name,string[] rows,List<string> output)
     {
         var image=BinaryImage.FromString(string.Join("\n",rows));
-        var splines=Cluster.ImageToSplines(image,Math.PI/4,2,10,Math.PI/4);
+        var splines=Cluster.ImageToSplines(image,Math.PI/4,2,(nuint)10,Math.PI/4);
         output.Add($"[{name}]");output.Add($"splines={splines.Count}");
         for(var i=0;i<splines.Count;i++)
         {
