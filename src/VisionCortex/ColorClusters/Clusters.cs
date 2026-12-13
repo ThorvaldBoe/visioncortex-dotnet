@@ -58,4 +58,3 @@ public sealed class ClustersView : IReadOnlyCollection<ColorCluster>
     }
     System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 }
-
