@@ -38,6 +38,31 @@ public sealed class ImageFormatTests
     }
 
     [Fact]
+    public void Binary_paste_negative_offset_matches_pinned_debug_and_release_outputs()
+    {
+        var actual = string.Join("\n", new[]
+        {
+            $"pixel-at-one={Capture(BinaryImage.FromString("-*"))}",
+            $"pixel-at-zero={Capture(BinaryImage.FromString("*-"))}",
+            $"empty-source={Capture(BinaryImage.FromString("--"))}",
+        }) + "\n";
+#if DEBUG
+        const string fixtureName = "paste-overflow-debug.snap";
+#else
+        const string fixtureName = "paste-overflow-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+
+        static string Capture(BinaryImage source)
+        {
+            var destination = new BinaryImage(1, 1);
+            try { destination.PasteFrom(source, new(-1, 0)); return "ok:" + destination.ToString().Replace('\n', '/').TrimEnd('/'); }
+            catch (Exception) { return "panic:" + destination.ToString().Replace('\n', '/').TrimEnd('/'); }
+        }
+    }
+
+    [Fact]
     public void Binary_rotation_matches_the_complete_pinned_0_9_3_golden_mask()
     {
         var input = """

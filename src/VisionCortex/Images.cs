@@ -72,9 +72,18 @@ public sealed partial class BinaryImage
     public void PasteFrom(BinaryImage source, PointI32 offset)
     {
         ArgumentNullException.ThrowIfNull(source);
+        var offsetX = unchecked((nuint)(nint)offset.X);
+        var offsetY = unchecked((nuint)(nint)offset.Y);
         for (var y = 0; y < source.Height; y++)
         for (var x = 0; x < source.Width; x++)
-            if (source.GetPixel(x, y)) SetPixel(checked(x + offset.X), checked(y + offset.Y), true);
+            if (source.GetPixel(x, y))
+            {
+                var destinationX = RustArithmetic.AddNUInt((nuint)x, offsetX);
+                var destinationY = RustArithmetic.AddNUInt((nuint)y, offsetY);
+                if (destinationX >= (nuint)Width || destinationY >= (nuint)Height)
+                    throw new IndexOutOfRangeException("Pixel coordinates are outside the image.");
+                SetPixel((int)destinationX, (int)destinationY, true);
+            }
     }
 
     public static BinaryImage FromString(string text)

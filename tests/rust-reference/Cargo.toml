@@ -21,6 +21,10 @@ name = "image-uncrop-underflow"
 path = "image-uncrop-underflow.rs"
 
 [[bin]]
+name = "image-paste-overflow"
+path = "image-paste-overflow.rs"
+
+[[bin]]
 name = "flo031-controls"
 path = "flo031-controls.rs"
 
