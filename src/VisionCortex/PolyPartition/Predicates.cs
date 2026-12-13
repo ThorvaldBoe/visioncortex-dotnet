@@ -30,11 +30,21 @@ public static class PolygonPredicates
     public static double Distance(PointF64 a, PointF64 b) => (a - b).Length;
     public static bool Intersects(PointF64 a, PointF64 b, PointF64 c, PointF64 d)
     {
+        // Rust's f64::NAN constant has a positive sign bit. .NET's double.NaN
+        // uses a negative quiet-NaN bit pattern, which would invert Rust's
+        // sign-sensitive `is_sign_positive` result after arithmetic.
+        static double RustNaN(double value) => double.IsNaN(value)
+            ? BitConverter.Int64BitsToDouble(0x7ff8000000000000)
+            : value;
+        a = new(RustNaN(a.X), RustNaN(a.Y));
+        b = new(RustNaN(b.X), RustNaN(b.Y));
+        c = new(RustNaN(c.X), RustNaN(c.Y));
+        d = new(RustNaN(d.X), RustNaN(d.Y));
         if (a == c || a == d || b == c || b == d) return false;
         var v1 = new PointF64(b.Y - a.Y, a.X - b.X);
         var v2 = new PointF64(d.Y - c.Y, c.X - d.X);
         var dot21 = (c - a).Dot(v1); var dot22 = (d - a).Dot(v1);
         var dot11 = (a - c).Dot(v2); var dot12 = (b - c).Dot(v2);
-        return !(double.IsPositive(dot11 * dot12) || double.IsPositive(dot21 * dot22));
+        return !(!double.IsNegative(dot11 * dot12) || !double.IsNegative(dot21 * dot22));
     }
 }

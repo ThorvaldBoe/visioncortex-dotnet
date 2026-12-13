@@ -66,4 +66,40 @@ public sealed class PolygonUtilitiesTests
         Assert.False(PolygonUtilities.IsAbove(new(3, 0), new(2, 0)));
         Assert.True(new ScanLineEdge(0, new(1, 0), new(1, 3)).IsLeftOf(new(1, new(0, 0), new(0, 3))));
     }
+
+    [Fact]
+    public void GeneralPolygonPredicatesMatchPinnedCollinearBoundaryAndDegenerateCases()
+    {
+        var a = new PointF64(0, 0);
+        var b = new PointF64(4, 0);
+        var c = new PointF64(0, 4);
+
+        Assert.True(PolygonPredicates.IsConvex(a, b, c));
+        Assert.False(PolygonPredicates.IsReflex(a, b, c));
+        Assert.True(PolygonPredicates.IsInside(a, b, c, new(1, 1)));
+        Assert.False(PolygonPredicates.IsInside(a, b, c, new(2, 0)));
+        Assert.False(PolygonPredicates.IsInside(a, b, c, new(4, 4)));
+        Assert.True(PolygonPredicates.IsInCone(a, b, c, new(3, 0.5)));
+        Assert.True(PolygonPredicates.IsInCone(a, b, c, new(2, 0)));
+
+        Assert.True(PolygonPredicates.Intersects(new(0, 0), new(4, 4), new(0, 4), new(4, 0)));
+        Assert.False(PolygonPredicates.Intersects(new(0, 0), new(4, 0), new(4, 0), new(4, 4)));
+        Assert.Equal(5, PolygonPredicates.Distance(new(0, 0), new(3, 4)));
+        Assert.Equal(default, PolygonPredicates.Normalize(default));
+    }
+
+    [Fact]
+    public void GeneralPolygonPredicatesPreserveThePinnedFloatingSignRules()
+    {
+        var zero = new PointF64(0, 0);
+        var negativeZero = new PointF64(-0.0, 0);
+        var x = new PointF64(1, 0);
+        var y = new PointF64(0, 1);
+
+        Assert.True(PolygonPredicates.IsConvex(zero, x, new(2, 0)));
+        Assert.False(PolygonPredicates.IsReflex(zero, x, new(2, 0)));
+        Assert.False(PolygonPredicates.Intersects(zero, new(double.NaN, 1), x, y));
+        Assert.False(PolygonPredicates.Intersects(negativeZero, x, x, y));
+        Assert.True(double.IsNaN(PolygonPredicates.Normalize(new(double.PositiveInfinity, 1)).X));
+    }
 }

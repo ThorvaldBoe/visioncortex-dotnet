@@ -71,6 +71,24 @@ pub mod polypartition {
         assert_eq!(vertices[4].p,vertices[0].p);assert_eq!(vertices[5].p,vertices[2].p);
         assert_eq!(helpers[4],10);assert_eq!(helpers[5],12);
     }
+    #[test] fn general_predicates_match_collinear_boundary_and_nonfinite_rules() {
+        use crate::polypartition::util::{is_convex,is_reflex,is_inside,is_in_cone,intersects,distance,normalize};
+        let a=PointF64::new(0.,0.);let b=PointF64::new(4.,0.);let c=PointF64::new(0.,4.);
+        assert!(is_convex(&a,&b,&c));assert!(!is_reflex(&a,&b,&c));
+        assert!(is_inside(&a,&b,&c,&PointF64::new(1.,1.)));
+        assert!(!is_inside(&a,&b,&c,&PointF64::new(2.,0.)));
+        assert!(!is_inside(&a,&b,&c,&PointF64::new(4.,4.)));
+        assert!(is_in_cone(&a,&b,&c,&PointF64::new(3.,0.5)));
+        assert!(is_in_cone(&a,&b,&c,&PointF64::new(2.,0.)));
+        assert!(intersects(&PointF64::new(0.,0.),&PointF64::new(4.,4.),&PointF64::new(0.,4.),&PointF64::new(4.,0.)));
+        assert!(!intersects(&a,&b,&b,&c));
+        assert!(!intersects(&a,&PointF64::new(f64::NAN,1.),&b,&c));
+        assert_eq!(distance(&a,&PointF64::new(3.,4.)),5.);
+        assert_eq!(normalize(&PointF64::default()),PointF64::default());
+        assert!(normalize(&PointF64::new(f64::INFINITY,1.)).x.is_nan());
+        assert!(is_convex(&a,&b,&PointF64::new(2.,0.)));
+        assert!(!is_reflex(&a,&b,&PointF64::new(2.,0.)));
+    }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 

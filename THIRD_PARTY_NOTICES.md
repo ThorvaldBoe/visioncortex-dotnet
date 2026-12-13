@@ -1,6 +1,6 @@
 # Third-party notices
 
-This notice inventory applies to third-party-derived material in the VisionCortex 0.9.3 baseline, source commit 0062088c89645aac76c00e066deb7e8f53980dd7. No C# implementation has been added yet. Review the module map below against each component actually translated or included.
+This notice inventory applies to third-party-derived material in the VisionCortex 0.9.3 baseline, source commit 0062088c89645aac76c00e066deb7e8f53980dd7, and its C# port. The map below identifies both the upstream source and the current C# implementation locations so these attributions remain attached to the translated code.
 
 The notice text that follows is reproduced from the pinned upstream Attributions.md. The flo_curves attribution links to v0.8/LICENSE, while the pinned VisionCortex manifest depends on flo_curves 0.3.x (the required baseline is 0.3.1). Keep this version mismatch explicit.
 
@@ -221,18 +221,18 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Source-module mapping
 
-This map follows the pinned VisionCortex 0.9.3 comments, imports, and modules. Carry forward the notice for each component when its mapped code is translated or included.
+This map follows the pinned VisionCortex 0.9.3 comments, imports, and modules. The C# locations are the corresponding ported implementation sites.
 
-| Attributed source | Module mapping |
+| Attributed source | Pinned Rust source | C# port |
 |---|---|
-| flo_curves | src/point.rs; src/path/smooth.rs, used by src/path/spline.rs |
-| Simplify.js | src/path/reduce.rs |
-| perspective-transform | src/numeric/perspective.rs |
-| Numeric Javascript | src/numeric/matrix.rs |
-| node-bresenham | Bresenham routines in src/shape/rasterizer.rs |
-| points-in-triangle | walk_triangle in src/shape/rasterizer.rs |
-| TinyColor | Color::to_hsv in src/color.rs |
-| polypartition | src/polypartition/** |
+| flo_curves | `src/point.rs`; `src/path/smooth.rs`, used by `src/path/spline.rs` | `src/VisionCortex/FloCurves031.cs`, `Spline.cs` |
+| Simplify.js | `src/path/reduce.rs` | `src/VisionCortex/PathReduction.cs`, `PathSimplificationAlgorithms.cs` |
+| perspective-transform | `src/numeric/perspective.rs` | `src/VisionCortex/Transform.cs` (`PerspectiveTransform`) |
+| Numeric Javascript | `src/numeric/matrix.rs` | `src/VisionCortex/Transform.cs` (`Matrix`) |
+| node-bresenham | Bresenham routines in `src/shape/rasterizer.rs` | `src/VisionCortex/Rasterizers.cs` |
+| points-in-triangle | `walk_triangle` in `src/shape/rasterizer.rs` | `src/VisionCortex/Rasterizers.cs` |
+| TinyColor | `Color::to_hsv` in `src/color.rs` | `src/VisionCortex/Color.cs` (`Color.ToHsv`) |
+| polypartition | `src/polypartition/**` | `src/VisionCortex/PolyPartition/**` |
 
 ## Version note
 
