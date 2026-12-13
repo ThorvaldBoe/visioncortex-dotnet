@@ -32,6 +32,27 @@ public sealed class DisjointSetRandomParityTests
             output.Add($"groups={string.Join(';', groups)}");
         }
 
+        var larger = new Forests<uint>();
+        for (uint item = 0; item < 1024; item++) larger.MakeSet(item);
+        uint largerState = 0xa551_1024;
+        for (uint operation = 0; operation < 16384; operation++)
+        {
+            largerState = unchecked(largerState * 1_664_525 + 1_013_904_223);
+            var a = largerState % 1024;
+            largerState = unchecked(largerState * 1_664_525 + 1_013_904_223);
+            var b = largerState % 1024;
+            if (operation % 17 == 0) a += 1024;
+            if (operation % 29 == 0) b += 1024;
+            larger.Union(a, b);
+        }
+        var largerRoots = Enumerable.Range(0, 1024).Select(item => larger.FindSet((uint)item)!.Value.ToString()).ToArray();
+        var largerQuery = Enumerable.Range(0, 1024).Select(item => (uint)item).Concat([9000u, 9001u, 9000u]).ToArray();
+        var largerGroups = larger.GroupItems(largerQuery).Select(group => group.Order().ToArray())
+            .OrderBy(group => group, Comparer<nuint[]>.Create(Compare)).Select(group => string.Join(',', group));
+        output.Add($"[seed=a5511024] sets={larger.CountSets()}");
+        output.Add($"roots={string.Join(',', largerRoots)}");
+        output.Add($"groups={string.Join(';', largerGroups)}");
+
         var actual = string.Join('\n', output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "DisjointSets", "random-sequences.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
