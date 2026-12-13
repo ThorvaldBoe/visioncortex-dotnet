@@ -278,8 +278,8 @@ public sealed class ColorImage
     {
         ArgumentNullException.ThrowIfNull(predicate);
         var image = new BinaryImage(_width, _height);
-        for (var y = 0; y < Height; y++)
-            for (var x = 0; x < Width; x++)
+        for (nuint y = 0; y < _height; y++)
+            for (nuint x = 0; x < _width; x++)
                 image.SetPixel(x, y, predicate(GetPixel(x, y)));
         return image;
     }

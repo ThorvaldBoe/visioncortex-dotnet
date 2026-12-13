@@ -60,6 +60,9 @@ public sealed class ImageFormatTests
         lines.Add($"native-empty-binary-to-color={nativeEmptyRoundTrip.WidthUSize}x{nativeEmptyRoundTrip.HeightUSize};rgba={Hex(nativeEmptyRoundTrip.Pixels)}");
         var nativeEmptyRotation = new BinaryImage(nuint.MaxValue, 0).Rotate(0.0);
         lines.Add($"native-empty-binary-rotate={nativeEmptyRotation.WidthUSize}x{nativeEmptyRotation.HeightUSize};pixels={(nativeEmptyRotation.Pixels.Count + 7) / 8}");
+        var nativeVisits = 0;
+        var nativeEmptyBinary = new ColorImage(nuint.MaxValue, 0).ToBinaryImage(_ => { nativeVisits++; return false; });
+        lines.Add($"native-empty-color-to-binary={nativeEmptyBinary.WidthUSize}x{nativeEmptyBinary.HeightUSize};packed-bytes={(nativeEmptyBinary.Pixels.Count + 7) / 8};visits={nativeVisits}");
         for (var testCase = 0; testCase < 64; testCase++)
         {
             var width = testCase % 17;
