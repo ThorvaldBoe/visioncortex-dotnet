@@ -6,6 +6,55 @@ namespace VisionCortex.Tests;
 public sealed class PathGeometryTests
 {
     [Fact]
+    public void Seeded_and_edge_case_segment_intersections_match_exact_pinned_util_outputs()
+    {
+        static ulong Next(ref ulong state)
+        {
+            state = unchecked(state * 6364136223846793005UL + 1442695040888963407UL);
+            return state;
+        }
+
+        static double Coordinate(ref ulong state) => ((long)(Next(ref state) % 2_000_001UL) - 1_000_000) / 1024.0;
+        static string Bits(double value) => double.IsNaN(value)
+            ? "nan"
+            : unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16");
+        static string Emit(PointF64 p1, PointF64 p2, PointF64 p3, PointF64 p4)
+        {
+            var result = PathGeometry.FindIntersection(p1, p2, p3, p4);
+            if (result is null) return "none";
+            var value = result.Value;
+            return $"some|{Bits(value.Point.X)}|{Bits(value.Point.Y)}|{Bits(value.Intersection.Mua)}|{Bits(value.Intersection.Mub)}";
+        }
+
+        var lines = new List<string>(520);
+        var state = 0x1A7E_5EC7_0D15_CA11UL;
+        for (var index = 0; index < 512; index++)
+        {
+            var points = new PointF64[4];
+            for (var point = 0; point < points.Length; point++)
+                points[point] = new(Coordinate(ref state), Coordinate(ref state));
+            lines.Add($"random={index:000}|{Emit(points[0], points[1], points[2], points[3])}");
+        }
+
+        var cases = new (string Name, PointF64[] Points)[]
+        {
+            ("cross", [new(0, 0), new(2, 0), new(1, -1), new(1, 1)]),
+            ("parallel", [new(0, 0), new(2, 0), new(0, 1), new(2, 1)]),
+            ("coincident", [new(0, 0), new(2, 0), new(1, 0), new(1, 0)]),
+            ("epsilon-boundary", [new(0, 0), new(1, 0), new(0, 0), new(1, 1e-7)]),
+            ("below-epsilon", [new(0, 0), new(1, 0), new(0, 0), new(1, 0.999e-7)]),
+            ("large-finite", [new(-1e150, 0), new(1e150, 0), new(0, -1e150), new(0, 1e150)]),
+            ("small-finite", [new(-1e-150, 0), new(1e-150, 0), new(0, -1e-150), new(0, 1e-150)]),
+            ("signed-zero", [new(-0.0, -0.0), new(-0.0, -0.0), new(0.0, 0.0), new(0.0, 0.0)]),
+        };
+        foreach (var item in cases) lines.Add($"{item.Name}|{Emit(item.Points[0], item.Points[1], item.Points[2], item.Points[3])}");
+
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", "intersections.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Segment_intersections_match_cross_touch_and_endpoint_cases()
     {
         AssertIntersection(new(0, 0), new(2, 0), new(1, -1), new(1, 1), new(1, 0), 0.5, 0.5);
