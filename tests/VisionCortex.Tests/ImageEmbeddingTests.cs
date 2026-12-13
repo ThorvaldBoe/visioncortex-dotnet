@@ -138,7 +138,7 @@ public sealed class ImageEmbeddingTests
         }
 
         var lines = new List<string>();
-        foreach (var length in new[] { 0, 1, 2, 3, 14, 15, 62, 63, 49151, 49152, 49153, 65535, 65536, 1_048_577, 1_048_578, 2_097_154 })
+        foreach (var length in new[] { 0, 1, 2, 3, 14, 15, 62, 63, 49151, 49152, 49153, 65535, 65536, 1_048_577, 1_048_578, 2_097_154, 4_194_305, 16_777_217 })
         {
             var name = $"n{length}";
             var values = Enumerable.Range(0, length).Select(static index => unchecked((byte)index)).ToArray();
