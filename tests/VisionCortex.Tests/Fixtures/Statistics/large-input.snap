@@ -1,0 +1,15 @@
+before-0=5
+before-1=356
+before-25=-81
+before-50=-282
+before-90=340
+before-99=425
+before-100=panic
+sample=16384,-497,0,15,1024,3ff5900000000000,40728327fa7d9b3f
+after-0=-512
+after-1=-502
+after-25=-254
+after-50=0
+after-90=412
+after-99=501
+after-100=panic

@@ -1,0 +1,32 @@
+use std::panic::{catch_unwind, AssertUnwindSafe};
+use visioncortex::SampleStatBuilder;
+
+fn capture(operation: impl FnOnce() -> String) -> String {
+    match catch_unwind(AssertUnwindSafe(operation)) {
+        Ok(value) => value,
+        Err(_) => "panic".to_owned(),
+    }
+}
+
+fn percentile(builder: &SampleStatBuilder, p: u32) -> String {
+    capture(|| builder.percentile(p).to_string())
+}
+
+fn main() {
+    std::panic::set_hook(Box::new(|_| {}));
+    let mut state = 0xA11C_E5E5_1234_5678u64;
+    let mut builder = SampleStatBuilder::new();
+    for _ in 0..16_384 {
+        state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        builder.add(((state >> 32) % 1024) as i32 - 512);
+    }
+    let rates = [0, 1, 25, 50, 90, 99, 100];
+    for p in rates { println!("before-{p}={}", percentile(&builder, p)); }
+    let sample = builder.build();
+    println!(
+        "sample={},{},{},{},{},{:016x},{:016x}",
+        sample.count, sample.mode, sample.median, sample.median_frequency,
+        sample.histogram_bins, sample.mean.to_bits(), sample.deviation.to_bits()
+    );
+    for p in rates { println!("after-{p}={}", percentile(&builder, p)); }
+}
