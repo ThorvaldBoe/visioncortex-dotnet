@@ -143,14 +143,19 @@ public sealed class SkeletonTests
     public void EmptyDimensionSkeletonBehaviorMatchesPinnedRustBuildProfiles()
     {
         var actual = new List<string>();
-        foreach (var (width, height) in new[] { (0, 0), (0, 3), (3, 0) })
+        foreach (var (width, height) in new[]
+        {
+            (0, 0), (0, 3), (3, 0),
+            (ushort.MaxValue, 0), (ushort.MaxValue + 1, 0),
+            (0, ushort.MaxValue), (0, ushort.MaxValue + 1),
+        })
         {
             try
             {
                 var skeleton = new BinaryImage(width, height).ToSkeleton();
                 actual.Add($"{width}x{height}|returned|{skeleton.Image.Width}x{skeleton.Image.Height}|stat={skeleton.Stat.Count}");
             }
-            catch (OverflowException)
+            catch (Exception exception) when (exception is OverflowException or ArgumentOutOfRangeException)
             {
                 actual.Add($"{width}x{height}|panic");
             }
