@@ -92,7 +92,10 @@ public sealed class ImageFormatTests
         var iterator=image.Iter();
         var values=Enumerable.Range(0,8).Select(_=>Show(iterator.Next()));
         var lines = new List<string> { $"image-3x2={string.Join(';',values)}" };
-        foreach (var (width,height) in new[] { (0,0),(0,2),(2,0) })
+        foreach (var (width,height) in new (nuint Width, nuint Height)[]
+        {
+            (0,0), (0,2), (2,0), (nuint.MaxValue,0), (0,nuint.MaxValue), ((nuint)1 << 32,0)
+        })
         {
             var empty=new ColorImage(width,height).Iter();
             lines.Add($"empty-{width}x{height}={Show(empty.Next())};{Show(empty.Next())}");

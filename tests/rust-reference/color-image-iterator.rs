@@ -6,5 +6,5 @@ fn main(){
  for (i,c) in colors.iter().enumerate(){image.set_pixel_at(i,c);}
  let mut iter=image.iter(); let mut out=Vec::new(); for _ in 0..8 {out.push(color(iter.next()));}
  println!("image-3x2={}",out.join(";"));
- for (width,height) in [(0,0),(0,2),(2,0)] {let empty=ColorImage::new_w_h(width,height);let mut i=empty.iter();println!("empty-{width}x{height}={};{}",color(i.next()),color(i.next()));}
+ for (width,height) in [(0,0),(0,2),(2,0),(usize::MAX,0),(0,usize::MAX),(1usize<<32,0)] {let empty=ColorImage::new_w_h(width,height);let mut i=empty.iter();println!("empty-{width}x{height}={};{}",color(i.next()),color(i.next()));}
 }

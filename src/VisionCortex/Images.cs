@@ -279,13 +279,13 @@ public sealed class ColorImage
 public sealed class ColorImageIter
 {
     private readonly ColorImage _image;
-    private readonly int _stop;
-    private int _current;
+    private readonly nuint _stop;
+    private nuint _current;
 
     internal ColorImageIter(ColorImage image)
     {
         _image = image;
-        _stop = checked(image.Width * image.Height);
+        _stop = RustArithmetic.MultiplyNUInt(image.WidthUSize, image.HeightUSize);
     }
 
     /// <summary>Returns the next pixel or null after the image is exhausted.</summary>
