@@ -58,5 +58,33 @@ public sealed class DisjointSetTests
         Assert.Equal(new[] { new[] { 0 }, new[] { 1, 3 }, new[] { 2 } }, forest.GroupItems(new[] { 5, 99, 8, 99 }).Select(g => g.ToArray()).OrderBy(g => g[0]));
     }
 
+    [Fact]
+    public void Deterministic_union_sequence_matches_every_pinned_representative_and_group()
+    {
+        var forest = new Forests<int>();
+        for (var item = 0; item < 16; item++) forest.MakeSet(item);
+        uint state = 0x00c0ffee;
+        for (var i = 0; i < 40; i++)
+        {
+            state = unchecked(state * 1_664_525 + 1_013_904_223);
+            var a = (int)(state % 16);
+            state = unchecked(state * 1_664_525 + 1_013_904_223);
+            var b = (int)(state % 16);
+            forest.Union(a, b);
+        }
+        Assert.Equal(new[]
+        {
+            "Label(0)", "Label(12)", "Label(2)", "Label(6)", "Label(4)", "Label(0)", "Label(6)", "Label(10)",
+            "Label(8)", "Label(4)", "Label(10)", "Label(14)", "Label(12)", "Label(8)", "Label(14)", "Label(2)",
+        }, Enumerable.Range(0, 16).Select(item => forest.FindSet(item)!.Value.ToString()));
+        var groups = forest.GroupItems(Enumerable.Range(0, 16).ToArray())
+            .Select(group => group.Order().ToArray()).OrderBy(group => group[0]).ToArray();
+        Assert.Equal(new[]
+        {
+            new[] { 0, 5 }, new[] { 1, 12 }, new[] { 2, 15 }, new[] { 3, 6 },
+            new[] { 4, 9 }, new[] { 7, 10 }, new[] { 8, 13 }, new[] { 11, 14 },
+        }, groups);
+    }
+
     private static void AssertGroup(int[][] groups, params int[] expected) => Assert.True(groups.Any(g => g.SequenceEqual(expected)), $"Missing group [{string.Join(',', expected)}]");
 }

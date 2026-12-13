@@ -55,10 +55,32 @@ mod label_tests {
         groups.sort_by_key(|group| group[0]);
         assert_eq!(groups, vec![vec![0], vec![1, 3], vec![2]]);
     }
+
+    #[test]
+    fn deterministic_union_sequence_pins_all_representatives_and_memberships() {
+        let mut forest = Forests::new();
+        for item in 0..16usize { forest.make_set(item); }
+        let mut state = 0x00c0ffeeu32;
+        for _ in 0..40 {
+            state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            let a = (state % 16) as usize;
+            state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            let b = (state % 16) as usize;
+            forest.union(&a, &b);
+        }
+        let roots = (0..16usize).map(|item| format!("{:?}", forest.find_set(&item).unwrap())).collect::<Vec<_>>();
+        println!("roots={roots:?}");
+        assert_eq!(roots, vec!["Label(0)", "Label(12)", "Label(2)", "Label(6)", "Label(4)", "Label(0)", "Label(6)", "Label(10)", "Label(8)", "Label(4)", "Label(10)", "Label(14)", "Label(12)", "Label(8)", "Label(14)", "Label(2)"]);
+        let mut groups = forest.group_items(&(0..16usize).collect::<Vec<_>>());
+        for group in groups.iter_mut() { group.sort_unstable(); }
+        groups.sort();
+        println!("groups={groups:?}");
+        assert_eq!(groups, vec![vec![0, 5], vec![1, 12], vec![2, 15], vec![3, 6], vec![4, 9], vec![7, 10], vec![8, 13], vec![11, 14]]);
+    }
 }
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable
 if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned disjoint-set tests' }
-& $testExecutable
+& $testExecutable --nocapture
 if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex disjoint-set tests failed' }
