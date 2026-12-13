@@ -47,10 +47,31 @@ mod path {
         assert_eq!(Dir::Up as u8,0); assert_eq!(Dir::Right as u8,1);
         assert_eq!(Dir::Down as u8,2); assert_eq!(Dir::Left as u8,3);
     }
+    #[test] fn extreme_i32_simplifier_outcomes_match_profile() {
+        use std::panic::{catch_unwind, AssertUnwindSafe};
+        let p=path(&[(i32::MIN,0),(0,0),(i32::MAX,1)]);
+        let staircase=catch_unwind(AssertUnwindSafe(|| PathSimplify::remove_staircase(&p,true)));
+        let penalties=catch_unwind(AssertUnwindSafe(|| PathSimplify::limit_penalties(&p)));
+        let describe=|result:Result<PathI32,Box<dyn std::any::Any+Send>>| match result {
+            Ok(path)=>format!("ok:{}",path.path.iter().map(|p|format!("{},{}",p.x,p.y)).collect::<Vec<_>>().join(";")),
+            Err(_)=>"panic".to_owned(),
+        };
+        let staircase=describe(staircase); let penalties=describe(penalties);
+        println!("staircase-extreme={staircase}"); println!("penalties-extreme={penalties}");
+        #[cfg(debug_assertions)] { assert_eq!(staircase,"panic"); assert_eq!(penalties,"panic"); }
+        #[cfg(not(debug_assertions))] {
+            assert_eq!(staircase,"ok:-2147483648,0;0,0;2147483647,1");
+            assert_eq!(penalties,"ok:-2147483648,0;2147483647,1");
+        }
+    }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
-rustc --edition=2018 --test $wrapperFile -o $testExecutable
-if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned path simplification tests' }
-& $testExecutable
-if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex path simplification tests failed' }
+foreach ($configuration in @('debug', 'release')) {
+    $executable = Join-Path $targetRoot "path-simplify-tests-$configuration.exe"
+    $flags = if ($configuration -eq 'debug') { @('-C','debug-assertions=yes','-C','overflow-checks=yes') } else { @('-C','opt-level=3','-C','debug-assertions=no','-C','overflow-checks=no') }
+    & rustc --edition=2018 --test $wrapperFile @flags -o $executable
+    if ($LASTEXITCODE -ne 0) { throw "Could not compile the pinned path simplification $configuration tests" }
+    & $executable --nocapture
+    if ($LASTEXITCODE -ne 0) { throw "Pinned VisionCortex path simplification $configuration tests failed" }
+}

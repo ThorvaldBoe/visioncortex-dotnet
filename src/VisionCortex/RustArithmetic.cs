@@ -39,6 +39,15 @@ internal static class RustArithmetic
 #endif
     }
 
+    public static int AbsI32(int value)
+    {
+#if DEBUG
+        return Math.Abs(value);
+#else
+        return value == int.MinValue ? int.MinValue : Math.Abs(value);
+#endif
+    }
+
     public static byte AddU8(byte left, byte right)
     {
 #if DEBUG

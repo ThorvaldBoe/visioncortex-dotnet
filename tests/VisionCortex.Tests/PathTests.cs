@@ -371,4 +371,29 @@ public sealed class PathTests
         Assert.Empty(PathSimplify.LimitPenalties(new()).Path);
         Assert.Throws<ArgumentNullException>(() => PathSimplify.LimitPenalties(null!));
     }
+
+    [Fact]
+    public void Public_path_simplifiers_match_extreme_i32_overflow_profiles()
+    {
+        var path = new PathI32([new(int.MinValue, 0), new(0, 0), new(int.MaxValue, 1)]);
+        var staircase = Capture(() => PathSimplify.RemoveStaircase(path, clockwise: true));
+        var penalties = Capture(() => PathSimplify.LimitPenalties(path));
+#if DEBUG
+        Assert.Equal("panic", staircase);
+        Assert.Equal("panic", penalties);
+#else
+        Assert.Equal("ok:-2147483648,0;0,0;2147483647,1", staircase);
+        Assert.Equal("ok:-2147483648,0;2147483647,1", penalties);
+#endif
+
+        static string Capture(Func<PathI32> simplify)
+        {
+            try
+            {
+                var output = simplify().Path;
+                return "ok:" + string.Join(';', output.Select(point => $"{point.X},{point.Y}"));
+            }
+            catch (OverflowException) { return "panic"; }
+        }
+    }
 }

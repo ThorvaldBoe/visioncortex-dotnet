@@ -11,11 +11,15 @@ public static class PathSimplify
         var result = new PathI32();
         if (points.Count == 0) return result;
 
-        static long SegmentLength(PointI32 a, PointI32 b) =>
-            Math.Abs((long)a.X - b.X) + Math.Abs((long)a.Y - b.Y);
+        static int SegmentLength(PointI32 a, PointI32 b) =>
+            RustArithmetic.AddI32(
+                RustArithmetic.AbsI32(RustArithmetic.SubtractI32(a.X, b.X)),
+                RustArithmetic.AbsI32(RustArithmetic.SubtractI32(a.Y, b.Y)));
 
-        static long SignedArea(PointI32 a, PointI32 b, PointI32 c) =>
-            ((long)b.X - a.X) * ((long)c.Y - a.Y) - ((long)b.Y - a.Y) * ((long)c.X - a.X);
+        static int SignedArea(PointI32 a, PointI32 b, PointI32 c) =>
+            RustArithmetic.SubtractI32(
+                RustArithmetic.MultiplyI32(RustArithmetic.SubtractI32(b.X, a.X), RustArithmetic.SubtractI32(c.Y, a.Y)),
+                RustArithmetic.MultiplyI32(RustArithmetic.SubtractI32(b.Y, a.Y), RustArithmetic.SubtractI32(c.X, a.X)));
 
         for (var i = 0; i < points.Count; i++)
         {
@@ -43,12 +47,17 @@ public static class PathSimplify
 
         static double EvaluatePenalty(PointI32 a, PointI32 b, PointI32 c)
         {
-            var dx = (double)a.X - b.X; var dy = (double)a.Y - b.Y;
-            var l1 = Math.Sqrt(dx * dx + dy * dy);
-            dx = (double)b.X - c.X; dy = (double)b.Y - c.Y;
-            var l2 = Math.Sqrt(dx * dx + dy * dy);
-            dx = (double)c.X - a.X; dy = (double)c.Y - a.Y;
-            var l3 = Math.Sqrt(dx * dx + dy * dy);
+            static int Square(int left, int right)
+            {
+                var delta = RustArithmetic.SubtractI32(left, right);
+                return RustArithmetic.MultiplyI32(delta, delta);
+            }
+            static double Length(PointI32 left, PointI32 right) =>
+                Math.Sqrt(RustArithmetic.AddI32(Square(left.X, right.X), Square(left.Y, right.Y)));
+
+            var l1 = Length(a, b);
+            var l2 = Length(b, c);
+            var l3 = Length(c, a);
             var semiperimeter = (l1 + l2 + l3) / 2.0;
             var area = Math.Sqrt(semiperimeter * (semiperimeter - l1) *
                                  (semiperimeter - l2) * (semiperimeter - l3));
