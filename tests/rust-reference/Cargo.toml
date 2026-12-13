@@ -278,3 +278,7 @@ path = "shape-encoding-oversize.rs"
 name = "image-operations-random"
 path = "image-operations-random.rs"
 
+[[bin]]
+name = "shape-encoding-usize"
+path = "shape-encoding-usize.rs"
+

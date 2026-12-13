@@ -5,6 +5,44 @@ namespace VisionCortex.Tests;
 public sealed class ShapeEncodingTests
 {
     [Fact]
+    public void Native_usize_shape_encoding_helpers_match_pinned_debug_and_release_outputs()
+    {
+        static string Capture(Func<nuint> operation)
+        {
+            try { return operation().ToString(System.Globalization.CultureInfo.InvariantCulture); }
+            catch { return "panic"; }
+        }
+
+        var max = nuint.MaxValue;
+        var aboveI32 = unchecked((nuint)(1UL << 32));
+        var lines = new[]
+        {
+            $"pow2-max={ShapeEncoding.PowOfTwo(max)}",
+            $"pow4-max={ShapeEncoding.PowOfFour(max)}",
+            $"is-pow4-max={ShapeEncoding.IsPowOfFour(max).ToString().ToLowerInvariant()}",
+            $"next-pow4-max={ShapeEncoding.NextPowOfFour(max)}",
+            $"layer-max={ShapeEncoding.LayerFromArea(max)}",
+            $"length-area-max={Capture(() => ShapeEncoding.LengthFromArea(max))}",
+            $"length-size-max={Capture(() => ShapeEncoding.LengthFromSize(max))}",
+            $"area-length-max={Capture(() => ShapeEncoding.AreaFromLength(max))}",
+            $"size-length-max={Capture(() => ShapeEncoding.SizeFromLength(max))}",
+            $"num-layers-max={Capture(() => ShapeEncoding.NumLayers(max))}",
+            $"length-area-2pow32={Capture(() => ShapeEncoding.LengthFromArea(aboveI32))}",
+            $"length-size-2pow32={Capture(() => ShapeEncoding.LengthFromSize(aboveI32))}",
+            $"hex-bit-length-max={Capture(() => ShapeEncoding.HexStringToBitsLength(max))}",
+            $"layer-shift-max={Capture(() => ShapeEncoding.LayerShift(max))}"
+        };
+        var actual = string.Join('\n', lines) + "\n";
+#if DEBUG
+        const string profile = "debug";
+#else
+        const string profile = "release";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ShapeEncoding", $"usize-{profile}.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Pinned_power_length_and_layer_functions_cover_supported_scales()
     {
         Assert.Equal(0,ShapeEncoding.PowOfTwo(0));Assert.Equal(3,ShapeEncoding.PowOfTwo(8));

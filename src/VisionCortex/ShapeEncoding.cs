@@ -138,6 +138,33 @@ public sealed class ShapeEncoding
     public static int SizeFromLength(int length)=>1<<(PowOfTwo(length)>>1);
     public static int LayerShift(int layerArea)=>layerArea switch {1 or 4 or 16 or 64 or 256=>8,1024=>6,4096=>4,16384=>2,65536=>0,_=>throw new ArgumentOutOfRangeException(nameof(layerArea))};
     public static int NumLayers(int encoderSize)=>LayerFromArea(checked(encoderSize*encoderSize));
+
+    public static nuint HexStringToBitsLength(nuint paddedBitLength)=>paddedBitLength switch
+    {
+        8=>5,32=>25,112=>105,432=>425,1712=>1705,6832=>6825,27312=>27305,109232=>109225,
+        _=>throw new NotSupportedException($"Unsupported hex encoding bit length {paddedBitLength}.")
+    };
+    public static nuint PowOfTwo(nuint n){nuint p=0;while(n>1){n>>=1;p++;}return p;}
+    public static nuint PowOfFour(nuint n){nuint p=0;while(n>3){n>>=2;p++;}return p;}
+    public static bool IsPowOfFour(nuint n)
+    {
+        var shift=2*PowOfFour(n);
+        if(shift>=(nuint)(IntPtr.Size*8))throw new OverflowException();
+        return ((nuint)1<<(int)shift)==n;
+    }
+    public static nuint NextPowOfFour(nuint n)=>RustArithmetic.AddNUInt(PowOfFour(n),IsPowOfFour(n)?0u:1u);
+    public static nuint LayerFromArea(nuint n)=>RustArithmetic.AddNUInt(PowOfFour(n),1);
+    public static nuint LengthFromArea(nuint n)=>n switch
+    {
+        1=>1,4=>5,16=>25,64=>105,256=>425,1024=>1705,4096=>6825,16384=>27305,65536=>109225,
+        _=>GetLengthFromArea(n)
+    };
+    public static nuint LengthFromSize(nuint n)=>LengthFromArea(RustArithmetic.MultiplyNUInt(n,n));
+    public static nuint AreaFromLength(nuint length)=>NativePowerOfTwo(PowOfTwo(length));
+    public static nuint SizeFromLength(nuint length)=>NativePowerOfTwo(PowOfTwo(length)>>1);
+    public static uint LayerShift(nuint layerArea)=>layerArea switch {1 or 4 or 16 or 64 or 256=>8,1024=>6,4096=>4,16384=>2,65536=>0,_=>throw new ArgumentOutOfRangeException(nameof(layerArea))};
+    public static nuint NumLayers(nuint encoderSize)=>LayerFromArea(RustArithmetic.MultiplyNUInt(encoderSize,encoderSize));
+
     public static ulong ShapeEncodingDiff(ShapeEncodingString left,ShapeEncodingString right)
     {
         if(left is ShapeEncodingString.Hex lh&&right is ShapeEncodingString.Hex rh)return ShapeEncodingDiffBits(HexStringToBits(lh.Value),HexStringToBits(rh.Value));
@@ -163,6 +190,16 @@ public sealed class ShapeEncoding
     }
 
     private static int GetLengthFromArea(int area){if(area<=4)return checked(area+area/4);return checked(area+area/4+GetLengthFromArea(area/4));}
+    private static nuint GetLengthFromArea(nuint area)
+    {
+        if(area<=4)return RustArithmetic.AddNUInt(area,area/4);
+        return RustArithmetic.AddNUInt(RustArithmetic.AddNUInt(area,area/4),GetLengthFromArea(area/4));
+    }
+    private static nuint NativePowerOfTwo(nuint exponent)
+    {
+        if(exponent>=(nuint)(IntPtr.Size*8))throw new OverflowException();
+        return (nuint)1<<(int)exponent;
+    }
     private static byte[] BitsToBytes(IReadOnlyList<bool> bits)
     {
         var bytes=new byte[(bits.Count+7)/8];for(var i=0;i<bits.Count;i++)if(bits[i])bytes[i/8]|=(byte)(1<<(7-i%8));return bytes;

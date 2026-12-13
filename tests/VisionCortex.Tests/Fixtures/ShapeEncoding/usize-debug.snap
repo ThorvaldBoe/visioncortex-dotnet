@@ -1,0 +1,14 @@
+pow2-max=63
+pow4-max=31
+is-pow4-max=false
+next-pow4-max=32
+layer-max=32
+length-area-max=panic
+length-size-max=panic
+area-length-max=9223372036854775808
+size-length-max=2147483648
+num-layers-max=panic
+length-area-2pow32=7158278825
+length-size-2pow32=panic
+hex-bit-length-max=panic
+layer-shift-max=panic
