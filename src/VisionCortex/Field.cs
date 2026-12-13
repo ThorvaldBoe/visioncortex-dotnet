@@ -23,7 +23,8 @@ public sealed class Field<T>
         ArgumentOutOfRangeException.ThrowIfNegative(width);
         ArgumentOutOfRangeException.ThrowIfNegative(height);
         var values = data.ToList();
-        return values.Count == checked(width * height) ? new(width, height, values) : null;
+        var expectedCount = (long)width * height;
+        return values.Count == expectedCount ? new(width, height, values) : null;
     }
 
     public static Field<TValue> WithDefault<TValue>(int width, int height) where TValue : new()

@@ -43,6 +43,12 @@ public sealed class FoundationalParityTests
     }
 
     [Fact]
+    public void Field_vector_constructor_checks_large_native_sized_products_without_i32_overflow()
+    {
+        Assert.Null(Field<int>.WithVector(int.MaxValue, int.MaxValue, []));
+    }
+
+    [Fact]
     public void FieldMutableSpanAndIndexedUpdateChangeTheStoredElements()
     {
         var field = Field<int>.WithInitial(3, 2, 1);

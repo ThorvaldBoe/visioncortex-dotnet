@@ -14,6 +14,18 @@ if (-not (Test-Path (Join-Path $sourceRepo '.git'))) {
 New-Item -ItemType Directory -Path $targetRoot -Force | Out-Null
 $source = git -C $sourceRepo show "${baseline}:src/field.rs"
 if ($LASTEXITCODE -ne 0) { throw "Could not read field.rs from VisionCortex $baseline" }
+$source += @'
+
+#[cfg(test)]
+mod parity_tests {
+    use super::Field;
+
+    #[test]
+    fn large_native_dimension_product_does_not_overflow_i32() {
+        assert!(Field::<i32>::with_vec(i32::MAX as usize, i32::MAX as usize, Vec::new()).is_none());
+    }
+}
+'@
 Set-Content -LiteralPath $sourceFile -Value $source -Encoding utf8
 
 rustc --edition=2018 --test $sourceFile -o $testExecutable
