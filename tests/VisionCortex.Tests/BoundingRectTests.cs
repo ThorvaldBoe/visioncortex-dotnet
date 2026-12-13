@@ -147,8 +147,13 @@ public sealed class BoundingRectTests
         {
             var rect = rects[i];
             lines.Add($"rect|{i}|{Rect(rect)}|{rect.Width}|{rect.Height}|{rect.Area}|{rect.IsEmpty.ToString().ToLowerInvariant()}|{Point(rect.Center)}|{Rect(BoundingRectHelpers.Expand(rect, 1, 2))}");
+            lines.Add($"aspect|{i}|{Bits(rect.AspectRatio)}|{CaptureI32(() => rect.AspectRatioDoubled)}");
             lines.Add($"square|{i}|{Rect(rect.Squared())}");
         }
+        var zeroWidth = new BoundingRect(1, 0, 1, 3);
+        var reversed = new BoundingRect(4, 3, 1, 1);
+        lines.Add($"aspect-edge|zero-width|{Bits(zeroWidth.AspectRatio)}|{CaptureI32(() => zeroWidth.AspectRatioDoubled)}");
+        lines.Add($"aspect-edge|reversed|{Bits(reversed.AspectRatio)}|{CaptureI32(() => reversed.AspectRatioDoubled)}");
 
         var relationships = new List<string>();
         foreach (var a in rects)
@@ -189,6 +194,13 @@ public sealed class BoundingRectTests
             try { action(); return "returned"; }
             catch (ArgumentException) { return "panic"; }
             catch (DivideByZeroException) { return "panic"; }
+        }
+
+        static string CaptureI32(Func<int> action)
+        {
+            try { return action().ToString(System.Globalization.CultureInfo.InvariantCulture); }
+            catch (DivideByZeroException) { return "panic"; }
+            catch (OverflowException) { return "panic"; }
         }
     }
 }

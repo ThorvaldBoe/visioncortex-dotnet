@@ -4,6 +4,9 @@ use visioncortex::{bound, BoundingRect, BoundingRectF64, BoundStat, PointF64, Po
 fn rect(r: BoundingRect) -> String { format!("{},{},{},{}", r.left, r.top, r.right, r.bottom) }
 fn point(p: PointI32) -> String { format!("{},{}", p.x, p.y) }
 fn bits(value: f64) -> String { format!("{:016x}", value.to_bits()) }
+fn capture_i32(f: impl FnOnce() -> i32) -> String {
+    match catch_unwind(AssertUnwindSafe(f)) { Ok(value) => value.to_string(), Err(_) => "panic".to_owned() }
+}
 
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
@@ -18,8 +21,13 @@ fn main() {
         let expanded = bound::expand(*r, 1, 2);
         let squared = r.squared();
         println!("rect|{i}|{}|{}|{}|{}|{}|{}|{}", rect(*r), r.width(), r.height(), r.area(), r.is_empty(), point(r.center()), rect(expanded));
+        println!("aspect|{i}|{}|{}", bits(r.aspect_ratio()), capture_i32(|| r.aspect_ratio_doubled()));
         println!("square|{i}|{}", rect(squared));
     }
+    let zero_width = BoundingRect::new_x_y_w_h(1, 0, 0, 3);
+    let reversed = BoundingRect::new_x_y_w_h(4, 3, -3, -2);
+    println!("aspect-edge|zero-width|{}|{}", bits(zero_width.aspect_ratio()), capture_i32(|| zero_width.aspect_ratio_doubled()));
+    println!("aspect-edge|reversed|{}|{}", bits(reversed.aspect_ratio()), capture_i32(|| reversed.aspect_ratio_doubled()));
     let mut relationships = Vec::new();
     for a in rects.iter() { for b in rects.iter() {
         relationships.push(format!("{}/{}/{}", a.hit(*b), a.intersect(*b), a.contains(*b)));
