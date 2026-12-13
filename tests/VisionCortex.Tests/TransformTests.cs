@@ -80,6 +80,15 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Matrix_debug_float_format_uses_rust_away_from_zero_decimal_ties()
+    {
+        Assert.Equal("Matrix([\n    [100000000000000.13],\n])", new Matrix(new[,] { { 100000000000000.125 } }).ToString());
+        Assert.Equal("Matrix([\n    [-100000000000000.13],\n])", new Matrix(new[,] { { -100000000000000.125 } }).ToString());
+        Assert.Equal("Matrix([\n    [1e-6, 1e-5, 0.0001, 1000000000000000.0, 1e16, 1e17],\n])",
+            new Matrix(new[,] { { 1e-6, 1e-5, 1e-4, 1e15, 1e16, 1e17 } }).ToString());
+    }
+
+    [Fact]
     public void Perspective_transform_maps_all_four_corners_and_inverts_points()
     {
         var src = new[] { new PointF64(0,0),new(1,0),new(1,1),new(0,1) };
@@ -122,19 +131,28 @@ public sealed class TransformTests
         [
             [new(0, 0), new(1, 0), new(2, 0), new(3, 0)],
             [new(0, 0), new(0, 0), new(1, 1), new(0, 1)],
-            [new(0, 0), new(1, 0), new(1, 1e-12), new(0, 1e-12)]
+            [new(0, 0), new(1, 0), new(1, 1e-12), new(0, 1e-12)],
+            [new(0, 0), new(1, 0), new(1, 1e-14), new(0, 1e-14)],
+            [new(0, 0), new(1, 0), new(1, 1e-15), new(0, 1e-15)],
+            [new(0, 0), new(1, 0), new(1, 1e-16), new(0, 1e-16)]
         ];
         string[] coefficients =
         [
             "[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]",
             "[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]",
-            "[1.0, -0.0017089844, 0.0, -0.0, 999999999999.996, 0.0, 0.0, -0.0024414063]"
+            "[1.0, -0.0017089844, 0.0, -0.0, 999999999999.996, 0.0, 0.0, -0.0024414063]",
+            "[1.0, -0.03125, 0.0, -0.0, 100000000000000.13, 0.0, -0.0, 0.0625]",
+            "[1.0, 0.25, 0.0, -0.0, 1000000000000001.0, -0.0, 0.0, 0.0]",
+            "[1.0, 0.0, -0.0, 0.0, 1.0000000000000008e16, 0.0, 0.0, 2.0]"
         ];
         string[] pointBits =
         [
             "3fe0000000000000|3fe0000000000000",
             "3fe0000000000000|3fe0000000000000",
-            "3fdffbfebf9be048|425d23afc8f1ec73"
+            "3fdffbfebf9be048|425d23afc8f1ec73",
+            "3fde0f83e0f83e10|42c60c6115e0f846",
+            "3fe4000000000000|42fc6bf526340008",
+            "3fd0000000000000|4321c37937e08004"
         ];
 
         for (var i = 0; i < sources.Length; i++)

@@ -154,7 +154,13 @@ public sealed class Matrix
         if (double.IsPositiveInfinity(value)) return "inf";
         if (double.IsNegativeInfinity(value)) return "-inf";
         var text = value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
-        var exponentIndex = text.IndexOf('E');
+        text = PreferRustDecimalTie(text, value);
+        if (value == 0) return text.Contains('-') ? "-0.0" : "0.0";
+        if (Math.Abs(value) >= 1e16 || Math.Abs(value) < 1e-4)
+        {
+            if (!text.Contains('E') && !text.Contains('e')) text = ToRustScientific(text);
+        }
+        var exponentIndex = text.IndexOfAny(['E', 'e']);
         if (exponentIndex >= 0)
         {
             var mantissa = text[..exponentIndex];
@@ -162,6 +168,67 @@ public sealed class Matrix
             return mantissa + "e" + exponent.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
         return text.Contains('.') ? text : text + ".0";
+    }
+    private static string ToRustScientific(string text)
+    {
+        var sign = text.Length > 0 && text[0] == '-' ? "-" : "";
+        var unsigned = sign.Length == 0 ? text : text[1..];
+        var decimalIndex = unsigned.IndexOf('.');
+        var integerDigits = decimalIndex < 0 ? unsigned.Length : decimalIndex;
+        var digits = unsigned.Replace(".", "", StringComparison.Ordinal);
+        var firstNonZero = 0;
+        while (firstNonZero < digits.Length && digits[firstNonZero] == '0') firstNonZero++;
+        if (firstNonZero == digits.Length) return sign + "0.0";
+        var exponent = integerDigits - firstNonZero - 1;
+        var significand = digits[firstNonZero..].TrimEnd('0');
+        var mantissa = significand.Length == 1 ? significand : significand[..1] + "." + significand[1..];
+        return sign + mantissa + "e" + exponent.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+    private static string PreferRustDecimalTie(string text, double value)
+    {
+        var exponentIndex = text.IndexOfAny(['E', 'e']);
+        var mantissaEnd = exponentIndex < 0 ? text.Length : exponentIndex;
+        var digitIndex = mantissaEnd - 1;
+        while (digitIndex >= 0 && !char.IsAsciiDigit(text[digitIndex])) digitIndex--;
+        if (digitIndex < 0) return text;
+
+        var digit = text[digitIndex] - '0';
+        if (digit == 9) return text;
+        var adjacent = text[..digitIndex] + (char)('0' + digit + 1) + text[(digitIndex + 1)..];
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        const System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Float;
+        var exactText = ExactDecimalText(value);
+        if (!decimal.TryParse(exactText, style, culture, out var exact)
+            || !decimal.TryParse(text, style, culture, out var current)
+            || !decimal.TryParse(adjacent, style, culture, out var candidate)) return text;
+        return decimal.Abs(exact - current) == decimal.Abs(exact - candidate)
+            && decimal.Abs(candidate) > decimal.Abs(current) ? adjacent : text;
+    }
+    private static string ExactDecimalText(double value)
+    {
+        var bits = unchecked((ulong)BitConverter.DoubleToInt64Bits(value));
+        var exponentBits = (int)((bits >> 52) & 0x7ff);
+        var significand = bits & 0x000f_ffff_ffff_ffff;
+        var exponent = exponentBits == 0 ? -1074 : exponentBits - 1023 - 52;
+        if (exponentBits != 0) significand |= 1UL << 52;
+        if (significand == 0) return "0";
+
+        var digits = new System.Numerics.BigInteger(significand);
+        var decimalPlaces = 0;
+        if (exponent >= 0) digits <<= exponent;
+        else
+        {
+            decimalPlaces = -exponent;
+            digits *= System.Numerics.BigInteger.Pow(new System.Numerics.BigInteger(5), decimalPlaces);
+        }
+        var text = digits.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        if (decimalPlaces > 0)
+        {
+            if (text.Length <= decimalPlaces) text = new string('0', decimalPlaces - text.Length + 1) + text;
+            text = text.Insert(text.Length - decimalPlaces, ".");
+            text = text.TrimEnd('0').TrimEnd('.');
+        }
+        return (bits >> 63) != 0 ? "-" + text : text;
     }
 }
 

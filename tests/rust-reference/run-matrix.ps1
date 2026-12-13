@@ -61,6 +61,14 @@ fn inverse_nonfinite_inputs_and_equal_pivot_ties_match_the_pinned_source() {
     println!("infinity={:016x}", infinity.m[0][0].to_bits());
     assert_eq!(infinity.m[0][0].to_bits(), 0);
 }
+
+#[test]
+fn rust_debug_float_exponent_thresholds_are_pinned() {
+    let values = [1e-6_f64, 1e-5, 1e-4, 1e15, 1e16, 1e17];
+    let output = format!("{:?}", values);
+    println!("float_debug={output}");
+    assert_eq!(output, "[1e-6, 1e-5, 0.0001, 1000000000000000.0, 1e16, 1e17]");
+}
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
 rustc --edition=2018 --test $wrapperFile -o $testExecutable

@@ -63,10 +63,24 @@ mod numeric {
         let collinear=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(2.0,0.0),PointF64::new(3.0,0.0)];
         let repeated=[PointF64::new(0.0,0.0),PointF64::new(0.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
         let skinny=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1e-12),PointF64::new(0.0,1e-12)];
-        for (name, source) in [("collinear", collinear), ("repeated", repeated), ("skinny", skinny)] {
+        let near_singular_14=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1e-14),PointF64::new(0.0,1e-14)];
+        let near_singular_15=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1e-15),PointF64::new(0.0,1e-15)];
+        let near_singular_16=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1e-16),PointF64::new(0.0,1e-16)];
+        for (name, source) in [("collinear", collinear), ("repeated", repeated), ("skinny", skinny), ("near-singular-1e-14", near_singular_14), ("near-singular-1e-15", near_singular_15), ("near-singular-1e-16", near_singular_16)] {
             let transform=PerspectiveTransform::from_point_f64(&source,&unit);
             let point=transform.transform(PointF64::new(0.5,0.5));
             println!("{name}|{}|{:?}|{:?}|{:016x}|{:016x}", transform.print_coeffs(), point.x, point.y, point.x.to_bits(), point.y.to_bits());
+        }
+        let cases = [
+            (near_singular_14, "[1.0, -0.03125, 0.0, -0.0, 100000000000000.13, 0.0, -0.0, 0.0625]", 0x3fde0f83e0f83e10, 0x42c60c6115e0f846),
+            (near_singular_15, "[1.0, 0.25, 0.0, -0.0, 1000000000000001.0, -0.0, 0.0, 0.0]", 0x3fe4000000000000, 0x42fc6bf526340008),
+            (near_singular_16, "[1.0, 0.0, -0.0, 0.0, 1.0000000000000008e16, 0.0, 0.0, 2.0]", 0x3fd0000000000000, 0x4321c37937e08004),
+        ];
+        for (source, coeffs, x_bits, y_bits) in cases {
+            let transform=PerspectiveTransform::from_point_f64(&source,&unit);
+            assert_eq!(transform.print_coeffs(), coeffs);
+            let point=transform.transform(PointF64::new(0.5,0.5));
+            assert_eq!([point.x.to_bits(), point.y.to_bits()], [x_bits, y_bits]);
         }
     }
 }
