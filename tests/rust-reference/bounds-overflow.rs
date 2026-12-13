@@ -61,6 +61,17 @@ fn main() {
         let s = BoundStat::calculate(&[wide, wide]);
         format!("{},{},{},{},{}", s.average_area, s.average_width, s.average_height, s.min_width, s.min_height)
     }));
+    let area_sum = BoundingRect::new_x_y_w_h(0, 0, 50_000, 40_000);
+    println!("stat-area-sum-overflow={}", capture(|| {
+        let s = BoundStat::calculate(&[area_sum, area_sum]);
+        format!("{},{},{},{}", s.average_area, s.average_width, s.average_height, s.min_width)
+    }));
+    let tall = BoundingRect::new_x_y_w_h(0, 0, 1, 1_500_000_000);
+    println!("average-height-wide={}", capture(|| bound::average_height(&[tall, tall])));
+    println!("stat-height-wide={}", capture(|| {
+        let s = BoundStat::calculate(&[tall, tall]);
+        format!("{},{},{},{},{}", s.average_area, s.average_width, s.average_height, s.min_width, s.min_height)
+    }));
     println!("stat-area-overflow={}", capture(|| {
         let s = BoundStat::calculate(&[BoundingRect::new_x_y_w_h(0, 0, 50_000, 50_000)]);
         format!("{},{},{}", s.average_area, s.average_width, s.average_height)
