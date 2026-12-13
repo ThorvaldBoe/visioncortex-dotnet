@@ -134,6 +134,33 @@ public sealed class SamplerAndStatisticsTests
     }
 
     [Fact]
+    public void Sampler_empty_and_oversized_regions_preserve_iteration_short_circuits()
+    {
+        var binary = new BinaryImageSampler(BinaryImage.FromString("*-\n**"), 2);
+        var grayImage = new ColorImage(2, 2);
+        for (var y = 0; y < 2; y++)
+        for (var x = 0; x < 2; x++) grayImage.SetPixel(x, y, new Color(255, 255, 255));
+        var gray = new GrayscaleSampler(grayImage, 2);
+        var flatIndexed = new BinaryImage(2, 2);
+        flatIndexed.SetPixel(2, 0, true);
+        Assert.True(flatIndexed.GetPixel(0, 1));
+        Assert.True(flatIndexed.GetPixel(2, 0));
+        Assert.False(flatIndexed.GetPixelSafe(2, 0));
+
+        Assert.Equal(0, binary.Sample(1, 0, 0, 1));
+        Assert.Equal(0, binary.Sample(0, 2, 0, 3));
+        Assert.Equal(0, binary.Sample(0, 1, 2, 0));
+        Assert.Equal(0, gray.Sample(1, 0, 0, 1));
+        Assert.Equal(0, gray.Sample(0, 2, 0, 3));
+        Assert.Equal(0, gray.Sample(0, 1, 2, 0));
+
+        Assert.Equal(1, binary.Sample(2, 0, 3, 1));
+        Assert.Equal(0, gray.Sample(2, 0, 3, 1));
+        Assert.Throws<IndexOutOfRangeException>(() => binary.Sample(0, 2, 1, 3));
+        Assert.Throws<IndexOutOfRangeException>(() => gray.Sample(0, 2, 1, 3));
+    }
+
+    [Fact]
     public void Statistics_build_mean_mode_median_and_sample_deviation()
     {
         var simple=new SimpleStatBuilder();simple.Add(1);simple.Add(2);simple.Add(3);

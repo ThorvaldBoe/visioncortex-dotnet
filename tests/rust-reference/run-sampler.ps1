@@ -133,9 +133,27 @@ fn empty_dimensions_and_out_of_range_region_failures_match_edge_contract() {
 
     let binary = sampler::BinaryImageSampler::new_with_size(&BinaryImage::from_string("*"), 1);
     assert!(std::panic::catch_unwind(|| binary.sample(0, 0, 2, 2)).is_err());
+    let binary = sampler::BinaryImageSampler::new_with_size(&BinaryImage::from_string("*-\n**"), 2);
+    let mut flat_index = BinaryImage::new_w_h(2, 2);
+    flat_index.set_pixel(2, 0, true);
+    assert!(flat_index.get_pixel(0, 1));
+    assert!(flat_index.get_pixel(2, 0));
+    assert!(!flat_index.get_pixel_safe(2, 0));
+    assert_eq!(binary.sample(1, 0, 0, 1), 0);
+    assert_eq!(binary.sample(0, 2, 0, 3), 0);
+    assert_eq!(binary.sample(0, 1, 2, 0), 0);
+    assert_eq!(binary.sample(2, 0, 3, 1), 1);
+    assert!(std::panic::catch_unwind(|| binary.sample(0, 2, 1, 3)).is_err());
     let color = ColorImage::new_w_h(1, 1);
     let gray = sampler::GrayscaleSampler::new_with_size(&color, 1);
     assert!(std::panic::catch_unwind(|| gray.sample(0, 0, 2, 2)).is_err());
+    let color = ColorImage::new_w_h(2, 2);
+    let gray = sampler::GrayscaleSampler::new_with_size(&color, 2);
+    assert_eq!(gray.sample(1, 0, 0, 1), 0);
+    assert_eq!(gray.sample(0, 2, 0, 3), 0);
+    assert_eq!(gray.sample(0, 1, 2, 0), 0);
+    assert_eq!(gray.sample(2, 0, 3, 1), 0);
+    assert!(std::panic::catch_unwind(|| gray.sample(0, 2, 1, 3)).is_err());
 }
 '@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 

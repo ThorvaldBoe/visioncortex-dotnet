@@ -72,7 +72,8 @@ public sealed class FoundationalParityTests
         Assert.False(image.SetPixelSafe(3, 0, true));
         Assert.True(image.SetPixelSafe(0, 0, false));
         Assert.Equal("--*\n-**\n", image.ToString());
-        Assert.Throws<IndexOutOfRangeException>(() => image.GetPixel(3, 0));
+        Assert.False(image.GetPixel(3, 0)); // flattened index aliases row 1, column 0 like Rust
+        Assert.Throws<IndexOutOfRangeException>(() => image.GetPixel(0, 2));
         Assert.Equal(0UL, new BinaryImage(0, 8).Area);
     }
 

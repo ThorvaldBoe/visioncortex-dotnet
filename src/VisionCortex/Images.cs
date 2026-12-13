@@ -111,8 +111,10 @@ public sealed partial class BinaryImage
 
     private int Index(int x, int y)
     {
-        if (!InBounds(x, y)) throw new IndexOutOfRangeException("Pixel coordinates are outside the image.");
-        return checked(y * Width + x);
+        if (x < 0 || y < 0) throw new IndexOutOfRangeException("Pixel coordinates cannot be negative.");
+        var index = (long)y * Width + x;
+        if (index >= _pixels.Length) throw new IndexOutOfRangeException("Pixel index is outside the image buffer.");
+        return (int)index;
     }
     private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
     internal bool[] CopyPixels() => (bool[])_pixels.Clone();
