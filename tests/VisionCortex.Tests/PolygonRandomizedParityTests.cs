@@ -124,6 +124,25 @@ public sealed class PolygonRandomizedParityTests
         EmitOutcome("optimal", OptimalTriangulation.TriangulateAll([above643Polygon]), lines);
 #endif
 
+        const int above1290Half = 322;
+        const int above1290Height = above1290Half * above1290Half + 1;
+        var above1290Points = new List<PointF64>();
+        for (var x = -above1290Half; x <= above1290Half; x++)
+        {
+            above1290Points.Add(new(x, above1290Height - x * x));
+            if (x == 0) above1290Points.Add(new(0.5, above1290Height - 0.25));
+        }
+        for (var x = above1290Half; x >= -above1290Half; x--) above1290Points.Add(new(x, x * x - above1290Height));
+        var above1290Polygon = Polygon.FromPointsAndIsHole(above1290Points, false);
+        above1290Polygon.Props.SetOrientation(Orientation.CounterClockwise);
+        lines.Add($"[above-1290-vertex-count] n={above1290Polygon.NumPoints}");
+        EmitPolygon("input", above1290Polygon, lines);
+        EmitOutcome("ear", EarClipping.TriangulateAll([above1290Polygon]), lines);
+        EmitOutcome("monotone", MonotonePartitioning.TriangulateAll([above1290Polygon]), lines);
+#if !DEBUG
+        EmitOutcome("optimal", OptimalTriangulation.TriangulateAll([above1290Polygon]), lines);
+#endif
+
         const int largestHalf = 160;
         const int largestHeight = largestHalf * largestHalf + 1;
         var largestVertexPoints = new List<PointF64>();
