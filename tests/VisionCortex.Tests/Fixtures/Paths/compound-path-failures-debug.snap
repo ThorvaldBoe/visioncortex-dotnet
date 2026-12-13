@@ -1,0 +1,6 @@
+empty-collection-svg=return
+empty-i32-svg=panic
+empty-f64-svg=panic
+empty-spline-svg=panic
+spline-reduce=panic
+spline-smooth=panic

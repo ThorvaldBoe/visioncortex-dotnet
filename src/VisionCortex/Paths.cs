@@ -124,7 +124,7 @@ public sealed class CompoundPath
                     if(p.Value.Reduce(tolerance) is { } f)result.AddPathF64(f);
                     break;
                 case CompoundPathElement.SplinePath:
-                    throw new NotSupportedException("VisionCortex 0.9.3 does not implement reducing spline elements.");
+                    throw new NotSupportedException("unimplemented!()");
             }
         }
         return result;
@@ -136,7 +136,7 @@ public sealed class CompoundPath
         {
             case CompoundPathElement.IntegerPath p:result.AddPathF64(p.Value.Smooth(cornerThreshold,outsetRatio,segmentLength,10));break;
             case CompoundPathElement.FloatPath p:result.AddPathF64(p.Value.Smooth(cornerThreshold,outsetRatio,segmentLength,10));break;
-            case CompoundPathElement.SplinePath:throw new NotSupportedException("VisionCortex 0.9.3 does not implement smoothing spline elements.");
+            case CompoundPathElement.SplinePath:throw new NotSupportedException("unimplemented!()");
         }
         return result;
     }
@@ -147,10 +147,10 @@ public sealed class CompoundPath
         {
             origin = Paths[0] switch
             {
-                CompoundPathElement.IntegerPath p when p.Value.Count > 0 => new(-p.Value[0].X, -p.Value[0].Y),
-                CompoundPathElement.FloatPath p when p.Value.Count > 0 => new(-p.Value[0].X, -p.Value[0].Y),
-                CompoundPathElement.SplinePath p when p.Value.Points.Count > 0 => new(-p.Value.Points[0].X, -p.Value.Points[0].Y),
-                _ => default,
+                CompoundPathElement.IntegerPath p => new(-p.Value[0].X, -p.Value[0].Y),
+                CompoundPathElement.FloatPath p => new(-p.Value[0].X, -p.Value[0].Y),
+                CompoundPathElement.SplinePath p => new(-p.Value.Points[0].X, -p.Value.Points[0].Y),
+                _ => throw new InvalidOperationException(),
             };
         }
         var svg = string.Concat(Paths.Select(p => p switch

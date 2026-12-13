@@ -229,6 +229,54 @@ public sealed class SplineTests
     }
 
     [Fact]
+    public void Compound_path_empty_first_elements_and_spline_failures_match_pinned_rust()
+    {
+        static string Outcome(Action operation)
+        {
+            try { operation(); return "return"; }
+            catch (ArgumentOutOfRangeException) { return "panic"; }
+        }
+
+        var output = new List<string>();
+        var empty = new CompoundPath();
+        output.Add("empty-collection-svg=" + Outcome(() =>
+        {
+            var (svg, offset) = empty.ToSvgString(true);
+            Assert.Empty(svg);
+            Assert.Equal(default, offset);
+        }));
+
+        var integer = new CompoundPath(); integer.AddPathI32(new PathI32());
+        output.Add("empty-i32-svg=" + Outcome(() => integer.ToSvgString(true)));
+        var floating = new CompoundPath(); floating.AddPathF64(new PathF64());
+        output.Add("empty-f64-svg=" + Outcome(() => floating.ToSvgString(true)));
+        var spline = new CompoundPath(); spline.AddSpline(new Spline());
+        output.Add("empty-spline-svg=" + Outcome(() => spline.ToSvgString(true)));
+
+        var nonemptySpline = new CompoundPath();
+        nonemptySpline.AddSpline(new Spline([new(1, 1), new(2, 1), new(2, 2), new(3, 3)]));
+        var reduceException = Assert.Throws<NotSupportedException>(() => nonemptySpline.Reduce(1.0));
+        Assert.Equal("unimplemented!()", reduceException.Message);
+        output.Add("spline-reduce=panic");
+        var smoothException = Assert.Throws<NotSupportedException>(() => nonemptySpline.Smooth(1.0, 2.0, 10.0));
+        Assert.Equal("unimplemented!()", smoothException.Message);
+        output.Add("spline-smooth=panic");
+
+        var actual = string.Join('\n', output) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Paths", $"compound-path-failures-{(IsDebug() ? "debug" : "release")}.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+
+        static bool IsDebug()
+        {
+#if DEBUG
+            return true;
+#else
+            return false;
+#endif
+        }
+    }
+
+    [Fact]
     public void Cluster_spline_contours_preserve_outer_hole_order_and_offset()
     {
         var image=BinaryImage.FromString("*******\n*-----*\n*-----*\n*-----*\n*-----*\n*-----*\n*******\n");

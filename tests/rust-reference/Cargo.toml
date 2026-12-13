@@ -197,6 +197,10 @@ name = "skeleton-span-boundaries"
 path = "skeleton-span-boundaries.rs"
 
 [[bin]]
+name = "compound-path-failures"
+path = "compound-path-failures.rs"
+
+[[bin]]
 name = "color-cluster-compound-path"
 path = "color-cluster-compound-path.rs"
 
