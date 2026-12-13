@@ -252,12 +252,30 @@ public sealed class TransformTests
         var extreme = new double[8, 8];
         for (var index = 0; index < 8; index++) extreme[index, index] = extremeValues[index];
 
+        var hilbert = new double[8, 8];
+        for (var row = 0; row < 8; row++)
+        for (var column = 0; column < 8; column++)
+            hilbert[row, column] = 1.0 / (row + column + 1);
+
+        var nearlyDependent = new double[8, 8];
+        for (var row = 0; row < 8; row++)
+        {
+            nearlyDependent[row, row] = 1.0;
+            for (var column = row + 1; column < 8; column++)
+                nearlyDependent[row, column] = (((row * 5 + column * 3) % 7) - 3.0) / 128.0;
+        }
+        for (var column = 0; column < 8; column++) nearlyDependent[7, column] = 0.0;
+        nearlyDependent[7, 6] = 1.0;
+        nearlyDependent[7, 7] = 1e-12;
+
         var output = new[]
         {
             $"diagonally-dominant={Bits(new Matrix(dominant).Inverse())}",
             $"row-pivot={Bits(new Matrix(pivoted).Inverse())}",
             $"upper-triangular={Bits(new Matrix(triangular).Inverse())}",
-            $"extreme-finite-diagonal={Bits(new Matrix(extreme).Inverse())}"
+            $"extreme-finite-diagonal={Bits(new Matrix(extreme).Inverse())}",
+            $"hilbert-8={Bits(new Matrix(hilbert).Inverse())}",
+            $"nearly-dependent-rows={Bits(new Matrix(nearlyDependent).Inverse())}"
         };
         var actual = string.Join('\n', output) + "\n";
 #if DEBUG

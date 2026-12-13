@@ -46,4 +46,24 @@ fn main() {
     let mut diagonal = [[0.0; 8]; 8];
     for index in 0..8 { diagonal[index][index] = extreme[index]; }
     emit("extreme-finite-diagonal", Matrix::new(diagonal));
+
+    let mut hilbert = [[0.0; 8]; 8];
+    for row in 0..8 {
+        for column in 0..8 {
+            hilbert[row][column] = 1.0 / (row + column + 1) as f64;
+        }
+    }
+    emit("hilbert-8", Matrix::new(hilbert));
+
+    let mut nearly_dependent = [[0.0; 8]; 8];
+    for row in 0..8 {
+        nearly_dependent[row][row] = 1.0;
+        for column in row + 1..8 {
+            nearly_dependent[row][column] = (((row * 5 + column * 3) % 7) as f64 - 3.0) / 128.0;
+        }
+    }
+    nearly_dependent[7] = [0.0; 8];
+    nearly_dependent[7][6] = 1.0;
+    nearly_dependent[7][7] = 1e-12;
+    emit("nearly-dependent-rows", Matrix::new(nearly_dependent));
 }
