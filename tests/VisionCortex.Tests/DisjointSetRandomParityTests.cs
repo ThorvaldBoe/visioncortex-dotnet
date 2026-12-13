@@ -74,6 +74,27 @@ public sealed class DisjointSetRandomParityTests
         output.Add($"roots={string.Join(',', largestRoots)}");
         output.Add($"groups={string.Join(';', largestGroups)}");
 
+        var capacityProbe = new Forests<uint>();
+        for (uint item = 0; item < 16384; item++) capacityProbe.MakeSet(item);
+        uint capacityState = 0x4341_5031;
+        for (uint operation = 0; operation < 262144; operation++)
+        {
+            capacityState = unchecked(capacityState * 1_664_525 + 1_013_904_223);
+            var a = capacityState % 16384;
+            capacityState = unchecked(capacityState * 1_664_525 + 1_013_904_223);
+            var b = capacityState % 16384;
+            if (operation % 31 == 0) a += 16384;
+            if (operation % 47 == 0) b += 16384;
+            capacityProbe.Union(a, b);
+        }
+        var capacityRoots = Enumerable.Range(0, 16384).Select(item => capacityProbe.FindSet((uint)item)!.Value.ToString()).ToArray();
+        var capacityQuery = Enumerable.Range(0, 16384).Select(item => (uint)item).Concat([9000u, 9001u, 9000u]).ToArray();
+        var capacityGroups = capacityProbe.GroupItems(capacityQuery).Select(group => group.Order().ToArray())
+            .OrderBy(group => group, Comparer<nuint[]>.Create(Compare)).Select(group => string.Join(',', group));
+        output.Add($"[seed=capacity16384] sets={capacityProbe.CountSets()}");
+        output.Add($"roots={string.Join(',', capacityRoots)}");
+        output.Add($"groups={string.Join(';', capacityGroups)}");
+
         var actual = string.Join('\n', output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "DisjointSets", "random-sequences.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
