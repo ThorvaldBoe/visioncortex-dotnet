@@ -38,6 +38,33 @@ public sealed class GenericPointParityTests
         Assert.Equal(fixture, string.Join('\n', integerLine, floatLine, svgLine, float32Line) + "\n");
     }
 
+    [Fact]
+    public void Generic_integer_point_overflow_matches_pinned_rust_debug_and_release_profiles()
+    {
+        static string Capture(Func<string> operation)
+        {
+            try { return operation(); }
+            catch (OverflowException) { return "panic"; }
+        }
+        static string Point(Point2<int> point) => $"{point.X},{point.Y}";
+
+        var lines = new[]
+        {
+            $"add={Capture(() => Point(new Point2<int>(int.MaxValue, 0) + new Point2<int>(1, 0)))}",
+            $"dot-product={Capture(() => new Point2<int>(50_000, 1).Dot(new(50_000, 1)).ToString(CultureInfo.InvariantCulture))}",
+            $"dot-sum={Capture(() => new Point2<int>(32_768, 32_768).Dot(new(32_768, 32_768)).ToString(CultureInfo.InvariantCulture))}",
+            $"rotate-negate={Capture(() => Point(new Point2<int>(0, int.MinValue).Rotate90Deg(default, clockwise: true)))}",
+            $"divide-min-by-negative-one={Capture(() => Point(new Point2<int>(int.MinValue, 0) / -1))}",
+        };
+#if DEBUG
+        const string fixtureName = "generic-point-overflow-debug.snap";
+#else
+        const string fixtureName = "generic-point-overflow-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Points", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, string.Join('\n', lines) + "\n");
+    }
+
     private static string Format<T>(Point2<T> point) where T : System.Numerics.INumber<T> => $"{point.X},{point.Y}";
     private static string F12(double value) => value.ToString("F12", CultureInfo.InvariantCulture);
     private static string F9(float value) => value.ToString("F9", CultureInfo.InvariantCulture);

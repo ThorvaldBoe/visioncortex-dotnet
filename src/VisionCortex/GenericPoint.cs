@@ -4,19 +4,19 @@ using System.Numerics;
 namespace VisionCortex;
 
 /// <summary>Generic two-dimensional numeric point corresponding to Rust's <c>Point2&lt;T&gt;</c>.</summary>
-public readonly record struct Point2<T>(T X, T Y) where T : INumber<T>
+public readonly record struct Point2<T>(T X, T Y) : IToSvgString, IAdditionOperators<Point2<T>, Point2<T>, Point2<T>> where T : INumber<T>
 {
     public static Point2<T> New(T x, T y) => new(x, y);
-    public T Dot(Point2<T> other) => X * other.X + Y * other.Y;
+    public T Dot(Point2<T> other) => Add(Multiply(X, other.X), Multiply(Y, other.Y));
     public T LengthSquared => Dot(this);
     public Point2<T> Translate(Point2<T> vector) => this + vector;
     public bool IsZero => X == T.Zero && Y == T.Zero;
 
     public Point2<T> Rotate90Deg(Point2<T> origin, bool clockwise)
     {
-        var x = X - origin.X;
-        var y = Y - origin.Y;
-        return clockwise ? new(-(y) + origin.X, x + origin.Y) : new(y + origin.X, -(x) + origin.Y);
+        var x = Subtract(X, origin.X);
+        var y = Subtract(Y, origin.Y);
+        return clockwise ? new(Add(Negate(y), origin.X), Add(x, origin.Y)) : new(Add(y, origin.X), Add(Negate(x), origin.Y));
     }
 
     public string ToSvgString(int? precision = null)
@@ -30,11 +30,56 @@ public readonly record struct Point2<T>(T X, T Y) where T : INumber<T>
         return $"{Format(X)},{Format(Y)}";
     }
 
-    public static Point2<T> operator +(Point2<T> left, Point2<T> right) => new(left.X + right.X, left.Y + right.Y);
-    public static Point2<T> operator -(Point2<T> left, Point2<T> right) => new(left.X - right.X, left.Y - right.Y);
-    public static Point2<T> operator -(Point2<T> point) => new(-point.X, -point.Y);
-    public static Point2<T> operator *(Point2<T> point, T scale) => new(point.X * scale, point.Y * scale);
-    public static Point2<T> operator /(Point2<T> point, T scale) => new(point.X / scale, point.Y / scale);
+    public static Point2<T> operator +(Point2<T> left, Point2<T> right) => new(Add(left.X, right.X), Add(left.Y, right.Y));
+    public static Point2<T> operator -(Point2<T> left, Point2<T> right) => new(Subtract(left.X, right.X), Subtract(left.Y, right.Y));
+    public static Point2<T> operator -(Point2<T> point) => new(Negate(point.X), Negate(point.Y));
+    public static Point2<T> operator *(Point2<T> point, T scale) => new(Multiply(point.X, scale), Multiply(point.Y, scale));
+    public static Point2<T> operator /(Point2<T> point, T scale) => new(Divide(point.X, scale), Divide(point.Y, scale));
+
+    private static T Add(T left, T right)
+    {
+#if DEBUG
+        return checked(left + right);
+#else
+        return unchecked(left + right);
+#endif
+    }
+
+    private static T Subtract(T left, T right)
+    {
+#if DEBUG
+        return checked(left - right);
+#else
+        return unchecked(left - right);
+#endif
+    }
+
+    private static T Multiply(T left, T right)
+    {
+#if DEBUG
+        return checked(left * right);
+#else
+        return unchecked(left * right);
+#endif
+    }
+
+    private static T Negate(T value)
+    {
+#if DEBUG
+        return checked(-value);
+#else
+        return unchecked(-value);
+#endif
+    }
+
+    private static T Divide(T value, T divisor)
+    {
+#if DEBUG
+        return checked(value / divisor);
+#else
+        return unchecked(value / divisor);
+#endif
+    }
 }
 
 /// <summary>Generic polar coordinate counterpart to Rust's <c>Polar2&lt;T&gt;</c>.</summary>

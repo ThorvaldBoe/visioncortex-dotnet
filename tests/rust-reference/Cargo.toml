@@ -124,6 +124,14 @@ path = "average-shape.rs"
 name = "generic-point"
 path = "generic-point.rs"
 
+[[bin]]
+name = "generic-path"
+path = "generic-path.rs"
+
+[[bin]]
+name = "generic-point-overflow"
+path = "generic-point-overflow.rs"
+
 [dependencies]
 # The runner archives the exact pinned Git object into the ignored target tree.
 # This prevents accidentally testing a newer checkout while keeping upstream read-only.
