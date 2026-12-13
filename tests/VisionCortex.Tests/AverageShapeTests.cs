@@ -51,6 +51,24 @@ public sealed class AverageShapeTests
         lines.Add($"between|nested|{Mask(AverageShape.AverageShapeBetween(
             BinaryImage.FromString("-------\n--***--\n--***--\n--***--\n-------\n"),
             BinaryImage.FromString("-------\n-*****-\n-*****-\n-*****-\n-------\n")))}");
+        lines.Add($"between|empty|{Mask(AverageShape.AverageShapeBetween(new BinaryImage(0, 0), new BinaryImage(0, 0)))}");
+        lines.Add($"between|identical|{Mask(AverageShape.AverageShapeBetween(BinaryImage.FromString("-**-\n-**-\n"), BinaryImage.FromString("-**-\n-**-\n")))}");
+
+        string mismatchOutcome;
+        try
+        {
+            AverageShape.AverageShapeBetween(BinaryImage.FromString("**\n"), BinaryImage.FromString("**\n**\n"));
+            mismatchOutcome = "returned";
+        }
+        catch
+        {
+            mismatchOutcome = "panic";
+        }
+        lines.Add($"between|mismatched-dimensions|{mismatchOutcome}");
+
+        var rejected = new AverageShape();
+        var rejectedInit = rejected.Init(BinaryImage.FromString("*--\n"), BinaryImage.FromString("--*\n"));
+        lines.Add($"rejected-processor|init={rejectedInit.ToString().ToLowerInvariant()}|result={Mask(rejected.Result())}");
 
         var processor = new AverageShape();
         var initialized = processor.Init(from, to);
