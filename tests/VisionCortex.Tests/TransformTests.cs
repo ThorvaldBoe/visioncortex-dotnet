@@ -26,6 +26,29 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Rectangular_transform_overflow_matches_pinned_debug_and_release_arithmetic()
+    {
+        var cases = new[]
+        {
+            (new RectangularTransform(new(0, 0, 2, 1), new(0, 0, 2, 1)), new PointI32(int.MaxValue, 0)),
+            (new RectangularTransform(new(0, 0, 1, 1), new(int.MaxValue - 1, 0, int.MaxValue, 1)), new PointI32(2, 0)),
+            (new RectangularTransform(new(0, 0, -1, 1), new(0, 0, 1, 1)), new PointI32(int.MinValue, 0)),
+        };
+        var outcomes = cases.Select(item => Capture(() => item.Item1.Transform(item.Item2))).ToArray();
+#if DEBUG
+        Assert.Equal(new[] { "panic", "panic", "panic" }, outcomes);
+#else
+        Assert.Equal(new[] { "ok:-1,0", "ok:-2147483648,0", "panic" }, outcomes);
+#endif
+
+        static string Capture(Func<PointI32> transform)
+        {
+            try { var point = transform(); return $"ok:{point.X},{point.Y}"; }
+            catch (Exception) { return "panic"; }
+        }
+    }
+
+    [Fact]
     public void Matrix_transpose_multiply_inverse_and_singular_behavior()
     {
         var matrix = new Matrix(new double[,] { { 1,0,0 }, { 3,5,0 }, { 2,1,8 } });

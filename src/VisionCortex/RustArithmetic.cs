@@ -30,6 +30,14 @@ internal static class RustArithmetic
 #endif
     }
 
+    public static int DivideI32(int left, int right)
+    {
+        if (right == 0) throw new DivideByZeroException();
+        if (left == int.MinValue && right == -1)
+            throw new OverflowException();
+        return left / right;
+    }
+
     public static int NegateI32(int value)
     {
 #if DEBUG

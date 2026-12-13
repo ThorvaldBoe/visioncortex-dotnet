@@ -19,7 +19,13 @@ public sealed class RectangularTransform : ITransform
     public PointI32 Transform(PointI32 point)
     {
         if (A.IsEmpty || B.IsEmpty) return point;
-        return new(checked((point.X-A.Left)*B.Width/A.Width+B.Left), checked((point.Y-A.Top)*B.Height/A.Height+B.Top));
+        var x = RustArithmetic.AddI32(
+            RustArithmetic.DivideI32(RustArithmetic.MultiplyI32(RustArithmetic.SubtractI32(point.X, A.Left), B.Width), A.Width),
+            B.Left);
+        var y = RustArithmetic.AddI32(
+            RustArithmetic.DivideI32(RustArithmetic.MultiplyI32(RustArithmetic.SubtractI32(point.Y, A.Top), B.Height), A.Height),
+            B.Top);
+        return new(x, y);
     }
     public BoundingRect TransformRect(BoundingRect rect)
     {
