@@ -15,10 +15,12 @@ public sealed class ClusterTests
         }
 
         var empty = new BinaryImage().ToClusters(false);
+        var nativeEmpty = new BinaryImage(nuint.MaxValue, 0).ToClusters(false);
         var clusters = BinaryImage.FromString("*---\n----\n--**\n").ToClusters(false);
         var lines = new List<string>
         {
             $"empty|len={empty.Len()}|is-empty={empty.IsEmpty.ToString().ToLowerInvariant()}|max-index={Capture(() => empty.GetCluster(nuint.MaxValue).Size)}",
+            $"native-empty|len={nativeEmpty.Len()}|is-empty={nativeEmpty.IsEmpty.ToString().ToLowerInvariant()}",
             $"clusters|len={clusters.Len()}|is-empty={clusters.IsEmpty.ToString().ToLowerInvariant()}"
         };
         for (nuint index = 0; index < clusters.Len(); index++)

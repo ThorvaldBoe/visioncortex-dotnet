@@ -208,12 +208,12 @@ public sealed partial class BinaryImage
     /// <summary>Groups set pixels with the upstream scanline algorithm and tie-breaking order.</summary>
     public Clusters ToClusters(bool diagonal = false)
     {
-        var pixelCount = checked(Width * Height);
-        if ((ulong)pixelCount > uint.MaxValue) throw new ArgumentOutOfRangeException(nameof(pixelCount), "Image is too large to cluster.");
+        var pixelCount = RustArithmetic.MultiplyNUInt(WidthUSize, HeightUSize);
+        if (pixelCount > uint.MaxValue) throw new ArgumentOutOfRangeException(nameof(pixelCount), "Image is too large to cluster.");
 
         var clusters = new List<Cluster>();
         var bounds = new BoundingRect();
-        var labels = new uint[pixelCount];
+        var labels = new uint[checked((int)pixelCount)];
         uint nextLabel = 0;
 
         bool Pixel(int x, int y) => GetPixelSafe(x, y);

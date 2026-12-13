@@ -13,6 +13,8 @@ fn main() {
     let empty = BinaryImage::new_w_h(0, 0).to_clusters(false);
     println!("empty|len={}|is-empty={}|max-index={}", empty.len(), empty.is_empty(),
         capture(|| empty.get_cluster(usize::MAX).size()));
+    let native_empty = BinaryImage::new_w_h(usize::MAX, 0).to_clusters(false);
+    println!("native-empty|len={}|is-empty={}", native_empty.len(), native_empty.is_empty());
 
     let image = BinaryImage::from_string("*---\n----\n--**\n");
     let clusters = image.to_clusters(false);
