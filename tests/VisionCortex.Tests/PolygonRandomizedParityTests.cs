@@ -60,14 +60,14 @@ public sealed class PolygonRandomizedParityTests
 
         var rng = new Lcg(0xC0FFEE);
         var lines = new List<string>();
-        for (var iteration = 0; iteration < 200; iteration++)
+        for (var iteration = 0; iteration < 500; iteration++)
         {
             var polygon = RandomSimplePolygon(rng);
             lines.Add($"[iter={iteration:00}]");
             EmitPolygon("input", polygon, lines);
-            EmitGroup("ear", EarClipping.TriangulateAll([polygon]).Value!, lines);
-            EmitGroup("monotone", MonotonePartitioning.TriangulateAll([polygon]).Value!, lines);
-            EmitGroup("optimal", OptimalTriangulation.TriangulateAll([polygon]).Value!, lines);
+            EmitOutcome("ear", EarClipping.TriangulateAll([polygon]), lines);
+            EmitOutcome("monotone", MonotonePartitioning.TriangulateAll([polygon]), lines);
+            EmitOutcome("optimal", OptimalTriangulation.TriangulateAll([polygon]), lines);
         }
 
         const int half = 32;

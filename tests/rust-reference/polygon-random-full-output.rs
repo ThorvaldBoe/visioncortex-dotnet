@@ -55,13 +55,13 @@ fn emit_outcome<E: std::fmt::Debug>(name: &str, result: Result<Vec<Polygon>, E>,
 fn main() {
     let mut rng = Lcg::new(0xC0FFEE);
     let mut output = String::new();
-    for iteration in 0..200 {
+    for iteration in 0..500 {
         let polygon = random_simple_polygon(&mut rng);
         writeln!(output, "[iter={iteration:02}]").unwrap();
         emit_polygon("input", &polygon, &mut output);
-        emit_group("ear", &triangulate_ec_vec(vec![polygon.clone()]).unwrap(), &mut output);
-        emit_group("monotone", &triangulate_mono_vec(vec![polygon.clone()]).unwrap(), &mut output);
-        emit_group("optimal", &triangulate_opt_vec(vec![polygon]).unwrap(), &mut output);
+        emit_outcome("ear", triangulate_ec_vec(vec![polygon.clone()]), &mut output);
+        emit_outcome("monotone", triangulate_mono_vec(vec![polygon.clone()]), &mut output);
+        emit_outcome("optimal", triangulate_opt_vec(vec![polygon]), &mut output);
     }
 
     let half = 32i32;
