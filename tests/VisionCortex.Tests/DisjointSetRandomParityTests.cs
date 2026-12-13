@@ -53,6 +53,27 @@ public sealed class DisjointSetRandomParityTests
         output.Add($"roots={string.Join(',', largerRoots)}");
         output.Add($"groups={string.Join(';', largerGroups)}");
 
+        var largest = new Forests<uint>();
+        for (uint item = 0; item < 4096; item++) largest.MakeSet(item);
+        uint largestState = 0x4c41_5247;
+        for (uint operation = 0; operation < 65536; operation++)
+        {
+            largestState = unchecked(largestState * 1_664_525 + 1_013_904_223);
+            var a = largestState % 4096;
+            largestState = unchecked(largestState * 1_664_525 + 1_013_904_223);
+            var b = largestState % 4096;
+            if (operation % 13 == 0) a += 4096;
+            if (operation % 23 == 0) b += 4096;
+            largest.Union(a, b);
+        }
+        var largestRoots = Enumerable.Range(0, 4096).Select(item => largest.FindSet((uint)item)!.Value.ToString()).ToArray();
+        var largestQuery = Enumerable.Range(0, 4096).Select(item => (uint)item).Concat([9000u, 9001u, 9000u]).ToArray();
+        var largestGroups = largest.GroupItems(largestQuery).Select(group => group.Order().ToArray())
+            .OrderBy(group => group, Comparer<nuint[]>.Create(Compare)).Select(group => string.Join(',', group));
+        output.Add($"[seed=large4096] sets={largest.CountSets()}");
+        output.Add($"roots={string.Join(',', largestRoots)}");
+        output.Add($"groups={string.Join(';', largestGroups)}");
+
         var actual = string.Join('\n', output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "DisjointSets", "random-sequences.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);

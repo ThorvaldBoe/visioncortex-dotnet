@@ -48,4 +48,26 @@ fn main() {
     println!("[seed=a5511024] sets={}", forest.count_sets());
     println!("roots={}", roots.join(","));
     println!("groups={groups}");
+
+    let mut forest = Forests::new();
+    for item in 0..4096u32 { forest.make_set(item); }
+    let mut state = 0x4c41_5247u32;
+    for operation in 0..65536u32 {
+        state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        let mut a = state % 4096;
+        state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        let mut b = state % 4096;
+        if operation % 13 == 0 { a += 4096; }
+        if operation % 23 == 0 { b += 4096; }
+        forest.union(&a, &b);
+    }
+    let roots = (0..4096u32).map(|item| format!("{:?}", forest.find_set(&item).unwrap())).collect::<Vec<_>>();
+    let query = (0..4096u32).chain([9000, 9001, 9000]).collect::<Vec<_>>();
+    let mut groups = forest.group_items(&query);
+    for group in groups.iter_mut() { group.sort_unstable(); }
+    groups.sort();
+    let groups = groups.iter().map(|group| group.iter().map(usize::to_string).collect::<Vec<_>>().join(",")).collect::<Vec<_>>().join(";");
+    println!("[seed=large4096] sets={}", forest.count_sets());
+    println!("roots={}", roots.join(","));
+    println!("groups={groups}");
 }
