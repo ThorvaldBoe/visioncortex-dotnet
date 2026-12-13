@@ -1,18 +1,24 @@
 param([switch]$UpdateFixture)
 $ErrorActionPreference = 'Stop'
+
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$manifest = Join-Path $PSScriptRoot 'Cargo.toml'
 $fixture = Join-Path $repoRoot 'tests\VisionCortex.Tests\Fixtures\Paths\generic-path.snap'
 $env:CARGO_TARGET_DIR = Join-Path $repoRoot 'target\rust-reference\build'
-$lines = @(& cargo run --offline --locked --quiet --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml') --bin generic-path)
-if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex generic path oracle failed' }
-$actual = [string]::Join("`n", $lines) + "`n"
-if ($UpdateFixture) {
-    New-Item -ItemType Directory -Path (Split-Path $fixture -Parent) -Force | Out-Null
-    [System.IO.File]::WriteAllText($fixture, $actual, [System.Text.UTF8Encoding]::new($false))
-    Write-Output "Updated $fixture from the pinned VisionCortex 0.9.3 source."
-    exit 0
+
+foreach ($profile in @('debug', 'release')) {
+    $arguments = @('run', '--offline', '--locked', '--quiet', '--manifest-path', $manifest, '--bin', 'generic-path')
+    if ($profile -eq 'release') { $arguments += '--release' }
+    $lines = @(& cargo @arguments)
+    if ($LASTEXITCODE -ne 0) { throw "Pinned $profile VisionCortex generic path oracle failed" }
+    $actual = [string]::Join("`n", $lines) + "`n"
+
+    if ($UpdateFixture -and $profile -eq 'debug') {
+        New-Item -ItemType Directory -Path (Split-Path $fixture -Parent) -Force | Out-Null
+        [System.IO.File]::WriteAllText($fixture, $actual, [System.Text.UTF8Encoding]::new($false))
+    }
+    if (-not (Test-Path -LiteralPath $fixture)) { throw "Missing oracle fixture $fixture; use -UpdateFixture to create it from the pinned source." }
+    $expected = [System.IO.File]::ReadAllText($fixture).Replace("`r`n", "`n")
+    if ($actual -cne $expected) { throw "Pinned $profile VisionCortex generic path output differs from its fixture" }
 }
-if (-not (Test-Path -LiteralPath $fixture)) { throw "Missing oracle fixture $fixture; use -UpdateFixture to create it from the pinned source." }
-$expected = [System.IO.File]::ReadAllText($fixture).Replace("`r`n", "`n")
-if ($actual -cne $expected) { throw 'Pinned VisionCortex generic path oracle differs from its checked-in fixture' }
-Write-Output 'Pinned VisionCortex generic path oracle matches its checked-in fixture.'
+Write-Output 'Pinned Debug and Release VisionCortex generic path outputs match the fixture.'
