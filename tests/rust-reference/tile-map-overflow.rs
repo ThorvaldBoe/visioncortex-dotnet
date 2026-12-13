@@ -30,6 +30,9 @@ fn main() {
         explicit("explicit-max-zero", i32::MAX, 0, 2),
         explicit("explicit-zero-max", 0, i32::MAX, 2),
         explicit("negative-width-zero-height", -10, 0, 2),
+        explicit("negative-both", -10, -10, 2),
+        explicit("negative-width-positive-height", -10, 10, 2),
+        explicit("positive-width-negative-height", 10, -10, 2),
         explicit("zero-width-regular-height", 0, 100, 10),
         explicit("regular-width-zero-height", 100, 0, 10),
     ] { println!("{line}"); }

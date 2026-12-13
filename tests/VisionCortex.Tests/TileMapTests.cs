@@ -75,6 +75,9 @@ public sealed class TileMapTests
             Explicit("explicit-max-zero", int.MaxValue, 0, 2),
             Explicit("explicit-zero-max", 0, int.MaxValue, 2),
             Explicit("negative-width-zero-height", -10, 0, 2),
+            Explicit("negative-both", -10, -10, 2),
+            Explicit("negative-width-positive-height", -10, 10, 2),
+            Explicit("positive-width-negative-height", 10, -10, 2),
             Explicit("zero-width-regular-height", 0, 100, 10),
             Explicit("regular-width-zero-height", 100, 0, 10),
         }) + "\n";

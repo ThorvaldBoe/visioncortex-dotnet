@@ -3,5 +3,8 @@ default-zero-max|construct=ok|add=panic
 explicit-max-zero|construct=ok|add=panic
 explicit-zero-max|construct=ok|add=panic
 negative-width-zero-height|construct=ok|add=panic
+negative-both|construct=ok|add=panic
+negative-width-positive-height|construct=panic
+positive-width-negative-height|construct=panic
 zero-width-regular-height|construct=ok|add=panic
 regular-width-zero-height|construct=ok|add=panic
