@@ -1,0 +1,2577 @@
+[mask=000 diagonal=4] clusters=0
+[mask=000 diagonal=8] clusters=0
+[mask=001 diagonal=4] clusters=1
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+[mask=001 diagonal=8] clusters=1
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+[mask=002 diagonal=4] clusters=1
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+[mask=002 diagonal=8] clusters=1
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+[mask=003 diagonal=4] clusters=1
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+[mask=003 diagonal=8] clusters=1
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+[mask=004 diagonal=4] clusters=1
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=004 diagonal=8] clusters=1
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=005 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=005 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=006 diagonal=4] clusters=1
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+[mask=006 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+[mask=007 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+[mask=007 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+[mask=008 diagonal=4] clusters=1
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=008 diagonal=8] clusters=1
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=009 diagonal=4] clusters=1
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+[mask=009 diagonal=8] clusters=1
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+[mask=00a diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=00a diagonal=8] clusters=1
+cluster=0 size=2 rect=0,0,2,2 paths=1 [1,0;2,0;2,1;1,1;1,0]
+[mask=00b diagonal=4] clusters=1
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+[mask=00b diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+[mask=00c diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=00c diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=00d diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=00d diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=00e diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=00e diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,2 paths=1 [1,0;3,0;3,1;1,1;1,0]
+[mask=00f diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;1,1;1,2;0,2;0,0]
+[mask=00f diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;1,1;1,2;0,2;0,0]
+[mask=010 diagonal=4] clusters=1
+cluster=0 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+[mask=010 diagonal=8] clusters=1
+cluster=0 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+[mask=011 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+[mask=011 diagonal=8] clusters=1
+cluster=0 size=2 rect=0,0,2,2 paths=1 [0,0;1,0;1,1;2,1;2,2;1,2;1,0;0,0]
+[mask=012 diagonal=4] clusters=1
+cluster=0 size=2 rect=1,0,2,2 paths=1 [1,0;2,0;2,2;1,2;1,0]
+[mask=012 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,0,2,2 paths=1 [1,0;2,0;2,2;1,2;1,0]
+[mask=013 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,2;1,2;1,1;0,1;0,0]
+[mask=013 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,2;1,2;1,1;0,1;0,0]
+[mask=014 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+[mask=014 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,0,3,2 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=015 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+[mask=015 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,2 panic
+[mask=016 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,0]
+[mask=016 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,0]
+[mask=017 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,1;0,1;0,0]
+[mask=017 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,1;0,1;0,0]
+[mask=018 diagonal=4] clusters=1
+cluster=0 size=2 rect=0,1,2,2 paths=1 [0,1;2,1;2,2;0,2;0,1]
+[mask=018 diagonal=8] clusters=1
+cluster=0 size=2 rect=0,1,2,2 paths=1 [0,1;2,1;2,2;0,2;0,1]
+[mask=019 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;1,0;1,1;2,1;2,2;0,2;0,0]
+[mask=019 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;1,0;1,1;2,1;2,2;0,2;0,0]
+[mask=01a diagonal=4] clusters=1
+cluster=0 size=3 rect=0,0,2,2 paths=1 [1,0;2,0;2,2;0,2;0,1;1,1;1,0]
+[mask=01a diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,2 paths=1 [1,0;2,0;2,2;0,2;0,1;1,1;1,0]
+[mask=01b diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,2 paths=1 [0,0;2,0;2,2;0,2;0,0]
+[mask=01b diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,2 paths=1 [0,0;2,0;2,2;0,2;0,0]
+[mask=01c diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,1,2,2 paths=1 [0,1;2,1;2,2;0,2;0,1]
+[mask=01c diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,2 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=01d diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;1,0;1,1;2,1;2,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=01d diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 panic
+[mask=01e diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [1,0;3,0;3,1;2,1;2,2;0,2;0,1;1,1;1,0]
+[mask=01e diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [1,0;3,0;3,1;2,1;2,2;0,2;0,1;1,1;1,0]
+[mask=01f diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;2,1;2,2;0,2;0,0]
+[mask=01f diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;2,1;2,2;0,2;0,0]
+[mask=020 diagonal=4] clusters=1
+cluster=0 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=020 diagonal=8] clusters=1
+cluster=0 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=021 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=021 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=022 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=022 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,0,3,2 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,0;1,0]
+[mask=023 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=023 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,2 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,0;0,0]
+[mask=024 diagonal=4] clusters=1
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=024 diagonal=8] clusters=1
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=025 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=025 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=026 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+[mask=026 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+[mask=027 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;0,1;0,0]
+[mask=027 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;0,1;0,0]
+[mask=028 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=028 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=029 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=029 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=02a diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=02a diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,2 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,0;1,0]
+[mask=02b diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=02b diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,0;0,0]
+[mask=02c diagonal=4] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=02c diagonal=8] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=02d diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=02d diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=02e diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=02e diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+[mask=02f diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;1,1;1,2;0,2;0,0]
+[mask=02f diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;1,1;1,2;0,2;0,0]
+[mask=030 diagonal=4] clusters=1
+cluster=0 size=2 rect=1,1,3,2 paths=1 [1,1;3,1;3,2;1,2;1,1]
+[mask=030 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,1,3,2 paths=1 [1,1;3,1;3,2;1,2;1,1]
+[mask=031 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=1,1,3,2 paths=1 [1,1;3,1;3,2;1,2;1,1]
+[mask=031 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,2 paths=1 [0,0;1,0;1,1;3,1;3,2;1,2;1,0;0,0]
+[mask=032 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;2,0;2,1;3,1;3,2;1,2;1,0]
+[mask=032 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;2,0;2,1;3,1;3,2;1,2;1,0]
+[mask=033 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;2,0;2,1;3,1;3,2;1,2;1,1;0,1;0,0]
+[mask=033 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;2,0;2,1;3,1;3,2;1,2;1,1;0,1;0,0]
+[mask=034 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,0,3,2 paths=1 [2,0;3,0;3,2;1,2;1,1;2,1;2,0]
+[mask=034 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,2 paths=1 [2,0;3,0;3,2;1,2;1,1;2,1;2,0]
+[mask=035 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,0,3,2 paths=1 [2,0;3,0;3,2;1,2;1,1;2,1;2,0]
+[mask=035 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;1,2;1,0;0,0]
+[mask=036 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;1,2;1,0]
+[mask=036 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;1,2;1,0]
+[mask=037 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;1,2;1,1;0,1;0,0]
+[mask=037 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;1,2;1,1;0,1;0,0]
+[mask=038 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,1,3,2 paths=1 [0,1;3,1;3,2;0,2;0,1]
+[mask=038 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,3,2 paths=1 [0,1;3,1;3,2;0,2;0,1]
+[mask=039 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;1,0;1,1;3,1;3,2;0,2;0,0]
+[mask=039 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;1,0;1,1;3,1;3,2;0,2;0,0]
+[mask=03a diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [1,0;2,0;2,1;3,1;3,2;0,2;0,1;1,1;1,0]
+[mask=03a diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [1,0;2,0;2,1;3,1;3,2;0,2;0,1;1,1;1,0]
+[mask=03b diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;2,0;2,1;3,1;3,2;0,2;0,0]
+[mask=03b diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;2,0;2,1;3,1;3,2;0,2;0,0]
+[mask=03c diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [2,0;3,0;3,2;0,2;0,1;2,1;2,0]
+[mask=03c diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,2 paths=1 [2,0;3,0;3,2;0,2;0,1;2,1;2,0]
+[mask=03d diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;0,2;0,0]
+[mask=03d diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;0,2;0,0]
+[mask=03e diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [1,0;3,0;3,2;0,2;0,1;1,1;1,0]
+[mask=03e diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,2 paths=1 [1,0;3,0;3,2;0,2;0,1;1,1;1,0]
+[mask=03f diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;0,2;0,0]
+[mask=03f diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;0,2;0,0]
+[mask=040 diagonal=4] clusters=1
+cluster=0 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=040 diagonal=8] clusters=1
+cluster=0 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=041 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=041 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=042 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=042 diagonal=8] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=043 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=043 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=044 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=044 diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=045 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=045 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=046 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=046 diagonal=8] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=047 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=047 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=048 diagonal=4] clusters=1
+cluster=0 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=048 diagonal=8] clusters=1
+cluster=0 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=049 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+[mask=049 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+[mask=04a diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=04a diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,3 paths=1 [1,0;2,0;2,1;1,1;1,0]
+[mask=04b diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,3;0,3;0,0]
+[mask=04b diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,3;0,3;0,0]
+[mask=04c diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=04c diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=04d diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=04d diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=04e diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=04e diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;1,1;1,0]
+[mask=04f diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,3;0,3;0,0]
+[mask=04f diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,3;0,3;0,0]
+[mask=050 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=050 diagonal=8] clusters=1
+cluster=0 size=2 rect=0,1,2,3 paths=1 [1,1;2,1;2,2;1,2;1,1]
+[mask=051 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=051 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,2;1,2;1,0;0,0]
+[mask=052 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,2,2 paths=1 [1,0;2,0;2,2;1,2;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=052 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,3 paths=1 [1,0;2,0;2,2;1,2;1,0]
+[mask=053 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=053 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,2;1,2;1,1;0,1;0,0]
+[mask=054 diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=054 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=055 diagonal=4] clusters=4
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=3 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=055 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 panic
+[mask=056 diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=056 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,0]
+[mask=057 diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=057 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,1;0,1;0,0]
+[mask=058 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,1,2,3 paths=1 [0,1;2,1;2,2;1,2;1,3;0,3;0,1]
+[mask=058 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,2,3 paths=1 [0,1;2,1;2,2;1,2;1,3;0,3;0,1]
+[mask=059 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,2;1,2;1,3;0,3;0,0]
+[mask=059 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,2;1,2;1,3;0,3;0,0]
+[mask=05a diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [1,0;2,0;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=05a diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [1,0;2,0;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=05b diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,2;1,2;1,3;0,3;0,0]
+[mask=05b diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,2;1,2;1,3;0,3;0,0]
+[mask=05c diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;2,1;2,2;1,2;1,3;0,3;0,1]
+[mask=05c diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=05d diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,2;1,2;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=05d diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=05e diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=05e diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=05f diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,3;0,3;0,0]
+[mask=05f diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,3;0,3;0,0]
+[mask=060 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=060 diagonal=8] clusters=2
+cluster=0 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=061 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=061 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=062 diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=062 diagonal=8] clusters=2
+cluster=0 size=2 rect=1,0,3,2 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,0;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=063 diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=063 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,3,2 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,0;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=064 diagonal=4] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=064 diagonal=8] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=065 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=065 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=066 diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=066 diagonal=8] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=067 diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=067 diagonal=8] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=068 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=068 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=069 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=069 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=06a diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=2 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=06a diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,0;1,0]
+[mask=06b diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=06b diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,0;0,0]
+[mask=06c diagonal=4] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=06c diagonal=8] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=06d diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=06d diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=06e diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=06e diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+[mask=06f diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,1;1,1;1,3;0,3;0,0]
+[mask=06f diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,1;1,1;1,3;0,3;0,0]
+[mask=070 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,1,3,2 paths=1 [1,1;3,1;3,2;1,2;1,1]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=070 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,3,3 paths=1 [1,1;3,1;3,2;1,2;1,1]
+[mask=071 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=1,1,3,2 paths=1 [1,1;3,1;3,2;1,2;1,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=071 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;1,2;1,0;0,0]
+[mask=072 diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;2,0;2,1;3,1;3,2;1,2;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=072 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;1,2;1,0]
+[mask=073 diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;2,0;2,1;3,1;3,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=073 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;1,2;1,1;0,1;0,0]
+[mask=074 diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [2,0;3,0;3,2;1,2;1,1;2,1;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=074 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;1,2;1,1;2,1;2,0]
+[mask=075 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,0,3,2 paths=1 [2,0;3,0;3,2;1,2;1,1;2,1;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=075 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;1,2;1,0;0,0]
+[mask=076 diagonal=4] clusters=2
+cluster=0 size=4 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;1,2;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=076 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;1,2;1,0]
+[mask=077 diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=077 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;1,2;1,1;0,1;0,0]
+[mask=078 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;3,1;3,2;1,2;1,3;0,3;0,1]
+[mask=078 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;3,1;3,2;1,2;1,3;0,3;0,1]
+[mask=079 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;1,2;1,3;0,3;0,0]
+[mask=079 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;1,2;1,3;0,3;0,0]
+[mask=07a diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=07a diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=07b diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;1,2;1,3;0,3;0,0]
+[mask=07b diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;1,2;1,3;0,3;0,0]
+[mask=07c diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;1,2;1,3;0,3;0,1;2,1;2,0]
+[mask=07c diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;1,2;1,3;0,3;0,1;2,1;2,0]
+[mask=07d diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;1,2;1,3;0,3;0,0]
+[mask=07d diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;1,2;1,3;0,3;0,0]
+[mask=07e diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=07e diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=07f diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;1,2;1,3;0,3;0,0]
+[mask=07f diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;1,2;1,3;0,3;0,0]
+[mask=080 diagonal=4] clusters=1
+cluster=0 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=080 diagonal=8] clusters=1
+cluster=0 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=081 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=081 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=082 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=082 diagonal=8] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=083 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=083 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=084 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=084 diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=085 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=085 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=086 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=086 diagonal=8] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=087 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=087 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=088 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=088 diagonal=8] clusters=1
+cluster=0 size=2 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;1,3;1,1;0,1]
+[mask=089 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=089 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,3 paths=1 [0,0;1,0;1,2;2,2;2,3;1,3;1,0;0,0]
+[mask=08a diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=08a diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,3 paths=1 [1,0;2,0;2,1;1,1;1,0]
+[mask=08b diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=08b diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,2;2,2;2,3;1,3;1,1;2,1;2,0;0,0]
+[mask=08c diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=08c diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;1,3;1,1;0,1]
+[mask=08d diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=08d diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,2,3 paths=1 [0,0;1,0;1,2;2,2;2,3;1,3;1,0;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=08e diagonal=4] clusters=3
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=08e diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;1,1;1,0]
+[mask=08f diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=08f diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,2;2,2;2,3;1,3;1,1;3,1;3,0;0,0]
+[mask=090 diagonal=4] clusters=1
+cluster=0 size=2 rect=1,1,2,3 paths=1 [1,1;2,1;2,3;1,3;1,1]
+[mask=090 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,1,2,3 paths=1 [1,1;2,1;2,3;1,3;1,1]
+[mask=091 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=1,1,2,3 paths=1 [1,1;2,1;2,3;1,3;1,1]
+[mask=091 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,3;1,3;1,0;0,0]
+[mask=092 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,0,2,3 paths=1 [1,0;2,0;2,3;1,3;1,0]
+[mask=092 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,2,3 paths=1 [1,0;2,0;2,3;1,3;1,0]
+[mask=093 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,3;1,3;1,1;0,1;0,0]
+[mask=093 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,3;1,3;1,1;0,1;0,0]
+[mask=094 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=1,1,2,3 paths=1 [1,1;2,1;2,3;1,3;1,1]
+[mask=094 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=095 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=2 rect=1,1,2,3 paths=1 [1,1;2,1;2,3;1,3;1,1]
+[mask=095 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 panic
+[mask=096 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,3;1,3;1,0]
+[mask=096 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,3;1,3;1,0]
+[mask=097 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,3;1,3;1,1;0,1;0,0]
+[mask=097 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,3;1,3;1,1;0,1;0,0]
+[mask=098 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,1,2,3 paths=1 [0,1;2,1;2,3;1,3;1,2;0,2;0,1]
+[mask=098 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,2,3 paths=1 [0,1;2,1;2,3;1,3;1,2;0,2;0,1]
+[mask=099 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,3;1,3;1,2;0,2;0,0]
+[mask=099 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,3;1,3;1,2;0,2;0,0]
+[mask=09a diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [1,0;2,0;2,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=09a diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [1,0;2,0;2,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=09b diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,3;1,3;1,2;0,2;0,0]
+[mask=09b diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,3;1,3;1,2;0,2;0,0]
+[mask=09c diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;2,1;2,3;1,3;1,2;0,2;0,1]
+[mask=09c diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=09d diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,3;1,3;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=09d diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=09e diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=09e diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=09f diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,3;1,3;1,2;0,2;0,0]
+[mask=09f diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,3;1,3;1,2;0,2;0,0]
+[mask=0a0 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a0 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,1,3,3 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=0a1 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a1 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=1,1,3,3 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=0a2 diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a2 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,0;1,0]
+[mask=0a3 diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a3 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,0;0,0]
+[mask=0a4 diagonal=4] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a4 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=0a5 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a5 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=0a6 diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a6 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+[mask=0a7 diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;0,1;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a7 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,1;0,1;0,0]
+[mask=0a8 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a8 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,3,3 panic
+[mask=0a9 diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0a9 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 panic
+[mask=0aa diagonal=4] clusters=4
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=3 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0aa diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=2 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0ab diagonal=4] clusters=3
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0ab diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=2 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0ac diagonal=4] clusters=3
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0ac diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=0ad diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0ad diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=0ae diagonal=4] clusters=3
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0ae diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=2 [1,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0af diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=1,2,2,3 paths=1 [1,2;2,2;2,3;1,3;1,2]
+[mask=0af diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=2 [0,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0b0 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,1,3,3 paths=1 [1,1;3,1;3,2;2,2;2,3;1,3;1,1]
+[mask=0b0 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,1,3,3 paths=1 [1,1;3,1;3,2;2,2;2,3;1,3;1,1]
+[mask=0b1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [1,1;3,1;3,2;2,2;2,3;1,3;1,1]
+[mask=0b1 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;2,2;2,3;1,3;1,0;0,0]
+[mask=0b2 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,0]
+[mask=0b2 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,0]
+[mask=0b3 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,1;0,1;0,0]
+[mask=0b3 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,1;0,1;0,0]
+[mask=0b4 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;1,3;1,1;2,1;2,0]
+[mask=0b4 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;1,3;1,1;2,1;2,0]
+[mask=0b5 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;1,3;1,1;2,1;2,0]
+[mask=0b5 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;2,2;2,3;1,3;1,0;0,0]
+[mask=0b6 diagonal=4] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,3;1,3;1,0]
+[mask=0b6 diagonal=8] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,3;1,3;1,0]
+[mask=0b7 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,3;1,3;1,1;0,1;0,0]
+[mask=0b7 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,3;1,3;1,1;0,1;0,0]
+[mask=0b8 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,1]
+[mask=0b8 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,1]
+[mask=0b9 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,0]
+[mask=0b9 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,0]
+[mask=0ba diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=0ba diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=0bb diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,0]
+[mask=0bb diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;1,3;1,2;0,2;0,0]
+[mask=0bc diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,1;2,1;2,0]
+[mask=0bc diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,1;2,1;2,0]
+[mask=0bd diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,0]
+[mask=0bd diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,0]
+[mask=0be diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=0be diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=0bf diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,0]
+[mask=0bf diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,3;1,3;1,2;0,2;0,0]
+[mask=0c0 diagonal=4] clusters=1
+cluster=0 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c0 diagonal=8] clusters=1
+cluster=0 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c1 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c2 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c2 diagonal=8] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c3 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c3 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c4 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c4 diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c5 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c5 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c6 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c6 diagonal=8] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c7 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c7 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0c8 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+[mask=0c8 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+[mask=0c9 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,2;2,2;2,3;0,3;0,0]
+[mask=0c9 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,2;2,2;2,3;0,3;0,0]
+[mask=0ca diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+[mask=0ca diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [1,0;2,0;2,1;1,1;1,0]
+[mask=0cb diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,2;2,2;2,3;0,3;0,0]
+[mask=0cb diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,2;2,2;2,3;0,3;0,0]
+[mask=0cc diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+[mask=0cc diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+[mask=0cd diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,2;2,2;2,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=0cd diagonal=8] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,2;2,2;2,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=0ce diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+[mask=0ce diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;1,1;1,0]
+[mask=0cf diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,2;2,2;2,3;0,3;0,0]
+[mask=0cf diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,2;2,2;2,3;0,3;0,0]
+[mask=0d0 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,1,2,3 paths=1 [1,1;2,1;2,3;0,3;0,2;1,2;1,1]
+[mask=0d0 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,2,3 paths=1 [1,1;2,1;2,3;0,3;0,2;1,2;1,1]
+[mask=0d1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [1,1;2,1;2,3;0,3;0,2;1,2;1,1]
+[mask=0d1 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,3;0,3;0,2;1,2;1,0;0,0]
+[mask=0d2 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [1,0;2,0;2,3;0,3;0,2;1,2;1,0]
+[mask=0d2 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,2,3 paths=1 [1,0;2,0;2,3;0,3;0,2;1,2;1,0]
+[mask=0d3 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=0d3 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=0d4 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [1,1;2,1;2,3;0,3;0,2;1,2;1,1]
+[mask=0d4 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=0d5 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=3 rect=0,1,2,3 paths=1 [1,1;2,1;2,3;0,3;0,2;1,2;1,1]
+[mask=0d5 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=0d6 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,3;0,3;0,2;1,2;1,0]
+[mask=0d6 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,3;0,3;0,2;1,2;1,0]
+[mask=0d7 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=0d7 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=0d8 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,2,3 paths=1 [0,1;2,1;2,3;0,3;0,1]
+[mask=0d8 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,2,3 paths=1 [0,1;2,1;2,3;0,3;0,1]
+[mask=0d9 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,3;0,3;0,0]
+[mask=0d9 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,3;0,3;0,0]
+[mask=0da diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [1,0;2,0;2,3;0,3;0,1;1,1;1,0]
+[mask=0da diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,2,3 paths=1 [1,0;2,0;2,3;0,3;0,1;1,1;1,0]
+[mask=0db diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,2,3 paths=1 [0,0;2,0;2,3;0,3;0,0]
+[mask=0db diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,2,3 paths=1 [0,0;2,0;2,3;0,3;0,0]
+[mask=0dc diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=4 rect=0,1,2,3 paths=1 [0,1;2,1;2,3;0,3;0,1]
+[mask=0dc diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=0dd diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=0dd diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 panic
+[mask=0de diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,3;0,3;0,1;1,1;1,0]
+[mask=0de diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,3;0,3;0,1;1,1;1,0]
+[mask=0df diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,3;0,3;0,0]
+[mask=0df diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,3;0,3;0,0]
+[mask=0e0 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0e0 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,3,3 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=0e1 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0e1 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=0,1,3,3 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=0e2 diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0e2 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,0;1,0]
+[mask=0e3 diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+cluster=2 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0e3 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,0;0,0]
+[mask=0e4 diagonal=4] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0e4 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=0e5 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=2 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0e5 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=0e6 diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0e6 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+[mask=0e7 diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,2;2,2;2,1;0,1;0,0]
+cluster=1 size=2 rect=0,2,2,3 paths=1 [0,2;2,2;2,3;0,3;0,2]
+[mask=0e7 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,1;0,1;0,0]
+[mask=0e8 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=0e8 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 panic
+[mask=0e9 diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,2;2,2;2,3;0,3;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=0e9 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=0ea diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+cluster=2 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=0ea diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=2 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0eb diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,2;2,2;2,3;0,3;0,0]
+cluster=1 size=1 rect=2,1,3,2 paths=1 [2,1;3,1;3,2;2,2;2,1]
+[mask=0eb diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=2 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0ec diagonal=4] clusters=2
+cluster=0 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+[mask=0ec diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=0ed diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,2;2,2;2,3;0,3;0,0]
+cluster=1 size=2 rect=2,0,3,2 paths=1 [2,0;3,0;3,2;2,2;2,0]
+[mask=0ed diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 panic
+[mask=0ee diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,2;2,2;2,1;1,1;1,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;1,1;1,2;2,2;2,3;0,3;0,1]
+[mask=0ee diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=2 [1,0;3,0;3,2;2,2;2,3;0,3;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0ef diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=2 [0,0;3,0;3,2;2,2;2,3;0,3;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0ef diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=2 [0,0;3,0;3,2;2,2;2,3;0,3;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=0f0 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [1,1;3,1;3,2;2,2;2,3;0,3;0,2;1,2;1,1]
+[mask=0f0 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [1,1;3,1;3,2;2,2;2,3;0,3;0,2;1,2;1,1]
+[mask=0f1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [1,1;3,1;3,2;2,2;2,3;0,3;0,2;1,2;1,1]
+[mask=0f1 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;2,2;2,3;0,3;0,2;1,2;1,0;0,0]
+[mask=0f2 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,2;1,2;1,0]
+[mask=0f2 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,2;1,2;1,0]
+[mask=0f3 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=0f3 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=0f4 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;0,3;0,2;1,2;1,1;2,1;2,0]
+[mask=0f4 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;0,3;0,2;1,2;1,1;2,1;2,0]
+[mask=0f5 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;0,3;0,2;1,2;1,1;2,1;2,0]
+[mask=0f5 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;2,2;2,3;0,3;0,2;1,2;1,0;0,0]
+[mask=0f6 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,3;0,3;0,2;1,2;1,0]
+[mask=0f6 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,3;0,3;0,2;1,2;1,0]
+[mask=0f7 diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=0f7 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=0f8 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;3,1;3,2;2,2;2,3;0,3;0,1]
+[mask=0f8 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;3,1;3,2;2,2;2,3;0,3;0,1]
+[mask=0f9 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;2,2;2,3;0,3;0,0]
+[mask=0f9 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,2;2,2;2,3;0,3;0,0]
+[mask=0fa diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,1;1,1;1,0]
+[mask=0fa diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,1;1,1;1,0]
+[mask=0fb diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,0]
+[mask=0fb diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,2;2,2;2,3;0,3;0,0]
+[mask=0fc diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;0,3;0,1;2,1;2,0]
+[mask=0fc diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,2;2,2;2,3;0,3;0,1;2,1;2,0]
+[mask=0fd diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;2,2;2,3;0,3;0,0]
+[mask=0fd diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,2;2,2;2,3;0,3;0,0]
+[mask=0fe diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,3;0,3;0,1;1,1;1,0]
+[mask=0fe diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,2;2,2;2,3;0,3;0,1;1,1;1,0]
+[mask=0ff diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,3;0,3;0,0]
+[mask=0ff diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,2;2,2;2,3;0,3;0,0]
+[mask=100 diagonal=4] clusters=1
+cluster=0 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=100 diagonal=8] clusters=1
+cluster=0 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=101 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=101 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=102 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=102 diagonal=8] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=103 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=103 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=104 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=104 diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=105 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=105 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=106 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=106 diagonal=8] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=107 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=107 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=108 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=108 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=109 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=109 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10a diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10a diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,2,2 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10b diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10b diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10c diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10c diagonal=8] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10d diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10d diagonal=8] clusters=3
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10e diagonal=4] clusters=3
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10e diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,3,2 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10f diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=10f diagonal=8] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;1,1;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=110 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=110 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;2,3;2,1;1,1]
+[mask=111 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=111 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;2,3;2,1;1,1;1,0;0,0]
+[mask=112 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,2,2 paths=1 [1,0;2,0;2,2;1,2;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=112 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;2,3;2,0;1,0]
+[mask=113 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=113 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;2,3;2,0;0,0]
+[mask=114 diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=114 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=115 diagonal=4] clusters=4
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=3 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=115 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 panic
+[mask=116 diagonal=4] clusters=2
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=116 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;2,3;2,1;3,1;3,0;1,0]
+[mask=117 diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=117 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;2,3;2,1;3,1;3,0;0,0]
+[mask=118 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,1,2,2 paths=1 [0,1;2,1;2,2;0,2;0,1]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=118 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,3,3 paths=1 [0,1;2,1;2,2;3,2;3,3;2,3;2,1;0,1]
+[mask=119 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;1,0;1,1;2,1;2,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=119 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;2,3;2,1;1,1;1,0;0,0]
+[mask=11a diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [1,0;2,0;2,2;0,2;0,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=11a diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;2,3;2,0;1,0]
+[mask=11b diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,2 paths=1 [0,0;2,0;2,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=11b diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;2,3;2,0;0,0]
+[mask=11c diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,1,2,2 paths=1 [0,1;2,1;2,2;0,2;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=11c diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=11d diagonal=4] clusters=3
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;1,0;1,1;2,1;2,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=11d diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=11e diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [1,0;3,0;3,1;2,1;2,2;0,2;0,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=11e diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;2,3;2,1;3,1;3,0;1,0]
+[mask=11f diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;2,1;2,2;0,2;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=11f diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;2,3;2,1;3,1;3,0;0,0]
+[mask=120 diagonal=4] clusters=1
+cluster=0 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=120 diagonal=8] clusters=1
+cluster=0 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=121 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=121 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=122 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=122 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,0;1,0]
+[mask=123 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=123 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,0;0,0]
+[mask=124 diagonal=4] clusters=1
+cluster=0 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+[mask=124 diagonal=8] clusters=1
+cluster=0 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+[mask=125 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+[mask=125 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+[mask=126 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,1;1,1;1,0]
+[mask=126 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,1;1,1;1,0]
+[mask=127 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,1;0,1;0,0]
+[mask=127 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,1;0,1;0,0]
+[mask=128 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=128 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=129 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=129 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=12a diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=12a diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,0;1,0]
+[mask=12b diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=12b diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,0;0,0]
+[mask=12c diagonal=4] clusters=2
+cluster=0 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=12c diagonal=8] clusters=2
+cluster=0 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=12d diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+[mask=12d diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+[mask=12e diagonal=4] clusters=2
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=12e diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,1;1,1;1,0]
+[mask=12f diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,1;1,1;1,2;0,2;0,0]
+[mask=12f diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,1;1,1;1,2;0,2;0,0]
+[mask=130 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,1,3,3 paths=1 [1,1;3,1;3,3;2,3;2,2;1,2;1,1]
+[mask=130 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,1,3,3 paths=1 [1,1;3,1;3,3;2,3;2,2;1,2;1,1]
+[mask=131 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [1,1;3,1;3,3;2,3;2,2;1,2;1,1]
+[mask=131 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;2,3;2,2;1,2;1,0;0,0]
+[mask=132 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,0]
+[mask=132 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,0]
+[mask=133 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,1;0,1;0,0]
+[mask=133 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,1;0,1;0,0]
+[mask=134 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;1,2;1,1;2,1;2,0]
+[mask=134 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;1,2;1,1;2,1;2,0]
+[mask=135 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;1,2;1,1;2,1;2,0]
+[mask=135 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;2,3;2,2;1,2;1,0;0,0]
+[mask=136 diagonal=4] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,2;1,2;1,0]
+[mask=136 diagonal=8] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,2;1,2;1,0]
+[mask=137 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,2;1,2;1,1;0,1;0,0]
+[mask=137 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,2;1,2;1,1;0,1;0,0]
+[mask=138 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;3,1;3,3;2,3;2,2;0,2;0,1]
+[mask=138 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;3,1;3,3;2,3;2,2;0,2;0,1]
+[mask=139 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;2,3;2,2;0,2;0,0]
+[mask=139 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;2,3;2,2;0,2;0,0]
+[mask=13a diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,2;0,2;0,1;1,1;1,0]
+[mask=13a diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,2;0,2;0,1;1,1;1,0]
+[mask=13b diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,2;0,2;0,0]
+[mask=13b diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,2;0,2;0,0]
+[mask=13c diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;0,2;0,1;2,1;2,0]
+[mask=13c diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;0,2;0,1;2,1;2,0]
+[mask=13d diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;2,3;2,2;0,2;0,0]
+[mask=13d diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;2,3;2,2;0,2;0,0]
+[mask=13e diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,2;0,2;0,1;1,1;1,0]
+[mask=13e diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,2;0,2;0,1;1,1;1,0]
+[mask=13f diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,2;0,2;0,0]
+[mask=13f diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,2;0,2;0,0]
+[mask=140 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=140 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=141 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=141 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=142 diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=142 diagonal=8] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=143 diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=143 diagonal=8] clusters=3
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=144 diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=144 diagonal=8] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=145 diagonal=4] clusters=4
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=3 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=145 diagonal=8] clusters=4
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=3 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=146 diagonal=4] clusters=3
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=146 diagonal=8] clusters=3
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=147 diagonal=4] clusters=3
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=147 diagonal=8] clusters=3
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=148 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=148 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=149 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=149 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14a diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14a diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,2,3 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14b diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14b diagonal=8] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14c diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14c diagonal=8] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14d diagonal=4] clusters=3
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14d diagonal=8] clusters=3
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14e diagonal=4] clusters=3
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14e diagonal=8] clusters=2
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14f diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=14f diagonal=8] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=150 diagonal=4] clusters=3
+cluster=0 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=150 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;2,3;2,1;1,1]
+[mask=151 diagonal=4] clusters=4
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=3 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=151 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;2,3;2,1;1,1;1,0;0,0]
+[mask=152 diagonal=4] clusters=3
+cluster=0 size=2 rect=1,0,2,2 paths=1 [1,0;2,0;2,2;1,2;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=152 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;2,3;2,0;1,0]
+[mask=153 diagonal=4] clusters=3
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=153 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;2,3;2,0;0,0]
+[mask=154 diagonal=4] clusters=4
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=3 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=154 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=155 diagonal=4] clusters=5
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=1,1,2,2 paths=1 [1,1;2,1;2,2;1,2;1,1]
+cluster=3 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=4 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=155 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=156 diagonal=4] clusters=3
+cluster=0 size=3 rect=1,0,3,2 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=156 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;2,3;2,1;3,1;3,0;1,0]
+[mask=157 diagonal=4] clusters=3
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=157 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;2,3;2,1;3,1;3,0;0,0]
+[mask=158 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,1,2,3 paths=1 [0,1;2,1;2,2;1,2;1,3;0,3;0,1]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=158 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;2,1;2,2;3,2;3,3;2,3;2,1;0,1]
+[mask=159 diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,2;1,2;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=159 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;2,3;2,1;1,1;1,0;0,0]
+[mask=15a diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [1,0;2,0;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=15a diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;2,3;2,0;1,0]
+[mask=15b diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,2,3 paths=1 [0,0;2,0;2,2;1,2;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=15b diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;2,3;2,0;0,0]
+[mask=15c diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,1,2,3 paths=1 [0,1;2,1;2,2;1,2;1,3;0,3;0,1]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=15c diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=15d diagonal=4] clusters=3
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;1,0;1,1;2,1;2,2;1,2;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=15d diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 panic
+[mask=15e diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=15e diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;2,3;2,1;3,1;3,0;1,0]
+[mask=15f diagonal=4] clusters=2
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;1,2;1,3;0,3;0,0]
+cluster=1 size=1 rect=2,2,3,3 paths=1 [2,2;3,2;3,3;2,3;2,2]
+[mask=15f diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;2,3;2,1;3,1;3,0;0,0]
+[mask=160 diagonal=4] clusters=2
+cluster=0 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=160 diagonal=8] clusters=2
+cluster=0 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=161 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=161 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=162 diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=162 diagonal=8] clusters=2
+cluster=0 size=3 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,0;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=163 diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=163 diagonal=8] clusters=2
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,0;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=164 diagonal=4] clusters=2
+cluster=0 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=164 diagonal=8] clusters=2
+cluster=0 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=165 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=165 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=166 diagonal=4] clusters=2
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=166 diagonal=8] clusters=2
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=167 diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=167 diagonal=8] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=168 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=168 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=169 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=169 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=16a diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+cluster=2 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=16a diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,0;1,0]
+[mask=16b diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,2,3 paths=1 [0,0;2,0;2,1;1,1;1,3;0,3;0,0]
+cluster=1 size=2 rect=2,1,3,3 paths=1 [2,1;3,1;3,3;2,3;2,1]
+[mask=16b diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,0;0,0]
+[mask=16c diagonal=4] clusters=2
+cluster=0 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=16c diagonal=8] clusters=2
+cluster=0 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=16d diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+[mask=16d diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,1,3 paths=1 [0,0;1,0;1,3;0,3;0,0]
+cluster=1 size=3 rect=2,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,0]
+[mask=16e diagonal=4] clusters=2
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,1;1,1;1,0]
+cluster=1 size=2 rect=0,1,1,3 paths=1 [0,1;1,1;1,3;0,3;0,1]
+[mask=16e diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,1;1,1;1,0]
+[mask=16f diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,1;1,1;1,3;0,3;0,0]
+[mask=16f diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,1;1,1;1,3;0,3;0,0]
+[mask=170 diagonal=4] clusters=2
+cluster=0 size=3 rect=1,1,3,3 paths=1 [1,1;3,1;3,3;2,3;2,2;1,2;1,1]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=170 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [1,1;3,1;3,3;2,3;2,2;1,2;1,1]
+[mask=171 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [1,1;3,1;3,3;2,3;2,2;1,2;1,1]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=171 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;2,3;2,2;1,2;1,0;0,0]
+[mask=172 diagonal=4] clusters=2
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=172 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,0]
+[mask=173 diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=173 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,1;0,1;0,0]
+[mask=174 diagonal=4] clusters=2
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;1,2;1,1;2,1;2,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=174 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;1,2;1,1;2,1;2,0]
+[mask=175 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;1,2;1,1;2,1;2,0]
+cluster=2 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=175 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;2,3;2,2;1,2;1,0;0,0]
+[mask=176 diagonal=4] clusters=2
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,2;1,2;1,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=176 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,2;1,2;1,0]
+[mask=177 diagonal=4] clusters=2
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,2;1,2;1,1;0,1;0,0]
+cluster=1 size=1 rect=0,2,1,3 paths=1 [0,2;1,2;1,3;0,3;0,2]
+[mask=177 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,2;1,2;1,1;0,1;0,0]
+[mask=178 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;3,1;3,3;2,3;2,2;1,2;1,3;0,3;0,1]
+[mask=178 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;3,1;3,3;2,3;2,2;1,2;1,3;0,3;0,1]
+[mask=179 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;2,3;2,2;1,2;1,3;0,3;0,0]
+[mask=179 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;2,3;2,2;1,2;1,3;0,3;0,0]
+[mask=17a diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=17a diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=17b diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,3;0,3;0,0]
+[mask=17b diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;2,3;2,2;1,2;1,3;0,3;0,0]
+[mask=17c diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;1,2;1,3;0,3;0,1;2,1;2,0]
+[mask=17c diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;2,3;2,2;1,2;1,3;0,3;0,1;2,1;2,0]
+[mask=17d diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;2,3;2,2;1,2;1,3;0,3;0,0]
+[mask=17d diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;2,3;2,2;1,2;1,3;0,3;0,0]
+[mask=17e diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=17e diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;2,3;2,2;1,2;1,3;0,3;0,1;1,1;1,0]
+[mask=17f diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,2;1,2;1,3;0,3;0,0]
+[mask=17f diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;2,3;2,2;1,2;1,3;0,3;0,0]
+[mask=180 diagonal=4] clusters=1
+cluster=0 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=180 diagonal=8] clusters=1
+cluster=0 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=181 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=181 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=182 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=182 diagonal=8] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=183 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=183 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=184 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=184 diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=185 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=185 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=186 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=186 diagonal=8] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=187 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=187 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=188 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=188 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;3,2;3,3;1,3;1,1;0,1]
+[mask=189 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=189 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;3,2;3,3;1,3;1,0;0,0]
+[mask=18a diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=18a diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;1,1;1,0]
+[mask=18b diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=18b diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;1,1;1,2;3,2;3,3;1,3;1,1;2,1;2,0;0,0]
+[mask=18c diagonal=4] clusters=3
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=18c diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;3,2;3,3;1,3;1,1;0,1]
+[mask=18d diagonal=4] clusters=3
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=18d diagonal=8] clusters=2
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;3,2;3,3;1,3;1,0;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=18e diagonal=4] clusters=3
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=18e diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;1,1;1,0]
+[mask=18f diagonal=4] clusters=2
+cluster=0 size=4 rect=0,0,3,2 paths=1 [0,0;3,0;3,1;1,1;1,2;0,2;0,0]
+cluster=1 size=2 rect=1,2,3,3 paths=1 [1,2;3,2;3,3;1,3;1,2]
+[mask=18f diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,2;3,2;3,3;1,3;1,1;3,1;3,0;0,0]
+[mask=190 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;1,3;1,1]
+[mask=190 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;1,3;1,1]
+[mask=191 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;1,3;1,1]
+[mask=191 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;1,3;1,0;0,0]
+[mask=192 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;1,3;1,0]
+[mask=192 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;1,3;1,0]
+[mask=193 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;1,3;1,1;0,1;0,0]
+[mask=193 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;1,3;1,1;0,1;0,0]
+[mask=194 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;1,3;1,1]
+[mask=194 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=195 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=3 rect=1,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;1,3;1,1]
+[mask=195 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=196 diagonal=4] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;1,3;1,0]
+[mask=196 diagonal=8] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;1,3;1,0]
+[mask=197 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;1,3;1,1;0,1;0,0]
+[mask=197 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;1,3;1,1;0,1;0,0]
+[mask=198 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,1]
+[mask=198 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,1]
+[mask=199 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,0]
+[mask=199 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,0]
+[mask=19a diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=19a diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=19b diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;1,3;1,2;0,2;0,0]
+[mask=19b diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;1,3;1,2;0,2;0,0]
+[mask=19c diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [0,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,1]
+[mask=19c diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=19d diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=19d diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 panic
+[mask=19e diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=19e diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=19f diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,0]
+[mask=19f diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;1,3;1,2;0,2;0,0]
+[mask=1a0 diagonal=4] clusters=1
+cluster=0 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1a0 diagonal=8] clusters=1
+cluster=0 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1a1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1a1 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1a2 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1a2 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;1,3;1,2;2,2;2,0;1,0]
+[mask=1a3 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1a3 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;1,3;1,2;2,2;2,0;0,0]
+[mask=1a4 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,2;2,2;2,0]
+[mask=1a4 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,2;2,2;2,0]
+[mask=1a5 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,2;2,2;2,0]
+[mask=1a5 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,2;2,2;2,0]
+[mask=1a6 diagonal=4] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;1,3;1,2;2,2;2,1;1,1;1,0]
+[mask=1a6 diagonal=8] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;1,3;1,2;2,2;2,1;1,1;1,0]
+[mask=1a7 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;1,3;1,2;2,2;2,1;0,1;0,0]
+[mask=1a7 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;1,3;1,2;2,2;2,1;0,1;0,0]
+[mask=1a8 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1a8 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;2,2;2,1;3,1;3,3;1,3;1,1;0,1]
+[mask=1a9 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1a9 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;2,2;2,1;3,1;3,3;1,3;1,0;0,0]
+[mask=1aa diagonal=4] clusters=3
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+cluster=2 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1aa diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=2 [1,0;2,0;2,1;3,1;3,3;1,3;1,2;0,2;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1ab diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,2,2 paths=1 [0,0;2,0;2,1;1,1;1,2;0,2;0,0]
+cluster=1 size=3 rect=1,1,3,3 paths=1 [2,1;3,1;3,3;1,3;1,2;2,2;2,1]
+[mask=1ab diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=2 [0,0;2,0;2,1;3,1;3,3;1,3;1,2;0,2;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1ac diagonal=4] clusters=2
+cluster=0 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,2;2,2;2,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=1ac diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 panic
+[mask=1ad diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,1,2 paths=1 [0,0;1,0;1,2;0,2;0,0]
+cluster=1 size=4 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,2;2,2;2,0]
+[mask=1ad diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;2,2;2,0;3,0;3,3;1,3;1,0;0,0]
+[mask=1ae diagonal=4] clusters=2
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;1,3;1,2;2,2;2,1;1,1;1,0]
+cluster=1 size=1 rect=0,1,1,2 paths=1 [0,1;1,1;1,2;0,2;0,1]
+[mask=1ae diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=2 [1,0;3,0;3,3;1,3;1,2;0,2;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1af diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=2 [0,0;3,0;3,3;1,3;1,2;0,2;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1af diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=2 [0,0;3,0;3,3;1,3;1,2;0,2;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1b0 diagonal=4] clusters=1
+cluster=0 size=4 rect=1,1,3,3 paths=1 [1,1;3,1;3,3;1,3;1,1]
+[mask=1b0 diagonal=8] clusters=1
+cluster=0 size=4 rect=1,1,3,3 paths=1 [1,1;3,1;3,3;1,3;1,1]
+[mask=1b1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=1,1,3,3 paths=1 [1,1;3,1;3,3;1,3;1,1]
+[mask=1b1 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;1,3;1,0;0,0]
+[mask=1b2 diagonal=4] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;1,3;1,0]
+[mask=1b2 diagonal=8] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;1,3;1,0]
+[mask=1b3 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;1,3;1,1;0,1;0,0]
+[mask=1b3 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;1,3;1,1;0,1;0,0]
+[mask=1b4 diagonal=4] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,1;2,1;2,0]
+[mask=1b4 diagonal=8] clusters=1
+cluster=0 size=5 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,1;2,1;2,0]
+[mask=1b5 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=5 rect=1,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,1;2,1;2,0]
+[mask=1b5 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;1,3;1,0;0,0]
+[mask=1b6 diagonal=4] clusters=1
+cluster=0 size=6 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;1,3;1,0]
+[mask=1b6 diagonal=8] clusters=1
+cluster=0 size=6 rect=1,0,3,3 paths=1 [1,0;3,0;3,3;1,3;1,0]
+[mask=1b7 diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;1,3;1,1;0,1;0,0]
+[mask=1b7 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;1,3;1,1;0,1;0,0]
+[mask=1b8 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;3,1;3,3;1,3;1,2;0,2;0,1]
+[mask=1b8 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;3,1;3,3;1,3;1,2;0,2;0,1]
+[mask=1b9 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;1,3;1,2;0,2;0,0]
+[mask=1b9 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;1,3;1,2;0,2;0,0]
+[mask=1ba diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=1ba diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=1bb diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;1,3;1,2;0,2;0,0]
+[mask=1bb diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;1,3;1,2;0,2;0,0]
+[mask=1bc diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,2;0,2;0,1;2,1;2,0]
+[mask=1bc diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;1,3;1,2;0,2;0,1;2,1;2,0]
+[mask=1bd diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;1,3;1,2;0,2;0,0]
+[mask=1bd diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;1,3;1,2;0,2;0,0]
+[mask=1be diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=1be diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;1,3;1,2;0,2;0,1;1,1;1,0]
+[mask=1bf diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;1,3;1,2;0,2;0,0]
+[mask=1bf diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;1,3;1,2;0,2;0,0]
+[mask=1c0 diagonal=4] clusters=1
+cluster=0 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c0 diagonal=8] clusters=1
+cluster=0 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c1 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c2 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c2 diagonal=8] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c3 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c3 diagonal=8] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c4 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c4 diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c5 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c5 diagonal=8] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c6 diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c6 diagonal=8] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c7 diagonal=4] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c7 diagonal=8] clusters=2
+cluster=0 size=3 rect=0,0,3,1 paths=1 [0,0;3,0;3,1;0,1;0,0]
+cluster=1 size=3 rect=0,2,3,3 paths=1 [0,2;3,2;3,3;0,3;0,2]
+[mask=1c8 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;3,2;3,3;0,3;0,1]
+[mask=1c8 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;3,2;3,3;0,3;0,1]
+[mask=1c9 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;3,2;3,3;0,3;0,0]
+[mask=1c9 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;3,2;3,3;0,3;0,0]
+[mask=1ca diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;3,2;3,3;0,3;0,1]
+[mask=1ca diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;1,1;1,0]
+[mask=1cb diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;1,1;1,2;3,2;3,3;0,3;0,0]
+[mask=1cb diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;1,1;1,2;3,2;3,3;0,3;0,0]
+[mask=1cc diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;3,2;3,3;0,3;0,1]
+[mask=1cc diagonal=8] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;3,2;3,3;0,3;0,1]
+[mask=1cd diagonal=4] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;3,2;3,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=1cd diagonal=8] clusters=2
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;3,2;3,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=1ce diagonal=4] clusters=2
+cluster=0 size=2 rect=1,0,3,1 paths=1 [1,0;3,0;3,1;1,1;1,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;3,2;3,3;0,3;0,1]
+[mask=1ce diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;1,1;1,0]
+[mask=1cf diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,2;3,2;3,3;0,3;0,0]
+[mask=1cf diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;1,1;1,2;3,2;3,3;0,3;0,0]
+[mask=1d0 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,1]
+[mask=1d0 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,1]
+[mask=1d1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,1]
+[mask=1d1 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,0;0,0]
+[mask=1d2 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;0,3;0,2;1,2;1,0]
+[mask=1d2 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;0,3;0,2;1,2;1,0]
+[mask=1d3 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=1d3 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=1d4 diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,1]
+[mask=1d4 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=1d5 diagonal=4] clusters=3
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=2 size=4 rect=0,1,3,3 paths=1 [1,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,1]
+[mask=1d5 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 panic
+[mask=1d6 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,0]
+[mask=1d6 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,0]
+[mask=1d7 diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=1d7 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=1d8 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;2,1;2,2;3,2;3,3;0,3;0,1]
+[mask=1d8 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;2,1;2,2;3,2;3,3;0,3;0,1]
+[mask=1d9 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;0,3;0,0]
+[mask=1d9 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;0,3;0,0]
+[mask=1da diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;0,3;0,1;1,1;1,0]
+[mask=1da diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,2;3,2;3,3;0,3;0,1;1,1;1,0]
+[mask=1db diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;0,3;0,0]
+[mask=1db diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,2;3,2;3,3;0,3;0,0]
+[mask=1dc diagonal=4] clusters=2
+cluster=0 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+cluster=1 size=5 rect=0,1,3,3 paths=1 [0,1;2,1;2,2;3,2;3,3;0,3;0,1]
+[mask=1dc diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=1dd diagonal=4] clusters=2
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,2;3,2;3,3;0,3;0,0]
+cluster=1 size=1 rect=2,0,3,1 paths=1 [2,0;3,0;3,1;2,1;2,0]
+[mask=1dd diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 panic
+[mask=1de diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;0,3;0,1;1,1;1,0]
+[mask=1de diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,1;2,1;2,2;3,2;3,3;0,3;0,1;1,1;1,0]
+[mask=1df diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;0,3;0,0]
+[mask=1df diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,1;2,1;2,2;3,2;3,3;0,3;0,0]
+[mask=1e0 diagonal=4] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [2,1;3,1;3,3;0,3;0,2;2,2;2,1]
+[mask=1e0 diagonal=8] clusters=1
+cluster=0 size=4 rect=0,1,3,3 paths=1 [2,1;3,1;3,3;0,3;0,2;2,2;2,1]
+[mask=1e1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [2,1;3,1;3,3;0,3;0,2;2,2;2,1]
+[mask=1e1 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [2,1;3,1;3,3;0,3;0,2;2,2;2,1]
+[mask=1e2 diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [2,1;3,1;3,3;0,3;0,2;2,2;2,1]
+[mask=1e2 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;0,3;0,2;2,2;2,0;1,0]
+[mask=1e3 diagonal=4] clusters=2
+cluster=0 size=2 rect=0,0,2,1 paths=1 [0,0;2,0;2,1;0,1;0,0]
+cluster=1 size=4 rect=0,1,3,3 paths=1 [2,1;3,1;3,3;0,3;0,2;2,2;2,1]
+[mask=1e3 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;0,3;0,2;2,2;2,0;0,0]
+[mask=1e4 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,2;2,2;2,0]
+[mask=1e4 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,2;2,2;2,0]
+[mask=1e5 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,2;2,2;2,0]
+[mask=1e5 diagonal=8] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=5 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,2;2,2;2,0]
+[mask=1e6 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;0,3;0,2;2,2;2,1;1,1;1,0]
+[mask=1e6 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;0,3;0,2;2,2;2,1;1,1;1,0]
+[mask=1e7 diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;0,3;0,2;2,2;2,1;0,1;0,0]
+[mask=1e7 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;0,3;0,2;2,2;2,1;0,1;0,0]
+[mask=1e8 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;2,2;2,1;3,1;3,3;0,3;0,1]
+[mask=1e8 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;2,2;2,1;3,1;3,3;0,3;0,1]
+[mask=1e9 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;2,2;2,1;3,1;3,3;0,3;0,0]
+[mask=1e9 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;2,2;2,1;3,1;3,3;0,3;0,0]
+[mask=1ea diagonal=4] clusters=2
+cluster=0 size=1 rect=1,0,2,1 paths=1 [1,0;2,0;2,1;1,1;1,0]
+cluster=1 size=5 rect=0,1,3,3 paths=1 [0,1;1,1;1,2;2,2;2,1;3,1;3,3;0,3;0,1]
+[mask=1ea diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=2 [1,0;2,0;2,1;3,1;3,3;0,3;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1eb diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=2 [0,0;2,0;2,1;3,1;3,3;0,3;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1eb diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=2 [0,0;2,0;2,1;3,1;3,3;0,3;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1ec diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,1;1,1;1,2;2,2;2,0]
+[mask=1ec diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,1;1,1;1,2;2,2;2,0]
+[mask=1ed diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;2,2;2,0;3,0;3,3;0,3;0,0]
+[mask=1ed diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,2;2,2;2,0;3,0;3,3;0,3;0,0]
+[mask=1ee diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=2 [1,0;3,0;3,3;0,3;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1ee diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=2 [1,0;3,0;3,3;0,3;0,1;1,1;1,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1ef diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=2 [0,0;3,0;3,3;0,3;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1ef diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=2 [0,0;3,0;3,3;0,3;0,0] [1,1;1,2;2,2;2,1;1,1]
+[mask=1f0 diagonal=4] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [1,1;3,1;3,3;0,3;0,2;1,2;1,1]
+[mask=1f0 diagonal=8] clusters=1
+cluster=0 size=5 rect=0,1,3,3 paths=1 [1,1;3,1;3,3;0,3;0,2;1,2;1,1]
+[mask=1f1 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=5 rect=0,1,3,3 paths=1 [1,1;3,1;3,3;0,3;0,2;1,2;1,1]
+[mask=1f1 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;0,3;0,2;1,2;1,0;0,0]
+[mask=1f2 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;0,3;0,2;1,2;1,0]
+[mask=1f2 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;0,3;0,2;1,2;1,0]
+[mask=1f3 diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=1f3 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=1f4 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,2;1,2;1,1;2,1;2,0]
+[mask=1f4 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,2;1,2;1,1;2,1;2,0]
+[mask=1f5 diagonal=4] clusters=2
+cluster=0 size=1 rect=0,0,1,1 paths=1 [0,0;1,0;1,1;0,1;0,0]
+cluster=1 size=6 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,2;1,2;1,1;2,1;2,0]
+[mask=1f5 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;0,3;0,2;1,2;1,0;0,0]
+[mask=1f6 diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;0,3;0,2;1,2;1,0]
+[mask=1f6 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;0,3;0,2;1,2;1,0]
+[mask=1f7 diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=1f7 diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;0,3;0,2;1,2;1,1;0,1;0,0]
+[mask=1f8 diagonal=4] clusters=1
+cluster=0 size=6 rect=0,1,3,3 paths=1 [0,1;3,1;3,3;0,3;0,1]
+[mask=1f8 diagonal=8] clusters=1
+cluster=0 size=6 rect=0,1,3,3 paths=1 [0,1;3,1;3,3;0,3;0,1]
+[mask=1f9 diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;0,3;0,0]
+[mask=1f9 diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;3,1;3,3;0,3;0,0]
+[mask=1fa diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;0,3;0,1;1,1;1,0]
+[mask=1fa diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [1,0;2,0;2,1;3,1;3,3;0,3;0,1;1,1;1,0]
+[mask=1fb diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;0,3;0,0]
+[mask=1fb diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;2,0;2,1;3,1;3,3;0,3;0,0]
+[mask=1fc diagonal=4] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,1;2,1;2,0]
+[mask=1fc diagonal=8] clusters=1
+cluster=0 size=7 rect=0,0,3,3 paths=1 [2,0;3,0;3,3;0,3;0,1;2,1;2,0]
+[mask=1fd diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;0,3;0,0]
+[mask=1fd diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [0,0;1,0;1,1;2,1;2,0;3,0;3,3;0,3;0,0]
+[mask=1fe diagonal=4] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;0,3;0,1;1,1;1,0]
+[mask=1fe diagonal=8] clusters=1
+cluster=0 size=8 rect=0,0,3,3 paths=1 [1,0;3,0;3,3;0,3;0,1;1,1;1,0]
+[mask=1ff diagonal=4] clusters=1
+cluster=0 size=9 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;0,3;0,0]
+[mask=1ff diagonal=8] clusters=1
+cluster=0 size=9 rect=0,0,3,3 paths=1 [0,0;3,0;3,3;0,3;0,0]
