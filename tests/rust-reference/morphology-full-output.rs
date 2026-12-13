@@ -25,4 +25,18 @@ fn main() {
     for depth in [0usize, 1, 2, 3, 6, 23, i32::MAX as usize] {
         println!("depth={depth}\n{}", Shape::erode_interior(&image, depth));
     }
+
+    let structured = [
+        ("nested-ring", "*********\n*-------*\n*-*****-*\n*-*---*-*\n*-*---*-*\n*-*---*-*\n*-*****-*\n*-------*\n*********\n"),
+        ("checkerboard", "*-*-*-*-*\n-*-*-*-*-\n*-*-*-*-*\n-*-*-*-*-\n*-*-*-*-*\n-*-*-*-*-\n*-*-*-*-*\n-*-*-*-*-\n"),
+        ("narrow-bridges", "-----------\n---*****---\n---*---*---\n***********\n---*---*---\n---*****---\n-----------\n"),
+        ("edge-touching-stairs", "*****------\n-****------\n--***------\n---**-*****\n----*-*---*\n------*****\n-----------\n"),
+    ];
+    for (name, source) in structured {
+        let image = BinaryImage::from_string(source);
+        println!("structured={name}\n{image}");
+        for depth in [0usize, 1, 2, 4, i32::MAX as usize] {
+            println!("structured={name} depth={depth}\n{}", Shape::erode_interior(&image, depth));
+        }
+    }
 }

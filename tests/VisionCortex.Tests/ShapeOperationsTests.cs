@@ -147,6 +147,20 @@ public sealed class ShapeOperationsTests
         var lines = new List<string> { $"input\n{image}" };
         foreach (var depth in new[] { 0, 1, 2, 3, 6, 23, int.MaxValue })
             lines.Add($"depth={depth}\n{Shape.ErodeInterior(image, depth)}");
+        var structured = new (string Name, string Mask)[]
+        {
+            ("nested-ring", "*********\n*-------*\n*-*****-*\n*-*---*-*\n*-*---*-*\n*-*---*-*\n*-*****-*\n*-------*\n*********\n"),
+            ("checkerboard", "*-*-*-*-*\n-*-*-*-*-\n*-*-*-*-*\n-*-*-*-*-\n*-*-*-*-*\n-*-*-*-*-\n*-*-*-*-*\n-*-*-*-*-\n"),
+            ("narrow-bridges", "-----------\n---*****---\n---*---*---\n***********\n---*---*---\n---*****---\n-----------\n"),
+            ("edge-touching-stairs", "*****------\n-****------\n--***------\n---**-*****\n----*-*---*\n------*****\n-----------\n")
+        };
+        foreach (var (name, mask) in structured)
+        {
+            var structuredImage = BinaryImage.FromString(mask);
+            lines.Add($"structured={name}\n{structuredImage}");
+            foreach (var depth in new[] { 0, 1, 2, 4, int.MaxValue })
+                lines.Add($"structured={name} depth={depth}\n{Shape.ErodeInterior(structuredImage, depth)}");
+        }
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Shape", "morphology-full-output.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
