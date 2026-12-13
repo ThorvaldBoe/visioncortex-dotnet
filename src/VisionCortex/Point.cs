@@ -108,6 +108,8 @@ public readonly record struct PointF64(double X, double Y) : IPointType<PointF64
 /// <summary>Single precision point used by color image interpolation.</summary>
 public readonly record struct PointF32(float X, float Y)
 {
+    public bool Equals(PointF32 other) => X == other.X && Y == other.Y;
+    public override int GetHashCode() => HashCode.Combine(X, Y);
     public static PointF32 operator +(PointF32 a, PointF32 b) => new(a.X + b.X, a.Y + b.Y);
     public static PointF32 operator -(PointF32 a, PointF32 b) => new(a.X - b.X, a.Y - b.Y);
     public static PointF32 operator -(PointF32 p) => new(-p.X, -p.Y);

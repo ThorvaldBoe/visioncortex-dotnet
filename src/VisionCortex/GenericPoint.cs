@@ -6,6 +6,10 @@ namespace VisionCortex;
 /// <summary>Generic two-dimensional numeric point corresponding to Rust's <c>Point2&lt;T&gt;</c>.</summary>
 public readonly record struct Point2<T>(T X, T Y) : IToSvgString, IAdditionOperators<Point2<T>, Point2<T>, Point2<T>> where T : INumber<T>
 {
+    // Rust derives PartialEq for each coordinate; IEEE floating types therefore
+    // keep NaN unequal to itself instead of using Double.Equals semantics.
+    public bool Equals(Point2<T> other) => X == other.X && Y == other.Y;
+    public override int GetHashCode() => HashCode.Combine(X, Y);
     public static Point2<T> New(T x, T y) => new(x, y);
     public T Dot(Point2<T> other) => Add(Multiply(X, other.X), Multiply(Y, other.Y));
     public T LengthSquared => Dot(this);
@@ -85,6 +89,8 @@ public readonly record struct Point2<T>(T X, T Y) : IToSvgString, IAdditionOpera
 /// <summary>Generic polar coordinate counterpart to Rust's <c>Polar2&lt;T&gt;</c>.</summary>
 public readonly record struct Polar2<T>(T A, T R) where T : IFloatingPointIeee754<T>
 {
+    public bool Equals(Polar2<T> other) => A == other.A && R == other.R;
+    public override int GetHashCode() => HashCode.Combine(A, R);
     public Point2<T> ToPoint() => new(R * T.Cos(A), R * T.Sin(A));
 }
 

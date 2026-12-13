@@ -239,3 +239,8 @@ path = "color-sum-random.rs"
 name = "point-f64-equality"
 path = "point-f64-equality.rs"
 
+
+[[bin]]
+name = "floating-value-equality"
+path = "floating-value-equality.rs"
+

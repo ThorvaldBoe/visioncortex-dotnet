@@ -36,12 +36,16 @@ public sealed class RectangularTransform : ITransform
 
 public readonly record struct PolarF64(double A, double R)
 {
+    public bool Equals(PolarF64 other) => A == other.A && R == other.R;
+    public override int GetHashCode() => HashCode.Combine(A, R);
     public PointF64 ToPoint() => new(R*Math.Cos(A), R*Math.Sin(A));
     public static PolarF64 FromPoint(PointF64 point) => new(Math.Atan2(point.Y,point.X), Math.Sqrt(point.X*point.X+point.Y*point.Y));
 }
 
 public readonly record struct PolarF32(float A, float R)
 {
+    public bool Equals(PolarF32 other) => A == other.A && R == other.R;
+    public override int GetHashCode() => HashCode.Combine(A, R);
     public PointF32 ToPoint() => new(R * MathF.Cos(A), R * MathF.Sin(A));
     public static PolarF32 FromPoint(PointF32 point) => new(MathF.Atan2(point.Y, point.X), point.Norm);
 }

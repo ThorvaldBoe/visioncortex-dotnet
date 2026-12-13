@@ -117,11 +117,17 @@ public readonly record struct ColorI32(int R, int G, int B)
 
 public readonly record struct ColorF64(double R, double G, double B)
 {
+    public bool Equals(ColorF64 other) => R == other.R && G == other.G && B == other.B;
+    public override int GetHashCode() => HashCode.Combine(R, G, B);
     public static ColorF64 New(ColorI32 color) => new(color.R, color.G, color.B);
     public double Magnitude => Math.Sqrt(R * R + G * G + B * B);
 }
 
-public readonly record struct ColorHsv(double H, double S, double V);
+public readonly record struct ColorHsv(double H, double S, double V)
+{
+    public bool Equals(ColorHsv other) => H == other.H && S == other.S && V == other.V;
+    public override int GetHashCode() => HashCode.Combine(H, S, V);
+}
 
 /// <summary>Unsigned channel totals and sample count used by color clustering.</summary>
 public struct ColorSum : IEquatable<ColorSum>
