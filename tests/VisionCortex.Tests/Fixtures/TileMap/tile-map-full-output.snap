@@ -198,3 +198,7 @@ four-million-grid=4096x1024 buckets=4194304
 four-million-last [21,22,23]
 four-million-outside [21,22,23]
 four-million-perimeter-count=10 [21,22,23/23/23/23/23/23/23/23/23/23]
+just-over-four-million-grid=4097x1024 buckets=4195328
+just-over-four-million-last [31,32,33]
+just-over-four-million-outside [31,32,33]
+just-over-four-million-perimeter-count=8 [31,32,33/33/33/33/33/33/33/33]

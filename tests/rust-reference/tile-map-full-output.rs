@@ -153,5 +153,23 @@ fn main() {
     let mut boundary = boundary;
     boundary.sort();
     writeln!(out, "four-million-perimeter-count={} [{}]", boundary.len(), boundary.join("/" )).unwrap();
+
+    let mut just_over_four_million = TileMap::with_tile_size(4097, 1024, 1);
+    just_over_four_million.add_point(PointI32::new(4096, 1023), 31);
+    just_over_four_million.add_point(PointI32::new(5000, 2000), 32);
+    let last_rect = BoundingRect::new_x_y_w_h(4094, 1021, 3, 3);
+    just_over_four_million.add_rect(&last_rect, 33);
+    writeln!(out, "just-over-four-million-grid={}x{} buckets={}", 4097, 1024, 4097 * 1024).unwrap();
+    let last = just_over_four_million.query_point(&PointI32::new(4096, 1023)).iter().map(ToString::to_string).collect::<Vec<_>>().join(",");
+    writeln!(out, "just-over-four-million-last [{last}]").unwrap();
+    let outside = just_over_four_million.query_point(&PointI32::new(5000, 2000)).iter().map(ToString::to_string).collect::<Vec<_>>().join(",");
+    writeln!(out, "just-over-four-million-outside [{outside}]").unwrap();
+    let boundary = just_over_four_million.query_rect(&last_rect).iter().map(|bucket| {
+        let mut values = bucket.to_vec(); values.sort();
+        values.iter().map(ToString::to_string).collect::<Vec<_>>().join(",")
+    }).collect::<Vec<_>>();
+    let mut boundary = boundary;
+    boundary.sort();
+    writeln!(out, "just-over-four-million-perimeter-count={} [{}]", boundary.len(), boundary.join("/" )).unwrap();
     print!("{out}");
 }
