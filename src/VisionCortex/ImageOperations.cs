@@ -105,6 +105,23 @@ public sealed partial class BinaryImage
         return result;
     }
 
+    public BinaryImage Uncrop(nuint width,nuint height)
+    {
+        var offsetX=RustArithmetic.SubtractNUInt(width,(nuint)Width)>>1;
+        var offsetY=RustArithmetic.SubtractNUInt(height,(nuint)Height)>>1;
+        var result=new BinaryImage(width,height);
+        for(var y=0;y<Height;y++)
+        for(var x=0;x<Width;x++)
+            if(GetPixel(x,y))
+            {
+                var destinationX=RustArithmetic.AddNUInt((nuint)x,offsetX);
+                var destinationY=RustArithmetic.AddNUInt((nuint)y,offsetY);
+                if(destinationX>=width||destinationY>=height)throw new IndexOutOfRangeException("Pixel coordinates are outside the image.");
+                result.SetPixel(destinationX,destinationY,true);
+            }
+        return result;
+    }
+
     public BinaryImage Negative()
     {
         var bytes = ToBitBytes(_pixels);

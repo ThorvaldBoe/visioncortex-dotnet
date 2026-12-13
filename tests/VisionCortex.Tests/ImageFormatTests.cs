@@ -14,15 +14,21 @@ public sealed class ImageFormatTests
             catch (Exception) { return "panic"; }
         }
         var binary = new BinaryImage((nuint)2,(nuint)2);
+        Assert.Equal((nuint)2,BinaryImage.NewWH((nuint)2,(nuint)2).WidthUSize);
+        Assert.Equal(BinaryImage.NewWH(4,4).ToString(),BinaryImage.NewWH((nuint)4,(nuint)4).ToString());
+        Assert.Equal(BinaryImage.FromString("-*\n**").Uncrop(4,4).ToString(),BinaryImage.FromString("-*\n**").Uncrop((nuint)4,(nuint)4).ToString());
         binary.SetPixel((nuint)1,(nuint)1,true);
         binary.SetPixelIndex((nuint)1,true);
         var color = new ColorImage((nuint)2,(nuint)1);
+        Assert.Equal((nuint)2,ColorImage.NewWH((nuint)2,(nuint)1).WidthUSize);
         color.SetPixel((nuint)1,(nuint)0,new Color(7,8,9,10));
         color.SetPixelAt((nuint)0,new Color(1,2,3,4));
         var actual = $"binary={binary.WidthUSize}x{binary.HeightUSize};pixels={Bool(binary.GetPixel((nuint)1,(nuint)1))},{Bool(binary.GetPixel((nuint)1,(nuint)0))},{Bool(binary.GetPixel((nuint)0,(nuint)0))};invalid={Capture(()=>binary.GetPixel(nuint.MaxValue,0))}\n" +
             $"color={color.WidthUSize}x{color.HeightUSize};pixels={Format(color.GetPixel((nuint)1,(nuint)0))},{Format(color.GetPixelAt((nuint)0))};invalid={Capture(()=>color.GetPixelAt(nuint.MaxValue))}\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Images","usize.snap")).Replace("\r\n","\n");
         Assert.Equal(fixture,actual+actual);
+        Assert.Equal(Shape.Circle(7,5).Image.ToString(),Shape.Circle((nuint)7,(nuint)5).Image.ToString());
+        Assert.Equal(Shape.Ellipse(7,5).Image.ToString(),Shape.Ellipse((nuint)7,(nuint)5).Image.ToString());
         static string Format(Color value) => $"{value.R},{value.G},{value.B},{value.A}";
         static string Bool(bool value) => value ? "true" : "false";
     }

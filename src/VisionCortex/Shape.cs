@@ -22,6 +22,8 @@ public sealed partial class Shape
         return new(image);
     }
 
+    public static Shape Circle(nuint width,nuint height) => Circle(checked((int)width),checked((int)height));
+
     public static Shape Ellipse(int width, int height)
     {
         var rx2 = (double)((long)width * width / 4); var ry2 = (double)((long)height * height / 4);
@@ -35,6 +37,8 @@ public sealed partial class Shape
         }
         return new(image);
     }
+
+    public static Shape Ellipse(nuint width,nuint height) => Ellipse(checked((int)width),checked((int)height));
 
     public static Shape RoundedRect(BoundingRect rect, int radius)
     {

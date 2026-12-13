@@ -35,6 +35,7 @@ public sealed partial class BinaryImage
     }
 
     public static BinaryImage NewWH(int width, int height) => new(width, height);
+    public static BinaryImage NewWH(nuint width,nuint height) => new(width,height);
     public BinaryImage Clone()
     {
         return new BinaryImage(Width, Height, (bool[])_pixels.Clone(), allowPaddedBits: true);
@@ -184,6 +185,7 @@ public sealed class ColorImage
         Width=checked((int)width);Height=checked((int)height);_pixels=new byte[checked((int)byteCount)];
     }
     public static ColorImage NewWH(int width, int height) => new(width, height);
+    public static ColorImage NewWH(nuint width,nuint height) => new(width,height);
     public static ColorImage FromRgbaBytes(int width, int height, byte[] pixels)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(width);

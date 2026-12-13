@@ -6,6 +6,19 @@ namespace VisionCortex.Tests;
 public sealed class ColorSumTests
 {
     [Fact]
+    public void Color_channel_access_accepts_native_indices_and_returns_none_outside_rgba()
+    {
+        var color = new Color(10,20,30,40);
+        IColorType<byte> channels = color;
+        Assert.Equal((byte)10,color.Channel((nuint)0));
+        Assert.Equal((byte)20,channels.Channel((nuint)1));
+        Assert.Equal((byte)30,color.Channel((nuint)2));
+        Assert.Equal((byte)40,color.Channel((nuint)3));
+        Assert.Null(color.Channel((nuint)4));
+        Assert.Null(channels.Channel(nuint.MaxValue));
+    }
+
+    [Fact]
     public void ColorSumAddsMergesAndUsesTruncatingChannelAverageIncludingAlpha()
     {
         var sum = new ColorSum();

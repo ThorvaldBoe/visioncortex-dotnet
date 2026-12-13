@@ -4,6 +4,7 @@ namespace VisionCortex;
 public interface IColorType<TValue> where TValue : struct
 {
     TValue? Channel(int index);
+    TValue? Channel(nuint index) => index <= int.MaxValue ? Channel((int)index) : null;
 }
 
 /// <summary>RGBA color with 8-bit channels. <see cref="New"/> defaults alpha to 255.</summary>
@@ -46,6 +47,7 @@ public readonly record struct Color(byte R, byte G, byte B, byte A) : IColorType
         (byte)(((uint)w.A + x.A + y.A + z.A) / 4));
     public byte[] RgbBytes => [R, G, B];
     public byte? Channel(int index) => index switch { 0 => R, 1 => G, 2 => B, 3 => A, _ => null };
+    public byte? Channel(nuint index) => index switch { 0 => R, 1 => G, 2 => B, 3 => A, _ => null };
     public static Color FromName(ColorName name) => name switch
     {
         ColorName.Black => Black,
