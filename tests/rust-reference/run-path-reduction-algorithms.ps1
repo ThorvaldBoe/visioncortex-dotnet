@@ -1,19 +1,23 @@
+param([switch]$UpdateFixture)
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $manifest = Join-Path $PSScriptRoot 'Cargo.toml'
 $fixture = Join-Path $repoRoot 'tests\VisionCortex.Tests\Fixtures\Paths\reduction-algorithms.snap'
 $env:CARGO_TARGET_DIR = Join-Path $repoRoot 'target\rust-reference\build'
-$actual = cargo run --offline --locked --quiet --manifest-path $manifest --bin path-reduction-algorithms
-if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex path reduction oracle failed' }
-$actual = ($actual -join "`n") + "`n"
 
-if ($args -contains '-UpdateFixture') {
-    [System.IO.File]::WriteAllText($fixture, $actual, [System.Text.UTF8Encoding]::new($false))
-    Write-Host "Updated $fixture"
-    exit 0
+foreach ($profile in @('debug', 'release')) {
+    $arguments = @('run', '--offline', '--locked', '--quiet', '--manifest-path', $manifest, '--bin', 'path-reduction-algorithms')
+    if ($profile -eq 'release') { $arguments += '--release' }
+    $lines = @(& cargo @arguments)
+    if ($LASTEXITCODE -ne 0) { throw "Pinned $profile VisionCortex path reduction oracle failed" }
+    $actual = [string]::Join("`n", $lines) + "`n"
+
+    if ($UpdateFixture -and $profile -eq 'debug') {
+        New-Item -ItemType Directory -Path (Split-Path $fixture -Parent) -Force | Out-Null
+        [System.IO.File]::WriteAllText($fixture, $actual, [System.Text.UTF8Encoding]::new($false))
+    }
+    $expected = [System.IO.File]::ReadAllText($fixture).Replace("`r`n", "`n")
+    if ($actual -cne $expected) { throw "Pinned $profile path reduction output differs from $fixture" }
 }
-
-$expected = [System.IO.File]::ReadAllText($fixture)
-if ($actual -cne $expected) { throw "Path reduction output differs from $fixture`nExpected:`n$expected`nActual:`n$actual" }
-Write-Host 'Pinned path reduction outputs match the fixture.'
+Write-Host 'Pinned Debug and Release public path reduction outputs match the fixture.'
