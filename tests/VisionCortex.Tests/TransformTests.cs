@@ -153,6 +153,41 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Matrix_inverse_three_by_three_nonfinite_interactions_match_pinned_bits()
+    {
+        static string Bits(Matrix? matrix)
+        {
+            if (matrix is null) return "none";
+            return string.Join(',', matrix.M.Cast<double>().Select(static value =>
+                double.IsNaN(value) ? "nan" : unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16", System.Globalization.CultureInfo.InvariantCulture)));
+        }
+
+        var nan = BitConverter.Int64BitsToDouble(0x7ff8000000000000);
+        var negativePayloadNan = BitConverter.Int64BitsToDouble(unchecked((long)0xfff8000000000001));
+        var positivePayloadNan = BitConverter.Int64BitsToDouble(0x7ff8000000000021);
+        var subnormal = BitConverter.Int64BitsToDouble(1);
+        var output = new[]
+        {
+            $"nan-middle-candidate={Bits(new Matrix(new[,] { { 1.0, 2.0, 0.0 }, { nan, 3.0, 1.0 }, { 6.0, 7.0, 2.0 } }).Inverse())}",
+            $"negative-nan-payload-candidate={Bits(new Matrix(new[,] { { 2.0, 1.0, 0.0 }, { negativePayloadNan, 4.0, 1.0 }, { 1.0, 0.0, 3.0 } }).Inverse())}",
+            $"all-nan-first-column={Bits(new Matrix(new[,] { { nan, 1.0, 2.0 }, { negativePayloadNan, 3.0, 4.0 }, { positivePayloadNan, 5.0, 6.0 } }).Inverse())}",
+            $"multiple-infinities={Bits(new Matrix(new[,] { { double.PositiveInfinity, 1.0, 0.0 }, { 1.0, double.NegativeInfinity, 1.0 }, { 0.0, 1.0, 2.0 } }).Inverse())}",
+            $"infinity-nan-mix={Bits(new Matrix(new[,] { { 1.0, double.PositiveInfinity, 2.0 }, { negativePayloadNan, 3.0, 1.0 }, { 4.0, 5.0, double.PositiveInfinity } }).Inverse())}",
+            $"signed-zero-pivots={Bits(new Matrix(new[,] { { -0.0, 1.0, 0.0 }, { 0.0, -0.0, 1.0 }, { 0.0, 2.0, 3.0 } }).Inverse())}",
+            $"subnormal-diagonal={Bits(new Matrix(new[,] { { subnormal, 0.0, 0.0 }, { 1.0, 1.0, 0.0 }, { 0.0, 0.0, subnormal } }).Inverse())}",
+            $"nan-candidate-singular={Bits(new Matrix(new[,] { { 0.0, 1.0, 1.0 }, { 0.0, 2.0, 2.0 }, { nan, 0.0, 1.0 } }).Inverse())}"
+        };
+        var actual = string.Join('\n', output) + "\n";
+#if DEBUG
+        const string fixtureName = "nonfinite-3x3-debug.snap";
+#else
+        const string fixtureName = "nonfinite-3x3-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Matrix", fixtureName)).Replace("\r\n", "\n");
+        Assert.True(fixture == actual, $"Pinned matrix output mismatch.\nExpected:\n{fixture}\nActual:\n{actual}");
+    }
+
+    [Fact]
     public void Matrix_debug_float_format_uses_rust_away_from_zero_decimal_ties()
     {
         Assert.Equal("Matrix([\n    [100000000000000.13],\n])", new Matrix(new[,] { { 100000000000000.125 } }).ToString());

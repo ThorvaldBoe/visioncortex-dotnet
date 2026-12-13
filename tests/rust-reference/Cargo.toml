@@ -65,6 +65,10 @@ name = "sat-full-output"
 path = "sat-full-output.rs"
 
 [[bin]]
+name = "matrix-nonfinite-3x3"
+path = "matrix-nonfinite-3x3.rs"
+
+[[bin]]
 name = "sat-usize-edges"
 path = "sat-usize-edges.rs"
 
