@@ -6,6 +6,35 @@ namespace VisionCortex.Tests;
 public sealed class SkeletonTests
 {
     [Fact]
+    public void MaximumU16SkeletonSpansMatchPinnedRustMasksAndStatistics()
+    {
+        var output = new List<string>();
+        foreach (var (name, width, height) in new (string Name, int Width, int Height)[]
+        {
+            ("horizontal-max-span", ushort.MaxValue, 1),
+            ("vertical-max-span", 1, ushort.MaxValue),
+        })
+        {
+            var image = new BinaryImage(width, height);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++) image.SetPixel(x, y, true);
+            var skeleton = image.ToSkeleton();
+            output.Add($"[{name}] {skeleton.Image.Width}x{skeleton.Image.Height}");
+            for (var y = 0; y < height; y++)
+            {
+                var row = new char[width];
+                for (var x = 0; x < width; x++) row[x] = skeleton.Image.GetPixel(x, y) ? '*' : '-';
+                output.Add(new string(row));
+            }
+            var stat = skeleton.Stat;
+            output.Add($"stat={stat.Count},{stat.Mode},{stat.Median},{stat.MedianFrequency},{stat.HistogramBins},{Bits(stat.Mean)},{Bits(stat.Deviation)}");
+        }
+
+        var expected = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Skeleton", "span-boundaries.snap")).Replace("\r\n", "\n");
+        Assert.Equal(expected, string.Join('\n', output) + "\n");
+    }
+
+    [Fact]
     public void Skeleton_masks_statistics_and_significance_match_pinned_rust_outputs()
     {
         var output=new List<string>();

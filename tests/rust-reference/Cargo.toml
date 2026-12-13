@@ -193,6 +193,10 @@ name = "skeleton-empty-dimensions"
 path = "skeleton-empty-dimensions.rs"
 
 [[bin]]
+name = "skeleton-span-boundaries"
+path = "skeleton-span-boundaries.rs"
+
+[[bin]]
 name = "color-cluster-compound-path"
 path = "color-cluster-compound-path.rs"
 
