@@ -1,0 +1,12 @@
+empty-width-negative=none
+empty-width-negative-zero=none
+empty-width-origin=panic
+empty-height-negative=none
+empty-height-origin=panic
+empty-origin=panic
+empty-nan=panic
+empty-negative-nan=none
+pixel-nan=rgba=0,0,0,0
+pixel-negative-nan=none
+pixel-positive-infinity=none
+pixel-negative-infinity=none

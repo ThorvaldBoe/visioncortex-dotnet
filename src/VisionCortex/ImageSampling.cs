@@ -32,9 +32,10 @@ public static class ImageSampling
     public static Color? BilinearInterpolateSafe(ColorImage image, PointF32 point)
     {
         ArgumentNullException.ThrowIfNull(image);
-        if (image.Width == 0 || image.Height == 0) throw new InvalidOperationException("Cannot sample an empty image.");
-        if (float.IsNegative(point.X) || float.IsNegative(point.Y) ||
-            point.X > image.Width - 1 || point.Y > image.Height - 1) return null;
+        if (float.IsNegative(point.X) || float.IsNegative(point.Y)) return null;
+        var maxX = RustArithmetic.SubtractNUInt((nuint)(uint)image.Width, 1);
+        var maxY = RustArithmetic.SubtractNUInt((nuint)(uint)image.Height, 1);
+        if (point.X > (float)maxX || point.Y > (float)maxY) return null;
         return BilinearInterpolate(image, point);
     }
 

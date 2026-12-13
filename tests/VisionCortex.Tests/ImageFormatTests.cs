@@ -152,6 +152,51 @@ public sealed class ImageFormatTests
     }
 
     [Fact]
+    public void SafeBilinearSamplerMatchesPinnedEmptyDimensionShortCircuitAndProfileFailures()
+    {
+        static string Capture(ColorImage image, PointF32 point)
+        {
+            try
+            {
+                var result = image.SamplePixelAtSafe(point);
+                return result is null ? "none" : $"rgba={result.Value.R},{result.Value.G},{result.Value.B},{result.Value.A}";
+            }
+            catch (Exception) { return "panic"; }
+        }
+
+        var emptyWidth = new ColorImage(0, 2);
+        var emptyHeight = new ColorImage(2, 0);
+        var empty = new ColorImage(0, 0);
+        var pixel = new ColorImage(1, 1);
+        pixel.SetPixel(0, 0, new(17, 51, 204, 128));
+        var nan = BitConverter.Int32BitsToSingle(unchecked((int)0x7fc00000));
+        var negativeNan = BitConverter.Int32BitsToSingle(unchecked((int)0xffc00000));
+        var infinity = float.PositiveInfinity;
+        var actual = string.Join('\n', new[]
+        {
+            $"empty-width-negative={Capture(emptyWidth, new(-1, 0))}",
+            $"empty-width-negative-zero={Capture(emptyWidth, new(-0.0f, 0))}",
+            $"empty-width-origin={Capture(emptyWidth, new(0, 0))}",
+            $"empty-height-negative={Capture(emptyHeight, new(0, -1))}",
+            $"empty-height-origin={Capture(emptyHeight, new(0, 0))}",
+            $"empty-origin={Capture(empty, new(0, 0))}",
+            $"empty-nan={Capture(empty, new(nan, 0))}",
+            $"empty-negative-nan={Capture(empty, new(negativeNan, 0))}",
+            $"pixel-nan={Capture(pixel, new(nan, 0))}",
+            $"pixel-negative-nan={Capture(pixel, new(negativeNan, 0))}",
+            $"pixel-positive-infinity={Capture(pixel, new(infinity, 0))}",
+            $"pixel-negative-infinity={Capture(pixel, new(float.NegativeInfinity, 0))}"
+        }) + "\n";
+#if DEBUG
+        const string fixtureName = "sample-safe-edges-debug.snap";
+#else
+        const string fixtureName = "sample-safe-edges-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", fixtureName)).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void ScalarFieldAndMonoImageUseRowMajorCoordinates()
     {
         var mono = new MonoImage(3, 2);

@@ -81,6 +81,10 @@ name = "image-format-full-output"
 path = "image-format-full-output.rs"
 
 [[bin]]
+name = "image-sample-edges"
+path = "image-sample-edges.rs"
+
+[[bin]]
 name = "compound-contours"
 path = "compound-contours.rs"
 
