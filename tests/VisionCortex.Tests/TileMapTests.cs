@@ -258,6 +258,19 @@ public sealed class TileMapTests
         output.Add($"two-million-grid={twoMillion.Columns}x{twoMillion.Rows} buckets={(long)twoMillion.Columns * twoMillion.Rows}");
         output.Add($"two-million-perimeter-count={mediumBoundary.Length} [{string.Join('/', mediumBoundary)}]");
 
+        var overTwoMillion = new TileMap<int>(2049, 1024, 1);
+        overTwoMillion.AddPoint(new(2048, 1023), 17);
+        overTwoMillion.AddPoint(new(3000, 2000), 18);
+        var largePerimeter = BoundingRect.NewXYWH(2045, 1020, 4, 3);
+        overTwoMillion.AddRect(largePerimeter, 19);
+        var largeBoundary = overTwoMillion.QueryRect(largePerimeter)
+            .Select(bucket => string.Join(',', bucket.Order()))
+            .Order(StringComparer.Ordinal).ToArray();
+        output.Add($"over-two-million-grid={overTwoMillion.Columns}x{overTwoMillion.Rows} buckets={(long)overTwoMillion.Columns * overTwoMillion.Rows}");
+        output.Add($"over-two-million-last [{string.Join(',', overTwoMillion.QueryPoint(new(2048, 1023)))}]");
+        output.Add($"over-two-million-outside [{string.Join(',', overTwoMillion.QueryPoint(new(3000, 2000)))}]");
+        output.Add($"over-two-million-perimeter-count={largeBoundary.Length} [{string.Join('/', largeBoundary)}]");
+
         var actual = string.Join("\n", output) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "TileMap", "tile-map-full-output.snap")).Replace("\r\n", "\n");
         var expectedLines = fixture.Split('\n');

@@ -117,5 +117,23 @@ fn main() {
     medium_boundary.sort();
     writeln!(out, "two-million-grid={}x{} buckets={}", 2048, 1024, 2048 * 1024).unwrap();
     writeln!(out, "two-million-perimeter-count={} [{}]", medium_boundary.len(), medium_boundary.join("/" )).unwrap();
+
+    let mut over_two_million = TileMap::with_tile_size(2049, 1024, 1);
+    over_two_million.add_point(PointI32::new(2048, 1023), 17);
+    over_two_million.add_point(PointI32::new(3000, 2000), 18);
+    let large_perimeter = BoundingRect::new_x_y_w_h(2045, 1020, 4, 3);
+    over_two_million.add_rect(&large_perimeter, 19);
+    let large_boundary = over_two_million.query_rect(&large_perimeter).iter().map(|bucket| {
+        let mut values = bucket.to_vec(); values.sort();
+        values.iter().map(ToString::to_string).collect::<Vec<_>>().join(",")
+    }).collect::<Vec<_>>();
+    let mut large_boundary = large_boundary;
+    large_boundary.sort();
+    writeln!(out, "over-two-million-grid={}x{} buckets={}", 2049, 1024, 2049 * 1024).unwrap();
+    let last = over_two_million.query_point(&PointI32::new(2048, 1023)).iter().map(ToString::to_string).collect::<Vec<_>>().join(",");
+    writeln!(out, "over-two-million-last [{last}]").unwrap();
+    let outside = over_two_million.query_point(&PointI32::new(3000, 2000)).iter().map(ToString::to_string).collect::<Vec<_>>().join(",");
+    writeln!(out, "over-two-million-outside [{outside}]").unwrap();
+    writeln!(out, "over-two-million-perimeter-count={} [{}]", large_boundary.len(), large_boundary.join("/" )).unwrap();
     print!("{out}");
 }
