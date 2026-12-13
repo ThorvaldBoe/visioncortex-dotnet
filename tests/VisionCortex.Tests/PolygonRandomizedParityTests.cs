@@ -138,6 +138,12 @@ public sealed class PolygonRandomizedParityTests
         EmitPolygonSet("overlapping-holes", [new(0, 0), new(10, 0), new(10, 10), new(0, 10)], [
             [new(2, 2), new(6, 2), new(6, 6), new(2, 6)],
             [new(4, 4), new(8, 4), new(8, 8), new(4, 8)]], lines);
+        EmitPolygonSet("coincident-holes", [new(0, 0), new(10, 0), new(10, 10), new(0, 10)], [
+            [new(2, 2), new(6, 2), new(6, 6), new(2, 6)],
+            [new(2, 2), new(6, 2), new(6, 6), new(2, 6)]], lines);
+        EmitPolygonSet("nested-holes", [new(0, 0), new(10, 0), new(10, 10), new(0, 10)], [
+            [new(2, 2), new(8, 2), new(8, 8), new(2, 8)],
+            [new(4, 4), new(6, 4), new(6, 6), new(4, 6)]], lines);
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "outcomes.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
