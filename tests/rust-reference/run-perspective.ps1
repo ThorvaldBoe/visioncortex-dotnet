@@ -152,10 +152,70 @@ mod numeric {
             println!("inverse-horizon-{name}|{:016x}|{:016x}",result.x.to_bits(),result.y.to_bits());
         }
     }
+    fn next(state: &mut u64) -> u64 {
+        *state=state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        *state
+    }
+    fn quad(state: &mut u64) -> [PointF64;4] {
+        let x=((next(state)%2001) as i32-1000) as f64/8.0;
+        let y=((next(state)%2001) as i32-1000) as f64/8.0;
+        let width=32.0+(next(state)%128) as f64;
+        let height=32.0+(next(state)%128) as f64;
+        let j1=((next(state)%17) as i32-8) as f64/16.0;
+        let j2=((next(state)%17) as i32-8) as f64/16.0;
+        let j3=((next(state)%17) as i32-8) as f64/16.0;
+        let j4=((next(state)%17) as i32-8) as f64/16.0;
+        [PointF64::new(x,y),PointF64::new(x+width,y+j1),PointF64::new(x+width+j2,y+height+j3),PointF64::new(x+j4,y+height)]
+    }
+    fn point_bits(point: PointF64) -> String { format!("{:016x},{:016x}",point.x.to_bits(),point.y.to_bits()) }
+    fn points_bits(points: &[PointF64]) -> String { points.iter().map(|point|point_bits(*point)).collect::<Vec<_>>().join(";") }
+    #[test] fn seeded_valid_quadrilaterals_pin_full_coefficients_and_forward_inverse_bits() {
+        let mut state=0x5052_5350_4354_5631_u64;
+        for case in 0..256 {
+            let source=quad(&mut state);
+            let destination=quad(&mut state);
+            let transform=PerspectiveTransform::from_point_f64(&source,&destination);
+            let queries=[
+                source[0],source[1],source[2],source[3],
+                PointF64::new((source[0].x+source[1].x+source[2].x+source[3].x)/4.0,(source[0].y+source[1].y+source[2].y+source[3].y)/4.0),
+                PointF64::new(source[0].x*0.125+source[1].x*0.25+source[2].x*0.375+source[3].x*0.25,source[0].y*0.125+source[1].y*0.25+source[2].y*0.375+source[3].y*0.25),
+            ];
+            let forward=queries.iter().map(|point|transform.transform(*point)).collect::<Vec<_>>();
+            let roundtrip=forward.iter().map(|point|transform.transform_inverse(*point)).collect::<Vec<_>>();
+            let inverse=destination.iter().map(|point|transform.transform_inverse(*point)).collect::<Vec<_>>();
+            let reverse=inverse.iter().map(|point|transform.transform(*point)).collect::<Vec<_>>();
+            println!("random-quad={case:03}|src={}|dst={}|coeffs={}|forward={}|roundtrip={}|inverse={}|reverse={}",
+                points_bits(&source),points_bits(&destination),transform.print_coeffs(),points_bits(&forward),points_bits(&roundtrip),points_bits(&inverse),points_bits(&reverse));
+        }
+    }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 
-rustc --edition=2018 --test $wrapperFile -o $testExecutable
-if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pinned perspective tests' }
-& $testExecutable --nocapture
-if ($LASTEXITCODE -ne 0) { throw 'Pinned VisionCortex perspective tests failed' }
+$fixtureDirectory = Join-Path $repoRoot 'tests\VisionCortex.Tests\Fixtures\Transforms'
+New-Item -ItemType Directory -Path $fixtureDirectory -Force | Out-Null
+foreach ($profile in @('debug','release')) {
+    $profileExecutable = Join-Path $targetRoot "perspective-tests-$profile.exe"
+    $rustcArgs = @('--edition=2018','--test',$wrapperFile,'-o',$profileExecutable)
+    if ($profile -eq 'release') { $rustcArgs = @('--edition=2018','--test','-O',$wrapperFile,'-o',$profileExecutable) }
+    & rustc @rustcArgs
+    if ($LASTEXITCODE -ne 0) { throw "Could not compile the pinned $profile perspective tests" }
+    $output = @(& $profileExecutable --nocapture --test-threads=1)
+    if ($LASTEXITCODE -ne 0) { throw "Pinned VisionCortex perspective $profile tests failed" }
+    $randomLines = @(
+        foreach ($line in $output) {
+            $index = ([string]$line).IndexOf('random-quad=',[System.StringComparison]::Ordinal)
+            if ($index -ge 0) { ([string]$line).Substring($index) }
+        }
+    )
+    if ($randomLines.Count -ne 256) { throw "Expected 256 $profile perspective cases, found $($randomLines.Count)" }
+    $actual = [string]::Join("`n",$randomLines) + "`n"
+    $fixture = Join-Path $fixtureDirectory "perspective-random-$profile.snap"
+    if ($args -contains '-UpdateFixture') {
+        [System.IO.File]::WriteAllText($fixture,$actual,[System.Text.UTF8Encoding]::new($false))
+    } else {
+        $expected = [System.IO.File]::ReadAllText($fixture).Replace("`r`n","`n")
+        if ($actual -cne $expected) { throw "Pinned $profile seeded perspective output differs from $fixture" }
+    }
+}
+if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded perspective cases from exact-baseline Rust Debug and Release.' }
+else { Write-Host 'Pinned Debug/Release perspective outputs match the 256-case fixture.' }

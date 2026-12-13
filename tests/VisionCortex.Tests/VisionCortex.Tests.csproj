@@ -37,5 +37,6 @@
     <None Update="Fixtures\Rasterizer\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Images\*.snap" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\Matrix\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Transforms\*.snap" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

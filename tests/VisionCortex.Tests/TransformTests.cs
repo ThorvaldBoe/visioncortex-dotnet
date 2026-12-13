@@ -563,6 +563,71 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Seeded_general_quadrilaterals_match_pinned_forward_inverse_and_coefficient_outputs()
+    {
+        static ulong Next(ref ulong state)
+        {
+            state = unchecked(state * 6364136223846793005UL + 1442695040888963407UL);
+            return state;
+        }
+
+        static PointF64[] Quad(ref ulong state)
+        {
+            var x = ((int)(Next(ref state) % 2001) - 1000) / 8.0;
+            var y = ((int)(Next(ref state) % 2001) - 1000) / 8.0;
+            var width = 32.0 + Next(ref state) % 128;
+            var height = 32.0 + Next(ref state) % 128;
+            var j1 = ((int)(Next(ref state) % 17) - 8) / 16.0;
+            var j2 = ((int)(Next(ref state) % 17) - 8) / 16.0;
+            var j3 = ((int)(Next(ref state) % 17) - 8) / 16.0;
+            var j4 = ((int)(Next(ref state) % 17) - 8) / 16.0;
+            return [new(x, y), new(x + width, y + j1), new(x + width + j2, y + height + j3), new(x + j4, y + height)];
+        }
+
+        static string PointBits(PointF64 point) =>
+            $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.X)):x16},{unchecked((ulong)BitConverter.DoubleToInt64Bits(point.Y)):x16}";
+        static string PointsBits(IEnumerable<PointF64> points) => string.Join(';', points.Select(PointBits));
+
+        var state = 0x5052_5350_4354_5631UL;
+        var lines = new List<string>(256);
+        for (var caseIndex = 0; caseIndex < 256; caseIndex++)
+        {
+            var source = Quad(ref state);
+            var destination = Quad(ref state);
+            var transform = PerspectiveTransform.FromPointF64(source, destination);
+            PointF64[] queries =
+            [
+                source[0], source[1], source[2], source[3],
+                new((source[0].X + source[1].X + source[2].X + source[3].X) / 4.0,
+                    (source[0].Y + source[1].Y + source[2].Y + source[3].Y) / 4.0),
+                new(source[0].X * 0.125 + source[1].X * 0.25 + source[2].X * 0.375 + source[3].X * 0.25,
+                    source[0].Y * 0.125 + source[1].Y * 0.25 + source[2].Y * 0.375 + source[3].Y * 0.25),
+            ];
+            var forward = queries.Select(transform.Transform).ToArray();
+            var roundtrip = forward.Select(transform.TransformInverse).ToArray();
+            var inverse = destination.Select(transform.TransformInverse).ToArray();
+            var reverse = inverse.Select(transform.Transform).ToArray();
+            lines.Add($"random-quad={caseIndex:000}|src={PointsBits(source)}|dst={PointsBits(destination)}|coeffs={transform.PrintCoeffs()}|forward={PointsBits(forward)}|roundtrip={PointsBits(roundtrip)}|inverse={PointsBits(inverse)}|reverse={PointsBits(reverse)}");
+        }
+
+        var actual = string.Join('\n', lines) + "\n";
+#if DEBUG
+        const string fixtureName = "perspective-random-debug.snap";
+#else
+        const string fixtureName = "perspective-random-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Transforms", fixtureName)).Replace("\r\n", "\n");
+        if (fixture != actual)
+        {
+            var expectedLines = fixture.Split('\n');
+            var actualLines = actual.Split('\n');
+            var first = 0;
+            while (first < Math.Min(expectedLines.Length, actualLines.Length) && expectedLines[first] == actualLines[first]) first++;
+            Assert.Fail($"Perspective differential differs at line {first + 1}: Rust [{expectedLines.ElementAtOrDefault(first)}], .NET [{actualLines.ElementAtOrDefault(first)}]");
+        }
+    }
+
+    [Fact]
     public void Polar_conversion_uses_radians_and_preserves_radius()
     {
         var p = new PointF64(3,4);
