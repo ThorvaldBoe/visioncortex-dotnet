@@ -708,8 +708,12 @@ public sealed class TransformTests
             (Name: "negative-source-dest-2p62", SourceX: -Math.ScaleB(1.0,62), SourceY: Math.ScaleB(1.0,62), SourceScale: Math.ScaleB(1.0,14), DestinationX: -Math.ScaleB(1.0,62), DestinationY: Math.ScaleB(1.0,62), DestinationScale: Math.ScaleB(1.0,14), Epsilon: 1.0/16.0),
             (Name: "source-dest-2p63", SourceX: Math.ScaleB(1.0,63), SourceY: -Math.ScaleB(1.0,63), SourceScale: Math.ScaleB(1.0,15), DestinationX: Math.ScaleB(1.0,63), DestinationY: -Math.ScaleB(1.0,63), DestinationScale: Math.ScaleB(1.0,15), Epsilon: 1.0/16.0),
             (Name: "negative-source-dest-2p63", SourceX: -Math.ScaleB(1.0,63), SourceY: Math.ScaleB(1.0,63), SourceScale: Math.ScaleB(1.0,15), DestinationX: -Math.ScaleB(1.0,63), DestinationY: Math.ScaleB(1.0,63), DestinationScale: Math.ScaleB(1.0,15), Epsilon: 1.0/16.0),
+            (Name: "source-dest-2p100", SourceX: Math.ScaleB(1.0,100), SourceY: -Math.ScaleB(1.0,100), SourceScale: Math.ScaleB(1.0,48), DestinationX: Math.ScaleB(1.0,100), DestinationY: -Math.ScaleB(1.0,100), DestinationScale: Math.ScaleB(1.0,48), Epsilon: 1.0),
+            (Name: "negative-source-dest-2p100", SourceX: -Math.ScaleB(1.0,100), SourceY: Math.ScaleB(1.0,100), SourceScale: Math.ScaleB(1.0,48), DestinationX: -Math.ScaleB(1.0,100), DestinationY: Math.ScaleB(1.0,100), DestinationScale: Math.ScaleB(1.0,48), Epsilon: 1.0),
+            (Name: "source-dest-2p200", SourceX: Math.ScaleB(1.0,200), SourceY: -Math.ScaleB(1.0,200), SourceScale: Math.ScaleB(1.0,148), DestinationX: Math.ScaleB(1.0,200), DestinationY: -Math.ScaleB(1.0,200), DestinationScale: Math.ScaleB(1.0,148), Epsilon: 1.0),
+            (Name: "negative-source-dest-2p200", SourceX: -Math.ScaleB(1.0,200), SourceY: Math.ScaleB(1.0,200), SourceScale: Math.ScaleB(1.0,148), DestinationX: -Math.ScaleB(1.0,200), DestinationY: Math.ScaleB(1.0,200), DestinationScale: Math.ScaleB(1.0,148), Epsilon: 1.0),
         };
-        var horizonLines = new List<string>(51);
+        var horizonLines = new List<string>(63);
         foreach (var item in scenarios)
         {
             var source = new[]
