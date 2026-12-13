@@ -99,6 +99,12 @@ fn main() {
     }));
     println!("boundary-tolerance-cast={}", capture(|| BoundingRect::new_x_y_w_h(0, 0, 10, 10)
         .have_point_on_boundary(PointI32::new(0, 0), usize::MAX)));
+    let tolerance_rect = BoundingRect::new_x_y_w_h(0, 0, 10, 10);
+    let tolerance_point = PointI32::new(0, 11);
+    println!("boundary-tolerance-usize-wrap-zero={}", capture(|| tolerance_rect.have_point_on_boundary(tolerance_point, 1usize << 32)));
+    println!("boundary-tolerance-usize-wrap-one={}", capture(|| tolerance_rect.have_point_on_boundary(tolerance_point, (1usize << 32) + 1)));
+    println!("boundary-tolerance-usize-wrap-negative={}", capture(|| tolerance_rect.have_point_on_boundary(tolerance_point, (1usize << 32) + (1usize << 31))));
+    println!("boundary-or-inside-tolerance-usize-wrap-one={}", capture(|| tolerance_rect.have_point_on_boundary_or_inside(tolerance_point, (1usize << 32) + 1)));
     println!("boundary-tolerance-overflow={}", capture(|| BoundingRect { left: 0, top: i32::MIN, right: 10, bottom: i32::MIN + 10 }
         .have_point_on_boundary(PointI32::new(0, i32::MIN), 1)));
 }

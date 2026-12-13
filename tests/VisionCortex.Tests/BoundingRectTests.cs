@@ -21,6 +21,9 @@ public sealed class BoundingRectTests
         var nearMax = new BoundingRect(int.MaxValue - 4, int.MaxValue - 6, int.MaxValue, int.MaxValue);
         var minTouching = new BoundingRect(int.MinValue + 4, int.MinValue, int.MinValue + 8, int.MinValue + 6);
         var maxTouching = new BoundingRect(int.MaxValue - 8, int.MaxValue - 6, int.MaxValue - 4, int.MaxValue);
+        var toleranceWrapZero = unchecked((nuint)(1UL << 32));
+        var toleranceWrapOne = unchecked((nuint)((1UL << 32) + 1));
+        var toleranceWrapNegative = unchecked((nuint)((1UL << 32) + (1UL << 31)));
 
         var lines = new[]
         {
@@ -59,7 +62,11 @@ public sealed class BoundingRectTests
             $"closest-outside-max={Capture(ClosestOutsideMax)}",
             $"closest-outside-min={Capture(ClosestOutsideMin)}",
             $"closest-inside-area-overflow={Capture(ClosestInsideAreaOverflow)}",
-            $"boundary-tolerance-cast={Capture(() => new BoundingRect(0, 0, 10, 10).HavePointOnBoundary(new(0, 0), uint.MaxValue).ToString().ToLowerInvariant())}",
+            $"boundary-tolerance-cast={Capture(() => new BoundingRect(0, 0, 10, 10).HavePointOnBoundary(new(0, 0), nuint.MaxValue).ToString().ToLowerInvariant())}",
+            $"boundary-tolerance-usize-wrap-zero={Capture(() => new BoundingRect(0, 0, 10, 10).HavePointOnBoundary(new(0, 11), toleranceWrapZero).ToString().ToLowerInvariant())}",
+            $"boundary-tolerance-usize-wrap-one={Capture(() => new BoundingRect(0, 0, 10, 10).HavePointOnBoundary(new(0, 11), toleranceWrapOne).ToString().ToLowerInvariant())}",
+            $"boundary-tolerance-usize-wrap-negative={Capture(() => new BoundingRect(0, 0, 10, 10).HavePointOnBoundary(new(0, 11), toleranceWrapNegative).ToString().ToLowerInvariant())}",
+            $"boundary-or-inside-tolerance-usize-wrap-one={Capture(() => new BoundingRect(0, 0, 10, 10).HavePointOnBoundaryOrInside(new(0, 11), toleranceWrapOne).ToString().ToLowerInvariant())}",
             $"boundary-tolerance-overflow={Capture(() => new BoundingRect(0, int.MinValue, 10, int.MinValue + 10).HavePointOnBoundary(new(0, int.MinValue), 1).ToString().ToLowerInvariant())}"
         };
         var actual = string.Join('\n', lines) + "\n";

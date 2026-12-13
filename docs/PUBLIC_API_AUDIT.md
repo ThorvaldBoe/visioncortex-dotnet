@@ -23,4 +23,6 @@ The implementation spans every public module family in the pinned source, and al
 
 AverageShape parity also checks empty and identical inputs, mismatched-dimension panic behavior, and the result mask after a rejected initialization against the exact-baseline processor source.
 
+`BoundingRect.HavePointOnBoundary` and `HavePointOnBoundaryOrInside` accept native-sized `nuint` tolerances like Rust `usize`. Exact Debug/Release fixtures cover values above `u32::MAX`, their truncating cast to `i32`, and subsequent arithmetic overflow behavior.
+
 This is an API inventory, not a claim of complete behavioral parity. The remaining milestone is stronger full-output and failure-behavior comparison for less-used public paths, additional numeric and sampling edges, and the library-wide differential suite. See [the VTracer surface report](VTRACER_SURFACE.md) for the detailed downstream call paths and parity inventory, and [the porting plan](../PORTING_PLAN.md) for current milestones.

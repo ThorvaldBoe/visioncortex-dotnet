@@ -69,7 +69,7 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
     }
     public BoundingRect ExpandXY(int expandX, int expandY) => BoundingRectHelpers.Expand(this, expandX, expandY);
     public bool HavePointInside(PointI32 p) => Left < p.X && p.X < Right && Top < p.Y && p.Y < Bottom;
-    public bool HavePointOnBoundary(PointI32 p, uint tolerance = 0)
+    public bool HavePointOnBoundary(PointI32 p, nuint tolerance = 0)
     {
         var t = unchecked((int)tolerance);
         return (p.X == Left || p.X == Right)
@@ -79,7 +79,7 @@ public record struct BoundingRect(int Left, int Top, int Right, int Bottom) : IB
                 && RustArithmetic.SubtractI32(Left, t) <= p.X
                 && p.X <= RustArithmetic.AddI32(Right, t);
     }
-    public bool HavePointOnBoundaryOrInside(PointI32 p, uint tolerance = 0) => HavePointOnBoundary(p, tolerance) || HavePointInside(p);
+    public bool HavePointOnBoundaryOrInside(PointI32 p, nuint tolerance = 0) => HavePointOnBoundary(p, tolerance) || HavePointInside(p);
 
     public PointI32 ClosestPointInside(PointI32 p)
     {
