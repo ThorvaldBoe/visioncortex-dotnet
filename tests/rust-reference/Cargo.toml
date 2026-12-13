@@ -229,3 +229,8 @@ roots = "=0.0.6"
 # oracle pinned without requiring a registry copy or touching the upstream clone.
 flo_curves = { path = "../../target/rust-reference/flo_curves-7c051879b42c8ac2d7a63cd3214129af42a9fc58" }
 
+
+[[bin]]
+name = "color-sum-random"
+path = "color-sum-random.rs"
+
