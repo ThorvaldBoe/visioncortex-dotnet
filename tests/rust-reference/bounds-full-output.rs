@@ -8,6 +8,15 @@ fn capture_i32(f: impl FnOnce() -> i32) -> String {
     match catch_unwind(AssertUnwindSafe(f)) { Ok(value) => value.to_string(), Err(_) => "panic".to_owned() }
 }
 
+struct Lcg(u64);
+impl Lcg {
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        self.0
+    }
+    fn range(&mut self, lower: i32, upper: i32) -> i32 { lower + (self.next() % (upper - lower) as u64) as i32 }
+}
+
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
     let rects = vec![
@@ -28,6 +37,23 @@ fn main() {
     let reversed = BoundingRect::new_x_y_w_h(4, 3, -3, -2);
     println!("aspect-edge|zero-width|{}|{}", bits(zero_width.aspect_ratio()), capture_i32(|| zero_width.aspect_ratio_doubled()));
     println!("aspect-edge|reversed|{}|{}", bits(reversed.aspect_ratio()), capture_i32(|| reversed.aspect_ratio_doubled()));
+
+    let mut rng = Lcg(0xB0A1D5 ^ 0x9E3779B97F4A7C15);
+    let mut random_rects = Vec::new();
+    for i in 0..64 {
+        let x = rng.range(-100, 100);
+        let y = rng.range(-100, 100);
+        let w = rng.range(-8, 24);
+        let h = rng.range(-8, 24);
+        let r = BoundingRect::new_x_y_w_h(x, y, w, h);
+        random_rects.push(r);
+        println!("random-rect|{i}|{}|{}|{}|{}|{}|{}|{}|{}|{}", rect(r), r.width(), r.height(), r.area(), point(r.center()), r.is_empty(), bits(r.aspect_ratio()), capture_i32(|| r.aspect_ratio_doubled()), rect(bound::expand(r, 2, 3)));
+    }
+    for (i, a) in random_rects.iter().enumerate() {
+        for (j, b) in random_rects.iter().enumerate() {
+            println!("random-pair|{i}|{j}|{}/{}/{}", a.hit(*b), a.intersect(*b), a.contains(*b));
+        }
+    }
     let mut relationships = Vec::new();
     for a in rects.iter() { for b in rects.iter() {
         relationships.push(format!("{}/{}/{}", a.hit(*b), a.intersect(*b), a.contains(*b)));

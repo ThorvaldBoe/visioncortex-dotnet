@@ -155,6 +155,28 @@ public sealed class BoundingRectTests
         lines.Add($"aspect-edge|zero-width|{Bits(zeroWidth.AspectRatio)}|{CaptureI32(() => zeroWidth.AspectRatioDoubled)}");
         lines.Add($"aspect-edge|reversed|{Bits(reversed.AspectRatio)}|{CaptureI32(() => reversed.AspectRatioDoubled)}");
 
+        var randomState = 0xB0A1D5UL ^ 0x9E3779B97F4A7C15UL;
+        ulong NextRandom()
+        {
+            randomState = unchecked(randomState * 6364136223846793005UL + 1442695040888963407UL);
+            return randomState;
+        }
+        int RandomRange(int lower, int upper) => lower + (int)(NextRandom() % (uint)(upper - lower));
+        var randomRects = new List<BoundingRect>();
+        for (var i = 0; i < 64; i++)
+        {
+            var rect = BoundingRect.NewXYWH(RandomRange(-100, 100), RandomRange(-100, 100), RandomRange(-8, 24), RandomRange(-8, 24));
+            randomRects.Add(rect);
+            lines.Add($"random-rect|{i}|{Rect(rect)}|{rect.Width}|{rect.Height}|{rect.Area}|{Point(rect.Center)}|{rect.IsEmpty.ToString().ToLowerInvariant()}|{Bits(rect.AspectRatio)}|{CaptureI32(() => rect.AspectRatioDoubled)}|{Rect(BoundingRectHelpers.Expand(rect, 2, 3))}");
+        }
+        for (var i = 0; i < randomRects.Count; i++)
+        for (var j = 0; j < randomRects.Count; j++)
+        {
+            var a = randomRects[i];
+            var b = randomRects[j];
+            lines.Add($"random-pair|{i}|{j}|{a.Hit(b).ToString().ToLowerInvariant()}/{a.Intersect(b).ToString().ToLowerInvariant()}/{a.Contains(b).ToString().ToLowerInvariant()}");
+        }
+
         var relationships = new List<string>();
         foreach (var a in rects)
         foreach (var b in rects)
