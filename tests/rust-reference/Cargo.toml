@@ -77,6 +77,10 @@ name = "matrix-large-finite"
 path = "matrix-large-finite.rs"
 
 [[bin]]
+name = "matrix-random-full-output"
+path = "matrix-random-full-output.rs"
+
+[[bin]]
 name = "sat-usize-edges"
 path = "sat-usize-edges.rs"
 
