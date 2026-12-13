@@ -39,6 +39,37 @@ public sealed class PolygonRandomizedParityTests
     }
 
     [Fact]
+    public void First_twelve_pinned_random_polygons_match_every_triangulation_coordinate_bit()
+    {
+        static string Bits(double value) => unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16");
+        static void EmitPolygon(string name, Polygon polygon, List<string> lines)
+        {
+            var points = string.Concat(polygon.Props.Points.Select(p => $" {Bits(p.X)},{Bits(p.Y)}"));
+            lines.Add($"{name} n={polygon.NumPoints}{points}");
+        }
+        static void EmitGroup(string name, IReadOnlyList<Polygon> polygons, List<string> lines)
+        {
+            lines.Add($"[{name}] count={polygons.Count}");
+            for (var index = 0; index < polygons.Count; index++) EmitPolygon($"poly={index}", polygons[index], lines);
+        }
+
+        var rng = new Lcg(0xC0FFEE);
+        var lines = new List<string>();
+        for (var iteration = 0; iteration < 12; iteration++)
+        {
+            var polygon = RandomSimplePolygon(rng);
+            lines.Add($"[iter={iteration:00}]");
+            EmitPolygon("input", polygon, lines);
+            EmitGroup("ear", EarClipping.TriangulateAll([polygon]).Value!, lines);
+            EmitGroup("monotone", MonotonePartitioning.TriangulateAll([polygon]).Value!, lines);
+            EmitGroup("optimal", OptimalTriangulation.TriangulateAll([polygon]).Value!, lines);
+        }
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "random-triangulations.snap")).Replace("\r\n", "\n");
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
     public void Polygon_algorithms_handle_the_pinned_degenerate_cases_without_throwing()
     {
         PointF64[][] cases =
