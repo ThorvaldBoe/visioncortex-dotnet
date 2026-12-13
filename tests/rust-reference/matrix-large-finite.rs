@@ -154,6 +154,30 @@ fn run() {
         }
     }
     emit("diagonally-dominant-128", Matrix::new(dominant128));
+
+    let mut dominant192 = [[0.0; 192]; 192];
+    for row in 0..192 {
+        for column in 0..192 {
+            dominant192[row][column] = if row == column {
+                192.0 + row as f64
+            } else {
+                (((row * 43 + column * 59) % 191) as f64 - 95.0) / 8192.0
+            };
+        }
+    }
+    emit("diagonally-dominant-192", Matrix::new(dominant192));
+
+    let mut dominant256 = [[0.0; 256]; 256];
+    for row in 0..256 {
+        for column in 0..256 {
+            dominant256[row][column] = if row == column {
+                256.0 + row as f64
+            } else {
+                (((row * 47 + column * 61) % 251) as f64 - 125.0) / 16384.0
+            };
+        }
+    }
+    emit("diagonally-dominant-256", Matrix::new(dominant256));
 }
 
 fn main() {
