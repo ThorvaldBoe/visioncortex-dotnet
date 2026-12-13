@@ -52,6 +52,11 @@ public sealed class PolygonRandomizedParityTests
             lines.Add($"[{name}] count={polygons.Count}");
             for (var index = 0; index < polygons.Count; index++) EmitPolygon($"poly={index}", polygons[index], lines);
         }
+        static void EmitOutcome(string name, PolygonResult<IReadOnlyList<Polygon>> result, List<string> lines)
+        {
+            if (result.IsOk) EmitGroup(name, result.Value!, lines);
+            else lines.Add($"[{name}] error={System.Text.Json.JsonSerializer.Serialize(result.Error)}");
+        }
 
         var rng = new Lcg(0xC0FFEE);
         var lines = new List<string>();
@@ -77,6 +82,22 @@ public sealed class PolygonRandomizedParityTests
         EmitGroup("ear", EarClipping.TriangulateAll([highVertexPolygon]).Value!, lines);
         EmitGroup("monotone", MonotonePartitioning.TriangulateAll([highVertexPolygon]).Value!, lines);
         EmitGroup("optimal", OptimalTriangulation.TriangulateAll([highVertexPolygon]).Value!, lines);
+
+        var repeatedCases = new (string Name, PointF64[] Points)[]
+        {
+            ("closing-repeated", [new(0, 0), new(4, 0), new(4, 4), new(0, 4), new(4, 0)]),
+            ("interior-touch", [new(0, 0), new(6, 0), new(6, 6), new(3, 3), new(0, 6), new(3, 3)])
+        };
+        foreach (var (name, points) in repeatedCases)
+        {
+            var polygon = Polygon.FromPointsAndIsHole(points, false);
+            polygon.Props.SetOrientation(Orientation.CounterClockwise);
+            lines.Add($"[repeated-nonadjacent-{name}]");
+            EmitPolygon("input", polygon, lines);
+            EmitOutcome("ear", EarClipping.TriangulateAll([polygon]), lines);
+            EmitOutcome("monotone", MonotonePartitioning.TriangulateAll([polygon]), lines);
+            EmitOutcome("optimal", OptimalTriangulation.TriangulateAll([polygon]), lines);
+        }
 
         var actual = string.Join('\n', lines) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Polygon", "random-triangulations.snap")).Replace("\r\n", "\n");

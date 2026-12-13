@@ -45,6 +45,13 @@ fn emit_group(name: &str, polygons: &[Polygon], output: &mut String) {
     }
 }
 
+fn emit_outcome<E: std::fmt::Debug>(name: &str, result: Result<Vec<Polygon>, E>, output: &mut String) {
+    match result {
+        Ok(polygons) => emit_group(name, &polygons, output),
+        Err(error) => writeln!(output, "[{name}] error={error:?}").unwrap(),
+    }
+}
+
 fn main() {
     let mut rng = Lcg::new(0xC0FFEE);
     let mut output = String::new();
@@ -69,5 +76,27 @@ fn main() {
     emit_group("ear", &triangulate_ec_vec(vec![polygon.clone()]).unwrap(), &mut output);
     emit_group("monotone", &triangulate_mono_vec(vec![polygon.clone()]).unwrap(), &mut output);
     emit_group("optimal", &triangulate_opt_vec(vec![polygon]).unwrap(), &mut output);
+
+    let repeated_cases = [
+        ("closing-repeated", vec![
+            PointF64::new(0.0, 0.0), PointF64::new(4.0, 0.0),
+            PointF64::new(4.0, 4.0), PointF64::new(0.0, 4.0),
+            PointF64::new(4.0, 0.0),
+        ]),
+        ("interior-touch", vec![
+            PointF64::new(0.0, 0.0), PointF64::new(6.0, 0.0),
+            PointF64::new(6.0, 6.0), PointF64::new(3.0, 3.0),
+            PointF64::new(0.0, 6.0), PointF64::new(3.0, 3.0),
+        ]),
+    ];
+    for (name, points) in repeated_cases {
+        let mut polygon = Polygon::from_points_and_is_hole(points, false);
+        polygon.props_mut().set_orientation(Orientation::CounterClockwise);
+        writeln!(output, "[repeated-nonadjacent-{name}]").unwrap();
+        emit_polygon("input", &polygon, &mut output);
+        emit_outcome("ear", triangulate_ec_vec(vec![polygon.clone()]), &mut output);
+        emit_outcome("monotone", triangulate_mono_vec(vec![polygon.clone()]), &mut output);
+        emit_outcome("optimal", triangulate_opt_vec(vec![polygon]), &mut output);
+    }
     print!("{output}");
 }
