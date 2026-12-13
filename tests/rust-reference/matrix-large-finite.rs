@@ -86,4 +86,24 @@ fn main() {
         }
     }
     emit("diagonally-dominant-16", Matrix::new(dominant16));
+
+    let mut hilbert24 = [[0.0; 24]; 24];
+    for row in 0..24 {
+        for column in 0..24 {
+            hilbert24[row][column] = 1.0 / (row + column + 1) as f64;
+        }
+    }
+    emit("hilbert-24", Matrix::new(hilbert24));
+
+    let mut dominant32 = [[0.0; 32]; 32];
+    for row in 0..32 {
+        for column in 0..32 {
+            dominant32[row][column] = if row == column {
+                32.0 + row as f64
+            } else {
+                (((row * 13 + column * 17) % 31) as f64 - 15.0) / 512.0
+            };
+        }
+    }
+    emit("diagonally-dominant-32", Matrix::new(dominant32));
 }

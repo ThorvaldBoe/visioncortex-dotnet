@@ -221,7 +221,7 @@ public sealed class TransformTests
     }
 
     [Fact]
-    public void Matrix_inverse_eight_and_sixteen_dimension_outputs_match_pinned_bits()
+    public void Matrix_inverse_eight_sixteen_twenty_four_and_thirty_two_dimension_outputs_match_pinned_bits()
     {
         static string Bits(Matrix? matrix)
         {
@@ -278,6 +278,16 @@ public sealed class TransformTests
         for (var column = 0; column < 16; column++)
             dominant16[row, column] = row == column ? 16.0 + row : (((row * 11 + column * 7) % 17) - 8.0) / 256.0;
 
+        var hilbert24 = new double[24, 24];
+        for (var row = 0; row < 24; row++)
+        for (var column = 0; column < 24; column++)
+            hilbert24[row, column] = 1.0 / (row + column + 1);
+
+        var dominant32 = new double[32, 32];
+        for (var row = 0; row < 32; row++)
+        for (var column = 0; column < 32; column++)
+            dominant32[row, column] = row == column ? 32.0 + row : (((row * 13 + column * 17) % 31) - 15.0) / 512.0;
+
         var output = new[]
         {
             $"diagonally-dominant={Bits(new Matrix(dominant).Inverse())}",
@@ -287,7 +297,9 @@ public sealed class TransformTests
             $"hilbert-8={Bits(new Matrix(hilbert).Inverse())}",
             $"nearly-dependent-rows={Bits(new Matrix(nearlyDependent).Inverse())}",
             $"hilbert-16={Bits(new Matrix(hilbert16).Inverse())}",
-            $"diagonally-dominant-16={Bits(new Matrix(dominant16).Inverse())}"
+            $"diagonally-dominant-16={Bits(new Matrix(dominant16).Inverse())}",
+            $"hilbert-24={Bits(new Matrix(hilbert24).Inverse())}",
+            $"diagonally-dominant-32={Bits(new Matrix(dominant32).Inverse())}"
         };
         var actual = string.Join('\n', output) + "\n";
 #if DEBUG
