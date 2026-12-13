@@ -1,5 +1,5 @@
 use visioncortex::{BinaryImage, Color, ColorImage};
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 
 fn main() {
     let colors = [
@@ -29,4 +29,29 @@ fn main() {
                                       255,255,255,255, 0,0,0,255, 0,0,0,255]);
     println!("color-to-binary rows=---/**- packed=[18] visited=1,2,3,4;10,20,30,40;11,0,0,255;12,1,2,0;200,150,100,7;0,0,0,255");
     println!("binary-to-color rgba=0,0,0,255;255,255,255,255;0,0,0,255;255,255,255,255;0,0,0,255;0,0,0,255");
+
+    for case in 0..64 {
+        let width = case % 17;
+        let height = case * 5 % 13;
+        let mut image = ColorImage::new_w_h(width, height);
+        for y in 0..height { for x in 0..width {
+            image.set_pixel(x, y, &Color::new_rgba(
+                ((x * 17 + y * 7 + case * 3) % 256) as u8,
+                ((x * 11 + y * 19 + case * 5) % 256) as u8,
+                ((x * 23 + y * 3 + case * 13) % 256) as u8,
+                ((x * 29 + y * 31 + case * 9) % 256) as u8));
+        }}
+        let visits = Cell::new(0usize);
+        let binary = image.to_binary_image(|color| {
+            let result = (color.r as usize + color.a as usize + visits.get()) % 3 == 0;
+            visits.set(visits.get() + 1);
+            result
+        });
+        let round_trip = binary.to_color_image();
+        println!("seeded|{case}|{width}x{height}|rgba={}|mask-bytes={}|mask={}|round-trip={}",
+            image.pixels.iter().map(|byte| format!("{byte:02x}")).collect::<String>(),
+            binary.pixels.to_bytes().iter().map(|byte| format!("{byte:02x}")).collect::<String>(),
+            binary.to_string().replace('\n', "/").trim_end_matches('/'),
+            round_trip.pixels.iter().map(|byte| format!("{byte:02x}")).collect::<String>());
+    }
 }

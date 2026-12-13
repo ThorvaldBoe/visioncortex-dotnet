@@ -6,6 +6,46 @@ namespace VisionCortex.Tests;
 public sealed class ImageFormatTests
 {
     [Fact]
+    public void Seeded_color_binary_and_rgba_conversion_outputs_match_pinned_rust()
+    {
+        static string Hex(IEnumerable<byte> bytes) => Convert.ToHexString(bytes.ToArray()).ToLowerInvariant();
+        static string Packed(BinaryImage image)
+        {
+            var bytes = new byte[(image.Pixels.Count + 7) / 8];
+            for (var i = 0; i < image.Pixels.Count; i++)
+                if (image.Pixels[i]) bytes[i >> 3] |= (byte)(1 << (7 - (i & 7)));
+            return Hex(bytes);
+        }
+        static string Mask(BinaryImage image) => image.ToString().Replace("\r", "").Replace('\n', '/').TrimEnd('/');
+
+        var lines = new List<string>
+        {
+            "color-to-binary rows=---/**- packed=[18] visited=1,2,3,4;10,20,30,40;11,0,0,255;12,1,2,0;200,150,100,7;0,0,0,255",
+            "binary-to-color rgba=0,0,0,255;255,255,255,255;0,0,0,255;255,255,255,255;0,0,0,255;0,0,0,255",
+        };
+        for (var testCase = 0; testCase < 64; testCase++)
+        {
+            var width = testCase % 17;
+            var height = testCase * 5 % 13;
+            var image = new ColorImage(width, height);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++)
+                image.SetPixel(x, y, new Color(
+                    (byte)((x * 17 + y * 7 + testCase * 3) % 256),
+                    (byte)((x * 11 + y * 19 + testCase * 5) % 256),
+                    (byte)((x * 23 + y * 3 + testCase * 13) % 256),
+                    (byte)((x * 29 + y * 31 + testCase * 9) % 256)));
+            var visits = 0;
+            var binary = image.ToBinaryImage(color => (color.R + color.A + visits++) % 3 == 0);
+            var roundTrip = binary.ToColorImage();
+            lines.Add($"seeded|{testCase}|{width}x{height}|rgba={Hex(image.Pixels)}|mask-bytes={Packed(binary)}|mask={Mask(binary)}|round-trip={Hex(roundTrip.Pixels)}");
+        }
+
+        var fixture = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", "format-seeded.snap"));
+        Assert.Equal(fixture, lines);
+    }
+
+    [Fact]
     public void Color_image_iterator_matches_pinned_row_major_and_exhaustion_results()
     {
         static string Show(Color? color) => color is { } value ? $"{value.R},{value.G},{value.B},{value.A}" : "none";
