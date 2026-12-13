@@ -11,7 +11,7 @@ public static class MonotonePartitioning
         var polygons = input.ToArray();
         if (polygons.Any(static p => !p.IsValid))
             return PolygonResult<IReadOnlyList<Polygon>>.Err("Some input polygon is invalid!");
-        var count = polygons.Sum(static p => p.NumPoints);
+        var count = polygons.Sum(static p => p.PointCount);
         var capacity = checked(count * 3);
         var vertices = Enumerable.Range(0, capacity).Select(_ => new MonotoneVertex()).ToArray();
         var vertexTypes = Enumerable.Repeat(VertexType.Null, capacity).ToArray();
@@ -22,13 +22,13 @@ public static class MonotonePartitioning
         var start = 0;
         foreach (var polygon in polygons)
         {
-            var end = start + polygon.NumPoints - 1;
-            for (var i = 0; i < polygon.NumPoints; i++)
+            var end = start + polygon.PointCount - 1;
+            for (var i = 0; i < polygon.PointCount; i++)
             {
                 var index = start + i;
                 vertices[index].Point = polygon.GetPoint(i);
                 vertices[index].Previous = i == 0 ? end : index - 1;
-                vertices[index].Next = i == polygon.NumPoints - 1 ? start : index + 1;
+                vertices[index].Next = i == polygon.PointCount - 1 ? start : index + 1;
             }
             start = end + 1;
         }

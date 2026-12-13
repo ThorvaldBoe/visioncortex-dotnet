@@ -16,8 +16,10 @@ public sealed class PolygonProps
     {
         Points = [.. points]; IsHole = isHole;
     }
-    public int NumPoints => Points.Count;
+    public nuint NumPoints => (nuint)Points.Count;
+    public int PointCount => Points.Count;
     public PointF64? GetPointSafe(int index) => (uint)index < (uint)Points.Count ? Points[index] : null;
+    public PointF64? GetPointSafe(nuint index) => index < (nuint)Points.Count ? Points[(int)index] : null;
     public void Clear() => Points.Clear();
     public void Invert() => Points.Reverse();
     public Orientation GetOrientation()
@@ -36,7 +38,7 @@ public sealed class PolygonProps
         var current = GetOrientation();
         if (current != Orientation.None && current != orientation) Invert();
     }
-    public bool IsValid => NumPoints >= 3;
+    public bool IsValid => PointCount >= 3;
     public string Dump(bool decimalCoordinates)
     {
         var lines = new List<string> { NumPoints.ToString(CultureInfo.InvariantCulture), IsHole ? "1" : "0" };
@@ -60,9 +62,12 @@ public sealed class PolygonProps
 public interface IPolygon
 {
     PolygonProps Props { get; }
-    int NumPoints => Props.NumPoints;
+    nuint NumPoints => Props.NumPoints;
+    int PointCount => Props.PointCount;
     PointF64 GetPoint(int index) => Props.Points[index];
+    PointF64 GetPoint(nuint index) => Props.Points[checked((int)index)];
     void SetPoint(int index, PointF64 point) => Props.Points[index] = point;
+    void SetPoint(nuint index, PointF64 point) => Props.Points[checked((int)index)] = point;
     bool IsHole => Props.IsHole;
 }
 
@@ -75,9 +80,12 @@ public sealed class Polygon : IPolygon
     public static Polygon FromPointsAndIsHole(IEnumerable<PointF64> points, bool isHole) => new(new(points, isHole));
     public static Polygon Triangle(PointF64 p1, PointF64 p2, PointF64 p3) => new(new([p1, p2, p3]));
     public bool IsValid => Props.IsValid;
-    public int NumPoints => Props.NumPoints;
+    public nuint NumPoints => Props.NumPoints;
+    public int PointCount => Props.PointCount;
     public PointF64 GetPoint(int index) => Props.Points[index];
+    public PointF64 GetPoint(nuint index) => Props.Points[checked((int)index)];
     public void SetPoint(int index, PointF64 point) => Props.Points[index] = point;
+    public void SetPoint(nuint index, PointF64 point) => Props.Points[checked((int)index)] = point;
     public bool IsHole => Props.IsHole;
     public Polygon Clone() => FromPointsAndIsHole(Props.Points, Props.IsHole);
 }

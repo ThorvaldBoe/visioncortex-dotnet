@@ -67,10 +67,10 @@ public static class HoleRemoval
                 return PolygonResult<IReadOnlyList<Polygon>>.Err("No visible polypoint found. Cannot merge hole polygon with a non-hole polygon.");
 
             var bestPolygon = chosenBestPolygon!;
-            var newPoints = new List<PointF64>(hole.NumPoints + bestPolygon.NumPoints + 2);
+            var newPoints = new List<PointF64>(hole.PointCount + bestPolygon.PointCount + 2);
             for (var i = 0; i <= bestPointIndex; i++) newPoints.Add(bestPolygon.GetPoint(i));
-            for (var i = 0; i <= hole.NumPoints; i++) newPoints.Add(hole.GetPoint((i + holePointIndex) % hole.NumPoints));
-            for (var i = bestPointIndex; i < bestPolygon.NumPoints; i++) newPoints.Add(bestPolygon.GetPoint(i));
+            for (var i = 0; i <= hole.PointCount; i++) newPoints.Add(hole.GetPoint((i + holePointIndex) % hole.PointCount));
+            for (var i = bestPointIndex; i < bestPolygon.PointCount; i++) newPoints.Add(bestPolygon.GetPoint(i));
             var merged = Polygon.FromPointsAndIsHole(newPoints, false);
             polygons.RemoveAt(Math.Max(holeIndex, bestPolygonIndex));
             polygons.RemoveAt(Math.Min(holeIndex, bestPolygonIndex));
@@ -87,7 +87,7 @@ public static class HoleRemoval
             var polygon = polygons[polygonIndex];
             if (!polygon.IsHole) continue;
             var pointIndex = 0;
-            for (var i = 1; i < polygon.NumPoints; i++)
+            for (var i = 1; i < polygon.PointCount; i++)
                 if (polygon.GetPoint(i).X > polygon.GetPoint(pointIndex).X) pointIndex = i;
             var x = polygon.GetPoint(pointIndex).X;
             if (found is null || x > found.Value.X) found = (polygonIndex, pointIndex, x);

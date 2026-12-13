@@ -32,9 +32,11 @@ public sealed class PolygonModelTests
         Assert.False(empty.IsValid);
         Assert.Equal(Orientation.None, empty.Props.GetOrientation());
         Assert.Null(empty.Props.GetPointSafe(0));
+        Assert.Null(empty.Props.GetPointSafe(nuint.MaxValue));
         var triangle = Polygon.Triangle(new(0, 0), new(1, 0), new(0, 1));
         Assert.True(triangle.IsValid);
-        Assert.Equal(3, triangle.NumPoints);
+        Assert.Equal((nuint)3, triangle.NumPoints);
+        Assert.Equal(3, triangle.PointCount);
         var vertex = new PartitionVertex();
         var info = new PartitionVertexInfo(true, false, true, new(4, 5), 1.25);
         vertex.SetInfo(info);

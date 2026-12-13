@@ -16,7 +16,7 @@ public sealed class PolygonRandomizedParityTests
         for (var iteration = 0; iteration < 200; iteration++)
         {
             var polygon = RandomSimplePolygon(rng);
-            var count = polygon.NumPoints;
+            var count = polygon.PointCount;
             var ear = EarClipping.TriangulateAll([polygon]).Value!;
             var monotone = MonotonePartitioning.TriangulateAll([polygon]).Value!;
             var optimal = OptimalTriangulation.TriangulateAll([polygon]).Value!;

@@ -17,7 +17,7 @@ public static class EarClipping
     {
         ArgumentNullException.ThrowIfNull(polygon);
         if (!polygon.IsValid) return PolygonResult<IReadOnlyList<Polygon>>.Err("Input polygon is invalid.");
-        var count = polygon.NumPoints;
+        var count = polygon.PointCount;
         if (count < 3) return PolygonResult<IReadOnlyList<Polygon>>.Err("Input polygon has less than 3 vertices");
         if (count == 3) return PolygonResult<IReadOnlyList<Polygon>>.Ok([polygon.Clone()]);
 

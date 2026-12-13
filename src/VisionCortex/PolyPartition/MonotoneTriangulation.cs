@@ -9,7 +9,7 @@ public static class MonotoneTriangulation
     {
         ArgumentNullException.ThrowIfNull(polygon);
         if (!polygon.IsValid) return PolygonResult<IReadOnlyList<Polygon>>.Err("Input polygon is invalid.");
-        var count = polygon.NumPoints;
+        var count = polygon.PointCount;
         if (count == 3) return PolygonResult<IReadOnlyList<Polygon>>.Ok([polygon.Clone()]);
         var points = polygon.Props.Points;
         var top = 0; var bottom = 0;
