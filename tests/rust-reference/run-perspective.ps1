@@ -136,6 +136,18 @@ mod numeric {
             println!("{name}-inverse|{:016x}|{:016x}",inverse.x.to_bits(),inverse.y.to_bits());
         }
     }
+    #[test] fn exact_projective_horizon_pins_ieee_outputs() {
+        let source=[PointF64::new(0.0,0.0),PointF64::new(1.0,0.0),PointF64::new(1.0,1.0),PointF64::new(0.0,1.0)];
+        let destination=[PointF64::new(0.0,0.0),PointF64::new(4.0/3.0,0.0),PointF64::new(4.0/3.0,4.0/3.0),PointF64::new(0.0,1.0)];
+        let transform=PerspectiveTransform::from_point_f64(&source,&destination);
+        println!("exact-horizon-coeffs|{}",transform.print_coeffs());
+        for (name,point) in [("before",PointF64::new(4.0-f64::EPSILON*8.0,0.25)),("at",PointF64::new(4.0,0.25)),("after",PointF64::new(4.0+f64::EPSILON*8.0,0.25))] {
+            let result=transform.transform(point);
+            println!("exact-horizon-{name}|{:016x}|{:016x}",result.x.to_bits(),result.y.to_bits());
+            let inverse=transform.transform_inverse(result);
+            println!("exact-horizon-{name}-inverse|{:016x}|{:016x}",inverse.x.to_bits(),inverse.y.to_bits());
+        }
+    }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
 

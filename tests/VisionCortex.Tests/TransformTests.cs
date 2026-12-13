@@ -483,6 +483,31 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Perspective_transform_exact_horizon_matches_rust_ieee_outputs()
+    {
+        PointF64[] source = [new(0, 0), new(1, 0), new(1, 1), new(0, 1)];
+        PointF64[] destination = [new(0, 0), new(4.0 / 3.0, 0), new(4.0 / 3.0, 4.0 / 3.0), new(0, 1)];
+        var transform = PerspectiveTransform.FromPointF64(source, destination);
+        Assert.Equal("[1.0, -0.0, 0.0, 0.0, 1.0, -0.0, -0.25, -0.0]", transform.PrintCoeffs());
+        var cases = new[]
+        {
+            (new PointF64(4.0 - Math.ScaleB(1.0, -49), 0.25), "433ffffffffffffc|4300000000000000", "400ffffffffffffc|3fd0000000000000"),
+            (new PointF64(4.0, 0.25), "7ff0000000000000|7ff0000000000000", "fff8000000000000|fff8000000000000"),
+            (new PointF64(4.0 + Math.ScaleB(1.0, -49), 0.25), "c340000000000002|c300000000000000", "4010000000000002|3fd0000000000000")
+        };
+
+        foreach (var (point, expectedForward, expectedInverse) in cases)
+        {
+            var forward = transform.Transform(point);
+            var forwardBits = $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(forward.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(forward.Y)):x16}";
+            Assert.Equal(expectedForward, forwardBits);
+            var inverse = transform.TransformInverse(forward);
+            var inverseBits = $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(inverse.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(inverse.Y)):x16}";
+            Assert.Equal(expectedInverse, inverseBits);
+        }
+    }
+
+    [Fact]
     public void Polar_conversion_uses_radians_and_preserves_radius()
     {
         var p = new PointF64(3,4);
