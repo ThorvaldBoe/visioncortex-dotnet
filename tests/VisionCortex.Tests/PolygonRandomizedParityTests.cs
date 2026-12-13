@@ -143,6 +143,21 @@ public sealed class PolygonRandomizedParityTests
         EmitOutcome("optimal", OptimalTriangulation.TriangulateAll([above1290Polygon]), lines);
 #endif
 
+        const int large1538Half = 384;
+        const int large1538Height = large1538Half * large1538Half + 1;
+        var large1538Points = new List<PointF64>();
+        for (var x = -large1538Half; x <= large1538Half; x++) large1538Points.Add(new(x, large1538Height - x * x));
+        for (var x = large1538Half; x >= -large1538Half; x--) large1538Points.Add(new(x, x * x - large1538Height));
+        var large1538Polygon = Polygon.FromPointsAndIsHole(large1538Points, false);
+        large1538Polygon.Props.SetOrientation(Orientation.CounterClockwise);
+        lines.Add($"[large-1538-vertex-count] n={large1538Polygon.NumPoints}");
+        EmitPolygon("input", large1538Polygon, lines);
+        EmitOutcome("ear", EarClipping.TriangulateAll([large1538Polygon]), lines);
+        EmitOutcome("monotone", MonotonePartitioning.TriangulateAll([large1538Polygon]), lines);
+#if !DEBUG
+        EmitOutcome("optimal", OptimalTriangulation.TriangulateAll([large1538Polygon]), lines);
+#endif
+
         const int largestHalf = 160;
         const int largestHeight = largestHalf * largestHalf + 1;
         var largestVertexPoints = new List<PointF64>();
