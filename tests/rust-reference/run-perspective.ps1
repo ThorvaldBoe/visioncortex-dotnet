@@ -182,6 +182,10 @@ mod numeric {
             ("source-dest-2p900", 2f64.powi(900), -2f64.powi(900), 2f64.powi(848), 2f64.powi(900), -2f64.powi(900), 2f64.powi(848), 1.0),
             ("source-2p500-dest-2p900", 2f64.powi(500), -2f64.powi(500), 2f64.powi(448), 2f64.powi(900), -2f64.powi(900), 2f64.powi(848), 1.0),
             ("source-2p900-dest-2p500", 2f64.powi(900), -2f64.powi(900), 2f64.powi(848), 2f64.powi(500), -2f64.powi(500), 2f64.powi(448), 1.0),
+            ("source-dest-2p1000", 2f64.powi(1000), -2f64.powi(1000), 2f64.powi(948), 2f64.powi(1000), -2f64.powi(1000), 2f64.powi(948), 1.0),
+            ("negative-source-dest-2p1000", -2f64.powi(1000), 2f64.powi(1000), 2f64.powi(948), -2f64.powi(1000), 2f64.powi(1000), 2f64.powi(948), 1.0),
+            ("source-unit-dest-subnormal", 0.0, 0.0, 1.0, 0.0, 0.0, 2f64.powi(-1070), 1.0/16.0),
+            ("source-subnormal-dest-unit", 0.0, 0.0, 2f64.powi(-1070), 0.0, 0.0, 1.0, 1.0/16.0),
         ];
         for (name, sx, sy, ss, dx, dy, ds, epsilon) in scenarios {
             let source=[PointF64::new(sx,sy),PointF64::new(sx+ss,sy),PointF64::new(sx+ss,sy+ss),PointF64::new(sx,sy+ss)];
@@ -266,7 +270,7 @@ foreach ($profile in @('debug','release')) {
             if ($index -ge 0) { ([string]$line).Substring($index) }
         }
     )
-    if ($horizonLines.Count -ne 84) { throw "Expected 84 $profile translated perspective horizon cases, found $($horizonLines.Count)" }
+    if ($horizonLines.Count -ne 96) { throw "Expected 96 $profile translated perspective horizon cases, found $($horizonLines.Count)" }
     $horizonActual = [string]::Join("`n",$horizonLines) + "`n"
     $horizonFixture = Join-Path $fixtureDirectory "perspective-translated-horizons-$profile.snap"
     if ($args -contains '-UpdateFixture') {
@@ -276,5 +280,5 @@ foreach ($profile in @('debug','release')) {
         if ($horizonActual -cne $horizonExpected) { throw "Pinned $profile translated perspective horizon output differs from $horizonFixture" }
     }
 }
-if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded and 84 translated-horizon perspective cases from exact-baseline Rust Debug and Release.' }
-else { Write-Host 'Pinned Debug/Release perspective outputs match the 256-case and 84 translated-horizon fixtures.' }
+if ($args -contains '-UpdateFixture') { Write-Host 'Updated 256 seeded and 96 translated-horizon perspective cases from exact-baseline Rust Debug and Release.' }
+else { Write-Host 'Pinned Debug/Release perspective outputs match the 256-case and 96 translated-horizon fixtures.' }
