@@ -73,6 +73,10 @@ name = "matrix-nonfinite-4x4"
 path = "matrix-nonfinite-4x4.rs"
 
 [[bin]]
+name = "matrix-large-finite"
+path = "matrix-large-finite.rs"
+
+[[bin]]
 name = "sat-usize-edges"
 path = "sat-usize-edges.rs"
 

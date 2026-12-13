@@ -221,6 +221,55 @@ public sealed class TransformTests
     }
 
     [Fact]
+    public void Matrix_inverse_eight_by_eight_and_extreme_finite_outputs_match_pinned_bits()
+    {
+        static string Bits(Matrix? matrix)
+        {
+            if (matrix is null) return "none";
+            return string.Join(',', matrix.M.Cast<double>().Select(static value =>
+                unchecked((ulong)BitConverter.DoubleToInt64Bits(value)).ToString("x16", System.Globalization.CultureInfo.InvariantCulture)));
+        }
+
+        var dominant = new double[8, 8];
+        for (var row = 0; row < 8; row++)
+        for (var column = 0; column < 8; column++)
+            dominant[row, column] = row == column ? 8.0 + row : (((row * 3 + column * 5) % 7) - 3.0) / 64.0;
+
+        var pivoted = new double[8, 8];
+        pivoted[0, 1] = 1.0;
+        pivoted[1, 0] = 1.0;
+        for (var index = 2; index < 8; index++) pivoted[index, index] = index + 1.0;
+
+        var triangular = new double[8, 8];
+        for (var row = 0; row < 8; row++)
+        {
+            triangular[row, row] = row + 1.0;
+            for (var column = row + 1; column < 8; column++)
+                triangular[row, column] = (row + 2 * column + 1.0) / 32.0;
+        }
+
+        var extremeValues = new[] { 1e-300, 1e300, 1e-200, 1e200, -1e-150, -1e150, 1e-100, 1e100 };
+        var extreme = new double[8, 8];
+        for (var index = 0; index < 8; index++) extreme[index, index] = extremeValues[index];
+
+        var output = new[]
+        {
+            $"diagonally-dominant={Bits(new Matrix(dominant).Inverse())}",
+            $"row-pivot={Bits(new Matrix(pivoted).Inverse())}",
+            $"upper-triangular={Bits(new Matrix(triangular).Inverse())}",
+            $"extreme-finite-diagonal={Bits(new Matrix(extreme).Inverse())}"
+        };
+        var actual = string.Join('\n', output) + "\n";
+#if DEBUG
+        const string fixtureName = "large-finite-debug.snap";
+#else
+        const string fixtureName = "large-finite-release.snap";
+#endif
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Matrix", fixtureName)).Replace("\r\n", "\n");
+        Assert.True(fixture == actual, $"Pinned matrix output mismatch.\nExpected:\n{fixture}\nActual:\n{actual}");
+    }
+
+    [Fact]
     public void Matrix_debug_float_format_uses_rust_away_from_zero_decimal_ties()
     {
         Assert.Equal("Matrix([\n    [100000000000000.13],\n])", new Matrix(new[,] { { 100000000000000.125 } }).ToString());
