@@ -108,7 +108,9 @@ public sealed partial class BinaryImage
         }
 
         // South-east diagonal lines, starting along the top and left edges.
-        x0 = 0; y0 = 0; xx = Width - 1; yy = 0;
+        // The Rust baseline evaluates usize width - 1 here even for an empty
+        // image: Debug panics at width zero, while Release wraps to usize::MAX.
+        x0 = 0; y0 = 0; xx = unchecked((int)RustArithmetic.SubtractNUInt((nuint)Width, 1)); yy = 0;
         while (x0 < Width && y0 < Height)
         {
             var u = false; var span = 0;

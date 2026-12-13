@@ -78,4 +78,31 @@ public sealed class SkeletonTests
             Assert.False(skeleton.Image.GetPixel(x, y) && !source.GetPixel(x, y));
         Assert.Throws<ArgumentOutOfRangeException>(() => new BinaryImage(65536, 0).ToSkeleton());
     }
+
+    [Fact]
+    public void EmptyDimensionSkeletonBehaviorMatchesPinnedRustBuildProfiles()
+    {
+        var actual = new List<string>();
+        foreach (var (width, height) in new[] { (0, 0), (0, 3), (3, 0) })
+        {
+            try
+            {
+                var skeleton = new BinaryImage(width, height).ToSkeleton();
+                actual.Add($"{width}x{height}|returned|{skeleton.Image.Width}x{skeleton.Image.Height}|stat={skeleton.Stat.Count}");
+            }
+            catch (OverflowException)
+            {
+                actual.Add($"{width}x{height}|panic");
+            }
+        }
+        var actualText = string.Join('\n', actual) + "\n";
+#if DEBUG
+        const string profile = "debug";
+#else
+        const string profile = "release";
+#endif
+        var path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Skeleton", $"empty-dimensions-{profile}.snap");
+        var expected = File.ReadAllText(path).Replace("\r\n", "\n");
+        Assert.Equal(expected, actualText);
+    }
 }
