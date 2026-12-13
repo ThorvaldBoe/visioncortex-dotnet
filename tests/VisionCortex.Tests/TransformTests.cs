@@ -505,6 +505,19 @@ public sealed class TransformTests
             var inverseBits = $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(inverse.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(inverse.Y)):x16}";
             Assert.Equal(expectedInverse, inverseBits);
         }
+
+        var inverseCases = new[]
+        {
+            (new PointF64(-4.0 - Math.ScaleB(1.0, -49), 0.25), "4340000000000002|c300000000000000"),
+            (new PointF64(-4.0, 0.25), "fff0000000000000|7ff0000000000000"),
+            (new PointF64(-4.0 + Math.ScaleB(1.0, -49), 0.25), "c33ffffffffffffc|4300000000000000")
+        };
+        foreach (var (point, expectedBits) in inverseCases)
+        {
+            var inverse = transform.TransformInverse(point);
+            var actualBits = $"{unchecked((ulong)BitConverter.DoubleToInt64Bits(inverse.X)):x16}|{unchecked((ulong)BitConverter.DoubleToInt64Bits(inverse.Y)):x16}";
+            Assert.Equal(expectedBits, actualBits);
+        }
     }
 
     [Fact]

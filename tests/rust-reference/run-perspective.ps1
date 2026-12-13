@@ -147,6 +147,10 @@ mod numeric {
             let inverse=transform.transform_inverse(result);
             println!("exact-horizon-{name}-inverse|{:016x}|{:016x}",inverse.x.to_bits(),inverse.y.to_bits());
         }
+        for (name,point) in [("before",PointF64::new(-4.0-f64::EPSILON*8.0,0.25)),("at",PointF64::new(-4.0,0.25)),("after",PointF64::new(-4.0+f64::EPSILON*8.0,0.25))] {
+            let result=transform.transform_inverse(point);
+            println!("inverse-horizon-{name}|{:016x}|{:016x}",result.x.to_bits(),result.y.to_bits());
+        }
     }
 }
 "@ | Set-Content -LiteralPath $wrapperFile -Encoding utf8
