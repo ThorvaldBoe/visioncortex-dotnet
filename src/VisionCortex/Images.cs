@@ -166,6 +166,13 @@ public sealed partial class BinaryImage
         return new BinaryImage(width, height, pixels, allowPaddedBits: true);
     }
 
+    private static BinaryImage FromBitBytes(nuint width, nuint height, byte[] bytes)
+    {
+        var pixels = new bool[checked(bytes.Length * 8)];
+        for (var i = 0; i < pixels.Length; i++) pixels[i] = (bytes[i >> 3] & (1 << (7 - (i & 7)))) != 0;
+        return new BinaryImage(width, height, pixels, allowPaddedBits: true);
+    }
+
     private static void ValidateDimensions(int width, int height)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(width);

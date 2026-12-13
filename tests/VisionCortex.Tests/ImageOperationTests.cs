@@ -79,6 +79,30 @@ public sealed class ImageOperationTests
     }
 
     [Fact]
+    public void Empty_binary_image_operations_preserve_native_dimensions()
+    {
+        foreach (var (width, height) in new (nuint Width, nuint Height)[]
+        {
+            (nuint.MaxValue, 0), (0, nuint.MaxValue), ((nuint)1 << 32, 0)
+        })
+        {
+            var left = new BinaryImage(width, height);
+            var right = new BinaryImage(width, height);
+            var negative = left.Negative();
+            var diff = left.Diff(right);
+            Assert.Equal(width, negative.WidthUSize);
+            Assert.Equal(height, negative.HeightUSize);
+            Assert.Empty(negative.Pixels);
+            Assert.Equal(width, diff.WidthUSize);
+            Assert.Equal(height, diff.HeightUSize);
+            Assert.Empty(diff.Pixels);
+            Assert.Equal((nuint)0, left.DiffAndCount(right));
+            Assert.Empty(left.Union(right).Pixels);
+            Assert.Empty(left.Intersect(right).Pixels);
+        }
+    }
+
+    [Fact]
     public void Seeded_full_byte_operations_match_pinned_rust_outputs()
     {
         static string Bytes(BinaryImage image)
@@ -112,6 +136,18 @@ public sealed class ImageOperationTests
             var union = left.Union(right);
             var intersect = left.Intersect(right);
             lines.Add($"{testCase}|{width}x{height}|left={Bytes(left)}|{Mask(left)}|right={Bytes(right)}|{Mask(right)}|negative={Bytes(negative)}|{Mask(negative)}|diff={Bytes(diff)}|{Mask(diff)}|union={Bytes(union)}|{Mask(union)}|intersect={Bytes(intersect)}|{Mask(intersect)}|count={left.DiffAndCount(right)}");
+        }
+
+        foreach (var (width, height) in new (nuint Width, nuint Height)[]
+        {
+            (nuint.MaxValue, 0), (0, nuint.MaxValue), ((nuint)1 << 32, 0)
+        })
+        {
+            var left = new BinaryImage(width, height);
+            var right = new BinaryImage(width, height);
+            var negative = left.Negative();
+            var diff = left.Diff(right);
+            lines.Add($"native-empty={width}x{height}|negative={negative.WidthUSize}x{negative.HeightUSize}:{Bytes(negative)}|diff={diff.WidthUSize}x{diff.HeightUSize}:{Bytes(diff)}|count={left.DiffAndCount(right)}");
         }
 
         var actual = string.Join('\n', lines) + "\n";

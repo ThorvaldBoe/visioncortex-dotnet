@@ -29,4 +29,13 @@ fn main() {
             hex(&intersect.pixels.to_bytes()), mask(&intersect),
             left.diff_and_count(&right));
     }
+    for (width, height) in [(usize::MAX, 0), (0, usize::MAX), (1usize << 32, 0)] {
+        let left = BinaryImage::new_w_h(width, height);
+        let right = BinaryImage::new_w_h(width, height);
+        let negative = left.negative();
+        let diff = left.diff(&right);
+        println!("native-empty={width}x{height}|negative={}x{}:{}|diff={}x{}:{}|count={}",
+            negative.width, negative.height, hex(&negative.pixels.to_bytes()),
+            diff.width, diff.height, hex(&diff.pixels.to_bytes()), left.diff_and_count(&right));
+    }
 }

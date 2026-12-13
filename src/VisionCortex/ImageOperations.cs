@@ -7,8 +7,8 @@ public sealed partial class BinaryImage
     {
         ArgumentNullException.ThrowIfNull(operation);
         EnsureSameDimensions(other);
-        var result = new BinaryImage(Width, Height);
-        for (var i = 0; i < checked(Width * Height); i++) result._pixels[i] = operation(_pixels[i], other._pixels[i]);
+        var result = new BinaryImage(WidthUSize, HeightUSize);
+        for (var i = 0; i < _pixels.Length; i++) result._pixels[i] = operation(_pixels[i], other._pixels[i]);
         return result;
     }
     /// <summary>Applies an operator to the BitVec-compatible packed bytes, including final-byte padding.</summary>
@@ -19,7 +19,7 @@ public sealed partial class BinaryImage
         var left = ToBitBytes(_pixels); var right = ToBitBytes(other._pixels);
         var output = new byte[left.Length];
         for (var i = 0; i < output.Length; i++) output[i] = operation(left[i], right[i]);
-        return FromBitBytes(Width, Height, output);
+        return FromBitBytes(WidthUSize, HeightUSize, output);
     }
 
     public BinaryImage OperationBytes(BinaryImage other, Func<byte, byte, byte> operation) => Operation(other, operation);
@@ -65,7 +65,7 @@ public sealed partial class BinaryImage
     private void EnsureSameDimensions(BinaryImage other)
     {
         ArgumentNullException.ThrowIfNull(other);
-        if(Width!=other.Width||Height!=other.Height)throw new ArgumentException("Image dimensions must match.",nameof(other));
+        if(WidthUSize!=other.WidthUSize||HeightUSize!=other.HeightUSize)throw new ArgumentException("Image dimensions must match.",nameof(other));
     }
     public BoundingRect GetBoundingRect()
     {
@@ -126,7 +126,7 @@ public sealed partial class BinaryImage
     {
         var bytes = ToBitBytes(_pixels);
         for (var i = 0; i < bytes.Length; i++) bytes[i] = (byte)~bytes[i];
-        return FromBitBytes(Width, Height, bytes);
+        return FromBitBytes(WidthUSize, HeightUSize, bytes);
     }
 
     /// <summary>Expands set pixels using the pinned version's circular-brush stroke.</summary>
