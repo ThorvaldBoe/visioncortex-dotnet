@@ -682,6 +682,49 @@ public sealed class TransformTests
             while (first < Math.Min(expectedLines.Length, actualLines.Length) && expectedLines[first] == actualLines[first]) first++;
             Assert.Fail($"Perspective differential differs at line {first + 1}: Rust [{expectedLines.ElementAtOrDefault(first)}], .NET [{actualLines.ElementAtOrDefault(first)}]");
         }
+
+        var scenarios = new[]
+        {
+            (Name: "origin", SourceX: 0.0, SourceY: 0.0, SourceScale: 1.0, DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0),
+            (Name: "source-2p20", SourceX: Math.ScaleB(1.0,20), SourceY: -Math.ScaleB(1.0,20), SourceScale: 16.0, DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0),
+            (Name: "source-2p32", SourceX: Math.ScaleB(1.0,32), SourceY: -Math.ScaleB(1.0,32), SourceScale: Math.ScaleB(1.0,16), DestinationX: 0.0, DestinationY: 0.0, DestinationScale: 1.0),
+            (Name: "source-dest-2p40", SourceX: Math.ScaleB(1.0,40), SourceY: -Math.ScaleB(1.0,40), SourceScale: Math.ScaleB(1.0,24), DestinationX: Math.ScaleB(1.0,20), DestinationY: -Math.ScaleB(1.0,20), DestinationScale: Math.ScaleB(1.0,8)),
+            (Name: "negative-source-large-dest", SourceX: -Math.ScaleB(1.0,40), SourceY: Math.ScaleB(1.0,40), SourceScale: Math.ScaleB(1.0,24), DestinationX: Math.ScaleB(1.0,40), DestinationY: -Math.ScaleB(1.0,40), DestinationScale: Math.ScaleB(1.0,24)),
+        };
+        var horizonLines = new List<string>(15);
+        foreach (var item in scenarios)
+        {
+            var source = new[]
+            {
+                new PointF64(item.SourceX,item.SourceY),
+                new PointF64(item.SourceX+item.SourceScale,item.SourceY),
+                new PointF64(item.SourceX+item.SourceScale,item.SourceY+item.SourceScale),
+                new PointF64(item.SourceX,item.SourceY+item.SourceScale),
+            };
+            var destination = new[]
+            {
+                new PointF64(item.DestinationX,item.DestinationY),
+                new PointF64(item.DestinationX+item.DestinationScale*4.0/3.0,item.DestinationY),
+                new PointF64(item.DestinationX+item.DestinationScale*4.0/3.0,item.DestinationY+item.DestinationScale*4.0/3.0),
+                new PointF64(item.DestinationX,item.DestinationY+item.DestinationScale),
+            };
+            var transform=PerspectiveTransform.FromPointF64(source,destination);
+            foreach (var (edge,delta) in new[] { ("before",-Math.ScaleB(1.0,-32)),("at",0.0),("after",Math.ScaleB(1.0,-32)) })
+            {
+                var point=new PointF64(item.SourceX+(4.0+delta)*item.SourceScale,item.SourceY+0.25*item.SourceScale);
+                var forward=transform.Transform(point);
+                var inverse=transform.TransformInverse(forward);
+                horizonLines.Add($"translated-horizon={item.Name}|{edge}|coeffs={transform.PrintCoeffs()}|point={PointBits(point)}|forward={PointBits(forward)}|inverse={PointBits(inverse)}");
+            }
+        }
+        var horizonActual=string.Join('\n',horizonLines)+"\n";
+#if DEBUG
+        const string horizonFixtureName="perspective-translated-horizons-debug.snap";
+#else
+        const string horizonFixtureName="perspective-translated-horizons-release.snap";
+#endif
+        var horizonFixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Transforms",horizonFixtureName)).Replace("\r\n","\n");
+        Assert.Equal(horizonFixture,horizonActual);
     }
 
     [Fact]
