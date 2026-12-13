@@ -57,8 +57,13 @@ public sealed partial class Shape
     public static BinaryImage ErodeInterior(BinaryImage image, int depth)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(depth);
+        return ErodeInterior(image, (nuint)depth);
+    }
+
+    public static BinaryImage ErodeInterior(BinaryImage image, nuint depth)
+    {
         var bin=image.CopyPixels();var keep=new bool[bin.Length];var width=image.Width;var height=image.Height;
-        for(var layer=0;layer<depth;layer++)
+        for(nuint layer=0;layer<depth;layer++)
         {
             var boundary=new bool[bin.Length];var any=false;
             for(var y=0;y<height;y++)for(var x=0;x<width;x++)

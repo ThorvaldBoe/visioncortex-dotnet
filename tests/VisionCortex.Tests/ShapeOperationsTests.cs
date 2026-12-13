@@ -147,6 +147,7 @@ public sealed class ShapeOperationsTests
         var lines = new List<string> { $"input\n{image}" };
         foreach (var depth in new[] { 0, 1, 2, 3, 6, 23, int.MaxValue })
             lines.Add($"depth={depth}\n{Shape.ErodeInterior(image, depth)}");
+        lines.Add($"depth={nuint.MaxValue}\n{Shape.ErodeInterior(image, nuint.MaxValue)}");
         var structured = new (string Name, string Mask)[]
         {
             ("nested-ring", "*********\n*-------*\n*-*****-*\n*-*---*-*\n*-*---*-*\n*-*---*-*\n*-*****-*\n*-------*\n*********\n"),

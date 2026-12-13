@@ -22,7 +22,7 @@ fn image() -> BinaryImage {
 fn main() {
     let image = image();
     println!("input\n{}", image);
-    for depth in [0usize, 1, 2, 3, 6, 23, i32::MAX as usize] {
+    for depth in [0usize, 1, 2, 3, 6, 23, i32::MAX as usize, usize::MAX] {
         println!("depth={depth}\n{}", Shape::erode_interior(&image, depth));
     }
 
