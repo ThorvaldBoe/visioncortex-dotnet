@@ -182,9 +182,11 @@ public sealed class ColorImage
         var i = checked(index * 4);
         _pixels[i] = color.R; _pixels[i + 1] = color.G; _pixels[i + 2] = color.B; _pixels[i + 3] = color.A;
     }
+    public ColorImageIter Iter() => new(this);
     public IEnumerable<Color> PixelsAsColors()
     {
-        for (var i = 0; i < checked(Width * Height); i++) yield return GetPixelAt(i);
+        var iterator = Iter();
+        while (iterator.Next() is { } color) yield return color;
     }
     public BinaryImage ToBinaryImage(Func<Color, bool> predicate)
     {
@@ -200,4 +202,21 @@ public sealed class ColorImage
     public Color? SamplePixelAtSafe(PointF32 point) => ImageSampling.BilinearInterpolateSafe(this, point);
     internal byte[] CopyPixels() => (byte[])_pixels.Clone();
     private bool InBounds(int x, int y) => (uint)x < (uint)Width && (uint)y < (uint)Height;
+}
+
+/// <summary>Single-pass row-major pixel iterator returned by <see cref="ColorImage.Iter"/>.</summary>
+public sealed class ColorImageIter
+{
+    private readonly ColorImage _image;
+    private readonly int _stop;
+    private int _current;
+
+    internal ColorImageIter(ColorImage image)
+    {
+        _image = image;
+        _stop = checked(image.Width * image.Height);
+    }
+
+    /// <summary>Returns the next pixel or null after the image is exhausted.</summary>
+    public Color? Next() => _current < _stop ? _image.GetPixelAt(_current++) : null;
 }

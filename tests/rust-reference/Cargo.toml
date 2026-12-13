@@ -244,3 +244,8 @@ path = "point-f64-equality.rs"
 name = "floating-value-equality"
 path = "floating-value-equality.rs"
 
+
+[[bin]]
+name = "color-image-iterator"
+path = "color-image-iterator.rs"
+

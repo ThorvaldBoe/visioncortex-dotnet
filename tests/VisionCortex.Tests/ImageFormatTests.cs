@@ -6,6 +6,31 @@ namespace VisionCortex.Tests;
 public sealed class ImageFormatTests
 {
     [Fact]
+    public void Color_image_iterator_matches_pinned_row_major_and_exhaustion_results()
+    {
+        static string Show(Color? color) => color is { } value ? $"{value.R},{value.G},{value.B},{value.A}" : "none";
+        var image = new ColorImage(3,2);
+        var colors = new[]
+        {
+            new Color(1,2,3,4), new Color(10,20,30,40), new Color(11,0,0,255),
+            new Color(12,1,2,0), new Color(200,150,100,7), new Color(0,0,0,255),
+        };
+        for (var i=0;i<colors.Length;i++) image.SetPixelAt(i,colors[i]);
+        var iterator=image.Iter();
+        var values=Enumerable.Range(0,8).Select(_=>Show(iterator.Next()));
+        var lines = new List<string> { $"image-3x2={string.Join(';',values)}" };
+        foreach (var (width,height) in new[] { (0,0),(0,2),(2,0) })
+        {
+            var empty=new ColorImage(width,height).Iter();
+            lines.Add($"empty-{width}x{height}={Show(empty.Next())};{Show(empty.Next())}");
+        }
+        var actual=string.Join('\n',lines)+"\n";
+        var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Images","color-image-iterator.snap")).Replace("\r\n","\n");
+        Assert.Equal(fixture,actual);
+        Assert.Equal(colors, image.PixelsAsColors());
+    }
+
+    [Fact]
     public void RotateAtZeroPreservesCompleteMaskAndPasteUsesSignedOffset()
     {
         var source = BinaryImage.FromString("*--\n-**\n");
