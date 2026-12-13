@@ -81,8 +81,78 @@ public sealed class ImageEmbeddingTests
         for (var y = 56; y < 64; y++) sparse.SetPixel(x, y, Color.Red);
         Capture(rows, "sparse-hotspot", sparse);
 
+        var noisy = new ColorImage(128, 128);
+        uint state = 0x00C0FFEE;
+        for (var y = 0; y < 128; y++)
+        for (var x = 0; x < 128; x++)
+        {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            noisy.SetPixel(x, y, new Color((byte)state, (byte)(state >> 8), (byte)(state >> 16)));
+        }
+        Capture(rows, "seeded-noise", noisy);
+
         var actual = string.Join('\n', rows) + "\n";
         var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Embedding", "full-output.snap"));
+        Assert.Equal(fixture, actual);
+    }
+
+    [Fact]
+    public void LoadedEmbeddingAccessorAndDecodeBoundariesMatchPinnedRustFailuresAndPixels()
+    {
+        static string Capture<T>(Func<T> action)
+        {
+            try { return action() is { } value ? value.ToString() ?? "returned" : "returned"; }
+            catch (Exception) { return "panic"; }
+        }
+
+        static string Hex(IEnumerable<byte> values) => Convert.ToHexString(values.ToArray());
+        static void AppendDecoded(List<string> lines, string name, ColorImage image)
+        {
+            var bytes = new byte[128 * 128 * 3];
+            var index = 0;
+            for (var y = 0; y < 128; y++)
+            for (var x = 0; x < 128; x++)
+            {
+                var color = image.GetPixel(x, y);
+                bytes[index++] = color.R;
+                bytes[index++] = color.G;
+                bytes[index++] = color.B;
+            }
+            for (var chunk = 0; chunk * 512 < bytes.Length; chunk++)
+                lines.Add($"decoded|{name}|{chunk:000}|{Convert.ToHexString(bytes.AsSpan(chunk * 512, Math.Min(512, bytes.Length - chunk * 512)))}");
+        }
+
+        var lines = new List<string>();
+        foreach (var length in new[] { 0, 1, 2, 3, 14, 15, 62, 63, 49151, 49152, 49153 })
+        {
+            var name = $"n{length}";
+            var values = Enumerable.Range(0, length).Select(static index => unchecked((byte)index)).ToArray();
+            var embedding = ImageEmbedding.Load(values);
+            var value0 = Capture(() =>
+            {
+                var color = embedding.Value0th();
+                return $"{color.R},{color.G},{color.B}";
+            });
+            var values1 = Capture(() => Hex(embedding.Values1st()));
+            var values2 = Capture(() => Hex(embedding.Values2nd()));
+            lines.Add($"access|{name}|value0={value0}|values1={values1}|values2={values2}");
+            try
+            {
+                var decoded = embedding.Decode();
+                lines.Add($"decode|{name}|returned");
+                AppendDecoded(lines, name, decoded);
+            }
+            catch (Exception)
+            {
+                lines.Add($"decode|{name}|panic");
+            }
+        }
+        var spiral = string.Join(';', new SpiralWalker(128).Take(8).Select(static point => $"{point.X},{point.Y}"));
+        lines.Add($"spiral-first|{spiral}");
+        var actual = string.Join('\n', lines) + "\n";
+        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Embedding", "malformed-access.snap")).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }
 }

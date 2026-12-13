@@ -35,4 +35,14 @@ fn main() {
     sparse.set_pixel(55, 55, &red);
     for x in 56..64 { for y in 56..64 { sparse.set_pixel(x, y, &red); }}
     run("sparse-hotspot", sparse);
+
+    let mut noisy = ColorImage::new_w_h(128, 128);
+    let mut state = 0x00C0FFEEu32;
+    for y in 0..128 { for x in 0..128 {
+        state ^= state << 13;
+        state ^= state >> 17;
+        state ^= state << 5;
+        noisy.set_pixel(x, y, &Color::new(state as u8, (state >> 8) as u8, (state >> 16) as u8));
+    }}
+    run("seeded-noise", noisy);
 }
