@@ -1,3 +1,6 @@
+using FloCurves;
+using FloCurves.V0_8_1.Bezier;
+
 namespace VisionCortex;
 
 /// <summary>VisionCortex 0.9.3 corner detection, path subdivision and curve-fit preparation.</summary>
@@ -47,17 +50,29 @@ public static class SubdivideSmooth
     public static PointF64[][] FitPointsWithBeziers(IReadOnlyList<PointF64> points,double maxError)
     {
         if(points.Count==0)throw new InvalidOperationException("Cannot fit an empty point list.");
-        var start=points[0];var end=points[^1];var dense=Densify(points,maxError);var curves=FloCurves031.Fit(dense,maxError);
+        var start=points[0];var end=points[^1];var dense=Densify(points,maxError);var curves=FitCurves(dense,maxError);
         if(curves.Count==0)return [[start,start,end,end]];
-        var raw=curves.Select(c=>new[]{c[0],c[1],c[2],c[3]}).ToList();raw[0][0]=start;raw[^1][3]=end;
+        var raw=curves;raw[0][0]=start;raw[^1][3]=end;
         for(var i=1;i<raw.Count;i++){var shared=Midpoint(raw[i-1][3],raw[i][0]);raw[i-1][3]=shared;raw[i][0]=shared;}
         return raw.Select(c=>RetractHandles(c[0],c[1],c[2],c[3])).ToArray();
     }
     public static PointF64[] FitPointsWithBezier(IReadOnlyList<PointF64> points,double maxError)
     {
-        var curves=FloCurves031.Fit(points,maxError);
+        var curves=FitCurves(points,maxError);
         if(curves.Count==0)return [default,default,default,default];
         var c=curves[0];return RetractHandles(points[0],c[1],c[2],points[^1]);
+    }
+    private static List<PointF64[]> FitCurves(IReadOnlyList<PointF64> points,double maxError)
+    {
+        var coordinates=points.Select(static p=>new Coord2(p.X,p.Y)).ToArray();
+        var curves=CurveFitting.FitCurve(coordinates,maxError);
+        return curves?.Select(static curve=>new[]
+        {
+            new PointF64(curve.StartPoint.X,curve.StartPoint.Y),
+            new PointF64(curve.ControlPoints.Control1.X,curve.ControlPoints.Control1.Y),
+            new PointF64(curve.ControlPoints.Control2.X,curve.ControlPoints.Control2.Y),
+            new PointF64(curve.EndPoint.X,curve.EndPoint.Y),
+        }).ToList() ?? [];
     }
     public static (PathF64 Path,List<bool> Corners,bool Done) SubdivideKeepCorners(PathF64 input,IReadOnlyList<bool> corners,double outsetRatio,double segmentLength,bool closed)
     {

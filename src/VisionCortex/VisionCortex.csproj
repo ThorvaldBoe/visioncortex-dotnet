@@ -6,4 +6,7 @@
     <RootNamespace>VisionCortex</RootNamespace>
     <AssemblyName>VisionCortex</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\flo-curves-dotnet\src\FloCurves\FloCurves.csproj" />
+  </ItemGroup>
 </Project>
