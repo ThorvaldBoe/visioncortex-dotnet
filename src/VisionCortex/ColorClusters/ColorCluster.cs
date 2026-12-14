@@ -131,3 +131,4 @@ public sealed class ColorCluster
         return ordered;
     }
 }
+
