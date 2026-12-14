@@ -2,7 +2,7 @@
 
 This notice inventory applies to third-party-derived material in the VisionCortex 0.9.3 baseline, source commit 0062088c89645aac76c00e066deb7e8f53980dd7, and its C# port. The map below identifies both the upstream source and the current C# implementation locations so these attributions remain attached to the translated code.
 
-The notice text that follows is reproduced from the pinned upstream Attributions.md. The flo_curves attribution links to v0.8/LICENSE, while the pinned VisionCortex manifest depends on flo_curves 0.3.x (the required baseline is 0.3.1). Keep this version mismatch explicit.
+The notice text that follows is reproduced from the pinned upstream Attributions.md. The flo_curves attribution links to v0.8/LICENSE, while the pinned VisionCortex manifest depends on flo_curves 0.3.x (the required baseline is 0.3.1). Keep this historical mismatch explicit. The shared .NET dependency now targets published flo_curves 0.8.1; see the harmonization entry below.
 
 ## Upstream notice text
 
@@ -224,8 +224,8 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 This map follows the pinned VisionCortex 0.9.3 comments, imports, and modules. The C# locations are the corresponding ported implementation sites.
 
 | Attributed source | Pinned Rust source | C# port |
-|---|---|
-| flo_curves | `src/point.rs`; `src/path/smooth.rs`, used by `src/path/spline.rs` | `src/VisionCortex/FloCurves031.cs`, `Spline.cs` |
+|---|---|---|
+| flo_curves | `src/point.rs`; `src/path/smooth.rs`, used by `src/path/spline.rs` | `src/VisionCortex/SubdivideSmooth.cs` (shared Flow Curves API) |
 | Simplify.js | `src/path/reduce.rs` | `src/VisionCortex/PathReduction.cs`, `PathSimplificationAlgorithms.cs` |
 | perspective-transform | `src/numeric/perspective.rs` | `src/VisionCortex/Transform.cs` (`PerspectiveTransform`) |
 | Numeric Javascript | `src/numeric/matrix.rs` | `src/VisionCortex/Transform.cs` (`Matrix`) |
@@ -236,4 +236,4 @@ This map follows the pinned VisionCortex 0.9.3 comments, imports, and modules. T
 
 ## Version note
 
-The pinned VisionCortex manifest depends on flo_curves 0.3.x, with baseline resolution 0.3.1. Its original Attributions.md links to the flo_curves v0.8 LICENSE. Both versions declare Apache-2.0, but this target records and preserves the 0.3.1 source provenance.
+The pinned VisionCortex manifest depends on flo_curves 0.3.x, with baseline resolution 0.3.1. Its original Attributions.md links to the flo_curves v0.8 LICENSE. That attribution and the original 0.3.1 baseline evidence are retained. The current shared .NET dependency targets the published [flo_curves 0.8.1 source](https://github.com/Logicalshift/flo_curves/tree/0.8.1), whose Cargo metadata declares Apache-2.0 and whose release includes its `LICENSE`. The 0.8.1 fitting behavior is documented in [docs/FLOW_CURVES_HARMONIZATION.md](docs/FLOW_CURVES_HARMONIZATION.md). The untagged 0.8.2 upstream development state is not a source or release baseline.

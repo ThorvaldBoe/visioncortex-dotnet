@@ -9,7 +9,7 @@ This inventory compares the local full clones at fixed Git objects. The VisionCo
 | VisionCortex | `Cargo.toml` at the source object says `version = "0.9.3"`; this commit is not tagged `0.9.3` | `0062088c89645aac76c00e066deb7e8f53980dd7` |
 | VTracer | local tag `1.0.0` | `f045d9e93ad89cbd0339d998a5337d3c8d937a75` |
 
-The VTracer tag's workspace lockfile resolves VisionCortex 0.9.3 and separately resolves `flo_curves 0.3.1` → `roots 0.0.6` for VisionCortex and `flo_curves 0.8.0` → `roots 0.0.8` for VTracer. The local full `flo_curves` clone contains tag `0.3.1` at `7c051879b42c8ac2d7a63cd3214129af42a9fc58`; C# fitting code in `FloCurves031.cs` is translated from that version's `src/bezier/fit.rs` and `src/bezier/basis.rs`. Keep the dependency lines separate: the port does not replace VTracer's direct 0.8.0 fitter with the 0.3.1 behavior.
+The VTracer tag's workspace lockfile resolves VisionCortex 0.9.3 and separately resolves `flo_curves 0.3.1` → `roots 0.0.6` for VisionCortex and `flo_curves 0.8.0` → `roots 0.0.8` for VTracer. This remains the pinned Rust provenance. Before harmonization, `FloCurves031.cs` translated the 0.3.1 `src/bezier/fit.rs` and `src/bezier/basis.rs` behavior. That private fitter has now been removed; both .NET consumers use the common published flo_curves 0.8.1 target. See [the harmonization decision](FLOW_CURVES_HARMONIZATION.md) for the API/output delta and notice provenance.
 
 ## Direct API surface and use
 

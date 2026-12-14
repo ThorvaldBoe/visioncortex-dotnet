@@ -50,7 +50,7 @@ public sealed class SplineTests
     }
 
     [Fact]
-    public void Open_and_closed_smoothing_and_fit_chains_match_pinned_rust_bits()
+    public void Open_and_closed_smoothing_and_fit_chains_match_flo_curves_081_dotnet_golden()
     {
         var cases = new (string Name, PointF64[] Points, bool Closed)[]
         {
@@ -80,12 +80,13 @@ public sealed class SplineTests
         EmitSmooth("parameter-sub-epsilon",[new(-2,0),new(-1,0),new(1,0),new(0,0)],false,.6,1e17,1.5,output);
 
         var actual = string.Join("\n", output) + "\n";
-        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Spline", "smooth-full-output.snap")).Replace("\r\n", "\n");
+        var fixturePath = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Spline", "smooth-full-output-flo081-dotnet.snap");
+        var fixture = File.ReadAllText(fixturePath).Replace("\r\n", "\n");
         Assert.Equal(fixture, actual);
     }
 
     [Fact]
-    public void Flo_curves_031_complete_fit_chains_match_pinned_rust_bits()
+    public void Flo_curves_081_complete_fit_chains_match_dotnet_golden()
     {
         var output = new List<string>();
         Emit("sparse", [new(147,165),new(149,168),new(150,329)], 10, output);
@@ -136,19 +137,20 @@ public sealed class SplineTests
         output.AddRange(spline.Points.Select(Format));
 
         var actual = string.Join("\n",output)+"\n";
-        var fixture = File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Spline","flo031-controls.snap")).Replace("\r\n","\n");
+        var fixturePath = Path.Combine(AppContext.BaseDirectory,"Fixtures","Spline","flo081-controls-dotnet.snap");
+        var fixture = File.ReadAllText(fixturePath).Replace("\r\n","\n");
         if(fixture!=actual)
         {
             var expectedLines=fixture.Split('\n');var actualLines=actual.Split('\n');var first=0;
             while(first<Math.Min(expectedLines.Length,actualLines.Length)&&expectedLines[first]==actualLines[first])first++;
             var expectedLine=first<expectedLines.Length?expectedLines[first]:"<end>";
             var actualLine=first<actualLines.Length?actualLines[first]:"<end>";
-            Assert.Fail($"Pinned spline controls differ at output line {first+1}: Rust {expectedLine}, .NET {actualLine}");
+            Assert.Fail($"flo_curves 0.8.1 .NET golden differs at output line {first+1}: expected {expectedLine}, actual {actualLine}");
         }
     }
 
     [Fact]
-    public void Spline_from_image_matches_pinned_rust_controls_end_to_end()
+    public void Spline_from_image_matches_flo_curves_081_dotnet_golden()
     {
         var output=new List<string>();
         EmitImage("donut",[
@@ -161,14 +163,15 @@ public sealed class SplineTests
             "*********","-*******-","--*****--","---***---"],output);
 
         var actual=string.Join("\n",output)+"\n";
-        var fixture=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","Spline","image-splines.snap")).Replace("\r\n","\n");
+        var fixturePath=Path.Combine(AppContext.BaseDirectory,"Fixtures","Spline","image-splines-flo081-dotnet.snap");
+        var fixture=File.ReadAllText(fixturePath).Replace("\r\n","\n");
         if(fixture!=actual)
         {
             var expectedLines=fixture.Split('\n');var actualLines=actual.Split('\n');var first=0;
             while(first<Math.Min(expectedLines.Length,actualLines.Length)&&expectedLines[first]==actualLines[first])first++;
             var expectedLine=first<expectedLines.Length?expectedLines[first]:"<end>";
             var actualLine=first<actualLines.Length?actualLines[first]:"<end>";
-            Assert.Fail($"Pinned spline-from-image output differs at line {first+1}: Rust {expectedLine}, .NET {actualLine}");
+            Assert.Fail($"flo_curves 0.8.1 spline-from-image .NET golden differs at line {first+1}: expected {expectedLine}, actual {actualLine}");
         }
     }
 
