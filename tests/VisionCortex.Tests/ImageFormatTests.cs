@@ -269,7 +269,7 @@ public sealed class ImageFormatTests
 -----------------------------
 -----------------------------
 """;
-        Assert.Equal(expected + "\n", BinaryImage.FromString(input).Rotate(1.3962634015954636).ToString());
+        Assert.Equal(expected.Replace("\r\n", "\n") + "\n", BinaryImage.FromString(input).Rotate(1.3962634015954636).ToString());
     }
 
     [Fact]
