@@ -22,4 +22,4 @@ VisionCortex's prior 0.3.1 fit-control fixtures and recorded Rust parity results
 
 ## Consumer integration
 
-`SubdivideSmooth.FitPointsWithBeziers` and `SubdivideSmooth.FitPointsWithBezier` now delegate to `FloCurves.V0_8_1.Bezier.CurveFitting` and translate between VisionCortex `PointF64` values and `Coord2`. The private `FloCurves031` translation was removed after both call sites migrated. The project references the sibling FloCurves.NET project. VTracer is coordinating its direct cubic-fit migration to the same 0.8.1 API in its project thread.
+`SubdivideSmooth.FitPointsWithBeziers` and `SubdivideSmooth.FitPointsWithBezier` delegate to `FloCurves.V0_8_1.Bezier.CurveFitting` and translate between VisionCortex `PointF64` values and `Coord2`. The private `FloCurves031` translation was removed after both call sites migrated. VisionCortex consumes `FloCurves.NET 0.1.0-preview.1` through a `PackageReference`; VTracer consumes the same package and fitter surface. The coordinated packages remain unpublished preview artifacts.
