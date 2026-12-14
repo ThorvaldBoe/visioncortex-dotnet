@@ -26,6 +26,12 @@ The pinned VisionCortex 0.9.3 source depends on flo_curves 0.3.1 and roots 0.0.6
 ## Current cross-project priority
 Broad VisionCortex parity work is paused. Continue only work required for dependency harmonization, VTracer, or a separately prioritized release goal. Published flo_curves 0.8.1 is selected, and both VisionCortex fitter callsites now use its shared `FloCurves.V0_8_1.Bezier.CurveFitting` API. Validate consumer behavior and performance-sensitive paths together, retain the pinned Rust baseline for provenance, and distinguish historical 0.3.1 output fixtures from the new 0.8.1 behavior. The VisionCortex library and test projects now target `net10.0`; the Release suite passes 299/299 on SDK 10.0.401 / .NET 10.0.12 (2026-12-14).
 
+## NuGet packaging — 2026-12-14
+
+`VisionCortex.NET` is configured as `0.1.0-preview.1` for local-feed validation and consumes `FloCurves.NET 0.1.0-preview.1`. Its package declares `MIT OR Apache-2.0` and includes the project README, both license texts, and `THIRD_PARTY_NOTICES.md`. The `net10.0` package was created successfully, and its Release suite passes 299/299 against the local package dependency. It has not been published.
+
+Parity fixture files are checked out with LF endings so the cross-platform snapshot assertions compare content consistently on Windows and Linux.
+
 The three migration-invalid spline snapshot tests now compare deterministic .NET 0.8.1 goldens; endpoint, fit-chain continuity, and curve-validity assertions remain independent. The old 0.3.1 fixtures and Rust reference runners remain intact as historical source evidence; see `tests/VisionCortex.Tests/Fixtures/Spline/README.md`. The canonical Release suite passes 299 tests after this change; prior 292/297 test counts and 0.3.1 fit-control claims in the inventory below are historical pre-harmonization results. The Debug suite was not rerun after this migration.
 
 The three spline tests that had coupled current .NET output to the pinned 0.3.1 fitter snapshots now use clearly named deterministic .NET 0.8.1 goldens. Endpoint, fit-chain continuity, and valid-curve assertions remain independent of those goldens. The original 0.3.1 fixtures and Rust reference runners are retained as historical evidence; see `tests/VisionCortex.Tests/Fixtures/Spline/README.md`.

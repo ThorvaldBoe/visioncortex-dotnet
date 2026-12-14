@@ -106,7 +106,7 @@ public sealed class ShapeOperationsTests
 --------------------------------
 --------------------------------
 """;
-        Assert.Equal(expected + "\n", Shape.ErodeInterior(fill, 2).ToString());
+        Assert.Equal(expected.Replace("\r\n", "\n") + "\n", Shape.ErodeInterior(fill, 2).ToString());
     }
 
     [Fact]

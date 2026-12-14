@@ -5,8 +5,24 @@
     <Nullable>enable</Nullable>
     <RootNamespace>VisionCortex</RootNamespace>
     <AssemblyName>VisionCortex</AssemblyName>
+    <PackageId>VisionCortex.NET</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>VisionCortex.NET contributors</Authors>
+    <Description>.NET port of the VisionCortex computer vision and geometry primitives.</Description>
+    <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/ThorvaldBoe/visioncortex-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>computer-vision;geometry;image;graphics</PackageTags>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\flo-curves-dotnet\src\FloCurves\FloCurves.csproj" />
+    <PackageReference Include="FloCurves.NET" Version="0.1.0-preview.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../THIRD_PARTY_NOTICES.md" Pack="true" PackagePath="THIRD_PARTY_NOTICES.md" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="LICENSE" />
+    <None Include="../../LICENSE-MIT" Pack="true" PackagePath="LICENSE-MIT" />
+    <None Include="../../LICENSE-APACHE" Pack="true" PackagePath="LICENSE-APACHE" />
   </ItemGroup>
 </Project>
