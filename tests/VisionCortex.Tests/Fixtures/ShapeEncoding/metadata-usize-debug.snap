@@ -1,0 +1,10 @@
+layers=0|size=panic|area=panic|length=panic
+layers=1|size=1|area=1|length=1
+layers=2|size=2|area=4|length=5
+layers=31|size=1073741824|area=1152921504606846976|length=1921535841011411625
+layers=32|size=2147483648|area=4611686018427387904|length=7686143364045646505
+layers=33|size=4294967296|area=panic|length=panic
+layers=34|size=8589934592|area=panic|length=panic
+layers=64|size=9223372036854775808|area=panic|length=panic
+layers=65|size=panic|area=panic|length=panic
+layers=66|size=panic|area=panic|length=panic

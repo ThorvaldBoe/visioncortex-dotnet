@@ -1,0 +1,4 @@
+binary=size=3;full=4;empty=0;invalid=panic
+gray=size=2;full=2;empty=0;invalid=panic
+binary=size=3;full=4;empty=0;invalid=panic
+gray=size=2;full=2;empty=0;invalid=panic

@@ -1,0 +1,5 @@
+# Color-cluster Rust parity fixtures
+
+These 28 `.snap` files reproduce the procedural images and `RunnerConfig` cases from `tests/color_clusters_parity.rs` at VisionCortex 0.9.3 source commit `0062088c89645aac76c00e066deb7e8f53980dd7` (the commit recorded by the published crate; it is not tagged `0.9.3`). Full arrays are regenerated and checked against the pinned source with `run-color-cluster-full-output.ps1`.
+
+Each C# test compares the complete ordered cluster summary, every raw pixel-to-cluster label in row-major order, and every rendered RGBA byte. The [full-output oracle](../../../rust-reference/run-color-cluster-full-output.ps1) injects a wrapper into the archived exact-baseline integration test module so it reuses its 28 procedural inputs and configurations, then confirms byte-identical complete outputs from Rust Debug and Release. Two upstream snapshots also include SVG path text; this clustering fixture compares their complete color-clustering section and leaves SVG parity to the path tests.

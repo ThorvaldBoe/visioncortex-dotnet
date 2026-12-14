@@ -1,0 +1,11 @@
+sample=8015
+wide-crop=*-*---*-*
+wide-source=*-*---*-*
+square-wide-axis=---------
+source-wide-axis=*-**-**-*
+square-tall-axis=---------
+source-tall-axis=***---***
+square-wide-offset=---------
+source-wide-offset=---------
+square-tall-offset=---------
+source-tall-offset=---------

@@ -1,0 +1,3 @@
+pixel-at-one=ok:*
+pixel-at-zero=panic:-
+empty-source=ok:-

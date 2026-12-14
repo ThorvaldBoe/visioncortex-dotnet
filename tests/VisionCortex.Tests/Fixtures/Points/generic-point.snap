@@ -1,0 +1,4 @@
+integer|dot=25|length_squared=25|translate=2,11|subtract=4,-3|rotate_cw=-4,3|rotate_ccw=4,-3|scaled=9,12|divided=1,2|zero=true
+float|dot=25|length_squared=25|norm=5.000000000000|distance=5.000000000000|normalized=0.600000000000,0.800000000000|zero_normalized=0,0|polar=0.927295218002,5.000000000000|rotate_zero=3.000000000000,4.000000000000|rotate_origin_zero=3.000000000000,4.000000000000|polar_zero=2,0
+svg|integer=-3,4|float=1.22,2.98
+float32|dot=25|length_squared=25|norm=5.000000000|distance=5.000000000|normalized=0.600000024,0.800000012|polar=0.927295208,5.000000000|rotate=0.715045452,4.948606968|polar_zero=2,0

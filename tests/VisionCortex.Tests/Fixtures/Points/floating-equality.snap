@@ -1,0 +1,6 @@
+point2-f64|nan-self=false|signed-zero-equal=true
+point2-f32|nan-self=false|signed-zero-equal=true
+polar-f64|nan-self=false|ordinary-equal=true
+polar-f32|nan-self=false|ordinary-equal=true
+color-f64|nan-self=false|ordinary-equal=true
+color-hsv|nan-self=false|ordinary-equal=true

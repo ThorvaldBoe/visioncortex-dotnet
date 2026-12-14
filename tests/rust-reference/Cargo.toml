@@ -1,0 +1,313 @@
+[package]
+name = "visioncortex-rust-reference"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "statistics-large-input"
+path = "statistics-large-input.rs"
+
+[[bin]]
+name = "disjoint-sets-random"
+path = "disjoint-sets-random.rs"
+
+[[bin]]
+name = "tile-map-overflow"
+path = "tile-map-overflow.rs"
+
+[[bin]]
+name = "image-uncrop-underflow"
+path = "image-uncrop-underflow.rs"
+
+[[bin]]
+name = "image-paste-overflow"
+path = "image-paste-overflow.rs"
+
+[[bin]]
+name = "flo031-controls"
+path = "flo031-controls.rs"
+
+[[bin]]
+name = "spline-images"
+path = "spline-images.rs"
+
+[[bin]]
+name = "skeleton-significance"
+path = "skeleton-significance.rs"
+
+[[bin]]
+name = "path-reduce"
+path = "path-reduce.rs"
+
+[[bin]]
+name = "path-f64-reduce"
+path = "path-f64-reduce.rs"
+
+[[bin]]
+name = "break-cluster"
+path = "break-cluster.rs"
+
+[[bin]]
+name = "shape-encoding"
+path = "shape-encoding.rs"
+
+[[bin]]
+name = "image-embedding-full"
+path = "image-embedding-full.rs"
+
+[[bin]]
+name = "sampler-full-output"
+path = "sampler-full-output.rs"
+
+[[bin]]
+name = "sat-full-output"
+path = "sat-full-output.rs"
+
+[[bin]]
+name = "matrix-nonfinite-3x3"
+path = "matrix-nonfinite-3x3.rs"
+
+[[bin]]
+name = "matrix-nonfinite-4x4"
+path = "matrix-nonfinite-4x4.rs"
+
+[[bin]]
+name = "matrix-large-finite"
+path = "matrix-large-finite.rs"
+
+[[bin]]
+name = "matrix-random-full-output"
+path = "matrix-random-full-output.rs"
+
+[[bin]]
+name = "color-cluster-full-output"
+path = "color-cluster-full-output.rs"
+
+[[bin]]
+name = "matrix-arithmetic-random"
+path = "matrix-arithmetic-random.rs"
+
+[[bin]]
+name = "sat-usize-edges"
+path = "sat-usize-edges.rs"
+
+[[bin]]
+name = "bounds-full-output"
+path = "bounds-full-output.rs"
+
+[[bin]]
+name = "path-reduction-algorithms"
+path = "path-reduction-algorithms.rs"
+
+[[bin]]
+name = "image-operation-padding"
+path = "image-operation-padding.rs"
+
+[[bin]]
+name = "image-format-full-output"
+path = "image-format-full-output.rs"
+
+[[bin]]
+name = "image-sample-edges"
+path = "image-sample-edges.rs"
+
+[[bin]]
+name = "compound-contours"
+path = "compound-contours.rs"
+
+[[bin]]
+name = "tile-map-full-output"
+path = "tile-map-full-output.rs"
+
+[[bin]]
+name = "smooth-open-output"
+path = "smooth-open-output.rs"
+
+[[bin]]
+name = "shape-encoding-failures"
+path = "shape-encoding-failures.rs"
+
+[[bin]]
+name = "shape-encoding-maximum"
+path = "shape-encoding-maximum.rs"
+
+[[bin]]
+name = "color-overflow-release"
+path = "color-overflow-release.rs"
+
+[[bin]]
+name = "color-random"
+path = "color-random.rs"
+
+[[bin]]
+name = "color-cluster-config-edges"
+path = "color-cluster-config-edges.rs"
+
+[[bin]]
+name = "color-cluster-usize-config"
+path = "color-cluster-usize-config.rs"
+
+[[bin]]
+name = "cluster-usize-api"
+path = "cluster-usize-api.rs"
+
+[[bin]]
+name = "bounds-overflow"
+path = "bounds-overflow.rs"
+
+[[bin]]
+name = "point-overflow"
+path = "point-overflow.rs"
+
+[[bin]]
+name = "sat-overflow"
+path = "sat-overflow.rs"
+
+[[bin]]
+name = "statistics-overflow"
+path = "statistics-overflow.rs"
+
+[[bin]]
+name = "contour-offset-overflow"
+path = "contour-offset-overflow.rs"
+
+[[bin]]
+name = "polygon-predicates"
+path = "polygon-predicates.rs"
+
+[[bin]]
+name = "polygon-utility-usize"
+path = "polygon-utility-usize.rs"
+
+
+[[bin]]
+name = "spiral-usize"
+path = "spiral-usize.rs"
+
+[[bin]]
+name = "sampler-usize"
+path = "sampler-usize.rs"
+
+[[bin]]
+name = "image-usize"
+path = "image-usize.rs"
+
+[[bin]]
+name = "shape-geometry"
+path = "shape-geometry.rs"
+
+[[bin]]
+name = "average-shape"
+path = "average-shape.rs"
+
+[[bin]]
+name = "generic-point"
+path = "generic-point.rs"
+
+[[bin]]
+name = "generic-path"
+path = "generic-path.rs"
+
+[[bin]]
+name = "generic-point-overflow"
+path = "generic-point-overflow.rs"
+
+[[bin]]
+name = "image-embedding-edges"
+path = "image-embedding-edges.rs"
+
+[[bin]]
+name = "morphology-full-output"
+path = "morphology-full-output.rs"
+
+[[bin]]
+name = "shape-arcs-full-output"
+path = "shape-arcs-full-output.rs"
+
+[[bin]]
+name = "skeleton-empty-dimensions"
+path = "skeleton-empty-dimensions.rs"
+
+[[bin]]
+name = "skeleton-span-boundaries"
+path = "skeleton-span-boundaries.rs"
+
+[[bin]]
+name = "compound-path-failures"
+path = "compound-path-failures.rs"
+
+[[bin]]
+name = "color-cluster-compound-path"
+path = "color-cluster-compound-path.rs"
+
+[[bin]]
+name = "polygon-random-full-output"
+path = "polygon-random-full-output.rs"
+
+[[bin]]
+name = "polygon-outcomes"
+path = "polygon-outcomes.rs"
+
+[[bin]]
+name = "smooth-full-output"
+path = "smooth-full-output.rs"
+
+[[bin]]
+name = "smooth-i32-overflow"
+path = "smooth-i32-overflow.rs"
+
+[[bin]]
+name = "path-grid-cases"
+path = "path-grid-cases.rs"
+
+[dependencies]
+# The runner archives the exact pinned Git object into the ignored target tree.
+# This prevents accidentally testing a newer checkout while keeping upstream read-only.
+visioncortex = { path = "../../target/rust-reference/source-0062088c89645aac76c00e066deb7e8f53980dd7" }
+# Match the package resolution recorded in VTracer 1.0.0's Cargo.lock.
+flo_curves = "=0.3.1"
+roots = "=0.0.6"
+
+[patch.crates-io]
+# The release-tag source is archived locally by run.ps1. This keeps the Rust
+# oracle pinned without requiring a registry copy or touching the upstream clone.
+flo_curves = { path = "../../target/rust-reference/flo_curves-7c051879b42c8ac2d7a63cd3214129af42a9fc58" }
+
+
+[[bin]]
+name = "color-sum-random"
+path = "color-sum-random.rs"
+
+
+[[bin]]
+name = "point-f64-equality"
+path = "point-f64-equality.rs"
+
+
+[[bin]]
+name = "floating-value-equality"
+path = "floating-value-equality.rs"
+
+
+[[bin]]
+name = "color-image-iterator"
+path = "color-image-iterator.rs"
+
+
+[[bin]]
+name = "shape-encoding-oversize"
+path = "shape-encoding-oversize.rs"
+
+[[bin]]
+name = "image-operations-random"
+path = "image-operations-random.rs"
+
+[[bin]]
+name = "shape-encoding-usize"
+path = "shape-encoding-usize.rs"
+
+[[bin]]
+name = "shape-encoding-metadata-usize"
+path = "shape-encoding-metadata-usize.rs"
+

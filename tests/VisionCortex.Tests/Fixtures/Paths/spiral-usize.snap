@@ -1,0 +1,2 @@
+debug=panic
+release=area=1;first=Some((0, 0));second=None

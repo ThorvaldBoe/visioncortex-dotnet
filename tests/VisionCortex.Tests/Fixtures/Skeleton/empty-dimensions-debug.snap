@@ -1,0 +1,7 @@
+0x0|panic
+0x3|panic
+3x0|returned|3x0|stat=0
+65535x0|returned|65535x0|stat=0
+65536x0|panic
+0x65535|panic
+0x65536|panic

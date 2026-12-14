@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\VisionCortex\VisionCortex.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Fixtures\Spline\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Skeleton\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Paths\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Clusters\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\ShapeEncoding\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Embedding\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Samplers\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Sat\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Bounds\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Points\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\TileMap\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Color\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\ColorClusters\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Statistics\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\DisjointSets\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Polygon\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\ShapeGeometry\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Shape\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\AverageShape\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Rasterizer\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Images\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Matrix\*.snap" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Transforms\*.snap" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
