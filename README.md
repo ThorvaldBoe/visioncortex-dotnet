@@ -4,9 +4,9 @@ An independent .NET 10 port of [VisionCortex](https://github.com/visioncortex/vi
 
 ## Package status
 
-The candidate package is `VisionCortex.NET 0.1.0-preview.1`. It depends on `FloCurves.NET 0.1.0-preview.1`, which NuGet will restore transitively. Both packages are currently available only through the coordinated local feed and have not been published to nuget.org.
+[VisionCortex.NET 0.1.0-preview.1](https://www.nuget.org/packages/VisionCortex.NET/0.1.0-preview.1) is published on NuGet.org. It depends on FloCurves.NET, which NuGet restores transitively. The preview API may change.
 
-Planned package reference:
+Package reference:
 
 ```xml
 <PackageReference Include="VisionCortex.NET" Version="0.1.0-preview.1" />
